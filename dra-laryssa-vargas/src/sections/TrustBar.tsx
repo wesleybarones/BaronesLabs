@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 import { Reveal } from '@/components/Reveal'
 import { site } from '@/data/site'
 
-const itens: { icon: typeof Award; texto: ReactNode; chave: string }[] = [
+const itens: { icon: typeof BadgeCheck; texto: ReactNode; chave: string }[] = [
   { icon: BadgeCheck, chave: 'cro', texto: `Cirurgiã-dentista · ${site.cro}` },
   { icon: Sparkles, chave: 'hof', texto: 'Harmonização Facial' },
   { icon: UserRound, chave: 'avaliacao', texto: 'Avaliação individual' },
