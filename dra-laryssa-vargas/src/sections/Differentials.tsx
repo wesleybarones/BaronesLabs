@@ -38,7 +38,7 @@ export function Differentials() {
       <div className="container-site relative grid grid-cols-1 items-center gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
         {/* Foto + citação */}
         <Reveal className="relative mx-auto w-full max-w-[320px] pb-14 sm:max-w-[380px] lg:max-w-[420px]">
-          <PhotoFrame shape="arch" className="aspect-[3/4]">
+          <PhotoFrame shape="arch" className="aspect-[3/4]" parallax>
             <SafeImage
               src={fotos.diferenciais.src}
               alt={fotos.diferenciais.alt}

@@ -16,7 +16,7 @@ export function About() {
         <Reveal className="mx-auto w-full max-w-[300px] lg:max-w-[380px]">
           <div className="relative">
             <div aria-hidden="true" className="absolute -inset-3 rounded-[50%] border border-champagne/70" />
-            <PhotoFrame shape="oval" className="aspect-[3/4]">
+            <PhotoFrame parallax shape="oval" className="aspect-[3/4]">
               <SafeImage
                 src={fotos.retrato.src}
                 alt={fotos.retrato.alt}
