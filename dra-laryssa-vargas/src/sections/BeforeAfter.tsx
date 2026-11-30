@@ -14,7 +14,7 @@ export function BeforeAfter() {
   const MOBILE = 3
 
   return (
-    <section id="antes-e-depois" aria-labelledby="ad-title" className="section relative isolate">
+    <section id="antes-e-depois" aria-labelledby="ad-title" className="section relative isolate bg-[linear-gradient(to_bottom,var(--color-offwhite)_55%,var(--color-areia)_100%)]">
       <StarField tom="claro" />
       <div className="container-site">
         <Reveal className="mx-auto max-w-2xl text-center">

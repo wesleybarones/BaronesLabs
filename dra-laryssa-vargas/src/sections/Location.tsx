@@ -30,9 +30,6 @@ export function Location() {
             <br />
             CEP {e.cep}
           </address>
-          <p className="mt-4 font-serif text-[20px] italic text-petroleo">
-            Também atendo pacientes de {e.tambemAtende}.
-          </p>
           <Button asChild variant="outline" className="mt-8">
             <a href={e.mapsUrl} target="_blank" rel="noopener noreferrer">
               <Navigation strokeWidth={1.5} />

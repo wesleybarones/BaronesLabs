@@ -29,7 +29,7 @@ export function Differentials() {
   return (
     <section
       aria-labelledby="dif-title"
-      className="section relative isolate overflow-hidden bg-[linear-gradient(to_bottom,var(--color-offwhite)_0px,var(--color-areia)_260px)] lg:bg-[linear-gradient(to_bottom,var(--color-offwhite)_0px,var(--color-areia)_340px)]"
+      className="section relative isolate overflow-hidden bg-areia"
     >
       <StarField tom="claro" />
       {/* anel decorativo de fundo */}
