@@ -31,10 +31,10 @@ export const antesDepois: CasoAntesDepois[] = [
     alt: 'Testa e região entre as sobrancelhas franzidas, antes e depois da toxina botulínica',
   },
   {
-    id: 'sorriso',
-    procedimento: 'Sorriso gengival',
-    ...img('sorriso'),
-    alt: 'Sorriso visto de frente, antes e depois do tratamento do sorriso gengival',
+    id: 'labios-sorriso',
+    procedimento: 'Preenchimento labial · sorrindo',
+    ...img('labios-sorriso'),
+    alt: 'Sorriso visto de frente, antes e depois do preenchimento labial',
   },
   {
     id: 'labios-perfil',
