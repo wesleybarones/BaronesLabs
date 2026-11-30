@@ -39,7 +39,7 @@ export const antesDepois: CasoAntesDepois[] = [
   {
     id: 'labios-perfil',
     procedimento: 'Preenchimento labial · perfil',
-    ...img('labios-perfil'),
+    ...img('labios-perfil-v2'),
     alt: 'Rosto de perfil, antes e depois do preenchimento labial',
   },
   {
