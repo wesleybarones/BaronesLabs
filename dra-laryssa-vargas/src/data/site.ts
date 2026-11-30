@@ -26,8 +26,6 @@ export const site = {
   titulo: 'Cirurgiã-dentista · Harmonização Facial',
   especialidade: 'Harmonização Facial',
   cro: 'CRO-RJ 44790',
-  /** Número a confirmar com a Dra. Laryssa (aparece na faixa de confiança). */
-  procedimentosRealizados: '***',
   formacao: 'Odontologia pela Universidade Salgado de Oliveira',
   endereco: {
     rua: 'Rua Yolanda Saad Abuzaid, 105',
