@@ -32,9 +32,9 @@ export function ScrollVideo({ src, poster, label, className }: Props) {
       const y = window.scrollY
       const topo = r.top + y
       // começa quando o vídeo entra pela base da tela (ou no topo da página, se já estiver visível)
-      // e termina quando a base do vídeo sai pelo topo
+      // e termina assim que o vídeo está inteiro na tela, bem antes de a seção passar
       const inicio = Math.max(0, topo - h)
-      const fim = topo + r.height * 0.85
+      const fim = Math.max(inicio + 380, topo + r.height - h + 60)
       return Math.min(1, Math.max(0, (y - inicio) / Math.max(1, fim - inicio)))
     }
 
