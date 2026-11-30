@@ -1,4 +1,6 @@
-import { LazyMotion, MotionConfig, domAnimation } from 'framer-motion'
+import { useCallback, useState } from 'react'
+import { AnimatePresence, LazyMotion, MotionConfig, domAnimation } from 'framer-motion'
+import { Intro, deveMostrarIntro } from '@/components/Intro'
 import { WhatsAppFloat } from '@/components/WhatsAppFloat'
 import { About } from '@/sections/About'
 import { BeforeAfter } from '@/sections/BeforeAfter'
@@ -15,9 +17,13 @@ import { Process } from '@/sections/Process'
 import { TrustBar } from '@/sections/TrustBar'
 
 export default function App() {
+  const [intro, setIntro] = useState(deveMostrarIntro)
+  const fimIntro = useCallback(() => setIntro(false), [])
+
   return (
     <LazyMotion features={domAnimation} strict>
     <MotionConfig reducedMotion="user">
+      <AnimatePresence>{intro && <Intro key="intro" onDone={fimIntro} />}</AnimatePresence>
       <a
         href="#conteudo"
         className="sr-only z-50 rounded-full bg-petroleo px-5 py-3 text-offwhite focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
@@ -26,7 +32,7 @@ export default function App() {
       </a>
       <Header />
       <main id="conteudo">
-        <Hero />
+        <Hero ready={!intro} />
         <TrustBar />
         <About />
         <Procedures />

@@ -6,14 +6,14 @@ import { PhotoFrame } from '@/components/PhotoFrame'
 import { SafeImage } from '@/components/SafeImage'
 import { fotos, logos, site } from '@/data/site'
 
-export function Hero() {
+export function Hero({ ready = true }: { ready?: boolean }) {
   const reduce = useReducedMotion()
   const fade = (delay: number) =>
     reduce
       ? {}
       : {
           initial: { opacity: 0, y: 18 },
-          animate: { opacity: 1, y: 0 },
+          animate: ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 },
           transition: { duration: 0.6, delay, ease: [0.22, 0.61, 0.36, 1] as const },
         }
 
