@@ -29,8 +29,8 @@ const passos = [
 
 /** Número do passo: acende (fundo dourado) quando a linha chega nele. */
 function Numero({ n, progresso, limiar }: { n: number; progresso: MotionValue<number>; limiar: number }) {
-  const aceso = useTransform(progresso, [limiar - 0.04, limiar + 0.02], [0, 1])
-  const escala = useTransform(progresso, [limiar - 0.04, limiar + 0.02, limiar + 0.1], [1, 1.12, 1])
+  const aceso = useTransform(progresso, [limiar - 0.06, limiar], [0, 1])
+  const escala = useTransform(progresso, [limiar - 0.06, limiar, limiar + 0.06], [1, 1.12, 1])
   return (
     <m.span
       style={{ scale: escala }}
@@ -66,7 +66,7 @@ function Timeline() {
       />
       {passos.map((p, i) => (
         <Reveal as="li" key={p.titulo} delay={i * 0.06} className="relative flex gap-5">
-          <Numero n={i + 1} progresso={progresso} limiar={i / total} />
+          <Numero n={i + 1} progresso={progresso} limiar={0.06 + (i / total) * 0.9} />
           <div className="pt-1.5">
             <h3 className="text-[24px] font-semibold text-offwhite">{p.titulo}</h3>
             <p className="mt-2 max-w-md text-[15.5px] text-nevoa">{p.texto}</p>
