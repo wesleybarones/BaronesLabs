@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Divider } from '@/components/Divider'
 import { StarField } from '@/components/StarField'
 import { ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -18,7 +17,6 @@ export function BeforeAfter() {
     <section id="antes-e-depois" aria-labelledby="ad-title" className="section relative isolate">
       <StarField tom="claro" />
       <div className="container-site">
-        <Divider className="mx-auto mb-16 max-w-md" />
         <Reveal className="mx-auto max-w-2xl text-center">
           <Eyebrow className="justify-center">Antes e depois</Eyebrow>
           <h2 id="ad-title" className="h2 mt-5">

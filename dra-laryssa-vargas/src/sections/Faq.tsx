@@ -1,5 +1,4 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
-import { Divider } from '@/components/Divider'
 import { StarField } from '@/components/StarField'
 import { Eyebrow } from '@/components/Eyebrow'
 import { Reveal } from '@/components/Reveal'
@@ -37,9 +36,6 @@ export function Faq() {
   return (
     <section id="faq" aria-labelledby="faq-title" className="section relative isolate">
       <StarField tom="claro" />
-      <div className="container-site">
-        <Divider className="mx-auto mb-16 max-w-md" />
-      </div>
       <div className="container-site grid grid-cols-1 gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <Reveal>
           <Eyebrow>Perguntas frequentes</Eyebrow>

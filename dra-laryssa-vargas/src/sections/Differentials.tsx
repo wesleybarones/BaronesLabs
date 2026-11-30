@@ -1,5 +1,3 @@
-import { useRef } from 'react'
-import { m, useMotionTemplate, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { Eyebrow } from '@/components/Eyebrow'
 import { StarField } from '@/components/StarField'
 import { PhotoFrame } from '@/components/PhotoFrame'
@@ -28,25 +26,8 @@ const diferenciais = [
 ]
 
 export function Differentials() {
-  const ref = useRef<HTMLElement>(null)
-  const reduce = useReducedMotion()
-  // o fundo areia se espalha a partir do centro conforme a seção entra na tela
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.95', 'start 0.1'] })
-  const raio = useTransform(scrollYProgress, [0, 1], reduce ? [160, 160] : [0, 160])
-  const mascara = useMotionTemplate`circle(${raio}% at 50% 0%)`
-  // anel dourado fino que acompanha a borda do círculo e some ao final
-  const raioAnel = useTransform(raio, (r) => r + 0.3)
-  const mascaraAnel = useMotionTemplate`circle(${raioAnel}% at 50% 0%)`
-  const opacidadeAnel = useTransform(scrollYProgress, [0, 0.05, 0.75, 1], reduce ? [0, 0, 0, 0] : [0, 0.7, 0.5, 0])
-
   return (
-    <section ref={ref} aria-labelledby="dif-title" className="section relative isolate overflow-hidden">
-      <m.div
-        aria-hidden="true"
-        className="absolute inset-0 -z-20 bg-champagne"
-        style={{ clipPath: mascaraAnel, WebkitClipPath: mascaraAnel, opacity: opacidadeAnel }}
-      />
-      <m.div aria-hidden="true" className="absolute inset-0 -z-20 bg-areia" style={{ clipPath: mascara, WebkitClipPath: mascara }} />
+    <section aria-labelledby="dif-title" className="section relative isolate overflow-hidden bg-areia">
       <StarField tom="claro" />
       {/* anel decorativo de fundo */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
