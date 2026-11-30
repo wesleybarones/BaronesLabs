@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { animate, m, useMotionTemplate, useMotionValue, useTransform } from 'framer-motion'
 import { site } from '@/data/site'
 
-const DURACAO = 3 // segundos
+const DURACAO = 4 // segundos
 const CHAVE = 'intro-vista'
 const ease = [0.65, 0, 0.35, 1] as const
 
@@ -18,8 +18,9 @@ export function deveMostrarIntro() {
 }
 
 /**
- * Abertura de 3 s: o anel dourado se desenha a partir do dente, o monograma LV
- * surge com um véu, o nome entra e a tela se dissolve revelando o site.
+ * Abertura de 4 s: o anel dourado se desenha a partir do dente, o monograma LV
+ * surge com um véu, o nome entra, o logo completo fica em tela por cerca de 1 s
+ * e então a tela se dissolve revelando o site.
  * Clique, toque ou qualquer tecla pulam a animação.
  */
 export function Intro({ onDone }: { onDone: () => void }) {
@@ -55,12 +56,12 @@ export function Intro({ onDone }: { onDone: () => void }) {
       initial={{ opacity: 1 }}
       animate={{ opacity: [1, 1, 0] }}
       exit={{ opacity: 0, transition: { duration: 0.3 } }}
-      transition={{ duration: DURACAO, times: [0, 0.82, 1], ease: 'easeInOut' }}
+      transition={{ duration: DURACAO, times: [0, 0.86, 1], ease: 'easeInOut' }}
     >
       <m.div
         className="flex flex-col items-center"
         animate={{ scale: [0.96, 1, 1, 1.03] }}
-        transition={{ duration: DURACAO, times: [0, 0.5, 0.82, 1], ease: 'easeOut' }}
+        transition={{ duration: DURACAO, times: [0, 0.4, 0.86, 1], ease: 'easeOut' }}
       >
         <div className="relative w-[136px] sm:w-[168px]" style={{ aspectRatio: '400 / 390' }}>
           {/* Anel, estrelas e dente: desenhados em círculo a partir do topo */}
