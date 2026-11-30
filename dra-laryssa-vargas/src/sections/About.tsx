@@ -1,0 +1,73 @@
+import { GraduationCap, Sparkles } from 'lucide-react'
+import { InstagramIcon } from '@/components/BrandIcons'
+import { Eyebrow } from '@/components/Eyebrow'
+import { PhotoFrame } from '@/components/PhotoFrame'
+import { Reveal } from '@/components/Reveal'
+import { SafeImage } from '@/components/SafeImage'
+import { fotos, site } from '@/data/site'
+
+export function About() {
+  return (
+    <section id="sobre" aria-labelledby="sobre-title" className="section on-dark bg-petroleo text-offwhite">
+      <div className="container-site grid items-center gap-12 md:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <Reveal className="mx-auto w-full max-w-[300px] lg:max-w-[380px]">
+          <div className="relative">
+            <div aria-hidden="true" className="absolute -inset-3 rounded-[50%] border border-champagne/70" />
+            <PhotoFrame shape="oval" className="aspect-[3/4]">
+              <SafeImage
+                src={fotos.retrato.src}
+                alt={fotos.retrato.alt}
+                width={700}
+                height={1204}
+                className="object-[50%_25%]"
+              />
+            </PhotoFrame>
+          </div>
+        </Reveal>
+
+        <div>
+          <Reveal>
+            <Eyebrow>Sobre a Dra. Laryssa</Eyebrow>
+            <h2 id="sobre-title" className="h2 mt-5">
+              Olá, eu sou a <em>Dra. Laryssa</em> Vargas.
+            </h2>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <p className="mt-6 max-w-xl text-nevoa">
+              Sou cirurgiã-dentista e me dedico à Harmonização Orofacial. Acredito em um cuidado feito com
+              calma: escuto o que você deseja, analiso o seu rosto como um todo e só então definimos juntos
+              o que faz sentido para você.
+            </p>
+            <p className="mt-4 max-w-xl text-nevoa">
+              Meu compromisso é com a naturalidade e com a segurança em cada etapa, para que você se
+              reconheça no espelho, só que ainda mais à vontade com a sua própria imagem.
+            </p>
+          </Reveal>
+          <Reveal delay={0.14}>
+            <ul className="mt-8 grid gap-4 border-t border-champagne/40 pt-8 sm:grid-cols-2">
+              <li className="flex items-start gap-3">
+                <GraduationCap className="mt-0.5 size-5 shrink-0 text-champagne" strokeWidth={1.25} aria-hidden="true" />
+                <span className="text-[15px] leading-snug">{site.formacao}</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <Sparkles className="mt-0.5 size-5 shrink-0 text-champagne" strokeWidth={1.25} aria-hidden="true" />
+                <span className="text-[15px] leading-snug">
+                  Especialista em {site.especialidade} · {site.cro}
+                </span>
+              </li>
+            </ul>
+            <a
+              href={site.instagram.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex min-h-11 items-center gap-3 text-offwhite underline decoration-champagne underline-offset-[6px] transition-colors hover:text-champagne-claro"
+            >
+              <InstagramIcon className="size-5" />
+              Acompanhe no Instagram {site.instagram.usuario}
+            </a>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  )
+}
