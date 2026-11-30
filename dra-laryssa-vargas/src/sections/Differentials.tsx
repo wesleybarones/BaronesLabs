@@ -47,10 +47,10 @@ export function Differentials() {
               className="object-[55%_35%]"
             />
           </PhotoFrame>
-          <figure className="absolute -right-2 bottom-0 max-w-[250px] rounded-sm bg-petroleo p-6 text-offwhite shadow-[0_24px_50px_-24px_rgba(31,59,67,0.7)] sm:-right-10 sm:max-w-[280px]">
-            <span aria-hidden="true" className="absolute -top-5 left-6 font-serif text-[64px] leading-none text-champagne">
-              “
-            </span>
+          <figure className="absolute -right-2 bottom-0 z-10 max-w-[250px] rounded-sm bg-petroleo p-6 text-offwhite shadow-[0_24px_50px_-24px_rgba(31,59,67,0.7)] sm:-right-10 sm:max-w-[280px]">
+            <svg aria-hidden="true" viewBox="0 0 32 24" className="mb-3 h-5 w-7 text-champagne" fill="currentColor">
+              <path d="M0 24V14C0 6.3 4.2 1.6 12.4 0l1.4 3.4C9.4 4.8 7.2 7.6 7 12h6v12H0Zm18 0V14c0-7.7 4.2-12.4 12.4-14l1.4 3.4c-4.4 1.4-6.6 4.2-6.8 8.6h6v12H18Z" />
+            </svg>
             <blockquote className="font-serif text-[21px] italic leading-snug">
               Eu planejo cada aplicação pensando no seu rosto.
             </blockquote>
