@@ -67,23 +67,23 @@ export const fotos = {
   },
   labios: {
     src: '/fotos/dra-02-labios.jpg',
-    alt: 'Close dos lábios com acabamento natural',
+    alt: 'Close de lábios com preenchimento de aspecto natural',
   },
   botox: {
     src: '/fotos/dra-03-botox.jpg',
-    alt: 'Dra. Laryssa avaliando a expressão facial de uma paciente',
+    alt: 'Dra. Laryssa aplicando toxina botulínica na testa de uma paciente',
   },
   fullFace: {
     src: '/fotos/dra-04-full-face.jpg',
-    alt: 'Análise do rosto como um todo durante o planejamento',
+    alt: 'Dra. Laryssa aplicando o procedimento em uma paciente com marcações de planejamento no rosto',
   },
   bioestimulador: {
     src: '/fotos/dra-05-bioestimulador.jpg',
-    alt: 'Detalhe de pele saudável e luminosa',
+    alt: 'Dra. Laryssa realizando procedimento na região da bochecha de uma paciente',
   },
   sorrisoGengival: {
     src: '/fotos/dra-06-sorriso.jpg',
-    alt: 'Sorriso harmonioso em close',
+    alt: 'Close de um sorriso harmonioso',
   },
   marcacao: {
     src: '/fotos/dra-11-marcacao-em-pe.jpg',
