@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
 import { AnimatePresence, LazyMotion, MotionConfig, domAnimation } from 'framer-motion'
 import { Intro, deveMostrarIntro } from '@/components/Intro'
+import { ScrollProgress } from '@/components/ScrollProgress'
 import { WhatsAppFloat } from '@/components/WhatsAppFloat'
 import { About } from '@/sections/About'
 import { BeforeAfter } from '@/sections/BeforeAfter'
@@ -30,6 +31,7 @@ export default function App() {
       >
         Pular para o conteúdo
       </a>
+      {!intro && <ScrollProgress />}
       <Header />
       <main id="conteudo">
         <Hero ready={!intro} />

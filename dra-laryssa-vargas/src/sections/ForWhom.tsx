@@ -1,4 +1,5 @@
 import { Check } from 'lucide-react'
+import { ArchSection } from '@/components/ArchSection'
 import { StarField } from '@/components/StarField'
 import { Eyebrow } from '@/components/Eyebrow'
 import { Reveal } from '@/components/Reveal'
@@ -14,7 +15,9 @@ const itens = [
 
 export function ForWhom() {
   return (
-    <section aria-labelledby="pq-title" className="section on-dark relative isolate bg-petroleo text-offwhite">
+    <ArchSection
+      fundo="bg-[linear-gradient(to_bottom,var(--color-areia)_50%,var(--color-offwhite)_50%)]"
+      aria-labelledby="pq-title" className="section on-dark relative isolate bg-petroleo text-offwhite">
       <StarField tom="escuro" />
       <div className="container-site grid grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <Reveal>
@@ -37,6 +40,6 @@ export function ForWhom() {
           ))}
         </ul>
       </div>
-    </section>
+    </ArchSection>
   )
 }

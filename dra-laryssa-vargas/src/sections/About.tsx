@@ -1,4 +1,5 @@
 import { GraduationCap, Sparkles } from 'lucide-react'
+import { ArchSection } from '@/components/ArchSection'
 import { StarField } from '@/components/StarField'
 import { InstagramIcon } from '@/components/BrandIcons'
 import { Eyebrow } from '@/components/Eyebrow'
@@ -9,7 +10,7 @@ import { fotos, site } from '@/data/site'
 
 export function About() {
   return (
-    <section id="sobre" aria-labelledby="sobre-title" className="section on-dark relative isolate bg-petroleo text-offwhite">
+    <ArchSection id="sobre" aria-labelledby="sobre-title" className="section on-dark relative isolate bg-petroleo text-offwhite">
       <StarField tom="escuro" />
       <div className="container-site grid grid-cols-1 items-center gap-12 md:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <Reveal className="mx-auto w-full max-w-[300px] lg:max-w-[380px]">
@@ -70,6 +71,6 @@ export function About() {
           </Reveal>
         </div>
       </div>
-    </section>
+    </ArchSection>
   )
 }
