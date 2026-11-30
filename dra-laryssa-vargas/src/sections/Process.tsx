@@ -52,10 +52,29 @@ export function Process() {
           </ol>
         </div>
 
-        <Reveal className="mx-auto w-full max-w-[340px] lg:max-w-[400px]">
-          <PhotoFrame shape="arch" className="aspect-[3/4]">
-            <SafeImage src={fotos.marcacao.src} alt={fotos.marcacao.alt} width={600} height={800} />
-          </PhotoFrame>
+        <Reveal className="mx-auto w-full max-w-[300px] pb-16 sm:max-w-[360px] lg:max-w-[400px]">
+          <div className="relative">
+            <PhotoFrame shape="arch" className="aspect-[3/4]">
+              <SafeImage
+                src={fotos.marcacao.src}
+                alt={fotos.marcacao.alt}
+                width={900}
+                height={1200}
+                className="object-[50%_30%]"
+              />
+            </PhotoFrame>
+            <div className="absolute -bottom-16 -left-6 size-36 rounded-full border-4 border-petroleo sm:-left-12 sm:size-44">
+              <PhotoFrame shape="circle" className="size-full">
+                <SafeImage
+                  src={fotos.procedimento.src}
+                  alt={fotos.procedimento.alt}
+                  width={600}
+                  height={800}
+                  className="object-[45%_40%]"
+                />
+              </PhotoFrame>
+            </div>
+          </div>
         </Reveal>
       </div>
     </section>

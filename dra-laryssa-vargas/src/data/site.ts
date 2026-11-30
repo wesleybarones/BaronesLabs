@@ -87,7 +87,11 @@ export const fotos = {
   },
   marcacao: {
     src: '/fotos/dra-11-marcacao-em-pe.jpg',
-    alt: 'Dra. Laryssa em pé fazendo a marcação facial antes do procedimento',
+    alt: 'Dra. Laryssa, de máscara e luvas, fazendo a marcação facial em uma paciente antes do procedimento',
+  },
+  procedimento: {
+    src: '/fotos/dra-12-procedimento.jpg',
+    alt: 'Dra. Laryssa concentrada durante a aplicação de um procedimento nos lábios',
   },
   galeria: [
     { src: '/fotos/dra-07-consultorio.jpg', alt: 'Ambiente do consultório em Alcântara, São Gonçalo' },
