@@ -40,7 +40,7 @@ function desenharEstrela(ctx: CanvasRenderingContext2D, r: number) {
  * Fica atrás do conteúdo da seção (o pai precisa de `relative isolate`).
  * Só anima enquanto a seção está visível; com reduzir movimento, desenha estático.
  */
-export function StarField({ tom = 'claro', densidade = 17000 }: Props) {
+export function StarField({ tom = 'claro', densidade = 11000 }: Props) {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -49,7 +49,7 @@ export function StarField({ tom = 'claro', densidade = 17000 }: Props) {
     if (!canvas || !ctx) return
 
     const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const alfaMax = tom === 'escuro' ? 0.7 : 0.8
+    const alfaMax = tom === 'escuro' ? 0.45 : 0.5
     let estrelas: Estrela[] = []
     let w = 0
     let h = 0
@@ -58,18 +58,18 @@ export function StarField({ tom = 'claro', densidade = 17000 }: Props) {
     let ultimo = 0
 
     const nova = (y?: number): Estrela => {
-      const r = 4 + Math.random() * 7
+      const r = 1.2 + Math.random() * 2.3
       return {
         x: Math.random() * w,
         y: y ?? Math.random() * h,
         r,
         vx: (Math.random() - 0.5) * 6,
-        vy: -(6 + Math.random() * 14) * (r / 7), // estrelas maiores sobem um pouco mais rápido
+        vy: -(4 + Math.random() * 10) * (r / 2.5), // estrelas maiores sobem um pouco mais rápido
         rot: Math.random() * Math.PI,
         vrot: (Math.random() - 0.5) * 0.5,
         fase: Math.random() * Math.PI * 2,
         vfase: 0.6 + Math.random() * 1.2,
-        alfa: 0.35 + Math.random() * (alfaMax - 0.35),
+        alfa: 0.15 + Math.random() * (alfaMax - 0.15),
       }
     }
 
@@ -81,7 +81,7 @@ export function StarField({ tom = 'claro', densidade = 17000 }: Props) {
       canvas.width = Math.round(w * dpr)
       canvas.height = Math.round(h * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      const alvo = Math.max(6, Math.min(80, Math.round((w * h) / densidade)))
+      const alvo = Math.max(6, Math.min(110, Math.round((w * h) / densidade)))
       while (estrelas.length < alvo) estrelas.push(nova())
       estrelas.length = alvo
       desenhar(0)

@@ -10,12 +10,12 @@ const ease = [0.22, 0.61, 0.36, 1] as const
 
 /** Estrelinhas de quatro pontas espalhadas pelo fundo, piscando devagar. */
 const estrelas = [
-  { top: '14%', left: '8%', size: 10, delay: 0.2 },
-  { top: '72%', left: '4%', size: 7, delay: 1.1 },
-  { top: '22%', left: '46%', size: 8, delay: 0.6 },
-  { top: '86%', left: '40%', size: 11, delay: 1.6 },
-  { top: '10%', left: '88%', size: 9, delay: 0.9 },
-  { top: '58%', left: '94%', size: 7, delay: 2.0 },
+  { top: '14%', left: '8%', size: 5, delay: 0.2 },
+  { top: '72%', left: '4%', size: 4, delay: 1.1 },
+  { top: '22%', left: '46%', size: 4, delay: 0.6 },
+  { top: '86%', left: '40%', size: 5, delay: 1.6 },
+  { top: '10%', left: '88%', size: 4, delay: 0.9 },
+  { top: '58%', left: '94%', size: 3, delay: 2.0 },
 ]
 
 /** Selo circular com texto girando em volta do monograma. */
@@ -93,7 +93,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             className="absolute block text-champagne"
             style={{ top: e.top, left: e.left, width: e.size, height: e.size }}
             initial={{ opacity: 0, scale: 0.4 }}
-            animate={animar ? { opacity: [0, 0.9, 0.35, 0.9], scale: [0.4, 1, 0.8, 1] } : { opacity: reduce ? 0.6 : 0 }}
+            animate={animar ? { opacity: [0, 0.6, 0.2, 0.6], scale: [0.4, 1, 0.8, 1] } : { opacity: reduce ? 0.6 : 0 }}
             transition={{ duration: 4, delay: 0.8 + e.delay, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' }}
           >
             <Star className="size-full" />
