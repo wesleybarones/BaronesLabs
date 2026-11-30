@@ -42,9 +42,11 @@ export function CompareSlider({ antes, depois, alt, procedimento }: Props) {
 
   return (
     <figure className="m-0">
+      <div className="relative mb-2.5 mr-2.5">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-sm border border-champagne" />
       <div
         ref={ref}
-        className="relative aspect-[4/5] cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-t-[999px] rounded-b-md bg-areia"
+        className="relative aspect-square cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-sm bg-areia"
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
@@ -53,6 +55,8 @@ export function CompareSlider({ antes, depois, alt, procedimento }: Props) {
         <img
           src={depois}
           alt={`${alt}: depois`}
+          width={800}
+          height={800}
           loading="lazy"
           decoding="async"
           draggable={false}
@@ -62,6 +66,8 @@ export function CompareSlider({ antes, depois, alt, procedimento }: Props) {
           <img
             src={antes}
             alt={`${alt}: antes`}
+            width={800}
+            height={800}
             loading="lazy"
             decoding="async"
             draggable={false}
@@ -102,6 +108,7 @@ export function CompareSlider({ antes, depois, alt, procedimento }: Props) {
           aria-valuetext={`${Math.round(pos)}% da imagem de antes visível`}
           className="sr-only"
         />
+      </div>
       </div>
       <figcaption className="mt-4 text-center font-serif text-[22px] font-semibold text-tinta">{procedimento}</figcaption>
     </figure>
