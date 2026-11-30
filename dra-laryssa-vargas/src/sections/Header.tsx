@@ -92,7 +92,7 @@ export function Header() {
         </nav>
 
         <div className="hidden lg:block">
-          <Button asChild size="sm" variant={scrolled ? 'primary' : 'light'}>
+          <Button asChild size="sm" variant="whats">
             <a href={site.whatsapp.link} target="_blank" rel="noopener noreferrer">
               Agendar avaliação
             </a>
@@ -128,7 +128,7 @@ export function Header() {
                   ))}
                 </ul>
               </nav>
-              <Button asChild className="mt-auto w-full">
+              <Button asChild variant="whats" className="mt-auto w-full">
                 <a href={site.whatsapp.link} target="_blank" rel="noopener noreferrer">
                   <WhatsAppIcon />
                   Agendar avaliação

@@ -11,6 +11,7 @@ const buttonVariants = cva(
         primary: 'bg-petroleo text-offwhite hover:bg-petroleo-escuro',
         outline: 'border border-petroleo/70 text-petroleo hover:bg-petroleo hover:text-offwhite',
         light: 'bg-offwhite text-petroleo hover:bg-white',
+        whats: 'btn-whats font-semibold',
         outlineLight: 'border border-champagne text-offwhite hover:bg-offwhite hover:text-petroleo',
         link: 'min-h-11 rounded-none px-0 normal-case tracking-normal text-petroleo underline-offset-4 hover:underline',
       },

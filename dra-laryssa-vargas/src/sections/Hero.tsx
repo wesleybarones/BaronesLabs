@@ -143,7 +143,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
           </m.p>
 
           <m.div {...fade(0.62)} className="mt-10 flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center lg:justify-start">
-            <Button asChild variant="light" className="shadow-[0_14px_30px_-14px_rgba(0,0,0,0.6)]">
+            <Button asChild variant="whats">
               <a href={site.whatsapp.link} target="_blank" rel="noopener noreferrer">
                 <WhatsAppIcon />
                 Agendar minha avaliação
