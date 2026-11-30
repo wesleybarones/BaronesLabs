@@ -21,7 +21,7 @@ export function ForWhom() {
             Talvez seja o <em>seu</em> momento
           </h2>
           <p className="mt-5 max-w-md text-nevoa">
-            A harmonização orofacial não é sobre mudar o rosto. É sobre se sentir bem com ele.
+            A harmonização facial não é sobre mudar o rosto. É sobre se sentir bem com ele.
           </p>
         </Reveal>
         <ul className="divide-y divide-champagne/30 border-y border-champagne/30">

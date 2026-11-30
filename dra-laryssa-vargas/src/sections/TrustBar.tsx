@@ -4,7 +4,7 @@ import { site } from '@/data/site'
 
 const itens = [
   { icon: BadgeCheck, texto: `Cirurgiã-dentista · ${site.cro}` },
-  { icon: Sparkles, texto: 'Especialista em Harmonização Orofacial' },
+  { icon: Sparkles, texto: 'Harmonização Facial' },
   { icon: UserRound, texto: 'Avaliação individual' },
   { icon: MapPin, texto: 'Atendimento em Alcântara, São Gonçalo' },
 ]

@@ -105,7 +105,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
         <div className="relative z-10 text-center lg:text-left">
           <m.p {...fade(0.05)} className="label inline-flex items-center gap-3">
             <span aria-hidden="true" className="hidden h-px w-10 bg-champagne lg:block" />
-            Harmonização Orofacial · São Gonçalo
+            Harmonização Facial · São Gonçalo
           </m.p>
 
           <h1 id="hero-title" className="mt-6 text-[44px] leading-[1.02] text-offwhite sm:text-[60px] lg:text-[78px] xl:text-[86px]">
@@ -137,7 +137,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
 
           <m.p {...fade(0.5)} className="mx-auto mt-7 max-w-[32rem] text-[17px] text-nevoa lg:mx-0 lg:text-[18px]">
             Avaliação individual, planejamento do seu rosto e procedimentos feitos com técnica e cuidado, por
-            uma cirurgiã-dentista especialista.
+            uma cirurgiã-dentista.
           </m.p>
 
           <m.div {...fade(0.62)} className="mt-10 flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center lg:justify-start">
@@ -232,7 +232,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
               <Star className="size-3.5" />
             </span>
             <span className="text-left leading-tight">
-              <span className="block text-[13px] font-medium text-offwhite">Especialista em HOF</span>
+              <span className="block text-[13px] font-medium text-offwhite">Harmonização Facial</span>
               <span className="block text-[11.5px] text-nevoa">{site.cro}</span>
             </span>
           </m.div>

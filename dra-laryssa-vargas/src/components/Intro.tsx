@@ -131,7 +131,7 @@ export function Intro({ onDone }: { onDone: () => void }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.85, duration: 0.6, ease: 'easeOut' }}
         >
-          cirurgiã-dentista · harmonização orofacial
+          cirurgiã-dentista · harmonização facial
         </m.p>
       </m.div>
     </m.div>

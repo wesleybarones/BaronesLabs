@@ -16,7 +16,7 @@ function Brand({ claro }: { claro: boolean }) {
           {site.nome}
         </span>
         <span className={cn('mt-1 whitespace-nowrap font-serif text-[12px] italic transition-colors sm:text-[13px]', claro ? 'text-champagne-claro' : 'text-dourado')}>
-          cirurgiã-dentista · harmonização orofacial
+          cirurgiã-dentista · harmonização facial
         </span>
       </span>
     </a>

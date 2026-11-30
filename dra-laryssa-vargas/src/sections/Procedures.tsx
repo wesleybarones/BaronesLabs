@@ -46,14 +46,6 @@ const procedimentos: Procedimento[] = [
     foto: fotos.bioestimulador,
     moldura: 'offset',
   },
-  {
-    titulo: 'Sorriso gengival',
-    nomeMensagem: 'sorriso gengival',
-    descricao:
-      'Tratamento para harmonizar a exposição da gengiva ao sorrir, com indicação definida após avaliação.',
-    foto: fotos.sorrisoGengival,
-    moldura: 'arch',
-  },
 ]
 
 export function Procedures() {
@@ -70,9 +62,9 @@ export function Procedures() {
           </p>
         </Reveal>
 
-        <ul className="mt-14 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-4 lg:grid-cols-6">
+        <ul className="mt-14 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
           {procedimentos.map((p, i) => (
-            <Reveal as="li" key={p.titulo} delay={(i % 3) * 0.08} className="flex min-w-0 flex-col sm:col-span-2 sm:last:col-start-2 lg:last:col-start-auto lg:[&:nth-child(4)]:col-start-2">
+            <Reveal as="li" key={p.titulo} delay={(i % 4) * 0.08} className="flex min-w-0 flex-col">
               <PhotoFrame shape={p.moldura} className="aspect-[4/3.6]" outline={p.moldura === 'offset'}>
                 <SafeImage src={p.foto.src} alt={p.foto.alt} width={600} height={540} />
               </PhotoFrame>

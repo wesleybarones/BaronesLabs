@@ -34,7 +34,7 @@ export function About() {
           </Reveal>
           <Reveal delay={0.08}>
             <p className="mt-6 max-w-xl text-nevoa">
-              Sou cirurgiã-dentista e me dedico à Harmonização Orofacial. Acredito em um cuidado feito com
+              Sou cirurgiã-dentista e me dedico à Harmonização Facial. Acredito em um cuidado feito com
               calma: escuto o que você deseja, analiso o seu rosto como um todo e só então definimos juntos
               o que faz sentido para você.
             </p>
@@ -52,7 +52,7 @@ export function About() {
               <li className="flex items-start gap-3">
                 <Sparkles className="mt-0.5 size-5 shrink-0 text-champagne" strokeWidth={1.25} aria-hidden="true" />
                 <span className="text-[15px] leading-snug">
-                  Especialista em {site.especialidade} · {site.cro}
+                  {site.especialidade} · {site.cro}
                 </span>
               </li>
             </ul>

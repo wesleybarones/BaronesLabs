@@ -21,8 +21,8 @@ const enderecoCompleto =
 
 export const site = {
   nome: 'Dra. Laryssa Vargas',
-  titulo: 'Cirurgiã-dentista · Especialista em Harmonização Orofacial',
-  especialidade: 'Harmonização Orofacial',
+  titulo: 'Cirurgiã-dentista · Harmonização Facial',
+  especialidade: 'Harmonização Facial',
   cro: 'CRO-RJ 44790',
   formacao: 'Odontologia pela Universidade Salgado de Oliveira',
   endereco: {
@@ -80,10 +80,6 @@ export const fotos = {
   bioestimulador: {
     src: '/fotos/dra-05-bioestimulador.jpg',
     alt: 'Dra. Laryssa realizando procedimento na região da bochecha de uma paciente',
-  },
-  sorrisoGengival: {
-    src: '/fotos/dra-06-sorriso.jpg',
-    alt: 'Close de um sorriso harmonioso',
   },
   marcacao: {
     src: '/fotos/dra-11-marcacao-em-pe.jpg',
