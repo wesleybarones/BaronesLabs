@@ -156,7 +156,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
           </m.div>
 
           <m.p {...fade(0.74)} className="mt-8 text-[13px] tracking-[0.04em] text-nevoa">
-            {site.cro} · Alcântara, São Gonçalo · Também atende Niterói e Itaboraí
+            {site.cro} · Atendimento em Alcântara-SG
           </m.p>
         </div>
 
