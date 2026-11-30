@@ -34,6 +34,18 @@
   --focus: var(--color-petroleo);
 }
 
+/* Garante que nada alargue a página no celular (Safari/iOS) */
+html,
+body {
+  overflow-x: hidden;
+}
+@supports (overflow: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
 html {
   scroll-padding-top: calc(var(--header-h) + 8px);
   -webkit-text-size-adjust: 100%;

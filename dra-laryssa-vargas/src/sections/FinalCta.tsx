@@ -7,7 +7,9 @@ import { site } from '@/data/site'
 export function FinalCta() {
   return (
     <section aria-labelledby="cta-title" className="section on-dark relative overflow-hidden bg-petroleo text-offwhite">
-      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-16 size-[520px] -translate-x-1/2 rounded-full border border-champagne/25" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute left-[calc(50%-260px)] top-16 size-[520px] rounded-full border border-champagne/25" />
+      </div>
       <Reveal className="container-site relative text-center">
         <Divider className="mx-auto max-w-[220px]" />
         <h2 id="cta-title" className="h2 mx-auto mt-8 max-w-3xl">
