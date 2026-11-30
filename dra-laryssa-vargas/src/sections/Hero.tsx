@@ -1,4 +1,5 @@
 import { ArrowDown } from 'lucide-react'
+import { ScrollVideo } from '@/components/ScrollVideo'
 import { StarField } from '@/components/StarField'
 import { m, useReducedMotion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
@@ -183,23 +184,19 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             animate={reduce ? undefined : ready ? { clipPath: 'inset(0% 0% 0% 0%)' } : { clipPath: 'inset(100% 0% 0% 0%)' }}
             transition={{ duration: 1.1, delay: 0.2, ease }}
           >
-            <m.video
-              src="/videos/hero-atendimento.mp4"
-              poster="/videos/hero-atendimento-capa.jpg"
-              aria-label="Vídeo da Dra. Laryssa Vargas fazendo a marcação facial de uma paciente no consultório"
-              width={720}
-              height={900}
-              autoPlay={!reduce}
-              muted
-              loop
-              playsInline
-              preload="auto"
-              disablePictureInPicture
-              className="size-full object-cover object-[50%_30%]"
+            <m.div
+              className="size-full"
               initial={reduce ? undefined : { scale: 1.15 }}
               animate={reduce ? undefined : ready ? { scale: 1 } : { scale: 1.15 }}
               transition={{ duration: 1.6, delay: 0.2, ease }}
-            />
+            >
+              <ScrollVideo
+                src="/videos/hero-atendimento.mp4"
+                poster="/videos/hero-atendimento-capa.jpg"
+                label="Vídeo da Dra. Laryssa Vargas fazendo a marcação facial de uma paciente no consultório"
+                className="size-full object-cover object-[50%_30%]"
+              />
+            </m.div>
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-petroleo-escuro/45 via-transparent to-transparent" />
           </m.div>
 
