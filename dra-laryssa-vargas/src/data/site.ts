@@ -17,7 +17,9 @@ export function whatsappProcedimento(procedimento: string) {
 }
 
 const enderecoCompleto =
-  'Rua Yolanda Saad Abuzaid, Galeria Top Center 105, sala 409, Alcântara, São Gonçalo - RJ'
+  'Rua Yolanda Saad Abuzaid, 105 - Galeria Top Center, sala 409 - Alcântara, São Gonçalo - RJ, 24710-460'
+/** Endereço no formato que o Google Maps reconhece (rua, número, bairro, cidade, CEP) */
+const enderecoMaps = 'Rua Yolanda Saad Abuzaid, 105 - Alcântara, São Gonçalo - RJ, 24710-460'
 
 export const site = {
   nome: 'Dra. Laryssa Vargas',
@@ -28,14 +30,15 @@ export const site = {
   procedimentosRealizados: '***',
   formacao: 'Odontologia pela Universidade Salgado de Oliveira',
   endereco: {
-    rua: 'Rua Yolanda Saad Abuzaid',
-    complemento: 'Galeria Top Center 105, sala 409',
+    rua: 'Rua Yolanda Saad Abuzaid, 105',
+    complemento: 'Galeria Top Center, sala 409',
+    cep: '24710-460',
     bairro: 'Alcântara',
     cidade: 'São Gonçalo',
     uf: 'RJ',
     completo: enderecoCompleto,
     /** Abre o Google Maps já traçando a rota da localização atual da pessoa até o consultório */
-    mapsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(enderecoCompleto)}`,
+    mapsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(enderecoMaps)}`,
     tambemAtende: 'Itaboraí',
   },
   whatsapp: {

@@ -27,6 +27,8 @@ export function Location() {
             {e.complemento}
             <br />
             {e.bairro}, {e.cidade}/{e.uf}
+            <br />
+            CEP {e.cep}
           </address>
           <p className="mt-4 font-serif text-[20px] italic text-petroleo">
             Também atendo pacientes de {e.tambemAtende}.
