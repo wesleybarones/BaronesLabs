@@ -7,15 +7,15 @@ import { Divider } from '@/components/Divider'
 import { logos, navLinks, site } from '@/data/site'
 import { cn } from '@/lib/utils'
 
-function Brand() {
+function Brand({ claro }: { claro: boolean }) {
   return (
     <a href="#inicio" className="flex min-h-11 items-center gap-3" aria-label={`${site.nome}, voltar ao início`}>
-      <img src={logos.monoClaro} alt="" width={44} height={44} className="h-11 w-auto" />
+      <img src={claro ? logos.monoEscuro : logos.monoClaro} alt="" width={44} height={44} className="h-11 w-auto" />
       <span className="flex flex-col leading-none">
-        <span className="whitespace-nowrap font-serif text-[15px] font-semibold uppercase tracking-[0.05em] text-petroleo sm:text-[19px]">
+        <span className={cn('whitespace-nowrap font-serif text-[15px] font-semibold uppercase tracking-[0.05em] transition-colors sm:text-[19px]', claro ? 'text-offwhite' : 'text-petroleo')}>
           {site.nome}
         </span>
-        <span className="mt-1 whitespace-nowrap font-serif text-[12px] italic text-dourado sm:text-[13px]">
+        <span className={cn('mt-1 whitespace-nowrap font-serif text-[12px] italic transition-colors sm:text-[13px]', claro ? 'text-champagne-claro' : 'text-dourado')}>
           cirurgiã-dentista · harmonização orofacial
         </span>
       </span>
@@ -27,7 +27,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
+    const onScroll = () => setScrolled(window.scrollY > 24)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -36,12 +36,14 @@ export function Header() {
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-40 h-[var(--header-h)] bg-offwhite/85 backdrop-blur-md transition-shadow duration-300',
-        scrolled && 'shadow-[0_1px_0_rgba(166,154,137,0.45)]',
+        'fixed inset-x-0 top-0 z-40 h-[var(--header-h)] transition-[background-color,box-shadow] duration-300',
+        scrolled
+          ? 'bg-offwhite/85 shadow-[0_1px_0_rgba(166,154,137,0.45)] backdrop-blur-md'
+          : 'on-dark bg-transparent',
       )}
     >
       <div className="container-site flex h-full items-center justify-between gap-6">
-        <Brand />
+        <Brand claro={!scrolled} />
 
         <nav aria-label="Principal" className="hidden lg:block">
           <ul className="flex items-center gap-7">
@@ -49,7 +51,7 @@ export function Header() {
               <li key={l.href}>
                 <a
                   href={l.href}
-                  className="inline-flex min-h-11 items-center text-[15px] text-tinta transition-colors hover:text-petroleo hover:underline hover:decoration-champagne hover:underline-offset-8"
+                  className={cn('inline-flex min-h-11 items-center text-[15px] transition-colors hover:underline hover:decoration-champagne hover:underline-offset-8', scrolled ? 'text-tinta hover:text-petroleo' : 'text-offwhite')}
                 >
                   {l.label}
                 </a>
@@ -59,7 +61,7 @@ export function Header() {
         </nav>
 
         <div className="hidden lg:block">
-          <Button asChild size="sm">
+          <Button asChild size="sm" variant={scrolled ? 'primary' : 'light'}>
             <a href={site.whatsapp.link} target="_blank" rel="noopener noreferrer">
               Agendar avaliação
             </a>
@@ -68,7 +70,7 @@ export function Header() {
 
         <Sheet>
           <SheetTrigger
-            className="grid size-11 place-items-center rounded-full text-petroleo hover:bg-areia lg:hidden"
+            className={cn('grid size-11 place-items-center rounded-full lg:hidden', scrolled ? 'text-petroleo hover:bg-areia' : 'text-offwhite hover:bg-white/10')}
             aria-label="Abrir menu"
           >
             <Menu className="size-6" strokeWidth={1.5} />
