@@ -47,6 +47,7 @@ export function CompareSlider({ antes, depois, alt, procedimento }: Props) {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-sm border border-champagne" />
       <div
         ref={ref}
+        data-sem-swipe
         className="relative aspect-square cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-sm bg-areia"
         onPointerDown={onDown}
         onPointerMove={onMove}

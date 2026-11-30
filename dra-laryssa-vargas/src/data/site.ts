@@ -34,7 +34,8 @@ export const site = {
     cidade: 'São Gonçalo',
     uf: 'RJ',
     completo: enderecoCompleto,
-    mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(enderecoCompleto)}`,
+    /** Abre o Google Maps já traçando a rota da localização atual da pessoa até o consultório */
+    mapsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(enderecoCompleto)}`,
     tambemAtende: 'Itaboraí',
   },
   whatsapp: {

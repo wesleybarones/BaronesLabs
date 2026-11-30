@@ -34,7 +34,7 @@ export function Location() {
           <Button asChild variant="outline" className="mt-8">
             <a href={e.mapsUrl} target="_blank" rel="noopener noreferrer">
               <Navigation strokeWidth={1.5} />
-              Abrir no Google Maps
+              Traçar rota até o consultório
             </a>
           </Button>
         </Reveal>

@@ -25,6 +25,37 @@ function Brand({ claro }: { claro: boolean }) {
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false)
+  const [menuAberto, setMenuAberto] = useState(false)
+
+  // No celular: deslizar o dedo da direita para a esquerda abre o menu lateral (e o contrário fecha)
+  useEffect(() => {
+    let x0 = 0
+    let y0 = 0
+    let valido = false
+    const inicio = (e: TouchEvent) => {
+      const t = e.touches[0]
+      const alvo = e.target as Element | null
+      // ignora gestos em áreas que já usam arraste horizontal (comparador antes/depois)
+      valido = window.innerWidth < 1024 && e.touches.length === 1 && !alvo?.closest('[data-sem-swipe]')
+      x0 = t.clientX
+      y0 = t.clientY
+    }
+    const fim = (e: TouchEvent) => {
+      if (!valido) return
+      const t = e.changedTouches[0]
+      const dx = t.clientX - x0
+      const dy = t.clientY - y0
+      if (Math.abs(dy) > Math.abs(dx) * 0.6) return
+      if (dx < -70) setMenuAberto(true) // direita → esquerda abre
+      else if (dx > 70) setMenuAberto(false) // esquerda → direita fecha
+    }
+    window.addEventListener('touchstart', inicio, { passive: true })
+    window.addEventListener('touchend', fim, { passive: true })
+    return () => {
+      window.removeEventListener('touchstart', inicio)
+      window.removeEventListener('touchend', fim)
+    }
+  }, [])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -68,7 +99,7 @@ export function Header() {
           </Button>
         </div>
 
-        <Sheet>
+        <Sheet open={menuAberto} onOpenChange={setMenuAberto}>
           <SheetTrigger
             className={cn('grid size-11 place-items-center rounded-full lg:hidden', scrolled ? 'text-petroleo hover:bg-areia' : 'text-offwhite hover:bg-white/10')}
             aria-label="Abrir menu"
