@@ -90,7 +90,7 @@ export function Differentials() {
 
         <Gallery />
 
-        <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {diferenciais.map(({ icon: Icon, titulo, texto }, i) => (
             <Reveal
               as="li"

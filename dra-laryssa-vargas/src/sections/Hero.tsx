@@ -100,7 +100,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
         ))}
       </div>
 
-      <div className="container-site grid min-h-[100svh] items-center gap-14 pb-20 pt-[calc(var(--header-h)+40px)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pb-24 lg:pt-[calc(var(--header-h)+32px)]">
+      <div className="container-site grid grid-cols-1 min-h-[100svh] items-center gap-14 pb-20 pt-[calc(var(--header-h)+40px)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pb-24 lg:pt-[calc(var(--header-h)+32px)]">
         {/* Texto */}
         <div className="relative z-10 text-center lg:text-left">
           <m.p {...fade(0.05)} className="label inline-flex items-center gap-3">

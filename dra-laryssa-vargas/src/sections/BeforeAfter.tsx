@@ -23,7 +23,7 @@ export function BeforeAfter() {
           <p className="mt-5 text-apoio">Arraste a linha para comparar.</p>
         </Reveal>
 
-        <ul className="mx-auto mt-14 grid max-w-6xl gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mx-auto mt-14 grid grid-cols-1 max-w-6xl gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {antesDepois.map((c, i) => (
             <Reveal
               as="li"

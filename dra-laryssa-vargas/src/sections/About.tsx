@@ -9,7 +9,7 @@ import { fotos, site } from '@/data/site'
 export function About() {
   return (
     <section id="sobre" aria-labelledby="sobre-title" className="section on-dark bg-petroleo text-offwhite">
-      <div className="container-site grid items-center gap-12 md:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+      <div className="container-site grid grid-cols-1 items-center gap-12 md:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <Reveal className="mx-auto w-full max-w-[300px] lg:max-w-[380px]">
           <div className="relative">
             <div aria-hidden="true" className="absolute -inset-3 rounded-[50%] border border-champagne/70" />
@@ -44,7 +44,7 @@ export function About() {
             </p>
           </Reveal>
           <Reveal delay={0.14}>
-            <ul className="mt-8 grid gap-4 border-t border-champagne/40 pt-8 sm:grid-cols-2">
+            <ul className="mt-8 grid grid-cols-1 gap-4 border-t border-champagne/40 pt-8 sm:grid-cols-2">
               <li className="flex items-start gap-3">
                 <GraduationCap className="mt-0.5 size-5 shrink-0 text-champagne" strokeWidth={1.25} aria-hidden="true" />
                 <span className="text-[15px] leading-snug">{site.formacao}</span>

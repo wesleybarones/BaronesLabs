@@ -26,7 +26,7 @@ const passos = [
 export function Process() {
   return (
     <section id="atendimento" aria-labelledby="atend-title" className="section on-dark bg-petroleo text-offwhite">
-      <div className="container-site grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+      <div className="container-site grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
         <div>
           <Reveal>
             <Eyebrow>Como é o atendimento</Eyebrow>

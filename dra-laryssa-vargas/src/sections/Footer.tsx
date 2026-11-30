@@ -7,7 +7,7 @@ export function Footer() {
     'inline-flex min-h-11 items-center gap-3 text-offwhite underline decoration-champagne/60 underline-offset-[6px] hover:decoration-champagne'
   return (
     <footer className="on-dark bg-petroleo-escuro pb-28 pt-16 text-offwhite lg:pb-16">
-      <div className="container-site grid gap-10 md:grid-cols-[auto_1fr_1fr] md:gap-16">
+      <div className="container-site grid grid-cols-1 gap-10 md:grid-cols-[auto_1fr_1fr] md:gap-16">
         <img src={logos.escuro} alt={site.nome} width={520} height={463} loading="lazy" className="h-32 w-auto self-start" />
 
         <div>

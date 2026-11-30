@@ -34,7 +34,7 @@ const perguntas = [
 export function Faq() {
   return (
     <section id="faq" aria-labelledby="faq-title" className="section">
-      <div className="container-site grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+      <div className="container-site grid grid-cols-1 gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <Reveal>
           <Eyebrow>Perguntas frequentes</Eyebrow>
           <h2 id="faq-title" className="h2 mt-5">

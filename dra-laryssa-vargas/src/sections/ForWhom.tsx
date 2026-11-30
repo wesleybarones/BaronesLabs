@@ -14,7 +14,7 @@ const itens = [
 export function ForWhom() {
   return (
     <section aria-labelledby="pq-title" className="section on-dark bg-petroleo text-offwhite">
-      <div className="container-site grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <div className="container-site grid grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <Reveal>
           <Eyebrow>Para quem é</Eyebrow>
           <h2 id="pq-title" className="h2 mt-5">
