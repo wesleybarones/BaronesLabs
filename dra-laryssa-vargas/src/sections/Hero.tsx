@@ -1,5 +1,4 @@
 import { ArrowDown } from 'lucide-react'
-import { HeroFace } from '@/components/HeroFace'
 import { StarField } from '@/components/StarField'
 import { m, useReducedMotion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
@@ -177,18 +176,48 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             {...fade(0.4)}
           />
 
-          {/* rosto de partículas douradas com as guias dos terços faciais */}
-          <div
-            role="img"
-            aria-label="Ilustração de um rosto feminino de perfil formado por partículas douradas, com linhas de análise das proporções faciais"
-            className="relative aspect-[4/5] w-full"
+          {/* foto principal em arco, revelada de baixo para cima */}
+          <m.div
+            className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-petroleo shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)]"
+            initial={reduce ? undefined : { clipPath: 'inset(100% 0% 0% 0%)' }}
+            animate={reduce ? undefined : ready ? { clipPath: 'inset(0% 0% 0% 0%)' } : { clipPath: 'inset(100% 0% 0% 0%)' }}
+            transition={{ duration: 1.1, delay: 0.2, ease }}
           >
-            <HeroFace ativo={ready} />
-          </div>
+            <m.img
+              src="/fotos/hero-atendimento.jpg"
+              alt="Dra. Laryssa Vargas fazendo a marcação facial de uma paciente no consultório"
+              width={960}
+              height={1280}
+              fetchPriority="high"
+              decoding="async"
+              className="size-full object-cover object-[50%_30%]"
+              initial={reduce ? undefined : { scale: 1.15 }}
+              animate={reduce ? undefined : ready ? { scale: 1 } : { scale: 1.15 }}
+              transition={{ duration: 1.6, delay: 0.2, ease }}
+            />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-petroleo-escuro/45 via-transparent to-transparent" />
+          </m.div>
+
+          {/* close de resultado num círculo */}
+          <m.div
+            className="absolute -bottom-8 -left-6 size-[128px] rounded-full border-[5px] border-petroleo-escuro shadow-[0_20px_40px_-16px_rgba(0,0,0,0.6)] sm:-left-12 sm:size-[150px]"
+            initial={reduce ? undefined : { opacity: 0, scale: 0.6 }}
+            animate={reduce ? undefined : ready ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.6 }}
+            transition={{ duration: 0.7, delay: 0.9, ease: [0.34, 1.56, 0.64, 1] }}
+          >
+            <img
+              src="/fotos/hero-labios.jpg"
+              alt="Close de lábios com preenchimento de aspecto natural"
+              width={480}
+              height={480}
+              className="size-full rounded-full object-cover"
+            />
+            <span aria-hidden="true" className="absolute -inset-2.5 rounded-full border border-champagne/70" />
+          </m.div>
 
           {/* selo giratório */}
           <m.div
-            className="absolute -right-3 top-[2%] sm:-right-10"
+            className="absolute -right-3 top-[38%] sm:-right-10"
             initial={reduce ? undefined : { opacity: 0, scale: 0.7, rotate: -30 }}
             animate={reduce ? undefined : ready ? { opacity: 1, scale: 1, rotate: 0 } : { opacity: 0, scale: 0.7, rotate: -30 }}
             transition={{ duration: 0.8, delay: 1.1, ease }}
