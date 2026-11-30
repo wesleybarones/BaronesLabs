@@ -1,111 +1,97 @@
-import { useEffect, useState } from 'react'
-import { HeartHandshake, Leaf, ShieldCheck, UserRoundSearch } from 'lucide-react'
-import { Divider } from '@/components/Divider'
 import { Eyebrow } from '@/components/Eyebrow'
-import { PhotoFrame, type FrameShape } from '@/components/PhotoFrame'
+import { PhotoFrame } from '@/components/PhotoFrame'
 import { Reveal } from '@/components/Reveal'
 import { SafeImage } from '@/components/SafeImage'
+import { Star } from '@/components/Divider'
 import { fotos } from '@/data/site'
 
 const diferenciais = [
   {
-    icon: UserRoundSearch,
     titulo: 'Avaliação individual',
-    texto: 'Cada rosto é único. O plano nasce de uma análise feita só para você.',
+    texto: 'Cada rosto é único. O plano nasce de uma análise feita só para você, sem protocolos prontos.',
   },
   {
-    icon: Leaf,
     titulo: 'Naturalidade',
     texto: 'O objetivo é realçar os seus traços, sem exageros e sem mudar quem você é.',
   },
   {
-    icon: ShieldCheck,
     titulo: 'Técnica e segurança',
-    texto: 'Formação em Odontologia, conhecimento da anatomia facial e protocolos cuidadosos.',
+    texto: 'Formação em Odontologia, conhecimento da anatomia facial e protocolos cuidadosos em cada etapa.',
   },
   {
-    icon: HeartHandshake,
     titulo: 'Atendimento acolhedor',
-    texto: 'Tempo para conversar, tirar dúvidas e decidir com tranquilidade.',
+    texto: 'Tempo para conversar, tirar dúvidas e decidir com tranquilidade, no seu ritmo.',
   },
 ]
 
-const molduras: FrameShape[] = ['arch', 'circle', 'oval', 'offset']
-
-/**
- * Galeria: verifica quais arquivos existem antes de renderizar.
- * Itens ausentes não aparecem; se nenhum existir, a galeria some sem deslocar o layout.
- */
-function Gallery() {
-  const [disponiveis, setDisponiveis] = useState<string[] | null>(null)
-
-  useEffect(() => {
-    let ativo = true
-    Promise.all(
-      fotos.galeria.map(
-        (f) =>
-          new Promise<string | null>((resolve) => {
-            const img = new Image()
-            img.onload = () => resolve(f.src)
-            img.onerror = () => resolve(null)
-            img.src = f.src
-          }),
-      ),
-    ).then((r) => ativo && setDisponiveis(r.filter((x): x is string => x !== null)))
-    return () => {
-      ativo = false
-    }
-  }, [])
-
-  if (!disponiveis || disponiveis.length === 0) return null
-  const itens = fotos.galeria.filter((f) => disponiveis.includes(f.src))
-
-  return (
-    <ul className="mt-14 grid grid-cols-2 items-end gap-5 md:grid-cols-4 md:gap-8" aria-label="Galeria do consultório">
-      {itens.map((f, i) => {
-        const shape = molduras[i % molduras.length]
-        return (
-          <Reveal as="li" key={f.src} delay={i * 0.06}>
-            <PhotoFrame shape={shape} className={shape === 'circle' ? 'aspect-square' : 'aspect-[3/4]'}>
-              <SafeImage src={f.src} alt={f.alt} width={480} height={640} />
-            </PhotoFrame>
-          </Reveal>
-        )
-      })}
-    </ul>
-  )
-}
-
 export function Differentials() {
   return (
-    <section aria-labelledby="dif-title" className="section">
-      <div className="container-site">
-        <Divider className="mx-auto mb-20 max-w-md" />
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <Eyebrow className="justify-center">Diferenciais</Eyebrow>
-          <h2 id="dif-title" className="h2 mt-5">
-            O cuidado que você <em>sente</em> desde a primeira conversa
-          </h2>
+    <section aria-labelledby="dif-title" className="section relative overflow-hidden bg-areia">
+      {/* anel decorativo de fundo */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute -left-40 top-24 size-[560px] rounded-full border border-champagne/30" />
+        <div className="absolute -left-48 top-16 size-[620px] rounded-full border border-champagne/15" />
+      </div>
+
+      <div className="container-site relative grid grid-cols-1 items-center gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
+        {/* Foto + citação */}
+        <Reveal className="relative mx-auto w-full max-w-[320px] pb-14 sm:max-w-[380px] lg:max-w-[420px]">
+          <PhotoFrame shape="arch" className="aspect-[3/4]">
+            <SafeImage
+              src={fotos.diferenciais.src}
+              alt={fotos.diferenciais.alt}
+              width={900}
+              height={1200}
+              className="object-[55%_35%]"
+            />
+          </PhotoFrame>
+          <figure className="absolute -right-2 bottom-0 max-w-[250px] rounded-sm bg-petroleo p-6 text-offwhite shadow-[0_24px_50px_-24px_rgba(31,59,67,0.7)] sm:-right-10 sm:max-w-[280px]">
+            <span aria-hidden="true" className="absolute -top-5 left-6 font-serif text-[64px] leading-none text-champagne">
+              “
+            </span>
+            <blockquote className="font-serif text-[21px] italic leading-snug">
+              Eu planejo cada aplicação pensando no seu rosto.
+            </blockquote>
+            <figcaption className="mt-3 text-[12px] uppercase tracking-[0.18em] text-champagne-claro">
+              Dra. Laryssa Vargas
+            </figcaption>
+          </figure>
         </Reveal>
 
-        <Gallery />
+        {/* Texto + lista numerada */}
+        <div>
+          <Reveal>
+            <Eyebrow>Diferenciais</Eyebrow>
+            <h2 id="dif-title" className="h2 mt-5 max-w-xl">
+              O cuidado que você <em>sente</em> desde a primeira conversa
+            </h2>
+          </Reveal>
 
-        <ul className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {diferenciais.map(({ icon: Icon, titulo, texto }, i) => (
-            <Reveal
-              as="li"
-              key={titulo}
-              delay={i * 0.07}
-              className="rounded-t-[120px] rounded-b-md border border-taupe/50 bg-areia/60 px-6 pb-8 pt-10 text-center"
-            >
-              <span className="mx-auto grid size-14 place-items-center rounded-full border border-champagne text-champagne">
-                <Icon className="size-6" strokeWidth={1.25} aria-hidden="true" />
-              </span>
-              <h3 className="mt-6 text-[24px] font-semibold text-tinta">{titulo}</h3>
-              <p className="mt-2 text-[15px] text-apoio">{texto}</p>
-            </Reveal>
-          ))}
-        </ul>
+          <ol className="mt-10 border-t border-taupe/50">
+            {diferenciais.map((d, i) => (
+              <Reveal
+                as="li"
+                key={d.titulo}
+                delay={i * 0.07}
+                className="group grid grid-cols-[56px_1fr] gap-x-4 border-b border-taupe/50 py-6 sm:grid-cols-[80px_1fr] sm:gap-x-6"
+              >
+                <span
+                  aria-hidden="true"
+                  className="font-serif text-[40px] leading-none text-champagne transition-colors duration-300 group-hover:text-petroleo sm:text-[52px]"
+                >
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3 className="flex items-center gap-3 text-[24px] font-semibold text-tinta sm:text-[26px]">
+                    {d.titulo}
+                    <Star className="size-3 text-champagne opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                  </h3>
+                  <p className="mt-1.5 max-w-md text-[15.5px] text-apoio">{d.texto}</p>
+                </div>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   )

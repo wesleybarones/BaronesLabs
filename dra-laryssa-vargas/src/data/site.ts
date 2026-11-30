@@ -59,8 +59,7 @@ export const logos = {
 
 /**
  * Fotos em /public/fotos. Se um arquivo não existir, o componente
- * SafeImage mostra um placeholder neutro (ou esconde o item da galeria).
- * Renomeie aqui caso os nomes dos arquivos 02 a 10 sejam diferentes.
+ * SafeImage mostra um placeholder neutro no lugar.
  */
 export const fotos = {
   retrato: {
@@ -91,12 +90,10 @@ export const fotos = {
     src: '/fotos/dra-12-procedimento.jpg',
     alt: 'Dra. Laryssa concentrada durante a aplicação de um procedimento nos lábios',
   },
-  galeria: [
-    { src: '/fotos/dra-07-consultorio.jpg', alt: 'Ambiente do consultório em Alcântara, São Gonçalo' },
-    { src: '/fotos/dra-08-avaliacao.jpg', alt: 'Dra. Laryssa conversando com a paciente durante a avaliação' },
-    { src: '/fotos/dra-09-planejamento.jpg', alt: 'Planejamento facial com marcações delicadas' },
-    { src: '/fotos/dra-10-detalhe.jpg', alt: 'Detalhe das mãos da Dra. Laryssa com luvas, preparando o atendimento' },
-  ],
+  diferenciais: {
+    src: '/fotos/dra-07-diferenciais.jpg',
+    alt: 'Dra. Laryssa, de máscara, observando atentamente a paciente durante o atendimento',
+  },
 } as const
 
 export const navLinks = [
