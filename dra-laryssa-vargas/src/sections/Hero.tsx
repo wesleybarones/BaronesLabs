@@ -183,13 +183,18 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             animate={reduce ? undefined : ready ? { clipPath: 'inset(0% 0% 0% 0%)' } : { clipPath: 'inset(100% 0% 0% 0%)' }}
             transition={{ duration: 1.1, delay: 0.2, ease }}
           >
-            <m.img
-              src="/fotos/hero-atendimento.jpg"
-              alt="Dra. Laryssa Vargas fazendo a marcação facial de uma paciente no consultório"
-              width={960}
-              height={1280}
-              fetchPriority="high"
-              decoding="async"
+            <m.video
+              src="/videos/hero-atendimento.mp4"
+              poster="/videos/hero-atendimento-capa.jpg"
+              aria-label="Vídeo da Dra. Laryssa Vargas fazendo a marcação facial de uma paciente no consultório"
+              width={720}
+              height={900}
+              autoPlay={!reduce}
+              muted
+              loop
+              playsInline
+              preload="auto"
+              disablePictureInPicture
               className="size-full object-cover object-[50%_30%]"
               initial={reduce ? undefined : { scale: 1.15 }}
               animate={reduce ? undefined : ready ? { scale: 1 } : { scale: 1.15 }}
