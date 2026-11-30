@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/button'
+import { StarField } from '@/components/StarField'
 import { WhatsAppIcon } from '@/components/BrandIcons'
 import { Divider } from '@/components/Divider'
 import { Reveal } from '@/components/Reveal'
@@ -6,7 +7,8 @@ import { site } from '@/data/site'
 
 export function FinalCta() {
   return (
-    <section aria-labelledby="cta-title" className="section on-dark relative overflow-hidden bg-petroleo text-offwhite">
+    <section aria-labelledby="cta-title" className="section on-dark relative isolate overflow-hidden bg-petroleo text-offwhite">
+      <StarField tom="escuro" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute left-[calc(50%-260px)] top-16 size-[520px] rounded-full border border-champagne/25" />
       </div>

@@ -1,4 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
+import { StarField } from '@/components/StarField'
 import { Eyebrow } from '@/components/Eyebrow'
 import { PhotoFrame, type FrameShape } from '@/components/PhotoFrame'
 import { Reveal } from '@/components/Reveal'
@@ -50,7 +51,8 @@ const procedimentos: Procedimento[] = [
 
 export function Procedures() {
   return (
-    <section id="procedimentos" aria-labelledby="proc-title" className="section">
+    <section id="procedimentos" aria-labelledby="proc-title" className="section relative isolate">
+      <StarField tom="claro" />
       <div className="container-site">
         <Reveal className="max-w-2xl">
           <Eyebrow>Procedimentos</Eyebrow>

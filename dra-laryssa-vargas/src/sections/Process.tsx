@@ -1,4 +1,5 @@
 import { Eyebrow } from '@/components/Eyebrow'
+import { StarField } from '@/components/StarField'
 import { PhotoFrame } from '@/components/PhotoFrame'
 import { Reveal } from '@/components/Reveal'
 import { SafeImage } from '@/components/SafeImage'
@@ -25,7 +26,8 @@ const passos = [
 
 export function Process() {
   return (
-    <section id="atendimento" aria-labelledby="atend-title" className="section on-dark bg-petroleo text-offwhite">
+    <section id="atendimento" aria-labelledby="atend-title" className="section on-dark relative isolate bg-petroleo text-offwhite">
+      <StarField tom="escuro" />
       <div className="container-site grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
         <div>
           <Reveal>

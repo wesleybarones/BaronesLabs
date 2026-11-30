@@ -1,4 +1,5 @@
 import { MapPin, Navigation } from 'lucide-react'
+import { StarField } from '@/components/StarField'
 import { Button } from '@/components/ui/button'
 import { Divider } from '@/components/Divider'
 import { Eyebrow } from '@/components/Eyebrow'
@@ -8,7 +9,8 @@ import { site } from '@/data/site'
 export function Location() {
   const e = site.endereco
   return (
-    <section id="localizacao" aria-labelledby="loc-title" className="section pt-0 lg:pt-0">
+    <section id="localizacao" aria-labelledby="loc-title" className="section relative isolate pt-0 lg:pt-0">
+      <StarField tom="claro" />
       <div className="container-site">
         <Divider className="mx-auto mb-20 max-w-md" />
         <Reveal className="mx-auto max-w-3xl rounded-t-[200px] border border-champagne/70 bg-areia/50 px-6 pb-12 pt-16 text-center sm:px-12">

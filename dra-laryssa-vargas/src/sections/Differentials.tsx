@@ -1,4 +1,5 @@
 import { Eyebrow } from '@/components/Eyebrow'
+import { StarField } from '@/components/StarField'
 import { PhotoFrame } from '@/components/PhotoFrame'
 import { Reveal } from '@/components/Reveal'
 import { SafeImage } from '@/components/SafeImage'
@@ -26,7 +27,8 @@ const diferenciais = [
 
 export function Differentials() {
   return (
-    <section aria-labelledby="dif-title" className="section relative overflow-hidden bg-areia">
+    <section aria-labelledby="dif-title" className="section relative isolate overflow-hidden bg-areia">
+      <StarField tom="claro" />
       {/* anel decorativo de fundo */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -left-40 top-24 size-[560px] rounded-full border border-champagne/30" />

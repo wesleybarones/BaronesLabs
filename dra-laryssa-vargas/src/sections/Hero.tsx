@@ -1,4 +1,5 @@
 import { ArrowDown } from 'lucide-react'
+import { StarField } from '@/components/StarField'
 import { m, useReducedMotion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import { WhatsAppIcon } from '@/components/BrandIcons'
@@ -99,6 +100,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
           </m.span>
         ))}
       </div>
+      <StarField tom="escuro" />
 
       <div className="container-site grid grid-cols-1 min-h-[100svh] items-center gap-14 pb-20 pt-[calc(var(--header-h)+40px)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pb-24 lg:pt-[calc(var(--header-h)+32px)]">
         {/* Texto */}

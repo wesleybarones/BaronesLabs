@@ -1,4 +1,5 @@
 import { Check } from 'lucide-react'
+import { StarField } from '@/components/StarField'
 import { Eyebrow } from '@/components/Eyebrow'
 import { Reveal } from '@/components/Reveal'
 
@@ -13,7 +14,8 @@ const itens = [
 
 export function ForWhom() {
   return (
-    <section aria-labelledby="pq-title" className="section on-dark bg-petroleo text-offwhite">
+    <section aria-labelledby="pq-title" className="section on-dark relative isolate bg-petroleo text-offwhite">
+      <StarField tom="escuro" />
       <div className="container-site grid grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <Reveal>
           <Eyebrow>Para quem é</Eyebrow>

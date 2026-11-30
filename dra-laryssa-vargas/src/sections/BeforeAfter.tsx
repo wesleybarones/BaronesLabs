@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { StarField } from '@/components/StarField'
 import { ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { CompareSlider } from '@/components/CompareSlider'
@@ -13,7 +14,8 @@ export function BeforeAfter() {
   const MOBILE = 3
 
   return (
-    <section id="antes-e-depois" aria-labelledby="ad-title" className="section">
+    <section id="antes-e-depois" aria-labelledby="ad-title" className="section relative isolate">
+      <StarField tom="claro" />
       <div className="container-site">
         <Reveal className="mx-auto max-w-2xl text-center">
           <Eyebrow className="justify-center">Antes e depois</Eyebrow>

@@ -1,4 +1,5 @@
 import { Award, BadgeCheck, MapPin, Sparkles, UserRound } from 'lucide-react'
+import { StarField } from '@/components/StarField'
 import type { ReactNode } from 'react'
 import { Reveal } from '@/components/Reveal'
 import { site } from '@/data/site'
@@ -23,7 +24,8 @@ const itens: { icon: typeof Award; texto: ReactNode; chave: string }[] = [
 
 export function TrustBar() {
   return (
-    <section aria-label="Credenciais" className="border-y border-champagne/60 bg-areia/60">
+    <section aria-label="Credenciais" className="relative isolate border-y border-champagne/60 bg-areia/60">
+      <StarField tom="claro" />
       <ul className="container-site grid grid-cols-1 gap-x-8 gap-y-5 py-8 sm:grid-cols-2 lg:grid-cols-5">
         {itens.map(({ icon: Icon, texto, chave }, i) => (
           <Reveal as="li" key={chave} delay={i * 0.06} className="flex items-center gap-4">
