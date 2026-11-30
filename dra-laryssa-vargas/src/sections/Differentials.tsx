@@ -27,7 +27,10 @@ const diferenciais = [
 
 export function Differentials() {
   return (
-    <section aria-labelledby="dif-title" className="section relative isolate overflow-hidden bg-areia">
+    <section
+      aria-labelledby="dif-title"
+      className="section relative isolate overflow-hidden bg-[linear-gradient(to_bottom,var(--color-offwhite)_0px,var(--color-areia)_260px)] lg:bg-[linear-gradient(to_bottom,var(--color-offwhite)_0px,var(--color-areia)_340px)]"
+    >
       <StarField tom="claro" />
       {/* anel decorativo de fundo */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
