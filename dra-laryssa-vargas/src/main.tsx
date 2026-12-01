@@ -41,3 +41,10 @@ if (palco && introAtiva()) {
 } else {
   document.getElementById('intro-capa')?.remove()
 }
+
+// Página "sem internet": registra o service worker depois que tudo carregou
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  const registrar = () => navigator.serviceWorker.register('/sw.js').catch(() => {})
+  if (document.readyState === 'complete') setTimeout(registrar, 3000)
+  else addEventListener('load', () => setTimeout(registrar, 3000))
+}

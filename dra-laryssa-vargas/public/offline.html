@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#22434b" />
+<title>Sem conexão | Dra. Laryssa Vargas</title>
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="stylesheet" href="/erro-base.css" />
+<style>
+  .pulso{width:10px;height:10px;border-radius:50%;background:#CBA66A;display:inline-block;margin-right:8px;animation:p 1.6s ease-in-out infinite}
+  @keyframes p{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
+  @media (prefers-reduced-motion: reduce){.pulso{animation:none}}
+  .tel{color:#F2EEE9;font-weight:500;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<main>
+  <img class="selo" src="/logo/mono-escuro.png" alt="Dra. Laryssa Vargas" width="160" height="156" />
+  <p class="rotulo">Sem conexão</p>
+  <h1>Parece que a <em>internet</em> deu uma pausa.</h1>
+  <p>Assim que a conexão voltar, a página abre sozinha. Se preferir, anote o meu WhatsApp:</p>
+  <p class="tel">(21) 98183-4533</p>
+  <div class="acoes">
+    <button class="btn btn-ouro" type="button" onclick="location.reload()">Tentar de novo</button>
+  </div>
+  <p class="rodape"><span class="pulso" aria-hidden="true"></span>Aguardando a conexão…</p>
+</main>
+<script>addEventListener('online', function () { location.reload() })</script>
+</body>
+</html>

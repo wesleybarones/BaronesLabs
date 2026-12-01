@@ -1,0 +1,25 @@
+@font-face{font-family:'Cormorant Garamond';font-weight:500;font-display:swap;src:url('/fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:500;font-style:italic;font-display:swap;src:url('/fonts/cormorant-garamond-latin-500-italic.woff2') format('woff2')}
+@font-face{font-family:'Jost';font-weight:400;font-display:swap;src:url('/fonts/jost-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Jost';font-weight:500;font-display:swap;src:url('/fonts/jost-latin-500-normal.woff2') format('woff2')}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{min-height:100svh;display:grid;place-items:center;padding:32px 20px;font-family:Jost,system-ui,sans-serif;color:#F2EEE9;text-align:center;
+  background:radial-gradient(120% 80% at 80% 15%,#3d6f7a 0%,#315963 40%,#22434b 100%);position:relative;overflow:hidden}
+body:before,body:after{content:'';position:fixed;border-radius:50%;border:1px solid rgba(203,166,106,.28);pointer-events:none}
+body:before{width:620px;height:620px;right:-220px;top:-240px}
+body:after{width:420px;height:420px;left:-220px;bottom:-240px;border-color:rgba(203,166,106,.18)}
+main{position:relative;max-width:460px}
+.selo{width:104px;height:auto;margin:0 auto 22px;display:block}
+.rotulo{font-weight:500;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#E2CC9F;display:flex;align-items:center;justify-content:center;gap:12px;margin:0}
+.rotulo:before,.rotulo:after{content:'';width:28px;height:1px;background:#CBA66A}
+h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(36px,9vw,52px);line-height:1.05;margin:16px 0 0}
+h1 em{color:#CBA66A}
+p{color:#D4D6D2;font-size:16px;line-height:1.65;margin:16px 0 0}
+.acoes{margin-top:30px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;font:500 14px Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:0}
+.btn-ouro{background:linear-gradient(135deg,#d9bc86 0%,#cba66a 55%,#b8925a 100%);color:#1f3b43;box-shadow:0 12px 28px -12px rgba(203,166,106,.75)}
+.btn-linha{background:transparent;color:#F2EEE9;border:1px solid #CBA66A}
+.btn:focus-visible{outline:2px solid #F2EEE9;outline-offset:3px}
+.btn svg{width:18px;height:18px}
+.rodape{margin-top:34px;font-size:12.5px;color:rgba(212,214,210,.75);letter-spacing:.04em}
