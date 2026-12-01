@@ -32,9 +32,9 @@ export const antesDepois: CasoAntesDepois[] = [
   },
   {
     id: 'labios-sorriso',
-    procedimento: 'Preenchimento labial · sorrindo',
+    procedimento: 'Toxina botulínica · sorriso gengival',
     ...img('labios-sorriso'),
-    alt: 'Sorriso visto de frente, antes e depois do preenchimento labial',
+    alt: 'Sorriso visto de frente, antes e depois da toxina botulínica para sorriso gengival',
   },
   {
     id: 'labios-perfil',
