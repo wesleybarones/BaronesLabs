@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Próximos passos · Dra. Laryssa Vargas</title>
+<style>
+  @font-face { font-family: 'Cormorant Garamond'; font-weight: 500; src: url('../../public/fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Cormorant Garamond'; font-weight: 600; src: url('../../public/fonts/cormorant-garamond-latin-600-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Cormorant Garamond'; font-weight: 500; font-style: italic; src: url('../../public/fonts/cormorant-garamond-latin-500-italic.woff2') format('woff2'); }
+  @font-face { font-family: 'Jost'; font-weight: 300; src: url('../../public/fonts/jost-latin-300-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Jost'; font-weight: 400; src: url('../../public/fonts/jost-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Jost'; font-weight: 500; src: url('../../public/fonts/jost-latin-500-normal.woff2') format('woff2'); }
+
+  :root { --petroleo:#315963; --petroleo-escuro:#22434b; --champagne:#CBA66A; --claro:#E2CC9F; --offwhite:#F2EEE9; --areia:#EBE5DD; --tinta:#1F3B43; --dourado:#82632F; --apoio:#6F6454; --taupe:#A69A89; }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: 'Jost', sans-serif; font-size: 10.6pt; line-height: 1.6; color: var(--tinta); background: var(--offwhite); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pagina { width: 210mm; min-height: 297mm; padding: 20mm 20mm 18mm; position: relative; page-break-after: always; overflow: hidden; }
+  .pagina:last-child { page-break-after: auto; }
+  h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; line-height: 1.12; margin: 0; }
+  h2 { font-size: 27pt; color: var(--tinta); }
+  h2 em, h1 em { font-style: italic; color: var(--petroleo); }
+  h3 { font-size: 15pt; font-weight: 600; margin: 16px 0 4px; }
+  p { margin: 6px 0; }
+  .rotulo { font-weight: 500; font-size: 8.2pt; letter-spacing: .22em; text-transform: uppercase; color: var(--dourado); display: flex; align-items: center; gap: 10px; }
+  .rotulo::before { content: ''; width: 28px; height: 1px; background: var(--champagne); }
+  .apoio { color: var(--apoio); }
+  ul, ol { margin: 6px 0; padding-left: 18px; }
+  li { margin: 3px 0; }
+  li::marker { color: var(--champagne); }
+  .caixa { background: #fff; border: 1px solid rgba(203,166,106,.55); border-radius: 10px; padding: 12px 16px; margin: 10px 0; }
+  .copiar { background: var(--areia); border-left: 3px solid var(--champagne); border-radius: 6px; padding: 10px 14px; margin: 8px 0; font-size: 10pt; }
+  .copiar .tag { display:block; font-size: 7.6pt; letter-spacing: .2em; text-transform: uppercase; color: var(--dourado); font-weight: 500; margin-bottom: 4px; }
+  .alerta { background: rgba(49,89,99,.07); border: 1px solid rgba(49,89,99,.25); border-radius: 8px; padding: 10px 14px; margin: 10px 0; font-size: 10pt; }
+  .passo { display: flex; gap: 14px; margin-top: 14px; }
+  .num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--champagne); color: var(--petroleo-escuro); display: grid; place-items: center; font-weight: 500; font-size: 13pt; }
+  .tempo { display: inline-block; font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; color: var(--petroleo); border: 1px solid rgba(49,89,99,.35); border-radius: 99px; padding: 1px 9px; margin-left: 6px; vertical-align: 2px; font-weight: 500; }
+  .topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; color: var(--apoio); font-size: 8.5pt; letter-spacing: .1em; text-transform: uppercase; }
+  .topo img { height: 30px; }
+  .rodape { position: absolute; bottom: 10mm; left: 20mm; right: 20mm; display: flex; justify-content: space-between; font-size: 8pt; color: var(--taupe); border-top: 1px solid rgba(203,166,106,.4); padding-top: 6px; }
+  .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.8pt; margin: 8px 0; }
+  td, th { text-align: left; padding: 7px 8px; border-bottom: 1px solid rgba(166,154,137,.4); vertical-align: top; }
+  th { font-weight: 500; font-size: 8pt; letter-spacing: .15em; text-transform: uppercase; color: var(--dourado); }
+  .check td:first-child { width: 22px; }
+  .quadrado { width: 13px; height: 13px; border: 1.4px solid var(--champagne); border-radius: 3px; display: inline-block; margin-top: 3px; }
+
+  /* capa */
+  .capa { background: radial-gradient(120% 80% at 80% 15%, #3d6f7a 0%, #315963 40%, #22434b 100%); color: var(--offwhite); display: flex; flex-direction: column; justify-content: space-between; }
+  .capa .aneis { position: absolute; right: -60mm; top: -30mm; width: 190mm; height: 190mm; border: 1px solid rgba(203,166,106,.35); border-radius: 50%; }
+  .capa .aneis::after { content:''; position:absolute; inset: 7mm; border: 1px solid rgba(203,166,106,.18); border-radius: 50%; }
+  .capa h1 { font-size: 46pt; color: var(--offwhite); margin-top: 14px; }
+  .capa h1 em { color: var(--champagne); }
+  .capa .rotulo { color: var(--claro); }
+  .capa p { color: #D4D6D2; font-size: 12pt; max-width: 135mm; }
+  .capa .assinatura { font-size: 9pt; color: #D4D6D2; letter-spacing: .08em; }
+  .capa .assinatura strong { color: var(--offwhite); font-weight: 500; }
+  .indice { margin-top: 26px; display: grid; gap: 8px; max-width: 140mm; }
+  .indice div { display: flex; gap: 12px; align-items: baseline; border-bottom: 1px solid rgba(203,166,106,.3); padding-bottom: 6px; font-size: 11pt; }
+  .indice span { color: var(--champagne); font-family: 'Cormorant Garamond'; font-size: 16pt; width: 28px; }
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<section class="pagina capa">
+  <div class="aneis"></div>
+  <div>
+    <img src="../../public/logo/logo-escuro.png" alt="Dra. Laryssa Vargas" style="height: 42mm" />
+  </div>
+  <div>
+    <p class="rotulo">Guia de próximos passos</p>
+    <h1>Seu site no ar.<br />Agora, fazer ele <em>ser encontrado</em>.</h1>
+    <p style="margin-top:14px">O que fazer depois que o site estiver no endereço próprio, <strong style="color:#F2EEE9;font-weight:500">dralaryssavargas.com.br</strong>, para aparecer no Google, no mapa e transformar visitas do Instagram em agendamentos.</p>
+    <div class="indice">
+      <div><span>1</span> Registrar o domínio e avisar a BaronesLabs</div>
+      <div><span>2</span> Google Search Console</div>
+      <div><span>3</span> Perfil da Empresa no Google (Google Maps)</div>
+      <div><span>4</span> Avaliações no Google</div>
+      <div><span>5</span> Instagram e WhatsApp Business</div>
+      <div><span>6</span> Cuidados éticos e manutenção</div>
+    </div>
+  </div>
+  <p class="assinatura">Preparado por <strong>BaronesLabs</strong> · baroneslabs.com.br</p>
+</section>
+
+<!-- 1 e 2 -->
+<section class="pagina">
+  <div class="topo"><img src="../../public/logo/mono-claro.png" alt="" /> Próximos passos · Dra. Laryssa Vargas</div>
+
+  <p class="rotulo">Passo 1</p>
+  <h2>Registrar o <em>domínio</em></h2>
+  <p>O endereço <strong>dralaryssavargas.com.br</strong> está disponível (consultado em 01/12/2026). Ele deve ficar no seu nome, para ser seu para sempre.</p>
+  <ol>
+    <li>Acesse <strong>registro.br</strong> e pesquise <em>dralaryssavargas.com.br</em>.</li>
+    <li>Crie a conta com o <strong>seu CPF</strong> (ou o CNPJ do consultório, se tiver) e conclua o pagamento <span class="apoio">(cerca de R$ 40 por ano)</span>.</li>
+    <li>Ative a <strong>renovação automática</strong> para não perder o endereço.</li>
+    <li><strong>Avise a BaronesLabs.</strong> Nós conectamos o domínio ao site, enviamos as 2 linhas de configuração (DNS) para você colar no painel do Registro.br e deixamos o endereço antigo redirecionando para o novo.</li>
+  </ol>
+  <div class="alerta"><strong>Dica:</strong> se quiser proteger a marca, registre também <em>dralaryssavargas.com</em>. Ele pode apenas redirecionar para o .com.br.</div>
+
+  <div class="passo" style="margin-top:22px">
+    <div class="num">2</div>
+    <div>
+      <h3 style="margin-top:4px">Google Search Console <span class="tempo">15 min</span></h3>
+      <p>É o painel gratuito do Google que mostra se o site está aparecendo nas buscas e para quais pesquisas. Também acelera a entrada do site no Google.</p>
+      <ol>
+        <li>Acesse <strong>search.google.com/search-console</strong> com a sua conta Google.</li>
+        <li>Clique em <em>Adicionar propriedade</em> e escolha <strong>Domínio</strong>, digitando <em>dralaryssavargas.com.br</em>.</li>
+        <li>O Google vai mostrar um código de verificação (TXT). <strong>Envie esse código para a BaronesLabs</strong>, que colocamos para você, ou cole no painel do Registro.br em <em>DNS</em>.</li>
+        <li>Depois de verificado, vá em <em>Sitemaps</em> e envie: <strong>sitemap.xml</strong></li>
+        <li>Em <em>Inspeção de URL</em>, cole o endereço do site e clique em <strong>Solicitar indexação</strong>.</li>
+      </ol>
+      <p class="apoio">O Google costuma levar de alguns dias a poucas semanas para mostrar o site nas buscas. Isso é normal.</p>
+    </div>
+  </div>
+
+  <div class="rodape"><span>Dra. Laryssa Vargas · CRO-RJ 44790</span><span>2</span></div>
+</section>
+
+<!-- 3 -->
+<section class="pagina">
+  <div class="topo"><img src="../../public/logo/mono-claro.png" alt="" /> Próximos passos · Dra. Laryssa Vargas</div>
+
+  <p class="rotulo">Passo 3 · o mais importante</p>
+  <h2>Perfil da Empresa no Google <em>(Google Maps)</em></h2>
+  <p>É o que faz o consultório aparecer no mapa quando alguém pesquisa <em>"harmonização facial perto de mim"</em> ou <em>"harmonização facial São Gonçalo"</em>. Para negócios locais, é o fator que mais pesa no Google.</p>
+
+  <ol>
+    <li>Acesse <strong>google.com/business</strong> e clique em <em>Gerenciar agora</em>.</li>
+    <li><strong>Nome:</strong> <em>Dra. Laryssa Vargas</em>. Use o nome real, sem palavras extras como "melhor" ou "barato"; o Google pune isso.</li>
+    <li><strong>Categoria principal:</strong> <em>Dentista</em>. Categorias extras: <em>Clínica de estética</em> e <em>Clínica odontológica</em>.</li>
+    <li><strong>Endereço:</strong> Rua Yolanda Saad Abuzaid, 105, Galeria Top Center, sala 409, Alcântara, São Gonçalo/RJ, CEP 24710-460.</li>
+    <li><strong>Área de atendimento:</strong> São Gonçalo, Niterói e Itaboraí.</li>
+    <li><strong>Telefone:</strong> (21) 98183-4533 · <strong>Site:</strong> https://dralaryssavargas.com.br</li>
+    <li><strong>Horário:</strong> informe o seu horário de atendimento. Se preferir não divulgar, marque os dias em que atende e use a descrição para dizer que é com hora marcada.</li>
+    <li>Conclua a <strong>verificação</strong>. O Google pode pedir um vídeo do consultório ou enviar um código.</li>
+  </ol>
+
+  <div class="copiar"><span class="tag">Descrição para copiar e colar</span>
+    Cirurgiã-dentista (CRO-RJ 44790) com atuação em harmonização facial em Alcântara, São Gonçalo. Atendimento com avaliação individual e planejamento do rosto como um todo, buscando resultados naturais e seguros. Procedimentos: preenchimento labial, toxina botulínica (botox), bioestimulador de colágeno e harmonização full face. Atendo pacientes de São Gonçalo, Niterói e Itaboraí, com hora marcada. Agende sua avaliação pelo WhatsApp.
+  </div>
+
+  <h3>Serviços para cadastrar</h3>
+  <p>Preenchimento labial · Toxina botulínica (botox) · Bioestimulador de colágeno · Harmonização facial full face · Avaliação de harmonização facial. <span class="apoio">Não coloque preços nem promoções.</span></p>
+
+  <h3>Fotos (o perfil com fotos recebe muito mais cliques)</h3>
+  <div class="grade">
+    <ul>
+      <li>Logo e foto de capa</li>
+      <li>Fachada e entrada da Galeria Top Center</li>
+      <li>Sala de atendimento, limpa e iluminada</li>
+    </ul>
+    <ul>
+      <li>Você atendendo (as mesmas do site)</li>
+      <li>Antes e depois <strong>somente com autorização assinada</strong></li>
+      <li>Atualize com 1 ou 2 fotos novas por mês</li>
+    </ul>
+  </div>
+
+  <div class="rodape"><span>Dra. Laryssa Vargas · CRO-RJ 44790</span><span>3</span></div>
+</section>
+
+<!-- 4 e 5 -->
+<section class="pagina">
+  <div class="topo"><img src="../../public/logo/mono-claro.png" alt="" /> Próximos passos · Dra. Laryssa Vargas</div>
+
+  <p class="rotulo">Passo 4</p>
+  <h2>Avaliações no <em>Google</em></h2>
+  <p>Avaliações reais são o segundo fator mais forte para aparecer no mapa, e são o que faz a pessoa escolher você. Peça sempre que uma paciente sair satisfeita.</p>
+  <ol>
+    <li>No Perfil da Empresa, clique em <em>Pedir avaliações</em> e copie o link.</li>
+    <li>Envie para a paciente pelo WhatsApp, de preferência no dia do retorno.</li>
+    <li><strong>Responda todas as avaliações</strong>, as positivas e as negativas, com educação e sem citar dados de saúde da paciente.</li>
+  </ol>
+  <div class="copiar"><span class="tag">Mensagem para copiar</span>
+    Oi, [nome]! Foi um prazer cuidar de você. 💛 Se puder, deixe uma avaliação sobre o seu atendimento no Google, leva menos de 1 minuto e me ajuda muito: [link]. Obrigada!
+  </div>
+  <div class="alerta"><strong>Importante:</strong> não ofereça desconto, brinde ou qualquer vantagem em troca de avaliação. Isso vai contra as regras do Google e do CRO.</div>
+
+  <p class="rotulo" style="margin-top:22px">Passo 5</p>
+  <h2>Instagram e <em>WhatsApp Business</em></h2>
+  <h3>Instagram</h3>
+  <ul>
+    <li>Coloque <strong>dralaryssavargas.com.br</strong> no link da bio.</li>
+    <li>Troque as capas dos destaques pelas novas, já entregues na identidade visual.</li>
+    <li>Publique stories anunciando o site e convidando para o <em>"Não sabe por onde começar?"</em>, o quiz que monta a mensagem para o WhatsApp.</li>
+    <li>Fixe um post ou destaque "Agende" com o link do site.</li>
+  </ul>
+  <h3>WhatsApp Business</h3>
+  <ul>
+    <li>No perfil comercial, preencha <strong>endereço, site, categoria e descrição</strong>.</li>
+    <li>Crie uma <strong>mensagem de saudação</strong> para quem chama pela primeira vez.</li>
+    <li>Use <strong>etiquetas</strong> (ex.: "Veio do site", "Avaliação agendada") para acompanhar os contatos.</li>
+  </ul>
+  <div class="copiar"><span class="tag">Saudação para copiar</span>
+    Olá! Que bom ter você por aqui. 💛 Sou a Dra. Laryssa Vargas. Me conta o que você gostaria de cuidar que eu já te explico como funciona a avaliação.
+  </div>
+
+  <div class="rodape"><span>Dra. Laryssa Vargas · CRO-RJ 44790</span><span>4</span></div>
+</section>
+
+<!-- 6 e checklist -->
+<section class="pagina">
+  <div class="topo"><img src="../../public/logo/mono-claro.png" alt="" /> Próximos passos · Dra. Laryssa Vargas</div>
+
+  <p class="rotulo">Passo 6</p>
+  <h2>Cuidados <em>éticos</em> e manutenção</h2>
+  <div class="caixa">
+    <ul>
+      <li><strong>Antes e depois:</strong> só com autorização de imagem assinada pela paciente, mesmo ângulo e mesma luz, sem filtros.</li>
+      <li><strong>Nada de preço, promoção ou "últimas vagas"</strong> no site, no Google ou no Instagram.</li>
+      <li><strong>Sem promessa de resultado.</strong> Fale de cuidado, planejamento e naturalidade.</li>
+      <li>Em caso de dúvida, consulte as normas de publicidade do <strong>CRO-RJ</strong> antes de publicar.</li>
+    </ul>
+  </div>
+  <h3>Para manter o site vivo</h3>
+  <p>Mande para a BaronesLabs sempre que tiver <strong>casos novos de antes e depois</strong> (com autorização), <strong>novos vídeos</strong> ou <strong>depoimentos autorizados</strong>. Conteúdo atualizado ajuda o site a subir no Google.</p>
+
+  <h3 style="margin-top:22px">Checklist</h3>
+  <table class="check">
+    <tr><th></th><th>Tarefa</th><th>Quem</th></tr>
+    <tr><td><span class="quadrado"></span></td><td>Registrar dralaryssavargas.com.br no Registro.br</td><td>Dra. Laryssa</td></tr>
+    <tr><td><span class="quadrado"></span></td><td>Conectar o domínio ao site e configurar o DNS</td><td>BaronesLabs</td></tr>
+    <tr><td><span class="quadrado"></span></td><td>Cadastrar o site no Google Search Console e enviar o sitemap</td><td>Dra. + BaronesLabs</td></tr>
+    <tr><td><span class="quadrado"></span></td><td>Criar e verificar o Perfil da Empresa no Google</td><td>Dra. Laryssa</td></tr>
+    <tr><td><span class="quadrado"></span></td><td>Adicionar descrição, serviços e fotos ao perfil</td><td>Dra. Laryssa</td></tr>
+    <tr><td><span class="quadrado"></span></td><td>Pedir avaliações às pacientes satisfeitas</td><td>Dra. Laryssa</td></tr>
+    <tr><td><span class="quadrado"></span></td><td>Link do site na bio + novas capas dos destaques</td><td>Dra. Laryssa</td></tr>
+    <tr><td><span class="quadrado"></span></td><td>Stories anunciando o site e o quiz</td><td>Dra. Laryssa</td></tr>
+    <tr><td><span class="quadrado"></span></td><td>Configurar o WhatsApp Business (saudação e etiquetas)</td><td>Dra. Laryssa</td></tr>
+  </table>
+
+  <div class="caixa" style="margin-top:18px; text-align:center">
+    <p style="font-family:'Cormorant Garamond';font-size:16pt;margin:0">Alguma dúvida em qualquer passo?</p>
+    <p class="apoio" style="margin:2px 0 0">Fale com a BaronesLabs · baroneslabs.com.br</p>
+  </div>
+
+  <div class="rodape"><span>Dra. Laryssa Vargas · CRO-RJ 44790</span><span>5</span></div>
+</section>
+
+</body>
+</html>
