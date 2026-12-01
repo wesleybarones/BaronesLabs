@@ -92,10 +92,6 @@ export const fotos = {
     src: '/fotos/dra-12-procedimento.jpg',
     alt: 'Dra. Laryssa concentrada durante a aplicação de um procedimento nos lábios',
   },
-  diferenciais: {
-    src: '/fotos/dra-07-diferenciais.jpg',
-    alt: 'Dra. Laryssa, de máscara, observando atentamente a paciente durante o atendimento',
-  },
 } as const
 
 export const navLinks = [

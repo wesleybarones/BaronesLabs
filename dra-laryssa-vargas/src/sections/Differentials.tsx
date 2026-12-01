@@ -2,9 +2,8 @@ import { Eyebrow } from '@/components/Eyebrow'
 import { StarField } from '@/components/StarField'
 import { PhotoFrame } from '@/components/PhotoFrame'
 import { Reveal } from '@/components/Reveal'
-import { SafeImage } from '@/components/SafeImage'
+import { LoopVideo } from '@/components/LoopVideo'
 import { Star } from '@/components/Divider'
-import { fotos } from '@/data/site'
 
 const diferenciais = [
   {
@@ -42,11 +41,10 @@ export function Differentials() {
         {/* Foto + citação */}
         <Reveal className="relative mx-auto w-full max-w-[320px] pb-14 sm:max-w-[380px] lg:max-w-[420px]">
           <PhotoFrame shape="arch" className="aspect-[3/4]" parallax>
-            <SafeImage
-              src={fotos.diferenciais.src}
-              alt={fotos.diferenciais.alt}
-              width={900}
-              height={1200}
+            <LoopVideo
+              src="/videos/diferenciais.mp4"
+              poster="/videos/diferenciais-capa.jpg"
+              label="Vídeo da Dra. Laryssa, de máscara, atendendo uma paciente com atenção"
               className="object-[55%_35%]"
             />
           </PhotoFrame>
