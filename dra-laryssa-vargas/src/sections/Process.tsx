@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { ScrollVideo } from '@/components/ScrollVideo'
 import { m, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { Eyebrow } from '@/components/Eyebrow'
 import { ArchSection } from '@/components/ArchSection'
@@ -106,12 +107,11 @@ export function Process() {
             </PhotoFrame>
             <div className="absolute -bottom-16 -left-6 size-36 rounded-full border-4 border-petroleo sm:-left-12 sm:size-44">
               <PhotoFrame shape="circle" className="size-full">
-                <SafeImage
-                  src={fotos.procedimento.src}
-                  alt={fotos.procedimento.alt}
-                  width={600}
-                  height={800}
-                  className="object-[45%_40%]"
+                <ScrollVideo
+                  src="/videos/atendimento-circulo.mp4"
+                  poster="/videos/atendimento-circulo-capa.jpg"
+                  label="Vídeo da Dra. Laryssa aplicando um procedimento com cuidado"
+                  className="size-full object-cover"
                 />
               </PhotoFrame>
             </div>

@@ -88,10 +88,6 @@ export const fotos = {
     src: '/fotos/dra-11-marcacao-em-pe.jpg',
     alt: 'Dra. Laryssa, de máscara e luvas, fazendo a marcação facial em uma paciente antes do procedimento',
   },
-  procedimento: {
-    src: '/fotos/dra-12-procedimento.jpg',
-    alt: 'Dra. Laryssa concentrada durante a aplicação de um procedimento nos lábios',
-  },
 } as const
 
 export const navLinks = [
