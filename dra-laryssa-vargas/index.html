@@ -6,6 +6,17 @@
       // Decide antes da primeira pintura se a abertura animada aparece
       // (uma vez por sessão e nunca com "reduzir movimento").
       try {
+        // Ao recarregar, a página sempre volta ao início (o navegador tentava
+        // restaurar a posição antiga ou pular para a âncora da URL, ex.: #faq)
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0]
+        if (nav && nav.type === 'reload') {
+          if (location.hash) history.replaceState(null, '', location.pathname + location.search)
+          window.scrollTo(0, 0)
+          addEventListener('load', function () { window.scrollTo({ top: 0, behavior: 'instant' }) })
+        }
+      } catch (e) {}
+      try {
         if (sessionStorage.getItem('intro-vista') !== '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
           document.documentElement.classList.add('intro')
         }
