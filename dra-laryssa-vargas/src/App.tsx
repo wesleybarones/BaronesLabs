@@ -30,9 +30,9 @@ const Conteudo = memo(function Conteudo() {
     <>
       <About />
       <Procedures />
-      <Quiz />
       <Process />
       <BeforeAfter />
+      <Quiz />
       <Differentials />
       <ForWhom />
       <Faq />

@@ -114,10 +114,10 @@ export function Quiz() {
   ]
 
   return (
-    <section id="quiz" aria-labelledby="quiz-title" className="section relative isolate pt-0 lg:pt-0">
+    <section id="quiz" aria-labelledby="quiz-title" className="section relative isolate bg-areia pb-8 pt-4 lg:pb-12 lg:pt-6">
       <div className="container-site">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <Eyebrow className="justify-center">Encontre o seu caminho</Eyebrow>
+          <Eyebrow className="justify-center">Gostou do que viu?</Eyebrow>
           <h2 id="quiz-title" className="h2 mt-5">
             Não sabe por onde <em>começar</em>?
           </h2>
@@ -126,7 +126,7 @@ export function Quiz() {
 
         <Reveal
           delay={0.1}
-          className="relative mx-auto mt-10 max-w-xl overflow-hidden rounded-t-[160px] rounded-b-2xl border border-champagne/70 bg-areia/70 px-5 pb-8 pt-14 shadow-[0_30px_60px_-40px_rgba(31,59,67,0.45)] sm:px-10"
+          className="relative mx-auto mt-10 max-w-xl overflow-hidden rounded-t-[160px] rounded-b-2xl border border-champagne/70 bg-offwhite/80 px-5 pb-8 pt-14 shadow-[0_30px_60px_-40px_rgba(31,59,67,0.45)] sm:px-10"
         >
           {/* progresso */}
           <div className="mx-auto mb-7 flex max-w-[220px] items-center gap-2" aria-hidden="true">
