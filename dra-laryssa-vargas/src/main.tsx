@@ -3,7 +3,6 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import { LazyMotion, MotionConfig, domAnimation } from 'framer-motion'
 import './index.css'
 import App from './App.tsx'
-import { Intro } from '@/components/Intro'
 import { encerrarIntro, introAtiva } from '@/introState'
 
 // O HTML já vem pré-renderizado (aparece antes do JS); aqui o React
@@ -27,13 +26,18 @@ if (palco && introAtiva()) {
     document.getElementById('intro-capa')?.remove()
     raiz.unmount()
   }
-  startTransition(() => raiz.render(
-    <LazyMotion features={domAnimation} strict>
-      <MotionConfig reducedMotion="user">
-        <Intro onDone={fim} />
-      </MotionConfig>
-    </LazyMotion>,
-  ))
+  // a abertura vem num pacote separado, baixado só quando ela vai aparecer
+  import('@/components/Intro').then(({ Intro }) =>
+    startTransition(() =>
+      raiz.render(
+        <LazyMotion features={domAnimation} strict>
+          <MotionConfig reducedMotion="user">
+            <Intro onDone={fim} />
+          </MotionConfig>
+        </LazyMotion>,
+      ),
+    ),
+  )
 } else {
   document.getElementById('intro-capa')?.remove()
 }

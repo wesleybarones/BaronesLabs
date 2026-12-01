@@ -1,8 +1,7 @@
-import { memo } from 'react'
+import { Suspense, lazy, memo } from 'react'
 import { secaoSobDemanda } from '@/lib/secaoSobDemanda'
 import { LazyMotion, MotionConfig, domAnimation } from 'framer-motion'
 import { useIntroConcluida } from '@/introState'
-import { RingMedallion } from '@/components/RingMedallion'
 import { WhatsAppFloat } from '@/components/WhatsAppFloat'
 import { Header } from '@/sections/Header'
 import { Hero } from '@/sections/Hero'
@@ -52,8 +51,13 @@ const Rodape = memo(function Rodape() {
 function HeroAposIntro() {
   return <Hero ready={useIntroConcluida()} />
 }
+const RingMedallion = lazy(() => import('@/components/RingMedallion').then((m) => ({ default: m.RingMedallion })))
 function MedalhaoAposIntro() {
-  return useIntroConcluida() ? <RingMedallion /> : null
+  return useIntroConcluida() ? (
+    <Suspense fallback={null}>
+      <RingMedallion />
+    </Suspense>
+  ) : null
 }
 
 export default function App() {

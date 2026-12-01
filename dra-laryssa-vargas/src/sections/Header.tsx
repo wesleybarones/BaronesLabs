@@ -1,10 +1,9 @@
-import { useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import { Menu } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
-import { WhatsAppIcon } from '@/components/BrandIcons'
-import { Divider } from '@/components/Divider'
 import { logos, navLinks, site } from '@/data/site'
+
+const MobileMenu = lazy(() => import('@/components/MobileMenu'))
 import { cn } from '@/lib/utils'
 
 function Brand({ claro }: { claro: boolean }) {
@@ -23,9 +22,17 @@ function Brand({ claro }: { claro: boolean }) {
   )
 }
 
+function useMenuUsado(aberto: boolean) {
+  const [usado, setUsado] = useState(false)
+  if (aberto && !usado) setUsado(true)
+  return usado
+}
+
 export function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [menuAberto, setMenuAberto] = useState(false)
+  // o código do menu só é baixado na primeira vez que ele é aberto
+  const menuUsado = useMenuUsado(menuAberto)
 
   // No celular: deslizar o dedo da direita para a esquerda abre o menu lateral (e o contrário fecha)
   useEffect(() => {
@@ -99,44 +106,21 @@ export function Header() {
           </Button>
         </div>
 
-        <Sheet open={menuAberto} onOpenChange={setMenuAberto}>
-          <SheetTrigger
-            className={cn('grid size-11 place-items-center rounded-full lg:hidden', scrolled ? 'text-petroleo hover:bg-areia' : 'text-offwhite hover:bg-white/10')}
-            aria-label="Abrir menu"
-          >
-            <Menu className="size-6" strokeWidth={1.5} />
-          </SheetTrigger>
-          <SheetContent>
-            <div className="flex h-full flex-col px-7 pb-10 pt-20">
-              <SheetTitle className="sr-only">Menu</SheetTitle>
-              <SheetDescription className="sr-only">Navegue pelas seções do site</SheetDescription>
-              <img src={logos.claro} alt={site.nome} className="mx-auto mb-8 h-28 w-auto" />
-              <Divider className="mb-4" />
-              <nav aria-label="Menu móvel">
-                <ul className="flex flex-col">
-                  {navLinks.map((l) => (
-                    <li key={l.href}>
-                      <SheetClose asChild>
-                        <a
-                          href={l.href}
-                          className="flex min-h-14 items-center border-b border-taupe/30 font-serif text-2xl text-tinta"
-                        >
-                          {l.label}
-                        </a>
-                      </SheetClose>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-              <Button asChild variant="whats" className="mt-auto w-full">
-                <a href={site.whatsapp.link} target="_blank" rel="noopener noreferrer">
-                  <WhatsAppIcon />
-                  Agendar avaliação
-                </a>
-              </Button>
-            </div>
-          </SheetContent>
-        </Sheet>
+        <button
+          type="button"
+          onClick={() => setMenuAberto(true)}
+          className={cn('grid size-11 place-items-center rounded-full lg:hidden', scrolled ? 'text-petroleo hover:bg-areia' : 'text-offwhite hover:bg-white/10')}
+          aria-label="Abrir menu"
+          aria-haspopup="dialog"
+          aria-expanded={menuAberto}
+        >
+          <Menu className="size-6" strokeWidth={1.5} />
+        </button>
+        {menuUsado && (
+          <Suspense fallback={null}>
+            <MobileMenu aberto={menuAberto} onChange={setMenuAberto} />
+          </Suspense>
+        )}
       </div>
     </header>
   )

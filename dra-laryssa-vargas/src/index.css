@@ -197,3 +197,4 @@ h1, h2, h3 {
 #intro-capa { display: none; }
 html.intro #intro-capa { display: block; position: fixed; inset: 0; z-index: 60; background: var(--color-offwhite); }
 html.intro { overflow: hidden; }
+
