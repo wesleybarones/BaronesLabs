@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { InstagramIcon, WhatsAppIcon } from '@/components/BrandIcons'
 import { Star } from '@/components/Divider'
 import { StarField } from '@/components/StarField'
-import { logos, navLinks, site } from '@/data/site'
+import { logos, site } from '@/data/site'
 
 function Rotulo({ children }: { children: string }) {
   return <p className="label mb-4 !text-[10.5px]">{children}</p>
@@ -56,7 +56,7 @@ export function Footer() {
         </div>
 
         {/* colunas */}
-        <div className="mt-14 grid grid-cols-1 gap-10 border-t border-champagne/25 pt-12 text-center sm:grid-cols-3 sm:text-left">
+        <div className="mt-14 grid grid-cols-1 gap-10 border-t border-champagne/25 pt-12 text-center sm:mx-auto sm:max-w-3xl sm:grid-cols-2 sm:text-left">
           <div>
             <Rotulo>Consultório</Rotulo>
             <address className="text-[15px] not-italic leading-relaxed text-nevoa">
@@ -93,19 +93,6 @@ export function Footer() {
               </li>
             </ul>
           </div>
-
-          <nav aria-label="Rodapé">
-            <Rotulo>Navegação</Rotulo>
-            <ul className="grid grid-cols-2 gap-x-4 sm:grid-cols-1">
-              {navLinks.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} className={`${link} min-h-10 justify-center sm:justify-start`}>
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
         </div>
 
         {/* aviso e créditos */}
