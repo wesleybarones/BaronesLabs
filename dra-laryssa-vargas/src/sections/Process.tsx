@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { useMovimentoReduzido } from '@/lib/movimento'
-import { ScrollVideo } from '@/components/ScrollVideo'
+import { LoopVideo } from '@/components/LoopVideo'
 import { m, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { Eyebrow } from '@/components/Eyebrow'
 import { ArchSection } from '@/components/ArchSection'
@@ -108,7 +108,7 @@ export function Process() {
             </PhotoFrame>
             <div className="absolute -bottom-16 -left-6 size-36 rounded-full border-4 border-petroleo sm:-left-12 sm:size-44">
               <PhotoFrame shape="circle" className="size-full">
-                <ScrollVideo
+                <LoopVideo
                   src="/videos/atendimento-circulo.mp4"
                   poster="/videos/atendimento-circulo-capa.webp"
                   label="Vídeo da Dra. Laryssa aplicando um procedimento com cuidado"
