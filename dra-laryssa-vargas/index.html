@@ -12,10 +12,10 @@
       } catch (e) {}
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Dra. Laryssa Vargas | Harmonização Facial em São Gonçalo</title>
+    <title>Harmonização Facial em São Gonçalo | Dra. Laryssa Vargas</title>
     <meta
       name="description"
-      content="Harmonização facial em Alcântara, São Gonçalo/RJ, com a Dra. Laryssa Vargas (CRO-RJ 44790): preenchimento labial, botox, full face e bioestimulador de colágeno. Atende também Niterói e Itaboraí."
+      content="Harmonização facial em São Gonçalo (Alcântara) com a Dra. Laryssa Vargas, cirurgiã-dentista CRO-RJ 44790. Preenchimento labial, botox, bioestimulador de colágeno e full face com naturalidade. Agende sua avaliação."
     />
     <meta name="theme-color" content="#315963" />
     <!--canonical-->
@@ -27,7 +27,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content="Dra. Laryssa Vargas" />
-    <meta property="og:title" content="Dra. Laryssa Vargas | Harmonização Facial em São Gonçalo" />
+    <meta property="og:title" content="Harmonização Facial em São Gonçalo | Dra. Laryssa Vargas" />
     <meta
       property="og:description"
       content="Avaliação individual e procedimentos com naturalidade: preenchimento labial, botox, full face e bioestimulador de colágeno em Alcântara, São Gonçalo."
@@ -44,27 +44,135 @@
 
 
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Dentist",
-        "name": "Dra. Laryssa Vargas",
-        "description": "Cirurgiã-dentista com atuação em Harmonização Facial em São Gonçalo/RJ. CRO-RJ 44790.",
-        "url": "%VITE_SITE_URL%/",
-        "image": "%VITE_SITE_URL%/fotos/dra-01-retrato.jpg",
-        "logo": "%VITE_SITE_URL%/logo/logo-claro.png",
-        "telephone": "+55-21-98183-4533",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Rua Yolanda Saad Abuzaid, 105 - Galeria Top Center, sala 409",
-          "postalCode": "24710-460",
-          "addressLocality": "São Gonçalo",
-          "addressRegion": "RJ",
-          "addressCountry": "BR"
-        },
-        "areaServed": ["São Gonçalo", "Niterói", "Itaboraí"],
-        "medicalSpecialty": "Dentistry",
-        "sameAs": ["https://instagram.com/dra.laryssavargas"]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "%VITE_SITE_URL%/#site",
+      "url": "%VITE_SITE_URL%/",
+      "name": "Dra. Laryssa Vargas",
+      "inLanguage": "pt-BR"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "%VITE_SITE_URL%/#pagina",
+      "url": "%VITE_SITE_URL%/",
+      "name": "Harmonização Facial em São Gonçalo | Dra. Laryssa Vargas",
+      "isPartOf": {
+        "@id": "%VITE_SITE_URL%/#site"
+      },
+      "about": {
+        "@id": "%VITE_SITE_URL%/#consultorio"
+      },
+      "inLanguage": "pt-BR",
+      "primaryImageOfPage": "%VITE_SITE_URL%/og-image.jpg"
+    },
+    {
+      "@type": "Person",
+      "@id": "%VITE_SITE_URL%/#dra",
+      "name": "Laryssa Vargas",
+      "honorificPrefix": "Dra.",
+      "jobTitle": "Cirurgiã-dentista",
+      "description": "Cirurgiã-dentista com atuação em harmonização facial em São Gonçalo/RJ.",
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Universidade Salgado de Oliveira"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "CRO-RJ",
+        "value": "44790"
+      },
+      "image": "%VITE_SITE_URL%/fotos/dra-01-retrato.jpg",
+      "sameAs": [
+        "https://instagram.com/dra.laryssavargas"
+      ],
+      "worksFor": {
+        "@id": "%VITE_SITE_URL%/#consultorio"
       }
+    },
+    {
+      "@type": [
+        "Dentist",
+        "MedicalBusiness"
+      ],
+      "@id": "%VITE_SITE_URL%/#consultorio",
+      "name": "Dra. Laryssa Vargas · Harmonização Facial",
+      "description": "Harmonização facial em São Gonçalo (Alcântara) com a Dra. Laryssa Vargas, cirurgiã-dentista CRO-RJ 44790: preenchimento labial, toxina botulínica, bioestimulador de colágeno e full face, com avaliação individual.",
+      "url": "%VITE_SITE_URL%/",
+      "image": [
+        "%VITE_SITE_URL%/og-image.jpg",
+        "%VITE_SITE_URL%/fotos/dra-01-retrato.jpg"
+      ],
+      "logo": "%VITE_SITE_URL%/logo/logo-claro.png",
+      "telephone": "+55-21-98183-4533",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua Yolanda Saad Abuzaid, 105 - Galeria Top Center, sala 409",
+        "addressLocality": "São Gonçalo",
+        "addressRegion": "RJ",
+        "postalCode": "24710-460",
+        "addressCountry": "BR"
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=Rua%20Yolanda%20Saad%20Abuzaid%2C%20105%20-%20Alc%C3%A2ntara%2C%20S%C3%A3o%20Gon%C3%A7alo%20-%20RJ%2C%2024710-460",
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "São Gonçalo"
+        },
+        {
+          "@type": "City",
+          "name": "Niterói"
+        },
+        {
+          "@type": "City",
+          "name": "Itaboraí"
+        }
+      ],
+      "knowsAbout": [
+        "Harmonização facial",
+        "Harmonização orofacial",
+        "Preenchimento labial",
+        "Toxina botulínica",
+        "Bioestimulador de colágeno"
+      ],
+      "availableService": [
+        {
+          "@type": "MedicalProcedure",
+          "name": "Preenchimento labial",
+          "alternateName": "Preenchimento com ácido hialurônico"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Toxina botulínica",
+          "alternateName": "Botox"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Bioestimulador de colágeno"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Harmonização facial full face",
+          "alternateName": "Full face"
+        }
+      ],
+      "employee": {
+        "@id": "%VITE_SITE_URL%/#dra"
+      },
+      "sameAs": [
+        "https://instagram.com/dra.laryssavargas"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "Agendamento",
+        "telephone": "+55-21-98183-4533",
+        "availableLanguage": "Portuguese"
+      }
+    }
+  ]
+}
     </script>
   </head>
   <body>

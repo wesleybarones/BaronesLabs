@@ -27,14 +27,42 @@ const perguntas = [
     a: `Em muitos casos, sim. O planejamento define o que faz sentido, em que ordem e com qual intervalo, sempre pensando no equilíbrio do rosto como um todo. ${individual}`,
   },
   {
+    q: 'Dentista pode fazer harmonização facial?',
+    a: `Sim. A harmonização orofacial é reconhecida pelo Conselho Federal de Odontologia como área de atuação do cirurgião-dentista, que conhece em detalhe a anatomia da face, dos músculos e da região da boca. Por isso, o procedimento é feito com planejamento e segurança.`,
+  },
+  {
+    q: 'Qual a diferença entre botox e preenchimento?',
+    a: `A toxina botulínica (botox) relaxa a musculatura que forma as linhas de expressão, como as da testa e ao redor dos olhos. Já o preenchimento, geralmente com ácido hialurônico, devolve volume e contorno, como nos lábios. São indicações diferentes e, em alguns casos, complementares. ${individual}`,
+  },
+  {
     q: 'Quais os cuidados depois?',
     a: `Após cada procedimento, você recebe orientações claras para os primeiros dias e conta com acompanhamento para tirar dúvidas e avaliar a evolução.`,
   },
+  {
+    q: 'Onde fica o consultório?',
+    a: `O consultório fica em Alcântara, São Gonçalo/RJ: Rua Yolanda Saad Abuzaid, 105, Galeria Top Center, sala 409. Recebo pacientes de São Gonçalo e de toda a região.`,
+  },
+  {
+    q: 'Como agendar uma avaliação de harmonização facial?',
+    a: `É só me chamar no WhatsApp pelo (21) 98183-4533. Combinamos o melhor dia e horário para a sua avaliação.`,
+  },
 ]
+
+/** Dados estruturados das perguntas (o Google lê e pode exibir nas buscas). */
+const faqJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: perguntas.map((p) => ({
+    '@type': 'Question',
+    name: p.q,
+    acceptedAnswer: { '@type': 'Answer', text: p.a },
+  })),
+})
 
 export function Faq() {
   return (
     <section id="faq" aria-labelledby="faq-title" className="section relative isolate">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
       <StarField tom="claro" />
       <div className="container-site grid grid-cols-1 gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <Reveal>

@@ -60,7 +60,7 @@ export function Procedures() {
             Cuidados pensados para o <em>seu</em> rosto
           </h2>
           <p className="mt-5 text-apoio">
-            Cada procedimento começa com uma conversa e uma avaliação. A indicação é sempre individual.
+            Procedimentos de harmonização facial em Alcântara, São Gonçalo. Cada um começa com uma conversa e uma avaliação: a indicação é sempre individual.
           </p>
         </Reveal>
 

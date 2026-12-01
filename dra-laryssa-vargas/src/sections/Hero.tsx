@@ -106,14 +106,17 @@ export function Hero({ ready = true }: { ready?: boolean }) {
       <div className="container-site grid grid-cols-1 min-h-[100svh] items-center gap-14 pb-20 pt-[calc(var(--header-h)+40px)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pb-24 lg:pt-[calc(var(--header-h)+32px)]">
         {/* Texto */}
         <div className="relative z-10 text-center lg:text-left">
-          <m.p {...fade(0.05)} className="label inline-flex items-center gap-3">
+          {/* O título principal (H1) inclui a palavra-chave: "Harmonização facial em São Gonçalo" */}
+          <h1 id="hero-title">
+          <m.span {...fade(0.05)} className="label inline-flex items-center gap-3">
             <span aria-hidden="true" className="hidden h-px w-10 bg-champagne lg:block" />
-            Harmonização Facial · São Gonçalo
-          </m.p>
+            Harmonização facial em São Gonçalo
+            <span className="sr-only">: </span>
+          </m.span>
 
-          <h1 id="hero-title" className="mt-6 text-[44px] leading-[1.02] text-offwhite sm:text-[60px] lg:text-[78px] xl:text-[86px]">
+          <span className="mt-6 block font-serif text-[44px] font-medium leading-[1.02] text-offwhite sm:text-[60px] lg:text-[78px] xl:text-[86px]">
             <m.span {...fade(0.15)} className="block">
-              Realce o que
+              Realce o que{' '}
             </m.span>
             <m.span {...fade(0.25)} className="block">
               já é{' '}
@@ -132,10 +135,12 @@ export function Hero({ ready = true }: { ready?: boolean }) {
                 </svg>
               </em>
               ,
+            {' '}
             </m.span>
             <m.span {...fade(0.35)} className="block text-[0.78em] italic text-offwhite/90">
               com naturalidade.
             </m.span>
+          </span>
           </h1>
 
           <m.p {...fade(0.5)} className="mx-auto mt-7 max-w-[32rem] text-[17px] text-nevoa lg:mx-0 lg:text-[18px]">
