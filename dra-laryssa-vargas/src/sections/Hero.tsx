@@ -1,7 +1,8 @@
 import { ArrowDown } from 'lucide-react'
+import { useMovimentoReduzido } from '@/lib/movimento'
 import { ScrollVideo } from '@/components/ScrollVideo'
 import { StarField } from '@/components/StarField'
-import { m, useReducedMotion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import { WhatsAppIcon } from '@/components/BrandIcons'
 import { Star } from '@/components/Divider'
@@ -40,23 +41,22 @@ function SeloGiratorio({ animar }: { animar: boolean }) {
           </textPath>
         </text>
       </m.svg>
-      <img src={logos.monoClaro} alt="" aria-hidden="true" width={240} height={234} className="w-[46%]" />
+      <img src={logos.monoClaro} alt="" aria-hidden="true" width={160} height={156} className="w-[46%]" />
     </div>
   )
 }
 
 export function Hero({ ready = true }: { ready?: boolean }) {
-  const reduce = useReducedMotion()
+  const reduce = useMovimentoReduzido()
   const animar = ready && !reduce
 
-  const fade = (delay: number) =>
-    reduce
-      ? {}
-      : {
-          initial: { opacity: 0, y: 22 },
-          animate: ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 },
-          transition: { duration: 0.7, delay, ease },
-        }
+  // Entrada só com movimento (sem começar invisível): o conteúdo já aparece
+  // na primeira pintura, o que mantém o carregamento rápido.
+  const fade = (delay: number) => ({
+    initial: { y: 18 },
+    animate: ready ? { y: 0 } : { y: 18 },
+    transition: { duration: 0.8, delay, ease },
+  })
 
   const desenhar = (delay: number, duration = 1.8) =>
     reduce
@@ -180,19 +180,17 @@ export function Hero({ ready = true }: { ready?: boolean }) {
           {/* foto principal em arco, revelada de baixo para cima */}
           <m.div
             className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-petroleo shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)]"
-            initial={reduce ? undefined : { clipPath: 'inset(100% 0% 0% 0%)' }}
-            animate={reduce ? undefined : ready ? { clipPath: 'inset(0% 0% 0% 0%)' } : { clipPath: 'inset(100% 0% 0% 0%)' }}
-            transition={{ duration: 1.1, delay: 0.2, ease }}
           >
             <m.div
               className="size-full"
-              initial={reduce ? undefined : { scale: 1.15 }}
-              animate={reduce ? undefined : ready ? { scale: 1 } : { scale: 1.15 }}
+              initial={{ scale: 1.1 }}
+              animate={ready ? { scale: 1 } : { scale: 1.1 }}
               transition={{ duration: 1.6, delay: 0.2, ease }}
             >
               <ScrollVideo
                 src="/videos/hero-atendimento.mp4"
-                poster="/videos/hero-atendimento-capa.jpg"
+                prioritario
+                poster="/videos/hero-atendimento-capa.webp"
                 label="Vídeo da Dra. Laryssa Vargas fazendo a marcação facial de uma paciente no consultório"
                 className="size-full object-cover object-[50%_30%]"
               />
@@ -203,12 +201,12 @@ export function Hero({ ready = true }: { ready?: boolean }) {
           {/* close de resultado num círculo */}
           <m.div
             className="absolute -bottom-8 -left-6 size-[128px] rounded-full border-[5px] border-petroleo-escuro shadow-[0_20px_40px_-16px_rgba(0,0,0,0.6)] sm:-left-12 sm:size-[150px]"
-            initial={reduce ? undefined : { opacity: 0, scale: 0.6 }}
-            animate={reduce ? undefined : ready ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.6 }}
+            initial={{ scale: 0.85 }}
+            animate={ready ? { scale: 1 } : { scale: 0.85 }}
             transition={{ duration: 0.7, delay: 0.9, ease: [0.34, 1.56, 0.64, 1] }}
           >
             <img
-              src="/fotos/hero-labios.jpg"
+              src="/fotos/hero-labios.webp"
               alt="Close de lábios com preenchimento de aspecto natural"
               width={480}
               height={480}
@@ -220,8 +218,8 @@ export function Hero({ ready = true }: { ready?: boolean }) {
           {/* selo giratório */}
           <m.div
             className="absolute -right-3 top-[38%] sm:-right-10"
-            initial={reduce ? undefined : { opacity: 0, scale: 0.7, rotate: -30 }}
-            animate={reduce ? undefined : ready ? { opacity: 1, scale: 1, rotate: 0 } : { opacity: 0, scale: 0.7, rotate: -30 }}
+            initial={{ scale: 0.9, rotate: -30 }}
+            animate={ready ? { scale: 1, rotate: 0 } : { scale: 0.9, rotate: -30 }}
             transition={{ duration: 0.8, delay: 1.1, ease }}
           >
             <SeloGiratorio animar={animar} />

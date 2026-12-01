@@ -43,7 +43,7 @@ export function Differentials() {
           <PhotoFrame shape="arch" className="aspect-[3/4]" parallax>
             <ScrollVideo
               src="/videos/diferenciais.mp4"
-              poster="/videos/diferenciais-capa.jpg"
+              poster="/videos/diferenciais-capa.webp"
               label="Vídeo da Dra. Laryssa, de máscara, atendendo uma paciente com atenção"
               className="size-full object-cover object-[55%_35%]"
             />

@@ -1,4 +1,4 @@
-import { m as motion, useReducedMotion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import type { ReactNode } from 'react'
 
 type Props = {
@@ -8,14 +8,12 @@ type Props = {
   as?: 'div' | 'li'
 }
 
-/** Fade-up sutil ao entrar na tela. Desligado com prefers-reduced-motion. */
+/**
+ * Fade-up sutil ao entrar na tela. Com "reduzir movimento", o MotionConfig
+ * do App anula o deslocamento e resta apenas o fade.
+ */
 export function Reveal({ children, className, delay = 0, as = 'div' }: Props) {
-  const reduce = useReducedMotion()
   const Comp = as === 'li' ? motion.li : motion.div
-  if (reduce) {
-    const Static = as
-    return <Static className={className}>{children}</Static>
-  }
   return (
     <Comp
       className={className}

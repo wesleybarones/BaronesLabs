@@ -1,8 +1,10 @@
-import { useEffect, useRef } from 'react'
-import { useReducedMotion } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { useMovimentoReduzido } from '@/lib/movimento'
 
 type Props = {
   src: string
+  /** vídeo do topo da página: começa a baixar logo após o carregamento */
+  prioritario?: boolean
   poster: string
   label: string
   className?: string
@@ -13,9 +15,18 @@ type Props = {
  * O progresso vai de quando o vídeo aparece embaixo da tela até sair pelo topo.
  * Com "reduzir movimento", mostra só a capa.
  */
-export function ScrollVideo({ src, poster, label, className }: Props) {
+export function ScrollVideo({ src, poster, label, className, prioritario = false }: Props) {
   const ref = useRef<HTMLVideoElement>(null)
-  const reduce = useReducedMotion()
+  const reduce = useMovimentoReduzido()
+  // capa: o vídeo do topo já vem com ela; os demais só quando chegam perto da tela
+  const [perto, setPerto] = useState(prioritario)
+
+  useEffect(() => {
+    if (perto || !ref.current) return
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setPerto(true), { rootMargin: '1000px 0px' })
+    io.observe(ref.current)
+    return () => io.disconnect()
+  }, [perto])
 
   useEffect(() => {
     const v = ref.current
@@ -63,9 +74,32 @@ export function ScrollVideo({ src, poster, label, className }: Props) {
 
     // iOS só libera o vídeo para busca depois de carregado; um play/pause mudo garante isso
     const destravar = () => {
+      if (!v.getAttribute('src')) return
       v.play()
         .then(() => v.pause())
         .catch(() => {})
+    }
+
+    // Carregamento sob demanda: só a capa vem com a página; o vídeo é baixado
+    // depois (o do topo, assim que a página termina de carregar; os outros,
+    // quando estão chegando perto da tela). Assim ele não atrasa o site.
+    let io: IntersectionObserver | undefined
+    let tempo = 0
+    const carregar = () => {
+      if (v.getAttribute('src')) return
+      v.src = src
+      v.load()
+      destravar()
+    }
+    if (prioritario) {
+      const aoCarregar = () => {
+        tempo = window.setTimeout(carregar, 1500)
+      }
+      if (document.readyState === 'complete') aoCarregar()
+      else window.addEventListener('load', aoCarregar, { once: true })
+    } else {
+      io = new IntersectionObserver(([e]) => e.isIntersecting && carregar(), { rootMargin: '800px 0px' })
+      io.observe(v)
     }
 
     v.pause()
@@ -74,28 +108,28 @@ export function ScrollVideo({ src, poster, label, className }: Props) {
     window.addEventListener('scroll', agendar, { passive: true })
     window.addEventListener('resize', agendar)
     window.addEventListener('touchstart', destravar, { once: true, passive: true })
-    destravar()
 
     return () => {
       cancelAnimationFrame(raf)
+      io?.disconnect()
+      window.clearTimeout(tempo)
       v.removeEventListener('loadedmetadata', iniciar)
       window.removeEventListener('scroll', agendar)
       window.removeEventListener('resize', agendar)
       window.removeEventListener('touchstart', destravar)
     }
-  }, [reduce])
+  }, [reduce, src, prioritario])
 
   return (
     <video
       ref={ref}
-      src={reduce ? undefined : src}
-      poster={poster}
+      poster={perto ? poster : undefined}
       aria-label={label}
       width={640}
       height={800}
       muted
       playsInline
-      preload="auto"
+      preload="none"
       disablePictureInPicture
       className={className}
     />

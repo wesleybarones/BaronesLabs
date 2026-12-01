@@ -11,7 +11,7 @@ export function Footer() {
       <StarField tom="escuro" />
       <div className="container-site grid grid-cols-1 gap-10 md:grid-cols-[auto_1fr_1fr] md:gap-16">
         <a href="#inicio" aria-label={`${site.nome}, voltar ao início`} className="self-start rounded-md">
-          <img src={logos.escuro} alt={site.nome} width={520} height={463} loading="lazy" className="h-32 w-auto" />
+          <img src={logos.escuro} alt={site.nome} width={300} height={267} loading="lazy" className="h-32 w-auto" />
         </a>
 
         <div>

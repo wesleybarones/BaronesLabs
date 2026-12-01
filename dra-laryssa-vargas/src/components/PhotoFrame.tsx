@@ -1,5 +1,6 @@
 import { useRef, type ReactNode } from 'react'
-import { m, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { useMovimentoReduzido } from '@/lib/movimento'
+import { m, useScroll, useTransform } from 'framer-motion'
 import { cn } from '@/lib/utils'
 
 export type FrameShape = 'arch' | 'circle' | 'oval' | 'offset'
@@ -21,10 +22,10 @@ type Props = {
   parallax?: boolean
 }
 
-function Parallax({ children }: { children: ReactNode }) {
+function Parallax({ children, parado }: { children: ReactNode; parado: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], ['-7%', '7%'])
+  const y = useTransform(scrollYProgress, [0, 1], parado ? ['0%', '0%'] : ['-7%', '7%'])
   return (
     <div ref={ref} className="size-full">
       <m.div className="size-full" style={{ y, scale: 1.16 }}>
@@ -36,7 +37,7 @@ function Parallax({ children }: { children: ReactNode }) {
 
 /** Molduras da marca: arco, círculo, oval e retângulo com contorno deslocado. */
 export function PhotoFrame({ shape, children, className, outline, parallax }: Props) {
-  const reduce = useReducedMotion()
+  const reduce = useMovimentoReduzido()
   const showOutline = outline ?? (shape === 'offset' || shape === 'arch')
   return (
     <div className={cn('relative', showOutline && 'mb-2.5 mr-2.5', className)}>
@@ -50,7 +51,7 @@ export function PhotoFrame({ shape, children, className, outline, parallax }: Pr
         />
       )}
       <div className={cn('relative size-full overflow-hidden bg-areia', shapeClass[shape])}>
-        {parallax && !reduce ? <Parallax>{children}</Parallax> : children}
+        {parallax ? <Parallax parado={reduce}>{children}</Parallax> : children}
       </div>
     </div>
   )

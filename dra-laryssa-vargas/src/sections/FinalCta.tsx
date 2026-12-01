@@ -35,7 +35,7 @@ export function FinalCta() {
         </div>
       </div>
       <div className="container-site relative text-center">
-        <img src={logos.monoEscuro} alt="" aria-hidden="true" width={240} height={234} className="mx-auto mb-6 w-16" />
+        <img src={logos.monoEscuro} alt="" aria-hidden="true" width={160} height={156} className="mx-auto mb-6 w-16" />
         <div aria-hidden="true" className="mx-auto flex max-w-[220px] items-center gap-4 text-champagne">
           <span className="h-px flex-1 bg-current opacity-70" />
           <Star className="size-3.5" />

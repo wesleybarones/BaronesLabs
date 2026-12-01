@@ -2,6 +2,15 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Decide antes da primeira pintura se a abertura animada aparece
+      // (uma vez por sessão e nunca com "reduzir movimento").
+      try {
+        if (sessionStorage.getItem('intro-vista') !== '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('intro')
+        }
+      } catch (e) {}
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Dra. Laryssa Vargas | Harmonização Facial em São Gonçalo</title>
     <meta
@@ -30,14 +39,8 @@
     <meta property="og:image:alt" content="Retrato da Dra. Laryssa Vargas" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Fontes -->
-    <link rel="preload" as="image" href="/videos/hero-atendimento-capa.jpg" fetchpriority="high" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap"
-    />
+    <!-- Imagem principal e fontes (hospedadas no próprio site) -->
+    <link rel="preload" as="image" href="/videos/hero-atendimento-capa.webp" fetchpriority="high" />
 
 
     <script type="application/ld+json">
@@ -71,7 +74,9 @@
         <a href="https://wa.me/5521981834533">(21) 98183-4533</a>
       </p>
     </noscript>
-    <div id="root"></div>
+    <div id="intro-capa" aria-hidden="true"></div>
+    <div id="intro-root"></div>
+    <div id="root"><!--app--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

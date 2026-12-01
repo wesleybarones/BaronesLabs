@@ -1,30 +1,62 @@
-import { useCallback, useState } from 'react'
-import { AnimatePresence, LazyMotion, MotionConfig, domAnimation } from 'framer-motion'
-import { Intro, deveMostrarIntro } from '@/components/Intro'
+import { memo } from 'react'
+import { secaoSobDemanda } from '@/lib/secaoSobDemanda'
+import { LazyMotion, MotionConfig, domAnimation } from 'framer-motion'
+import { useIntroConcluida } from '@/introState'
 import { RingMedallion } from '@/components/RingMedallion'
 import { WhatsAppFloat } from '@/components/WhatsAppFloat'
-import { About } from '@/sections/About'
-import { BeforeAfter } from '@/sections/BeforeAfter'
-import { Differentials } from '@/sections/Differentials'
-import { Faq } from '@/sections/Faq'
-import { FinalCta } from '@/sections/FinalCta'
-import { Footer } from '@/sections/Footer'
-import { ForWhom } from '@/sections/ForWhom'
 import { Header } from '@/sections/Header'
 import { Hero } from '@/sections/Hero'
-import { Location } from '@/sections/Location'
-import { Procedures } from '@/sections/Procedures'
-import { Process } from '@/sections/Process'
 import { TrustBar } from '@/sections/TrustBar'
 
+// Seções abaixo da primeira tela: o HTML delas já vem pronto; o JavaScript de
+// cada uma só é baixado e ativado quando a pessoa rola até perto dela.
+const About = secaoSobDemanda('About', () => import('@/sections/About').then((m) => ({ default: m.About })))
+const BeforeAfter = secaoSobDemanda('BeforeAfter', () => import('@/sections/BeforeAfter').then((m) => ({ default: m.BeforeAfter })))
+const Differentials = secaoSobDemanda('Differentials', () => import('@/sections/Differentials').then((m) => ({ default: m.Differentials })))
+const Faq = secaoSobDemanda('Faq', () => import('@/sections/Faq').then((m) => ({ default: m.Faq })))
+const FinalCta = secaoSobDemanda('FinalCta', () => import('@/sections/FinalCta').then((m) => ({ default: m.FinalCta })))
+const Footer = secaoSobDemanda('Footer', () => import('@/sections/Footer').then((m) => ({ default: m.Footer })))
+const ForWhom = secaoSobDemanda('ForWhom', () => import('@/sections/ForWhom').then((m) => ({ default: m.ForWhom })))
+const Location = secaoSobDemanda('Location', () => import('@/sections/Location').then((m) => ({ default: m.Location })))
+const Procedures = secaoSobDemanda('Procedures', () => import('@/sections/Procedures').then((m) => ({ default: m.Procedures })))
+const Process = secaoSobDemanda('Process', () => import('@/sections/Process').then((m) => ({ default: m.Process })))
+
+
+// Seções de baixo isoladas (memo): mudanças de estado do App, como o fim da
+// abertura, não podem tocar nelas enquanto ainda estão "dormindo".
+const Conteudo = memo(function Conteudo() {
+  return (
+    <>
+      <About />
+      <Procedures />
+      <Process />
+      <BeforeAfter />
+      <Differentials />
+      <ForWhom />
+      <Faq />
+      <Location />
+      <FinalCta />
+    </>
+  )
+})
+const Rodape = memo(function Rodape() {
+  return <Footer />
+})
+
+// Só estes dois dependem do fim da abertura; o App em si nunca é redesenhado
+// (assim as seções que ainda estão "dormindo" não são afetadas).
+function HeroAposIntro() {
+  return <Hero ready={useIntroConcluida()} />
+}
+function MedalhaoAposIntro() {
+  return useIntroConcluida() ? <RingMedallion /> : null
+}
+
 export default function App() {
-  const [intro, setIntro] = useState(deveMostrarIntro)
-  const fimIntro = useCallback(() => setIntro(false), [])
 
   return (
     <LazyMotion features={domAnimation} strict>
     <MotionConfig reducedMotion="user">
-      <AnimatePresence>{intro && <Intro key="intro" onDone={fimIntro} />}</AnimatePresence>
       <a
         href="#conteudo"
         className="sr-only z-50 rounded-full bg-petroleo px-5 py-3 text-offwhite focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
@@ -33,21 +65,13 @@ export default function App() {
       </a>
       <Header />
       <main id="conteudo">
-        <Hero ready={!intro} />
+        <HeroAposIntro />
         <TrustBar />
-        <About />
-        <Procedures />
-        <Process />
-        <BeforeAfter />
-        <Differentials />
-        <ForWhom />
-        <Faq />
-        <Location />
-        <FinalCta />
+        <Conteudo />
       </main>
-      <Footer />
+      <Rodape />
       <WhatsAppFloat />
-      {!intro && <RingMedallion />}
+      <MedalhaoAposIntro />
     </MotionConfig>
     </LazyMotion>
   )

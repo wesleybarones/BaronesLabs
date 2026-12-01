@@ -1,6 +1,7 @@
 import { useRef } from 'react'
+import { useMovimentoReduzido } from '@/lib/movimento'
 import { ScrollVideo } from '@/components/ScrollVideo'
-import { m, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
+import { m, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { Eyebrow } from '@/components/Eyebrow'
 import { ArchSection } from '@/components/ArchSection'
 import { StarField } from '@/components/StarField'
@@ -52,7 +53,7 @@ function Numero({ n, progresso, limiar }: { n: number; progresso: MotionValue<nu
 /** Linha do tempo: a linha se preenche de dourado conforme a rolagem. */
 function Timeline() {
   const ref = useRef<HTMLOListElement>(null)
-  const reduce = useReducedMotion()
+  const reduce = useMovimentoReduzido()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.7', 'end 0.55'] })
   const progresso = useTransform(scrollYProgress, (v) => (reduce ? 1 : v))
   const total = passos.length - 1
@@ -109,7 +110,7 @@ export function Process() {
               <PhotoFrame shape="circle" className="size-full">
                 <ScrollVideo
                   src="/videos/atendimento-circulo.mp4"
-                  poster="/videos/atendimento-circulo-capa.jpg"
+                  poster="/videos/atendimento-circulo-capa.webp"
                   label="Vídeo da Dra. Laryssa aplicando um procedimento com cuidado"
                   className="size-full object-cover"
                 />

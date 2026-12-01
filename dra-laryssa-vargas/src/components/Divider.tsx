@@ -1,28 +1,24 @@
-import { m, useReducedMotion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { cn } from '@/lib/utils'
 
 const ease = [0.65, 0, 0.35, 1] as const
 
 /** Linha fina champagne com estrela de quatro pontas. Desenha-se do centro para fora ao entrar na tela. */
 export function Divider({ className }: { className?: string }) {
-  const reduce = useReducedMotion()
-  const anim = (origem: 'left' | 'right') =>
-    reduce
-      ? {}
-      : {
-          initial: { scaleX: 0 },
-          whileInView: { scaleX: 1 },
-          viewport: { once: true, margin: '0px 0px -40px 0px' },
-          transition: { duration: 0.9, delay: 0.25, ease },
-          style: { originX: origem === 'left' ? 1 : 0 },
-        }
+  const anim = (origem: 'left' | 'right') => ({
+    initial: { scaleX: 0 },
+    whileInView: { scaleX: 1 },
+    viewport: { once: true, margin: '0px 0px -40px 0px' },
+    transition: { duration: 0.9, delay: 0.25, ease },
+    style: { originX: origem === 'left' ? 1 : 0 },
+  })
   return (
     <div aria-hidden="true" className={cn('flex items-center gap-4 text-champagne', className)}>
       <m.span className="h-px flex-1 bg-current opacity-70" {...anim('left')} />
       <m.span
         className="block"
-        initial={reduce ? undefined : { scale: 0, rotate: -180, opacity: 0 }}
-        whileInView={reduce ? undefined : { scale: 1, rotate: 0, opacity: 1 }}
+        initial={{ scale: 0, rotate: -180, opacity: 0 }}
+        whileInView={{ scale: 1, rotate: 0, opacity: 1 }}
         viewport={{ once: true, margin: '0px 0px -40px 0px' }}
         transition={{ duration: 0.7, ease: [0.34, 1.56, 0.64, 1] }}
       >

@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* As @font-face ficam em /fonts/fontes.css, carregado logo após a primeira pintura */
+
+
 @theme {
   --color-petroleo: #315963;
   --color-petroleo-escuro: #264850;
@@ -180,3 +183,8 @@ h1, h2, h3 {
 @media (prefers-reduced-motion: reduce) {
   .anel-orbita, .anel-orbita-inversa { animation: none; }
 }
+
+/* Abertura: capa off-white desde a primeira pintura, até o React assumir */
+#intro-capa { display: none; }
+html.intro #intro-capa { display: block; position: fixed; inset: 0; z-index: 60; background: var(--color-offwhite); }
+html.intro { overflow: hidden; }

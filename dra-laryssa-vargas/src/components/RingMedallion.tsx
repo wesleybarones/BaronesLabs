@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { AnimatePresence, m, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
+import { useMovimentoReduzido } from '@/lib/movimento'
+import { AnimatePresence, m, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion'
 import { logos } from '@/data/site'
 
 /**
@@ -7,7 +8,7 @@ import { logos } from '@/data/site'
  * Ao chegar ao fim, o LV aparece dentro e o medalhão vira "voltar ao topo".
  */
 export function RingMedallion() {
-  const reduce = useReducedMotion()
+  const reduce = useMovimentoReduzido()
   const { scrollYProgress } = useScroll()
   const suave = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 })
   const desenho = useTransform(reduce ? scrollYProgress : suave, [0.02, 0.9], [0, 1], { clamp: true })

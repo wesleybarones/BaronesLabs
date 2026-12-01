@@ -1,5 +1,6 @@
 import { useRef, type ComponentProps } from 'react'
-import { m, useMotionTemplate, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { useMovimentoReduzido } from '@/lib/movimento'
+import { m, useMotionTemplate, useScroll, useTransform } from 'framer-motion'
 
 /**
  * Seção que "se abre em arco" ao entrar na tela: começa estreita, com o topo
@@ -13,7 +14,7 @@ export function ArchSection({
   ...props
 }: ComponentProps<'section'> & { fundo?: string }) {
   const ref = useRef<HTMLElement>(null)
-  const reduce = useReducedMotion()
+  const reduce = useMovimentoReduzido()
 
   const { scrollYProgress: entrada } = useScroll({ target: ref, offset: ['start end', 'start 0.3'] })
   const { scrollYProgress: saida } = useScroll({ target: ref, offset: ['end 0.6', 'end start'] })

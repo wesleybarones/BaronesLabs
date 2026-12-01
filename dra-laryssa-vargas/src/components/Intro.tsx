@@ -6,17 +6,6 @@ const DURACAO = 4 // segundos
 const CHAVE = 'intro-vista'
 const ease = [0.65, 0, 0.35, 1] as const
 
-/** Mostra a abertura uma vez por sessão (aba) e nunca com prefers-reduced-motion. */
-export function deveMostrarIntro() {
-  if (typeof window === 'undefined') return false
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
-  try {
-    return sessionStorage.getItem(CHAVE) !== '1'
-  } catch {
-    return true
-  }
-}
-
 /**
  * Abertura de 4 s: o anel dourado se desenha a partir do dente, o monograma LV
  * surge com um véu, o nome entra, o logo completo fica em tela por cerca de 1 s
@@ -93,14 +82,24 @@ export function Intro({ onDone }: { onDone: () => void }) {
           />
         </div>
 
-        <m.p
-          className="mt-6 font-serif text-[17px] font-semibold uppercase text-petroleo sm:text-[20px]"
-          initial={{ opacity: 0, y: 10, letterSpacing: '0.42em' }}
-          animate={{ opacity: 1, y: 0, letterSpacing: '0.14em' }}
+        {/* textos da abertura desenhados em SVG (ilustração decorativa) */}
+        <m.svg
+          viewBox="0 0 360 28"
+          className="mt-6 h-[24px] w-[310px] overflow-visible sm:h-[28px] sm:w-[360px]"
+          initial={{ opacity: 0, y: 10, scaleX: 1.25 }}
+          animate={{ opacity: 1, y: 0, scaleX: 1 }}
           transition={{ delay: 1.4, duration: 0.8, ease: 'easeOut' }}
         >
-          {site.nome}
-        </m.p>
+          <text
+            x="180"
+            y="21"
+            textAnchor="middle"
+            fill="#315963"
+            style={{ font: '600 20px var(--font-serif)', letterSpacing: '0.14em', textTransform: 'uppercase' }}
+          >
+            {site.nome}
+          </text>
+        </m.svg>
         <div className="mt-2 flex items-center gap-2 text-champagne">
           <m.span
             className="h-px w-14 origin-right bg-current"
@@ -125,14 +124,17 @@ export function Intro({ onDone }: { onDone: () => void }) {
             transition={{ delay: 1.65, duration: 0.5, ease }}
           />
         </div>
-        <m.p
-          className="mt-2 font-serif text-[14px] italic text-dourado sm:text-[15px]"
+        <m.svg
+          viewBox="0 0 320 22"
+          className="mt-2 h-[20px] w-[290px] overflow-visible sm:h-[22px] sm:w-[320px]"
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.85, duration: 0.6, ease: 'easeOut' }}
         >
-          cirurgiã-dentista · harmonização facial
-        </m.p>
+          <text x="160" y="16" textAnchor="middle" fill="#6b5226" style={{ font: 'italic 500 15px var(--font-serif)' }}>
+            cirurgiã-dentista · harmonização facial
+          </text>
+        </m.svg>
       </m.div>
     </m.div>
   )

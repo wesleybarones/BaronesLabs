@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dra-laryssa-vargas.vercel.app/sitemap.xml
