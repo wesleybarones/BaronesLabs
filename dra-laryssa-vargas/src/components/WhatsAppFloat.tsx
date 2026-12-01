@@ -57,7 +57,7 @@ export function WhatsAppFloat() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Agendar avaliação pelo WhatsApp"
-        className="whats-float btn-whats relative grid size-16 place-items-center rounded-full !overflow-visible lg:size-[68px]"
+        className="whats-float relative grid size-16 place-items-center rounded-full lg:size-[68px]"
       >
         <WhatsAppIcon className="size-8" />
       </a>

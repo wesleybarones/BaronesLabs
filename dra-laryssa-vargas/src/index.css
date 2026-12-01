@@ -153,6 +153,15 @@ h1, h2, h3 {
   28%, 100% { left: 130%; }
 }
 
+/* botão flutuante: dourado, sem o reflexo dos botões retangulares */
+.whats-float {
+  background: linear-gradient(135deg, #d9bc86 0%, #cba66a 55%, #b8925a 100%);
+  color: #1f3b43;
+  box-shadow: 0 12px 28px -12px rgba(203, 166, 106, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+.whats-float:hover { transform: translateY(-1px); filter: brightness(1.05); }
+
 /* botão flutuante: halo que se expande de tempos em tempos */
 .whats-float::before,
 .whats-float::after {
