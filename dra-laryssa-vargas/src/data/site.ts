@@ -80,6 +80,10 @@ export const fotos = {
     src: '/fotos/dra-04-full-face.jpg',
     alt: 'Dra. Laryssa aplicando o procedimento em uma paciente com marcações de planejamento no rosto',
   },
+  sorrisoGengival: {
+    src: '/fotos/dra-06-sorriso.webp',
+    alt: 'Sorriso harmonioso após tratamento de sorriso gengival com toxina botulínica',
+  },
   bioestimulador: {
     src: '/fotos/dra-05-bioestimulador.jpg',
     alt: 'Dra. Laryssa realizando procedimento na região da bochecha de uma paciente',

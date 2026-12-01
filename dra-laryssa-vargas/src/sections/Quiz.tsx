@@ -14,6 +14,7 @@ const interesses: Opcao[] = [
   { id: 'labios', rotulo: 'Lábios', frase: 'os lábios', indicacao: 'preenchimento labial' },
   { id: 'linhas', rotulo: 'Linhas de expressão', frase: 'as linhas de expressão', indicacao: 'toxina botulínica (botox)' },
   { id: 'pele', rotulo: 'Firmeza e qualidade da pele', frase: 'a firmeza da pele', indicacao: 'bioestimulador de colágeno' },
+  { id: 'gengiva', rotulo: 'Gengiva aparente ao sorrir', frase: 'o sorriso gengival', indicacao: 'toxina botulínica para sorriso gengival' },
   { id: 'rosto', rotulo: 'O rosto como um todo', frase: 'o rosto como um todo', indicacao: 'harmonização full face' },
   { id: 'naosei', rotulo: 'Ainda não sei', frase: '' },
 ]
