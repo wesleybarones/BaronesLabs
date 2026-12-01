@@ -36,7 +36,7 @@ function Numero({ n, progresso, limiar }: { n: number; progresso: MotionValue<nu
   return (
     <m.span
       style={{ scale: escala }}
-      className="relative z-10 grid size-11 shrink-0 place-items-center rounded-full border border-champagne bg-petroleo font-serif text-xl text-champagne"
+      className="relative z-10 grid size-11 shrink-0 place-items-center rounded-full border border-champagne bg-petroleo font-sans text-[17px] font-medium leading-none text-champagne [font-variant-numeric:lining-nums_tabular-nums]"
     >
       {n}
       <m.span
