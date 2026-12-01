@@ -18,6 +18,7 @@ const FinalCta = secaoSobDemanda('FinalCta', () => import('@/sections/FinalCta')
 const Footer = secaoSobDemanda('Footer', () => import('@/sections/Footer').then((m) => ({ default: m.Footer })))
 const ForWhom = secaoSobDemanda('ForWhom', () => import('@/sections/ForWhom').then((m) => ({ default: m.ForWhom })))
 const Location = secaoSobDemanda('Location', () => import('@/sections/Location').then((m) => ({ default: m.Location })))
+const Quiz = secaoSobDemanda('Quiz', () => import('@/sections/Quiz').then((m) => ({ default: m.Quiz })))
 const Procedures = secaoSobDemanda('Procedures', () => import('@/sections/Procedures').then((m) => ({ default: m.Procedures })))
 const Process = secaoSobDemanda('Process', () => import('@/sections/Process').then((m) => ({ default: m.Process })))
 
@@ -29,6 +30,7 @@ const Conteudo = memo(function Conteudo() {
     <>
       <About />
       <Procedures />
+      <Quiz />
       <Process />
       <BeforeAfter />
       <Differentials />
