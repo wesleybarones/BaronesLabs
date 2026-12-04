@@ -274,11 +274,12 @@ export default function Hero() {
 
           <motion.div
             id="hero-ctas"
-            className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center"
+            className="mt-10"
             initial={{ opacity: 0, y: 16 }}
             animate={show ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, ease: EASE, delay: 0.4 }}
           >
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             <Button id="btn-deploy" href={waLink(t.wa.default)} size="lg" magnetic icon={<IconArrow className="h-5 w-5" />} className="w-full sm:w-auto">
               {t.hero.cta}
             </Button>
@@ -295,6 +296,12 @@ export default function Hero() {
             >
               {t.hero.secondary}
             </Button>
+            </div>
+            {t.hero.priceNote && (
+              <p className="mt-4 font-mono text-[12px] uppercase tracking-[0.14em] text-ink-2">
+                <span className="text-cyan">▸</span> {t.hero.priceNote}
+              </p>
+            )}
           </motion.div>
 
           <motion.ul

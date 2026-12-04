@@ -286,7 +286,11 @@ export default function Pricing() {
           </Reveal>
         )}
 
-        <Reveal once className={p.payments.length ? 'mt-8' : 'mt-14'}>
+        <p className="hud mt-5 flex items-center justify-center gap-2 text-center text-[11.5px] text-ink-2">
+          <span className="live-dot" aria-hidden /> {t.reply}
+        </p>
+
+        <Reveal once className="mt-8">
           <div className="flex flex-col gap-5 border border-line bg-surface/70 px-6 py-6 md:flex-row md:items-center md:justify-between md:px-8">
             <div className="flex flex-col gap-1 md:flex-row md:items-center md:gap-6">
               <span className="hud text-[12px]">{p.maintenance.tag}</span>

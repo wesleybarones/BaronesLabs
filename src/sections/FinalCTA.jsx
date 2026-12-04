@@ -67,6 +67,9 @@ export default function FinalCTA() {
             {f.cta}
           </Button>
         </Reveal>
+        <Reveal delay={0.4} className="hud mt-5 flex items-center gap-2 text-[11.5px] text-ink-2">
+          <span className="live-dot" aria-hidden /> {t.reply}
+        </Reveal>
       </div>
     </section>
   )

@@ -44,6 +44,7 @@ const pt = {
     title: 'Seu site profissional no ar em *48h*.',
     sub: 'Landing pages com visual de agência, no ar a partir de 48h. Domínio, hospedagem e WhatsApp inclusos, sem dor de cabeça técnica.',
     cta: 'Quero meu site',
+    priceNote: 'A partir de R$ 497 · ou 50% na entrada',
     secondary: 'Ver projetos',
     proof: ['Entrega 48h–7 dias', '★ 5,0 no Google', 'Garantia 7 dias'],
     chips: ['LOAD 0.8s', 'MOBILE ✓', 'PT·EN·ES'],
@@ -158,7 +159,7 @@ const pt = {
     cta: 'Quero vender mais',
   },
   pricing: {
-    label: '// 07_PACOTES',
+    label: '// 08_PACOTES',
     title: 'Escolha seu pacote.',
     sub: 'Preço fechado, sem surpresas. Tudo o que você precisa para estar online já está incluso.',
     popular: 'Mais escolhido',
@@ -278,7 +279,7 @@ const pt = {
     text: 'Pediu em até 7 dias após a entrega, devolvo 100% do valor.',
   },
   testimonials: {
-    label: '// 08_DEPOIMENTOS',
+    label: '// 07_DEPOIMENTOS',
     title: 'Quem já tem um site *Barones Labs*.',
     source: 'Avaliação no Google',
     reviews: 'avaliações no Google',
@@ -353,7 +354,8 @@ const pt = {
     back: 'Voltar ao topo',
     seal: { edition: 'EDIÇÃO ASSINADA', back: 'Este site é um projeto Signature.', cta: 'VER O PACOTE →', ariaFront: 'Selo Barones Signature: toque para virar', ariaBack: 'Ver o pacote Barones Signature' },
   },
-  float: { tooltip: 'Fale comigo' },
+  float: { tooltip: 'Fale comigo · respondo em até 1h' },
+  reply: 'Respondo em até 1h, de segunda a sexta.',
 }
 
 const en = {
@@ -396,6 +398,7 @@ const en = {
     title: 'Your professional website, live in *48h*.',
     sub: 'Agency-grade landing pages, live in as little as 48 hours. Domain, hosting and WhatsApp included — zero technical headaches.',
     cta: 'I want my website',
+    priceNote: 'Projects starting at US$ 147',
     secondary: 'See projects',
     proof: ['Delivery in 48h–7 days', '★ 5.0 on Google', '7-day guarantee'],
     chips: ['LOAD 0.8s', 'MOBILE ✓', 'PT·EN·ES'],
@@ -510,7 +513,7 @@ const en = {
     cta: 'I want to sell more',
   },
   pricing: {
-    label: '// 07_PACKAGES',
+    label: '// 08_PACKAGES',
     title: 'Choose your package.',
     sub: 'Clear scope, no surprises. Everything you need to get online is already included.',
     popular: 'Most popular',
@@ -628,7 +631,7 @@ const en = {
     text: "Ask within 7 days of delivery and I'll refund 100% of what you paid.",
   },
   testimonials: {
-    label: '// 08_TESTIMONIALS',
+    label: '// 07_TESTIMONIALS',
     title: 'People who already have a *Barones Labs* site.',
     source: 'Google review',
     reviews: 'reviews on Google',
@@ -704,7 +707,8 @@ const en = {
     back: 'Back to top',
     seal: { edition: 'SIGNED EDITION', back: 'This website is a Signature project.', cta: 'SEE THE PACKAGE →', ariaFront: 'Barones Signature seal: tap to flip', ariaBack: 'See the Barones Signature package' },
   },
-  float: { tooltip: 'Talk to me' },
+  float: { tooltip: 'Talk to me · reply within 1h' },
+  reply: 'I reply within 1 hour, Monday to Friday.',
 }
 
 const es = {
@@ -747,6 +751,7 @@ const es = {
     title: 'Tu sitio profesional en línea en *48h*.',
     sub: 'Landing pages con diseño de agencia, en línea desde 48 horas. Dominio, hosting y WhatsApp incluidos, sin complicaciones técnicas.',
     cta: 'Quiero mi sitio',
+    priceNote: 'Proyectos desde US$ 147',
     secondary: 'Ver proyectos',
     proof: ['Entrega en 48h–7 días', '★ 5,0 en Google', 'Garantía de 7 días'],
     chips: ['LOAD 0.8s', 'MOBILE ✓', 'PT·EN·ES'],
@@ -861,7 +866,7 @@ const es = {
     cta: 'Quiero vender más',
   },
   pricing: {
-    label: '// 07_PAQUETES',
+    label: '// 08_PAQUETES',
     title: 'Elige tu paquete.',
     sub: 'Alcance claro, sin sorpresas. Todo lo que necesitas para estar en línea ya está incluido.',
     popular: 'Más elegido',
@@ -979,7 +984,7 @@ const es = {
     text: 'Si lo pides en los 7 días posteriores a la entrega, te devuelvo el 100% del valor.',
   },
   testimonials: {
-    label: '// 08_TESTIMONIOS',
+    label: '// 07_TESTIMONIOS',
     title: 'Quienes ya tienen un sitio *Barones Labs*.',
     source: 'Reseña en Google',
     reviews: 'reseñas en Google',
@@ -1055,7 +1060,8 @@ const es = {
     back: 'Volver arriba',
     seal: { edition: 'EDICIÓN FIRMADA', back: 'Este sitio es un proyecto Signature.', cta: 'VER EL PAQUETE →', ariaFront: 'Sello Barones Signature: toca para girar', ariaBack: 'Ver el paquete Barones Signature' },
   },
-  float: { tooltip: 'Háblame' },
+  float: { tooltip: 'Háblame · respondo en 1h' },
+  reply: 'Respondo en hasta 1 hora, de lunes a viernes.',
 }
 
 export const translations = { pt, en, es }

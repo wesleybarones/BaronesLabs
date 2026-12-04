@@ -207,6 +207,9 @@ export default function App() {
           <Deferred name="process">
             <S.Process />
           </Deferred>
+          <Deferred name="testimonials">
+            <S.Testimonials />
+          </Deferred>
           <Deferred name="pricing">
             <S.Pricing />
           </Deferred>
@@ -215,9 +218,6 @@ export default function App() {
           </Deferred>
           <Deferred name="about">
             <S.About />
-          </Deferred>
-          <Deferred name="testimonials">
-            <S.Testimonials />
           </Deferred>
           <Deferred name="faq">
             <S.FAQ />
