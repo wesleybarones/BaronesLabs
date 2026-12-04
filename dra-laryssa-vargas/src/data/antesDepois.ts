@@ -26,9 +26,9 @@ export const antesDepois: CasoAntesDepois[] = [
   },
   {
     id: 'glabela',
-    procedimento: 'Toxina botulínica · entre as sobrancelhas',
+    procedimento: 'Toxina botulínica · na testa',
     ...img('glabela'),
-    alt: 'Testa e região entre as sobrancelhas franzidas, antes e depois da toxina botulínica',
+    alt: 'Testa franzida, antes e depois da toxina botulínica',
   },
   {
     id: 'labios-sorriso',
