@@ -14,7 +14,7 @@
   --color-yellow: #D4FF24; /* accent "signal": neon lime (was yellow, then mint); token name kept */
   --color-ink: #e8f7fa;
   --color-ink-2: #8a9bb0;
-  --color-ink-3: #55637a;
+  --color-ink-3: #76839a; /* 4.5:1+ on the surfaces (was #55637a) */
 
   --font-display: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;

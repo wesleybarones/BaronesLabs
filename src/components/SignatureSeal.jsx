@@ -57,12 +57,13 @@ export default function SignatureSeal({ onOpen, className = '' }) {
       onClick={onClick}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      aria-label={flipped ? s.ariaBack : s.ariaFront}
       className={`group relative block h-[208px] w-[184px] shrink-0 [perspective:900px] focus-visible:outline-none ${className}`}
       whileHover={reduce ? undefined : { scale: 1.04 }}
       whileTap={reduce ? undefined : { scale: 0.96 }}
     >
+      <span className="sr-only">{flipped ? s.ariaBack : s.ariaFront}</span>
       <motion.span
+        aria-hidden
         className="sig-tilt absolute inset-0 block [filter:drop-shadow(0_0_24px_rgba(0,240,255,0.16))_drop-shadow(0_0_18px_rgba(224,64,216,0.12))]"
         style={{ rotateX, rotateY }}
       >

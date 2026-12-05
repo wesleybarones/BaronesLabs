@@ -12,8 +12,10 @@ function Pain({ text, index, code }) {
   const ref = useRef(null)
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const opacity = useTransform(scrollYProgress, [0, 0.38, 0.5, 0.62, 1], [0.15, 0.4, 1, 0.4, 0.22])
+  const opacity = useTransform(scrollYProgress, [0, 0.38, 0.5, 0.62, 1], [0.42, 0.6, 1, 0.6, 0.42])
   const x = useTransform(scrollYProgress, [0, 0.45, 1], reduce ? [0, 0, 0] : [40, 0, 0])
+  // the small ERR code keeps 4.5:1 contrast even when the phrase is faded
+  const codeOpacity = useTransform(scrollYProgress, [0, 0.38, 0.5, 0.62, 1], [0.72, 0.85, 1, 0.85, 0.72])
   const glow = useTransform(scrollYProgress, [0.35, 0.5, 0.65], [0, 1, 0])
 
   // signal interference: a short RGB-split burst each time the phrase enters or leaves the centre
@@ -30,28 +32,29 @@ function Pain({ text, index, code }) {
     el.classList.add('is-on')
   })
   return (
-    <motion.li ref={ref} style={{ opacity, x }} className="relative flex items-start gap-5 py-10 md:gap-7 md:py-14">
+    <motion.li ref={ref} style={{ x }} className="relative flex items-start gap-5 py-10 md:gap-7 md:py-14">
       <motion.span
         aria-hidden
         style={{ opacity: glow }}
         className="absolute -left-[10%] top-0 -z-10 h-full w-[70%] bg-[radial-gradient(closest-side,rgba(224,64,216,0.10),transparent)]"
       />
-      <span className="relative mt-1 flex h-12 w-12 shrink-0 items-center justify-center md:h-14 md:w-14">
+      <motion.span style={{ opacity }} className="relative mt-1 flex h-12 w-12 shrink-0 items-center justify-center md:h-14 md:w-14">
         <span className="chamfer chamfer-sm absolute inset-0 border border-magenta/50 bg-magenta/[0.06]" />
         <IconError className="relative h-6 w-6 text-magenta" />
-      </span>
+      </motion.span>
       <div>
-        <span className="mb-2 block font-mono text-[11px] tracking-[0.2em] text-magenta/80">
+        <motion.span aria-hidden style={{ opacity: codeOpacity }} className="mb-2 block font-mono text-[11px] tracking-[0.2em] text-[#f08ae9]">
           {code}_0{index + 1}
-        </span>
-        <p
+        </motion.span>
+        <motion.p
+          style={{ opacity }}
           ref={textRef}
           data-text={text}
           onAnimationEnd={(e) => e.currentTarget.classList.remove('is-on')}
           className="interfere font-display text-[24px] font-semibold leading-[1.2] text-ink md:text-[32px]"
         >
           {text}
-        </p>
+        </motion.p>
       </div>
     </motion.li>
   )
