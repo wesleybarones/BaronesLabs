@@ -24,14 +24,18 @@ function makeStreaks(n) {
   const r = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646
   return Array.from({ length: n }, () => {
     const pick = r()
+    // "light speed": most streaks are fine, very fast warp lines spread across the whole view;
+    // about 1 in 5 is a thicker, brighter one that whips past close to the camera
+    const big = r() < 0.2
     return {
       a: r() * Math.PI * 2, // angle around the tunnel axis
-      rad: 0.55 + r() * 0.9, // mostly along and just outside the walls
+      rad: big ? 0.6 + r() * 0.9 : 0.18 + r() * 1.5, // from near the centre out past the walls
       z0: r() * STREAK_LEN,
-      sp: 3.2 + r() * 4.2, // world units per second (camera is 0.9)
-      len: 1.6 + r() * 2.6, // trail length in world units
-      col: pick < 0.72 ? CYAN : pick < 0.92 ? MAGENTA : LIME,
-      w: 1 + r() * 1.6,
+      sp: big ? 7 + r() * 7 : 9 + r() * 12, // world units per second (camera is 0.9)
+      len: big ? 3 + r() * 4 : 4 + r() * 7, // long trails = motion blur of something very fast
+      col: pick < 0.7 ? CYAN : pick < 0.88 ? [235, 255, 255] : pick < 0.96 ? MAGENTA : LIME,
+      w: big ? 1.2 + r() * 1.6 : 0.5 + r() * 0.8,
+      glow: big,
     }
   })
 }
@@ -133,7 +137,7 @@ export default function TunnelTransition() {
       }
     }
     // speed streaks rushing past the camera (additive light)
-    if (!streaks.current) streaks.current = makeStreaks(w < 768 ? 70 : 140)
+    if (!streaks.current) streaks.current = makeStreaks(w < 768 ? 240 : 380)
     ctx.globalCompositeOperation = 'lighter'
     for (const p of streaks.current) {
       const head = (((p.z0 - time * p.sp) % STREAK_LEN) + STREAK_LEN) % STREAK_LEN
@@ -159,11 +163,13 @@ export default function TunnelTransition() {
       ctx.beginPath()
       ctx.moveTo(tx, ty)
       ctx.lineTo(hx, hy)
-      // soft glow pass, then the bright core
-      ctx.globalAlpha = 0.22
-      ctx.lineWidth = lw * 4
-      ctx.stroke()
-      ctx.globalAlpha = 1
+      // soft glow pass (only the big ones, keeps it light on phones), then the bright core
+      if (p.glow) {
+        ctx.globalAlpha = 0.22
+        ctx.lineWidth = lw * 4
+        ctx.stroke()
+        ctx.globalAlpha = 1
+      }
       ctx.lineWidth = lw
       ctx.stroke()
     }
