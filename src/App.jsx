@@ -14,6 +14,7 @@ import WhatsAppFloat from './components/WhatsAppFloat'
 import ConsentBanner from './components/ConsentBanner'
 import Hero from './sections/Hero'
 import Marquee from './sections/Marquee'
+import { Analytics } from '@vercel/analytics/react'
 
 
 // below-the-fold sections: separate chunks, mounted on demand (see components/Deferred.jsx)
@@ -234,6 +235,7 @@ export default function App() {
         {siteMounted && <WhatsAppFloat />}
         {siteMounted && <ConsentBanner />}
         <AnimatePresence>{booting && <Boot onDone={endBoot} onMountSite={mountSite} onReveal={reveal} />}</AnimatePresence>
+        <Analytics />
       </AppProvider>
     </MotionConfig>
   )
