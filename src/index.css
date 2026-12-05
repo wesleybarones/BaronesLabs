@@ -66,6 +66,12 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  overflow-x: clip;
+}
+/* iOS lets the page pan sideways (and zoom out) when decorative layers poke past the edge unless the
+   root clips too; clip (not hidden) keeps sticky positioning and vertical scroll untouched */
+html {
+  overflow-x: clip;
 }
 @media (min-width: 1024px) {
   body {
