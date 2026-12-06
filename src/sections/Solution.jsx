@@ -72,8 +72,9 @@ function BuildVisual({ active }) {
     transition: { duration: 0.5, ease: EASE, delay: active ? 0.15 + i * 0.28 : 0 },
   })
   return (
-    <div className="relative mx-auto grid w-full max-w-[520px] grid-cols-[1fr_auto] gap-5">
-      <div className="relative aspect-[4/3.4] border border-line bg-surface/70 p-4">
+    <div className="relative mx-auto grid w-full max-w-[520px] grid-cols-[minmax(0,1fr)_auto] gap-5">
+      {/* minmax(0,…) + min-w-0: Safari sizes the aspect-ratio box from its height otherwise and pushes the step list off screen */}
+      <div className="relative aspect-[4/3.4] min-w-0 border border-line bg-surface/70 p-4">
         <HudCorners inset={-1} size={14} />
         <div className="mb-3 flex gap-1.5">
           {[0, 1, 2].map((i) => (
