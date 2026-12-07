@@ -2,16 +2,23 @@ import { useEffect, useRef, useState } from 'react'
 import { useMovimentoReduzido } from '@/lib/movimento'
 import { cn } from '@/lib/utils'
 
-type Props = { src: string; poster: string; label: string; className?: string }
+type Props = {
+  src: string
+  poster: string
+  label: string
+  className?: string
+  /** vídeo do topo da página: a capa já vem na primeira pintura */
+  prioritario?: boolean
+}
 
 /**
  * Vídeo curto em loop, mudo. Só é baixado quando chega perto da tela
  * e só toca enquanto está visível. Com "reduzir movimento", mostra a capa.
  */
-export function LoopVideo({ src, poster, label, className }: Props) {
+export function LoopVideo({ src, poster, label, className, prioritario = false }: Props) {
   const ref = useRef<HTMLVideoElement>(null)
   const reduce = useMovimentoReduzido()
-  const [perto, setPerto] = useState(false)
+  const [perto, setPerto] = useState(prioritario)
 
   useEffect(() => {
     const v = ref.current

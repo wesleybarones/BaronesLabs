@@ -1,6 +1,6 @@
 import { ArrowDown } from 'lucide-react'
 import { useMovimentoReduzido } from '@/lib/movimento'
-import { ScrollVideo } from '@/components/ScrollVideo'
+import { LoopVideo } from '@/components/LoopVideo'
 import { StarField } from '@/components/StarField'
 import { m } from 'framer-motion'
 import { Button } from '@/components/ui/button'
@@ -191,8 +191,8 @@ export function Hero({ ready = true }: { ready?: boolean }) {
               animate={ready ? { scale: 1 } : { scale: 1.1 }}
               transition={{ duration: 1.6, delay: 0.2, ease }}
             >
-              <ScrollVideo
-                src="/videos/hero-atendimento.mp4"
+              <LoopVideo
+                src="/videos/hero-atendimento-loop.mp4"
                 prioritario
                 poster="/videos/hero-atendimento-capa.webp"
                 label="Vídeo da Dra. Laryssa Vargas fazendo a marcação facial de uma paciente no consultório"
