@@ -26,7 +26,7 @@ export const ABOUT_PHOTO = wesleyPhoto
   Só entram avaliações com comentário (as só de estrelas ficam de fora).
 */
 export const GOOGLE_REVIEWS_URL = 'https://www.google.com/maps?cid=14365799348690095596'
-export const GOOGLE_RATING = { score: '5,0', count: 10 }
+export const GOOGLE_RATING = { score: '5,0', count: 11 }
 export const REVIEWS = [
   {
     name: 'Iury Ferreira',
@@ -40,6 +40,12 @@ export const REVIEWS = [
     stars: 5,
     when: 'nov. 2026',
     text: 'Excelente profissional! O Wesley realiza um trabalho impecável, com muita dedicação, competência e compromisso. É nítido o cuidado e a qualidade em cada detalhe. Além de ser atencioso, demonstra muito profissionalismo e respeito pelos clientes. Recomendo de olhos fechados! Sucesso sempre, Wesley!',
+  },
+  {
+    name: 'Caio Lopes',
+    stars: 5,
+    when: 'dez. 2026',
+    text: 'Excelente experiência! Desde o primeiro contato, demonstraram profissionalismo, atenção e comprometimento. O trabalho ficou excelente, superando minhas expectativas. Atendimento de qualidade, comunicação clara e muita competência em todas as etapas. Recomendo com certeza!',
   },
   {
     name: 'Rafael Azeredo Cardoso',
