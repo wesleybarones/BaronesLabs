@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 
 function Brand({ claro }: { claro: boolean }) {
   return (
-    <a href="#inicio" className="flex min-h-11 items-center gap-3" aria-label={`${site.nome}, voltar ao início`}>
+    <a href="#inicio" className="flex min-h-11 items-center gap-3">
       <img src={claro ? logos.monoEscuro : logos.monoClaro} alt="" width={44} height={44} className="h-11 w-auto" />
       <span className="flex flex-col leading-none">
         <span className={cn('whitespace-nowrap font-serif text-[15px] font-semibold uppercase tracking-[0.05em] transition-colors sm:text-[19px]', claro ? 'text-offwhite' : 'text-petroleo')}>
@@ -17,6 +17,7 @@ function Brand({ claro }: { claro: boolean }) {
         <span className={cn('mt-1 whitespace-nowrap font-serif text-[12px] italic transition-colors sm:text-[13px]', claro ? 'text-champagne-claro' : 'text-dourado')}>
           cirurgiã-dentista · harmonização facial
         </span>
+        <span className="sr-only">, voltar ao início</span>
       </span>
     </a>
   )

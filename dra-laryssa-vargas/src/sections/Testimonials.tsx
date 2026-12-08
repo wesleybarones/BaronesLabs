@@ -48,7 +48,7 @@ export function Testimonials() {
             >
               <div className="flex items-center justify-between">
                 <Aspas />
-                <span className="flex gap-1 text-champagne" aria-label="Avaliação positiva">
+                <span className="flex gap-1 text-champagne" role="img" aria-label="Avaliação positiva">
                   {[0, 1, 2, 3, 4].map((k) => (
                     <Star key={k} className="size-3" />
                   ))}
