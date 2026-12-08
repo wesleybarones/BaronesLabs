@@ -1,0 +1,122 @@
+{
+ "bass-808-short": {
+  "lufs": -19,
+  "at": 0.011,
+  "descricao": "A short, punchy 808-style bass: a tuned bass kick on C."
+ },
+ "boom-hit-soft": {
+  "lufs": -27,
+  "at": 0.031,
+  "descricao": "A soft, deep boom: a big drum struck gently in a hall."
+ },
+ "click-mouse-firm": {
+  "lufs": -25,
+  "at": 0.009,
+  "descricao": "A firm, crisp mouse click with a clear release."
+ },
+ "click-tap-firm": {
+  "lufs": -25,
+  "at": 0.009,
+  "descricao": "A firm, definite tap with a crisp tick."
+ },
+ "digital-glitch-clear": {
+  "lufs": -22,
+  "at": 0.018,
+  "descricao": "A crisp little glitch, stepping in pitch."
+ },
+ "impact-deep-hard": {
+  "lufs": -19,
+  "at": 0.01,
+  "descricao": "A deep, hard hit: a crisp crack over a heavy, rumbling low end."
+ },
+ "impact-heavy-hard": {
+  "lufs": -19,
+  "at": 0.01,
+  "descricao": "A big, solid hit: crisp on top and deep underneath."
+ },
+ "keyboard-typing-quick-short": {
+  "lufs": -27,
+  "at": 0,
+  "descricao": "A quick burst of typing: a word or two."
+ },
+ "keyboard-typing-steady-short": {
+  "lufs": -27,
+  "at": 0,
+  "descricao": "A short burst of steady typing: a word or two."
+ },
+ "notification-message-in-soft": {
+  "lufs": -24,
+  "at": 0.046,
+  "descricao": "A little bubble and a warm note: a new message."
+ },
+ "pop-medium-bubble": {
+  "lufs": -22.5,
+  "at": 0.011,
+  "descricao": "A clean bubble plip with a small one after it."
+ },
+ "pop-medium-in": {
+  "lufs": -22.5,
+  "at": 0.011,
+  "descricao": "A round, friendly pop that lifts into place."
+ },
+ "pop-small-in": {
+  "lufs": -25,
+  "at": 0.01,
+  "descricao": "A tiny, bright pop that lifts as it appears."
+ },
+ "reverse-whoosh-medium-soft": {
+  "lufs": -24,
+  "at": 0.679,
+  "descricao": "A soft reverse whoosh: air drawn in, building to a sudden stop."
+ },
+ "reverse-whoosh-short-soft": {
+  "lufs": -24,
+  "at": 0.336,
+  "descricao": "A short soft reverse whoosh: air drawn in, building to a sudden stop."
+ },
+ "shimmer-medium-soft": {
+  "lufs": -25,
+  "at": 0.011,
+  "descricao": "A shimmer: a few soft, glassy glints that ring out gently."
+ },
+ "shimmer-short-bright": {
+  "lufs": -23.5,
+  "at": 0.013,
+  "descricao": "A short shimmer: a bright cloud of glassy glints."
+ },
+ "shimmer-short-soft": {
+  "lufs": -25,
+  "at": 0.012,
+  "descricao": "A short shimmer: a few soft, glassy glints that ring out gently."
+ },
+ "swish-medium": {
+  "lufs": -21,
+  "at": 0.076,
+  "descricao": "A quick, clean swish through the air, with a little whistle."
+ },
+ "swish-soft": {
+  "lufs": -24,
+  "at": 0.085,
+  "descricao": "A soft, thin swish: something light flicked past."
+ },
+ "whoosh-fast-medium": {
+  "lufs": -20.5,
+  "at": 0.096,
+  "descricao": "A quick, clean swish of air with a defined middle."
+ },
+ "whoosh-fast-soft": {
+  "lufs": -24,
+  "at": 0.099,
+  "descricao": "A quick, gentle puff of air with a soft edge and no weight."
+ },
+ "whoosh-medium-medium": {
+  "lufs": -20.5,
+  "at": 0.209,
+  "descricao": "A balanced swish of air: a clear rise, a defined peak and a smooth fade."
+ },
+ "bass-sub-drop-short": {
+  "lufs": -21,
+  "at": 0.021,
+  "descricao": "A short sub drop: a deep tone dropping away, about a second."
+ }
+}

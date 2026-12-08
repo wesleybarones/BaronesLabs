@@ -1,5 +1,19 @@
 #!/usr/bin/env python3
-"""Gera a trilha de efeitos sonoros do Reels, sincronizada com as cenas (48 kHz, estéreo)."""
+"""Gera a trilha de efeitos sonoros do Reels a partir de efeitos gravados (48 kHz, estéreo).
+
+Os sons vêm do SFX Kit da Wyzowl (CC0, uso livre), distribuído no pacote npm
+@fastmotion/sfx. Os usados aqui ficam em sfx/ (só os .flac necessários).
+Para trocar um som, veja o catálogo completo:
+    npm pack @fastmotion/sfx && tar xzf fastmotion-sfx-*.tgz   # package/sounds.json
+
+Cada som tem um ponto de sincronia (`at`, em segundos): é o instante que deve
+cair no corte ou no movimento. `add()` já alinha por ele.
+
+Uso: python3 scripts/sfx.py efeitos.wav
+"""
+import json
+import os
+import subprocess
 import sys
 import wave
 
@@ -7,148 +21,115 @@ import numpy as np
 
 SR = 48000
 DUR = 28.2
-rng = np.random.default_rng(7)
+HERE = os.path.dirname(os.path.abspath(__file__))
+LIB = os.environ.get("SFX_LIB", os.path.join(HERE, "..", "sfx"))
+META = json.load(open(os.path.join(LIB, "sons.json")))
+
 L = np.zeros(int(SR * DUR))
 R = np.zeros(int(SR * DUR))
+_cache = {}
 
 
-def add(t, sig, gain=1.0, pan=0.0):
-    i = int(t * SR)
+def load(name, rate=1.0):
+    """Lê o .flac via ffmpeg; `rate` muda a velocidade e o tom juntos (1.1 = mais agudo)."""
+    key = (name, rate)
+    if key not in _cache:
+        path = os.path.join(LIB, name + ".flac")
+        af = f"asetrate={int(SR * rate)},aresample={SR}" if rate != 1.0 else "anull"
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-af", af, "-ac", "2", "-ar", str(SR),
+                              "-f", "f32le", "-"], capture_output=True, check=True).stdout
+        _cache[key] = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)
+    return _cache[key]
+
+
+def add(t, name, db=0.0, pan=0.0, rate=1.0):
+    """Põe o som `name` com o ponto de sincronia em `t` segundos.
+
+    `db` é relativo ao nível de referência: todos os sons são igualados a -20 LUFS
+    pela tabela do catálogo, e depois somados `db`.
+    """
+    m = META[name]
+    sig = load(name, rate)
+    g = 10 ** ((-20 - m["lufs"] + db) / 20)
+    i = int((t - m["at"] / rate) * SR)
     if i < 0:
         sig, i = sig[-i:], 0
     n = min(len(sig), len(L) - i)
     if n <= 0:
         return
-    L[i:i + n] += sig[:n] * gain * (1 - max(0, pan))
-    R[i:i + n] += sig[:n] * gain * (1 + min(0, pan))
-
-
-def tt(d):
-    return np.arange(int(SR * d)) / SR
-
-
-def click(strength=1.0):
-    d = tt(0.012)
-    n = np.diff(rng.standard_normal(len(d) + 1))
-    s = n * np.exp(-d / 0.0015) * 0.35 + np.sin(2 * np.pi * 3200 * d) * np.exp(-d / 0.002) * 0.25
-    return s * strength
-
-
-def pop(f0=950, f1=480):
-    d = tt(0.09)
-    f = f0 + (f1 - f0) * (d / d[-1])
-    ph = 2 * np.pi * np.cumsum(f) / SR
-    return np.sin(ph) * np.exp(-d / 0.035) * 0.5
-
-
-def ding(f):
-    d = tt(0.35)
-    s = np.sin(2 * np.pi * f * d) + 0.35 * np.sin(2 * np.pi * 2 * f * d) + 0.12 * np.sin(2 * np.pi * 3 * f * d)
-    a = np.minimum(1, d / 0.003) * np.exp(-d / 0.11)
-    return s * a * 0.22
-
-
-def whoosh(dur=0.42, peak=0.75, bright=1.0):
-    """Ruído com filtro que abre e fecha; o pico cai em `peak` (fração da duração)."""
-    d = tt(dur)
-    n = rng.standard_normal(len(d))
-    x = d / dur
-    env = np.where(x < peak, (x / peak) ** 2.2, np.exp(-(x - peak) / (1 - peak) * 4))
-    cut = 400 + 5000 * bright * env
-    out = np.zeros_like(n)
-    y = 0.0
-    for i in range(len(n)):
-        a = 1 - np.exp(-2 * np.pi * cut[i] / SR)
-        y += a * (n[i] - y)
-        out[i] = y
-    out = out / (np.abs(out).max() + 1e-9)
-    return out * env * 0.55
-
-
-def impact():
-    d = tt(0.7)
-    f = 95 * np.exp(-d / 0.25) + 42
-    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-d / 0.22)
-    hit = rng.standard_normal(len(d)) * np.exp(-d / 0.012) * 0.5
-    return (body * 0.8 + hit) * 0.7
-
-
-def glitch():
-    d = tt(0.28)
-    sq = np.sign(np.sin(2 * np.pi * 180 * d)) * 0.25
-    gate = (np.floor(d * 45) % 2 == 0).astype(float)
-    nz = rng.standard_normal(len(d)) * 0.25
-    return (sq + nz) * gate * np.exp(-d / 0.12)
-
-
-def shimmer():
-    d = tt(0.8)
-    s = sum(np.sin(2 * np.pi * f * d) for f in (1320, 1760, 2640)) / 3
-    return s * np.minimum(1, d / 0.02) * np.exp(-d / 0.3) * 0.18
-
-
-def typing(t0, chars, dur):
-    for i in range(chars):
-        x = (i + 1) / chars
-        tx = 1 - (1 - x) ** (1 / 3)          # inverso do ease cúbico usado na animação
-        add(t0 + tx * dur - 0.01, click(0.8 + 0.4 * rng.random()), 0.55, pan=rng.uniform(-0.3, 0.3))
+    L[i:i + n] += sig[:n, 0] * g * (1 - max(0, pan))
+    R[i:i + n] += sig[:n, 1] * g * (1 + min(0, pan))
 
 
 # --- cenas (início no vídeo) ---------------------------------------------
 S = dict(gancho=0.0, estrelas=2.48, insta=4.02, pesquisa=8.47, concorrente=11.45, isso=13.78,
          resolve=14.63, laryssa=16.33, lizano=20.24, papel=22.15, fim=24.06)
 
-# whoosh em cada troca de cena (pico no corte)
-for k in ("estrelas", "insta", "pesquisa", "concorrente", "resolve", "laryssa", "lizano", "papel"):
-    w = whoosh()
-    add(S[k] - 0.75 * 0.42, w, 0.55)
-add(1.5 - 0.75 * 0.42, whoosh(bright=1.3), 0.6)            # gancho -> Lizano
+# trocas de cena: whooshes curtos, alternando para não soar repetido
+cortes = [("estrelas", "whoosh-fast-medium", -4), ("insta", "swish-medium", -3),
+          ("pesquisa", "whoosh-fast-soft", -3), ("concorrente", "whoosh-fast-medium", -4),
+          ("laryssa", "whoosh-fast-soft", -4), ("lizano", "swish-medium", -4),
+          ("papel", "swish-soft", -4)]
+for k, som, db in cortes:
+    add(S[k], som, db)
 
-# gancho: digitação e resultados
-typing(0.0, len("barbearia em niterói"), 0.6)
+# gancho: grave curto para segurar a atenção, digitação e resultados
+add(0.0, "bass-808-short", -9)
+add(0.02, "keyboard-typing-quick-short", -6)
 for i in range(3):
-    add(0.65 + i * 0.12, pop(), 0.35)
+    add(0.65 + i * 0.12, "pop-small-in", -6, pan=(-0.2, 0, 0.2)[i], rate=1 + 0.06 * i)
+add(1.5, "whoosh-medium-medium", -3)                          # gancho -> Lizano
 
-# estrelas
-for i, f in enumerate((880, 988, 1109, 1175, 1319)):
-    add(S["estrelas"] + i * 0.08, ding(f), 0.9)
-add(S["estrelas"], pop(700, 420), 0.4)                       # cartão
+# estrelas: um pop por estrela subindo o tom, e um brilho no fim
+add(S["estrelas"] + 0.02, "pop-medium-in", -5)               # cartão
+for i in range(5):
+    add(S["estrelas"] + 0.08 + i * 0.08, "pop-small-in", -5, rate=0.92 + 0.07 * i)
+add(S["estrelas"] + 0.45, "shimmer-short-soft", -8)
 
-# instagram: cartão + balões de comentário
-add(S["insta"], pop(700, 420), 0.4)
-for k in (0.15, 0.75, 1.35):
-    add(S["insta"] + k, pop(1200, 700), 0.45, pan=-0.2)
+# instagram: cartão + balões de comentário chegando
+add(S["insta"] + 0.02, "pop-medium-in", -5)
+for k, p in ((0.15, -0.25), (0.75, 0.0), (1.35, 0.25)):
+    add(S["insta"] + k, "notification-message-in-soft", -7, pan=p)
 
-# pesquisa: cartão, digitação, resultados
-add(S["pesquisa"], pop(700, 420), 0.4)
-typing(S["pesquisa"], len("Sua Empresa"), 1.0)
-add(S["pesquisa"] + 1.2, pop(), 0.35)
-add(S["pesquisa"] + 1.5, pop(), 0.35)
+# pesquisa: cartão, digitação de "Sua Empresa", resultados
+add(S["pesquisa"] + 0.02, "pop-medium-in", -5)
+add(S["pesquisa"] + 0.05, "keyboard-typing-steady-short", -6)
+add(S["pesquisa"] + 1.2, "pop-small-in", -6)
+add(S["pesquisa"] + 1.5, "pop-small-in", -6, rate=1.06)
 
-# concorrente: cartão, toque no botão SITE
-add(S["concorrente"], pop(700, 420), 0.4)
-add(S["concorrente"] + 0.55, click(1.6), 1.0)
-add(S["concorrente"] + 0.58, pop(1400, 900), 0.5)
+# concorrente: cartão e o toque no botão SITE
+add(S["concorrente"] + 0.02, "pop-medium-in", -5)
+add(S["concorrente"] + 0.55, "click-tap-firm", -2)
+add(S["concorrente"] + 0.58, "click-mouse-firm", -6)
 
-# "E é isso." — impacto com glitch
-add(S["isso"], impact(), 0.9)
-add(S["isso"], glitch(), 0.5)
+# "E é isso." — o baque
+add(S["isso"], "impact-deep-hard", 2)
+add(S["isso"], "bass-sub-drop-short", -6)
+add(S["isso"], "digital-glitch-clear", -10)
 
-# sites: cartões
-for k in ("resolve", "laryssa", "lizano"):
-    add(S[k] + 0.02, pop(700, 420), 0.35)
+# "Uma página resolve." — virada: ar puxado até o corte e um brilho
+add(S["resolve"], "reverse-whoosh-short-soft", -2)
+add(S["resolve"] + 0.03, "pop-medium-in", -6)
+add(S["resolve"] + 0.05, "shimmer-short-bright", -10)
 
-# final
-add(S["fim"], impact(), 0.8)
-add(S["fim"] + 0.05, shimmer(), 1.0)
-add(S["fim"] + 1.8, pop(), 0.4)                              # @wesleybarones
+# sites: cartões entrando
+for k in ("laryssa", "lizano"):
+    add(S[k] + 0.03, "pop-medium-in", -6)
+
+# final: "Comenta SITE"
+add(S["fim"] - 0.0, "reverse-whoosh-medium-soft", -4)
+add(S["fim"], "impact-heavy-hard", 0)
+add(S["fim"], "boom-hit-soft", -3)
+add(S["fim"] + 0.05, "shimmer-medium-soft", -9)
+add(S["fim"] + 1.8, "pop-medium-bubble", -6)                  # @wesleybarones
 
 mix = np.stack([L, R], 1)
-mix = mix / max(1.0, np.abs(mix).max() / 0.9)
+peak = np.abs(mix).max()
+mix = mix / max(1.0, peak / 0.89)
 pcm = (mix * 32767).astype(np.int16)
 with wave.open(sys.argv[1], "wb") as w:
     w.setnchannels(2)
     w.setsampwidth(2)
     w.setframerate(SR)
     w.writeframes(pcm.tobytes())
-print("ok", sys.argv[1])
+print("ok", sys.argv[1], f"pico {20 * np.log10(peak + 1e-9):.1f} dBFS")

@@ -15,8 +15,11 @@ Google e Instagram movimentado. Responda sempre em português do Brasil.
 
 ## Estado atual
 
-- Versão mais recente: `videos/Reels Barones Labs - com voz e efeitos.mp4`
-  (versão 5). A versão 4 é a mesma imagem, sem efeitos sonoros.
+- Versão mais recente: `videos/Reels Barones Labs - efeitos novos v6.mp4`
+  (versão 6): mesma imagem da v5, com efeitos sonoros gravados no lugar dos
+  sintetizados. Áudio em `audio/voz_com_efeitos_v6.m4a`.
+- A versão 5 (`... com voz e efeitos.mp4`) tem os efeitos sintetizados antigos.
+  A versão 4 é a mesma imagem, sem efeitos sonoros.
 - Roteiro final em `roteiro.txt`. O gancho teve nota 87 FORTE no hookscore.py.
 - Próximos passos sugeridos: legenda do post (/ig-caption), trocar a pesquisa
   desenhada (0 a 14s) por uma gravação real do Google Maps, 2s do rosto dele
@@ -37,10 +40,25 @@ python3 scripts/reel_build.py frames saida/quadros   # quadros de teste
 python3 scripts/reel_build.py render saida/cenas     # um MP4 por cena
 cd saida/cenas && ls *.mp4 | sort | sed "s/^/file '/;s/$/'/" > list.txt
 ffmpeg -f concat -safe 0 -i list.txt -c copy video.mp4
-python3 scripts/sfx.py efeitos.wav                   # efeitos sonoros sintetizados
+python3 scripts/sfx.py efeitos.wav                   # efeitos sonoros (pasta sfx/)
 ```
 
-Depois junte `video.mp4` com `audio/voz_com_efeitos.m4a` (`-c:v copy`).
+Depois misture a voz com os efeitos (os efeitos abaixam um pouco quando ele fala)
+e junte com o vídeo:
+
+```bash
+ffmpeg -i audio/voz_editada.m4a -i efeitos.wav -filter_complex "[0:a]aresample=48000,asplit=2[v][sc];[1:a]volume=-3dB[fx];[fx][sc]sidechaincompress=threshold=0.05:ratio=4:attack=15:release=250:makeup=1[fxd];[v][fxd]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[out]" -map "[out]" -c:a aac -b:a 192k voz_com_efeitos.m4a
+ffmpeg -i video.mp4 -i voz_com_efeitos.m4a -map 0:v -map 1:a -c copy -shortest -movflags +faststart final.mp4
+```
+
+## Efeitos sonoros
+
+São gravações do SFX Kit da Wyzowl (licença CC0: uso comercial livre, sem
+crédito obrigatório), tiradas do pacote npm `@fastmotion/sfx`. Só os sons
+usados estão em `sfx/`, com o nível (LUFS) e o ponto de sincronia de cada um
+em `sfx/sons.json`. Para trocar um som, baixe o catálogo completo com
+`npm pack @fastmotion/sfx` e veja `package/sounds.json` (320 sons). O volume
+de cada efeito é o terceiro argumento de `add()` em `scripts/sfx.py`, em dB.
 
 ## A voz
 
@@ -57,5 +75,7 @@ Depois junte `video.mp4` com `audio/voz_com_efeitos.m4a` (`-c:v copy`).
 ## Visual
 
 Fundo escuro com grade, rosa neon #FF2E88, ciano #19E6FF, amarelo #FFD400.
-Títulos em Anton, textos em Fira Sans. O texto fica na zona segura do Reels
+Títulos em Anton, textos em Fira Sans (se faltarem no ambiente, os .ttf estão nos
+pacotes npm `@expo-google-fonts/anton` e `@expo-google-fonts/fira-sans`; o script
+procura em /usr/share/fonts/truetype/google-fonts/ofl/). O texto fica na zona segura do Reels
 (y entre 230 e 1440 em 1080x1920, e 230px livres na direita).
