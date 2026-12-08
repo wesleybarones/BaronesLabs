@@ -86,13 +86,13 @@ export function CompareSlider({ antes, depois, alt, procedimento }: Props) {
 
         <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 w-px bg-offwhite" style={{ left: `${pos}%` }}>
           <span
-            className={`absolute left-1/2 top-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-champagne bg-offwhite text-petroleo shadow-md ${
+            className={`absolute left-1/2 top-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-champagne bg-offwhite text-petroleo shadow-md ${
               focused ? 'outline-2 outline-offset-2 outline-petroleo' : ''
             }`}
           >
             <img src={logos.monoClaro} alt="" width={160} height={156} draggable={false} className="w-[74%]" />
-            <ChevronLeft className="absolute -left-5 size-4 text-offwhite drop-shadow" strokeWidth={2} />
-            <ChevronRight className="absolute -right-5 size-4 text-offwhite drop-shadow" strokeWidth={2} />
+            <ChevronLeft className="absolute -left-[18px] size-4 text-offwhite drop-shadow" strokeWidth={2} />
+            <ChevronRight className="absolute -right-[18px] size-4 text-offwhite drop-shadow" strokeWidth={2} />
           </span>
         </div>
 
