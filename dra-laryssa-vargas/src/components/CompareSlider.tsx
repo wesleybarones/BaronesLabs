@@ -90,7 +90,7 @@ export function CompareSlider({ antes, depois, alt, procedimento }: Props) {
               focused ? 'outline-2 outline-offset-2 outline-petroleo' : ''
             }`}
           >
-            <img src={logos.monoClaro} alt="" width={160} height={156} draggable={false} className="w-[74%]" />
+            <img src={logos.monoClaro} alt="" width={160} height={156} draggable={false} className="w-[74%] -translate-y-[1.5px]" />
             <ChevronLeft className="absolute -left-4 size-4 text-offwhite drop-shadow" strokeWidth={2} />
             <ChevronRight className="absolute -right-4 size-4 text-offwhite drop-shadow" strokeWidth={2} />
           </span>
