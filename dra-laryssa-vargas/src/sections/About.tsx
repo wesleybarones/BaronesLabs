@@ -5,8 +5,8 @@ import { InstagramIcon } from '@/components/BrandIcons'
 import { Eyebrow } from '@/components/Eyebrow'
 import { PhotoFrame } from '@/components/PhotoFrame'
 import { Reveal } from '@/components/Reveal'
-import { SafeImage } from '@/components/SafeImage'
-import { fotos, site } from '@/data/site'
+import { LoopVideo } from '@/components/LoopVideo'
+import { site } from '@/data/site'
 
 export function About() {
   return (
@@ -17,12 +17,13 @@ export function About() {
           <div className="relative">
             <div aria-hidden="true" className="absolute -inset-3 rounded-[50%] border border-champagne/70" />
             <PhotoFrame parallax shape="oval" className="aspect-[3/4]">
-              <SafeImage
-                src={fotos.retrato.src}
-                alt={fotos.retrato.alt}
-                width={700}
-                height={1204}
-                className="object-[50%_25%]"
+              <LoopVideo
+                src="/videos/sobre-apresentacao.mp4"
+                poster="/videos/sobre-apresentacao-capa.webp"
+                posterParado="/videos/sobre-apresentacao-final.webp"
+                umaVez
+                label="Vídeo de apresentação da Dra. Laryssa Vargas no consultório, sorrindo de braços cruzados"
+                className="object-[50%_20%]"
               />
             </PhotoFrame>
           </div>
