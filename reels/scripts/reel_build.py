@@ -25,6 +25,7 @@ BG = (10, 12, 22)
 PINK = (255, 46, 136)
 CYAN = (25, 230, 255)
 YELLOW = (255, 212, 0)
+ACCENT = CYAN      # cor de destaque da Barones Labs (a logo é ciano; o rosa fica só no glitch)
 WHITE = (245, 247, 255)
 GREY = (140, 146, 170)
 
@@ -101,7 +102,7 @@ def card_img(lines, accent=()):
     for l in lines:
         x = 20 + pad_x
         for i, word in enumerate(l.split(" ")):
-            col = PINK if word.strip(".,") in accent else WHITE
+            col = ACCENT if word.strip(".,") in accent else WHITE
             d.text((x, y), word, font=f, fill=col)
             x += f.getlength(word + " ")
         y += lh + gap
@@ -160,7 +161,7 @@ def result_row(d, y, name, has_site, highlight=0.0, dim=0.0):
     d.text((360, y + 100), "5,0", font=font(FIRA_SB, 38), fill=tuple(int(lerp(c, 70, dim)) for c in GREY))
     if has_site:
         bx = (740, y + 60, 950, y + 130)
-        fillc = tuple(int(lerp(c1, c2, highlight)) for c1, c2 in zip(CYAN, PINK))
+        fillc = tuple(int(lerp(c1, c2, highlight)) for c1, c2 in zip(CYAN, YELLOW))
         if highlight > 0:
             gl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d.rounded_rectangle(bx, 35, fill=fillc)
@@ -292,28 +293,56 @@ def s_isso(t, dur):
 def s_end(t, dur):
     im = bg()
     d = ImageDraw.Draw(im)
-    k = ease(t / 0.25)
-    d.text((540, 520), "COMENTA", font=font(ANTON, 150), fill=WHITE, anchor="mm")
-    f = font(ANTON, 330)
+    d.text((540, 470), "COMENTA", font=font(ANTON, 150), fill=WHITE, anchor="mm")
+    f = font(ANTON, 300)
     o = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     od = ImageDraw.Draw(o)
-    od.text((540, 820), "SITE", font=f, fill=PINK + (255,), anchor="mm")
+    od.text((540, 750), "SITE", font=f, fill=ACCENT + (255,), anchor="mm")
     o = o.filter(ImageFilter.GaussianBlur(22))
     b = im.convert("RGBA"); b.alpha_composite(o); im = b.convert("RGB")
     d = ImageDraw.Draw(im)
     j = 6 if int(t * 12) % 4 == 0 else 0
-    d.text((540 - j, 820), "SITE", font=f, fill=CYAN, anchor="mm")
-    d.text((540, 820), "SITE", font=f, fill=PINK, anchor="mm")
+    d.text((540 - j, 750), "SITE", font=f, fill=PINK, anchor="mm")      # sombra deslocada, como na logo
+    d.text((540, 750), "SITE", font=f, fill=ACCENT, anchor="mm")
     k2 = ease((t - 1.15) / 0.3)
     if k2 > 0:
-        d.text((540, 1080), "que eu te mostro como fica", font=font(FIRA_SB, 52), fill=WHITE, anchor="mm")
-        d.text((540, 1150), "o site da sua empresa", font=font(FIRA_SB, 52), fill=WHITE, anchor="mm")
+        d.text((540, 990), "que eu te mostro como fica", font=font(FIRA_SB, 52), fill=WHITE, anchor="mm")
+        d.text((540, 1058), "o site da sua empresa", font=font(FIRA_SB, 52), fill=WHITE, anchor="mm")
+    k4 = ease((t - 1.45) / 0.3)
+    if k4 > 0:
+        badge(im, 540, 1170, k4)
+        d = ImageDraw.Draw(im)
     k3 = ease((t - 1.8) / 0.4)
     if k3 > 0:
-        d.rounded_rectangle((250, 1270, 830, 1390), 60, outline=CYAN, width=4)
-        d.text((540, 1305), "@wesleybarones", font=font(FIRA_B, 50), fill=WHITE, anchor="mm")
-        d.text((540, 1358), "BARONES LABS", font=font(FIRA_SB, 30), fill=CYAN, anchor="mm")
+        d.rounded_rectangle((250, 1290, 830, 1410), 60, outline=CYAN, width=4)
+        d.text((540, 1325), "@wesleybarones", font=font(FIRA_B, 50), fill=WHITE, anchor="mm")
+        d.text((540, 1378), "BARONES LABS", font=font(FIRA_SB, 30), fill=CYAN, anchor="mm")
     return im
+
+
+def badge(im, cx, cy, k=1.0):
+    """Selo "GARANTIA DE 7 DIAS" em amarelo (o ponto amarelo da logo)."""
+    f = font(FIRA_B, 44)
+    txt = "GARANTIA DE 7 DIAS"
+    w = f.getlength(txt) + 120
+    s = 0.85 + 0.15 * k
+    o = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(o)
+    x0, y0 = cx - w / 2, cy - 40
+    d.rounded_rectangle((x0, y0, x0 + w, y0 + 80), 40, fill=(8, 10, 20, 230), outline=YELLOW + (255,), width=4)
+    # escudo com check
+    sx, sy = x0 + 48, cy
+    d.polygon([(sx - 18, sy - 22), (sx + 18, sy - 22), (sx + 18, sy + 2), (sx, sy + 24), (sx - 18, sy + 2)], fill=YELLOW + (255,))
+    d.line([(sx - 9, sy - 1), (sx - 2, sy + 7), (sx + 10, sy - 9)], fill=BG + (255,), width=5)
+    d.text((x0 + 82, cy + 1), txt, font=f, fill=YELLOW + (255,), anchor="lm")
+    if s < 1:
+        o = o.resize((int(W * s), int(H * s)), Image.LANCZOS)
+        big = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        big.alpha_composite(o, (int(cx - cx * s), int(cy - cy * s)))
+        o = big
+    o.putalpha(o.getchannel("A").point(lambda v: int(v * k)))
+    b = im.convert("RGBA"); b.alpha_composite(o)
+    im.paste(b.convert("RGB"))
 
 
 # ---------------------------------------------------------------- cenas com gravação de tela
@@ -478,7 +507,7 @@ def main():
     if mode == "frames":
         picks = {"01_gancho": [0.0, 1.0, 2.0], "02_estrelas": [0.9], "03_insta": [1.0, 2.5], "04_pesquisa": [2.5],
                  "05_concorrente": [1.0, 2.0], "06_isso": [0.5], "07_resolve": [0.6], "08_laryssa": [0.5, 2.5],
-                 "09a_lizano": [1.0], "09b_papel": [1.0], "10_fim": [2.5]}
+                 "09a_lizano": [1.0], "09b_papel": [1.0], "10_fim": [3.5]}
         for sc in SCENES:
             if only and sc[0] not in only:
                 continue

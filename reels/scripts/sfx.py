@@ -121,6 +121,8 @@ add(S["fim"] - 0.0, "reverse-whoosh-medium-soft", -4)
 add(S["fim"], "impact-heavy-hard", 0)
 add(S["fim"], "boom-hit-soft", -3)
 add(S["fim"] + 0.05, "shimmer-medium-soft", -9)
+add(S["fim"] + 1.42, "pop-medium-in", -4, rate=1.08)          # selo "garantia de 7 dias"
+add(S["fim"] + 1.45, "shimmer-short-soft", -11)
 add(S["fim"] + 1.8, "pop-medium-bubble", -6)                  # @wesleybarones
 
 mix = np.stack([L, R], 1)

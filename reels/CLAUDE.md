@@ -9,15 +9,24 @@ Google e Instagram movimentado. Responda sempre em português do Brasil.
 - Nada de emoji em roteiro, legenda ou texto na tela.
 - Nunca inventar números, clientes ou resultados.
 - Não falar preço no vídeo. "No ar em 48 horas" pode.
+- Garantia de 7 dias: pode aparecer. Os termos (o que ela cobre) ainda não
+  foram confirmados; até lá, só "garantia de 7 dias", sem detalhar.
 - Perfil de voz em `voice.md` (copie para `~/.claude/instagram/voice.md`).
 - As skills de Instagram em português (ig-reel, ig-human, ig-caption...) estão
   no pacote instagram-agent-skill-ptbr. Instale em `~/.claude/skills/`.
 
 ## Estado atual
 
-- Versão mais recente: `videos/Reels Barones Labs - efeitos novos v6.mp4`
-  (versão 6): mesma imagem da v5, com efeitos sonoros gravados no lugar dos
-  sintetizados. Áudio em `audio/voz_com_efeitos_v6.m4a`.
+- Versão mais recente: `videos/Reels Barones Labs - v7 ciano e garantia.mp4`
+  (versão 7): destaques em ciano (a cor da Barones Labs) no lugar do rosa, botão
+  SITE do concorrente em amarelo ao ser tocado e selo "GARANTIA DE 7 DIAS" na
+  tela final. Áudio em `audio/voz_com_efeitos_v7.m4a`.
+- Como as gravações de tela não estavam aqui, a v7 foi feita com
+  `scripts/refazer_sem_gravacoes.py` a partir da v6: cenas desenhadas geradas de
+  novo pelo código e, nas cenas com site, o rosa dos cartões trocado por ciano
+  direto nos quadros. Com as gravações em mãos, o caminho normal (render) já
+  sai igual.
+- A versão 6 tem os efeitos gravados com o visual antigo (rosa).
 - A versão 5 (`... com voz e efeitos.mp4`) tem os efeitos sintetizados antigos.
   A versão 4 é a mesma imagem, sem efeitos sonoros.
 - Roteiro final em `roteiro.txt`. O gancho teve nota 87 FORTE no hookscore.py.
@@ -76,7 +85,10 @@ de cada efeito é o terceiro argumento de `add()` em `scripts/sfx.py`, em dB.
 
 ## Visual
 
-Fundo escuro com grade, rosa neon #FF2E88, ciano #19E6FF, amarelo #FFD400.
+Fundo escuro com grade. A cor da marca é o ciano #19E6FF (`ACCENT` no
+reel_build.py): palavras em destaque e "SITE" saem em ciano. O rosa #FF2E88 só
+aparece como sombra deslocada/glitch, igual à logo. Amarelo #FFD400 (o ponto da
+logo) para o selo da garantia e o botão tocado.
 Títulos em Anton, textos em Fira Sans (se faltarem no ambiente, os .ttf estão nos
 pacotes npm `@expo-google-fonts/anton` e `@expo-google-fonts/fira-sans`; o script
 procura em /usr/share/fonts/truetype/google-fonts/ofl/). O texto fica na zona segura do Reels
