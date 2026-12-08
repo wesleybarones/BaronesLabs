@@ -1,6 +1,5 @@
 import { useCallback, useId, useRef, useState, type PointerEvent } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { logos } from '@/data/site'
 
 type Props = {
   antes: string
@@ -90,7 +89,7 @@ export function CompareSlider({ antes, depois, alt, procedimento }: Props) {
               focused ? 'outline-2 outline-offset-2 outline-petroleo' : ''
             }`}
           >
-            <img src={logos.monoClaro} alt="" width={160} height={156} draggable={false} className="w-[74%] -translate-y-[1.5px]" />
+            <img src="/logo/lv-letras.png" alt="" width={130} height={80} draggable={false} className="w-[60%]" />
             <ChevronLeft className="absolute -left-4 size-4 text-offwhite drop-shadow" strokeWidth={2} />
             <ChevronRight className="absolute -right-4 size-4 text-offwhite drop-shadow" strokeWidth={2} />
           </span>
