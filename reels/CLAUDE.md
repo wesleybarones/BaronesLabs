@@ -21,7 +21,9 @@ Google e Instagram movimentado. Responda sempre em português do Brasil.
 - A versão 5 (`... com voz e efeitos.mp4`) tem os efeitos sintetizados antigos.
   A versão 4 é a mesma imagem, sem efeitos sonoros.
 - Roteiro final em `roteiro.txt`. O gancho teve nota 87 FORTE no hookscore.py.
-- Próximos passos sugeridos: legenda do post (/ig-caption), trocar a pesquisa
+- Post pronto em `post/`: `capa.png` (gerada por `scripts/capa.py`, conteúdo
+  dentro do recorte 3:4 do perfil) e `legenda.txt` (aprovada no caption.py).
+- Próximos passos sugeridos: trocar a pesquisa
   desenhada (0 a 14s) por uma gravação real do Google Maps, 2s do rosto dele
   no final, e prova com número real, se houver.
 
