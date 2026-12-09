@@ -16,14 +16,14 @@ export function About() {
         <Reveal className="mx-auto w-full max-w-[300px] lg:max-w-[380px]">
           <div className="relative">
             <div aria-hidden="true" className="absolute -inset-3 rounded-[50%] border border-champagne/70" />
-            <PhotoFrame parallax shape="oval" className="aspect-[3/4]">
+            <PhotoFrame shape="oval" className="aspect-[3/4]">
               <LoopVideo
-                src="/videos/sobre-apresentacao.mp4"
-                poster="/videos/sobre-apresentacao-capa.webp"
-                posterParado="/videos/sobre-apresentacao-final.webp"
+                src="/videos/sobre-apresentacao-v2.mp4"
+                poster="/videos/sobre-apresentacao-v2-capa.webp"
+                posterParado="/videos/sobre-apresentacao-v2-final.webp"
                 umaVez
                 label="Vídeo de apresentação da Dra. Laryssa Vargas no consultório, sorrindo de braços cruzados"
-                className="object-[50%_20%]"
+                className="object-[50%_0%]"
               />
             </PhotoFrame>
           </div>
