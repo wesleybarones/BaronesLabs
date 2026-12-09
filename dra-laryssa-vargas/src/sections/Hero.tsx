@@ -210,7 +210,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             transition={{ duration: 0.7, delay: 0.9, ease: [0.34, 1.56, 0.64, 1] }}
           >
             <img
-              src="/fotos/hero-labios.webp"
+              src="/fotos/hero-labios-v2.webp"
               alt="Close de lábios com preenchimento de aspecto natural"
               width={480}
               height={480}
