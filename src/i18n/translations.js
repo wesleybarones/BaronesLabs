@@ -133,6 +133,7 @@ const pt = {
     segments: {
       lizano: 'Marca de semijoias',
       papeldeparederj: 'Papel de parede · Rio de Janeiro',
+      dralaryssavargas: 'Harmonização facial · São Gonçalo',
     },
     next: {
       tag: 'Próxima vaga',
@@ -487,6 +488,7 @@ const en = {
     segments: {
       lizano: 'Fine jewelry brand',
       papeldeparederj: 'Wallpaper · Rio de Janeiro',
+      dralaryssavargas: 'Facial harmonization · São Gonçalo',
     },
     next: {
       tag: 'Next slot',
@@ -840,6 +842,7 @@ const es = {
     segments: {
       lizano: 'Marca de joyería',
       papeldeparederj: 'Papel tapiz · Río de Janeiro',
+      dralaryssavargas: 'Armonización facial · São Gonçalo',
     },
     next: {
       tag: 'Próximo cupo',

@@ -13,7 +13,7 @@ npm run build    # gera /dist para publicar (Vercel, Netlify, Hostinger etc.)
 | O quê | Onde |
 |---|---|
 | Número do WhatsApp | `src/config.js` → `WHATSAPP_NUMBER` |
-| Links e prints dos projetos (Lizano, papeldeparederj) | `src/config.js` → `PROJECTS` (prints em `/public`, 16:10 e 9:19.5) |
+| Links e prints dos projetos (Lizano, papeldeparederj, Dra. Laryssa Vargas) | `src/config.js` → `PROJECTS` (prints em `/public`, 16:10 e 9:19.5) |
 | Adicionar projeto novo | copie um objeto em `PROJECTS` + segmento em `portfolio.segments` nas traduções |
 | Foto do Wesley | coloque em `/public` e informe em `ABOUT_PHOTO` |
 | Depoimentos reais | `src/sections/Testimonials.jsx` → `TESTIMONIALS` |

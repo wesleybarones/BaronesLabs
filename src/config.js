@@ -98,6 +98,8 @@ import lizanoDesktop from './assets/portfolio/lizano-desktop.webp'
 import lizanoMobile from './assets/portfolio/lizano-mobile.webp'
 import papelDesktop from './assets/portfolio/papeldeparederj-desktop.webp'
 import papelMobile from './assets/portfolio/papeldeparederj-mobile.webp'
+import laryssaDesktop from './assets/portfolio/dralaryssavargas-desktop.webp'
+import laryssaMobile from './assets/portfolio/dralaryssavargas-mobile.webp'
 
 export const PROJECTS = [
   {
@@ -115,6 +117,14 @@ export const PROJECTS = [
     desktop: papelDesktop,
     mobile: papelMobile,
     accent: '#D9B26A',
+  },
+  {
+    id: 'dralaryssavargas',
+    name: 'Dra. Laryssa Vargas',
+    url: 'https://dralaryssavargas.com.br',
+    desktop: laryssaDesktop,
+    mobile: laryssaMobile,
+    accent: '#C9A46A',
   },
 ]
 
