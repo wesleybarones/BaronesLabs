@@ -111,20 +111,20 @@ export const PROJECTS = [
     accent: '#E8C9A0',
   },
   {
-    id: 'papeldeparederj',
-    name: 'Papel de Parede RJ',
-    url: 'https://www.papeldeparederj.com.br',
-    desktop: papelDesktop,
-    mobile: papelMobile,
-    accent: '#D9B26A',
-  },
-  {
     id: 'dralaryssavargas',
     name: 'Dra. Laryssa Vargas',
     url: 'https://dralaryssavargas.com.br',
     desktop: laryssaDesktop,
     mobile: laryssaMobile,
     accent: '#C9A46A',
+  },
+  {
+    id: 'papeldeparederj',
+    name: 'Papel de Parede RJ',
+    url: 'https://www.papeldeparederj.com.br',
+    desktop: papelDesktop,
+    mobile: papelMobile,
+    accent: '#D9B26A',
   },
 ]
 
