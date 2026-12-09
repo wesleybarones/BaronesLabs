@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "dra-laryssa-vargas.vercel.app" }],
+      "destination": "https://dralaryssavargas.com.br/:path*",
+      "permanent": true
+    }
+  ]
+}
