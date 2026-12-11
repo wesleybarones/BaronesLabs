@@ -101,6 +101,10 @@ export function createAssembly({ root, layer, mobile = false, labels = {}, video
       height: `${b.h + pad * 2}px`,
     })
 
+  // stereo position of a point in the hero: -1 left … 1 right
+  const panX = (x) => Math.max(-1, Math.min(1, (x / (layer.clientWidth || 1)) * 2 - 1))
+  let pops = 0
+
   // ── hide / reveal page elements (only visibility + opacity/translate/scale) ──
   const hide = (el) => {
     if (!el || el.style.visibility === 'hidden') return
@@ -150,7 +154,8 @@ export function createAssembly({ root, layer, mobile = false, labels = {}, video
     return move(cur, to, d, OUT)
   }
   const click = (cur, target) => {
-    if (target) sound?.press() // only the DEPLOY click makes a sound
+    if (target) sound?.press(panX(cur.x))
+    else sound?.pop(panX(cur.x), pops++) // HUD chips
     if (!calm) {
       const ring = mk('ha-ring')
       ring.style.setProperty('--c', cur.color)
@@ -187,7 +192,7 @@ export function createAssembly({ root, layer, mobile = false, labels = {}, video
       [b.x, b.y],
     ]
     if (cur) await move(cur, corners[0], 0.45)
-    sound?.shimmer()
+    sound?.trace(d, panX(b.x + b.w / 2))
     const stroke = fin(animate(rect, { strokeDashoffset: [1, 0] }, { duration: d, ease: 'linear' }))
     if (cur) {
       const per = 2 * (b.w + b.h)
@@ -260,6 +265,7 @@ export function createAssembly({ root, layer, mobile = false, labels = {}, video
         if (n > i) {
           while (i < n) chars[i++].classList.add('on')
           const b = box(chars[i - 1])
+          sound?.key(panX(b.x))
           Object.assign(caret.style, { transform: `translate(${b.x + b.w + 2}px, ${b.y + b.h * 0.12}px)`, height: `${b.h * 0.78}px` })
           if (cur) {
             cur.x = b.x + b.w + 6
@@ -288,6 +294,7 @@ export function createAssembly({ root, layer, mobile = false, labels = {}, video
     const sel = mk('ha-sel')
     setBox(sel, b, pad)
     sel.innerHTML = `<i></i><i></i><i></i><i></i><span class="ha-measure">${Math.round(b.w)} × ${Math.round(b.h)}</span>`
+    sound?.select(panX(b.x + b.w / 2))
     fin(animate(sel, calm ? { opacity: [0, 1] } : { scaleX: [0, 1], scaleY: [0, 1] }, { duration: 0.32, ease: EASE })).catch(() => {})
     await move(cur, [b.x + b.w + pad, b.y + b.h + pad], 0.32)
     return sel
@@ -298,6 +305,7 @@ export function createAssembly({ root, layer, mobile = false, labels = {}, video
     const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
     const kbd = mk('ha-kbd')
     kbd.textContent = mac ? '⌘C' : 'Ctrl+C'
+    sound?.copy(panX(cur.x))
     animate(kbd, { x: cur.x + 16, y: cur.y - 30 }, { duration: 0 })
     await fin(calm ? animate(kbd, { opacity: [0, 1] }, { duration: 0.3 }) : animate(kbd, { opacity: [0, 1], scale: [0.6, 1] }, { type: 'spring', stiffness: 520, damping: 22 }))
     if (sel) fin(animate(sel, { opacity: [1, 0.5, 1] }, { duration: 0.3 })).catch(() => {})
@@ -339,6 +347,7 @@ export function createAssembly({ root, layer, mobile = false, labels = {}, video
     const nearX = tx - gx + (tx > gx ? -10 : 10)
     const nearY = ty - gy + 6
     fin(animate(ghost, { x: nearX, y: nearY, rotate: [0, -4, -2] }, { duration: d, ease: EASE })).catch(() => {})
+    sound?.whoosh(d, panX(gx), panX(tx))
     await move(cur, [gx + nearX + offX, gy + nearY + offY], d)
     // snap in sync with the photo's "catch", when the clip has one (video.js → BEATS.snap)
     if (video && !mobile && video.beats?.snap) await video.at(video.beats.snap).then(guard)
@@ -346,7 +355,7 @@ export function createAssembly({ root, layer, mobile = false, labels = {}, video
     move(cur, [tx + offX, ty + offY], 0.18).catch(() => {})
     await wait(0.16)
     flash(to)
-    sound?.snap()
+    sound?.snap(panX(s.x + s.w / 2))
     reveal(to, { d: 0.3, dy: 0 }).catch(() => {})
     fin(animate(ghost, { opacity: 0 }, { duration: 0.25 })).then(() => ghost.remove(), () => {})
     for (const gl of [gh, gv]) fin(animate(gl, { opacity: 0 }, { duration: 0.3 })).then(() => gl.remove(), () => {})
@@ -401,9 +410,10 @@ export function createAssembly({ root, layer, mobile = false, labels = {}, video
       work.push(fin(bar.animate([{ scale: '0 1' }, { scale: '1 1' }], { duration: 560, easing: 'cubic-bezier(0.65,0,0.35,1)' })))
     }
     if (st && statusFinal != null) work.push(scramble(st, statusFinal, 0.56))
+    if (work.length) sound?.data(0.56, btn ? panX(box(btn).x) : 0)
     await Promise.all(work)
     $('#deploy-status-wrap')?.classList.remove('ha-pending')
-    if (!mobile) sound?.chime()
+    sound?.chime()
     if (toast) await toast
     flash($('#hero-frame'), 'ha-pulse')
     await wait(mobile ? 0.2 : 0.3)
@@ -414,6 +424,7 @@ export function createAssembly({ root, layer, mobile = false, labels = {}, video
     const t = mk('ha-toast')
     t.innerHTML = `<div class="ha-toast-row"><span>▸ ${L.deploying}</span><span>baroneslabs.com.br</span></div><div class="ha-toast-bar"><i></i></div><div class="ha-toast-st">${L.waiting}</div>`
     await fin(animate(t, calm ? { opacity: [0, 1] } : { opacity: [0, 1], y: [16, 0] }, { duration: 0.22, ease: OUT }))
+    sound?.data(0.52)
     await fin(t.querySelector('i').animate([{ scale: '0 1' }, { scale: '1 1' }], { duration: 520, easing: 'cubic-bezier(0.65,0,0.35,1)', fill: 'forwards' }))
     const st = t.querySelector('.ha-toast-st')
     st.textContent = L.online
@@ -605,7 +616,7 @@ export function createAssembly({ root, layer, mobile = false, labels = {}, video
       fin(animate(sel, { opacity: 0 }, { duration: 0.3 })).then(() => sel.remove(), () => {})
       if (slot && !mobile) {
         flash(slot)
-        sound?.snap()
+        sound?.snap(panX(box(slot).x))
       }
     }
     const deployT = async () => {
@@ -630,6 +641,7 @@ export function createAssembly({ root, layer, mobile = false, labels = {}, video
   }
 
   async function play() {
+    sound?.bed(calm ? 4 : mobile ? 5 : 6.5)
     if (calm) return playCalm()
     if (mobile) return playMobile()
     const gate = { ctas: defer(), proofs: defer(), snapped: defer() }
@@ -690,6 +702,7 @@ export function createAssembly({ root, layer, mobile = false, labels = {}, video
       if (mobile) {
         chips.forEach((ch, i) => {
           reveal(ch, { d: 0.3, dy: 0, scale: 0.7, delay: i * 0.08 }).catch(() => {})
+          later(i * 0.08, () => sound?.pop(panX(box(ch).x), i))
         })
         if (slot) reveal(slot, { d: 0.3, dy: 0, scale: 0.7, delay: chips.length * 0.08 }).catch(() => {})
         return
@@ -770,6 +783,7 @@ export function createAssembly({ root, layer, mobile = false, labels = {}, video
     $('#deploy-status-wrap')?.classList.remove('ha-pending')
     $('#btn-deploy')?.classList.remove('ha-pressed')
     layer.replaceChildren()
+    sound?.stopBed(skipped ? 0.3 : 1.2)
     // skipped: the clip stops too; phones play it when the photo scrolls into view
     if (skipped) video?.stop()
     else if (calm && mobile) video?.playWhenVisible($('#hero-frame'), video.beats.desktopStart)
