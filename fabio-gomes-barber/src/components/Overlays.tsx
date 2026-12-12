@@ -98,7 +98,7 @@ export function StickyCta({ hide }: { hide: boolean }) {
           animate={{ y: "0%" }}
           exit={{ y: "110%" }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="glass fixed inset-x-0 bottom-0 z-50 border-t border-line px-4 pt-3"
+          className="sticky-cta glass fixed inset-x-0 bottom-0 z-50 border-t border-line px-4 pt-3"
           style={{ paddingBottom: "max(12px, env(safe-area-inset-bottom))" }}
         >
           <div className="mx-auto flex max-w-xl items-center gap-3">
