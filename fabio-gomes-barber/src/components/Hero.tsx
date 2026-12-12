@@ -45,7 +45,7 @@ function Particles() {
 
 const RING = "ESTILO • CONFIANÇA • ATITUDE • ESTILO • CONFIANÇA • ATITUDE • ";
 
-export function Hero() {
+export function Hero({ delay: D = 0 }: { delay?: number }) {
   const desktop = useIsDesktop();
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
@@ -77,10 +77,10 @@ export function Hero() {
       }}
     >
       {/* background */}
-      <motion.div className="absolute inset-0 -z-10" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}>
+      <motion.div className="absolute inset-0 -z-10" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4, delay: D }}>
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(255,255,255,0.03),transparent_50%),radial-gradient(ellipse_at_85%_40%,rgba(210,184,151,0.08),transparent_55%)]" />
         <motion.div className="absolute inset-0" style={{ backgroundImage: desktop ? spot : "radial-gradient(500px circle at 50% 30%, rgba(210,184,151,0.14), transparent 60%)" }} />
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-bg to-transparent" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(5,5,4,0.55)_100%)]" />
         {desktop && <Particles />}
       </motion.div>
 
@@ -109,7 +109,7 @@ export function Hero() {
             <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" aria-hidden="true">
               <circle
                 cx="50" cy="50" r="48.5" fill="none" stroke="url(#halo)" strokeWidth="0.35"
-                pathLength={1} strokeDasharray="1" style={{ animation: "draw 0.9s 0.2s var(--ease) both" }}
+                pathLength={1} strokeDasharray="1" style={{ animation: `draw 0.9s ${D + 0.2}s var(--ease) both` }}
               />
               <defs>
                 <linearGradient id="halo" x1="0" y1="0" x2="1" y2="1">
@@ -122,7 +122,7 @@ export function Hero() {
               className="absolute inset-[3%] overflow-hidden rounded-full"
               initial={{ opacity: 0, scale: 0.92, filter: "blur(8px)" }}
               animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-              transition={{ delay: 0.2, duration: 0.9, ease: EASE }}
+              transition={{ delay: D + 0.2, duration: 0.9, ease: EASE }}
             >
               <img
                 src={logo}
@@ -134,7 +134,7 @@ export function Hero() {
                 style={{ maskImage: "radial-gradient(circle, #000 62%, transparent 72%)", WebkitMaskImage: "radial-gradient(circle, #000 62%, transparent 72%)" }}
               />
               {/* light sweep */}
-              <span className="pointer-events-none absolute -inset-y-1/4 left-0 w-1/4 bg-linear-to-r from-transparent via-white/25 to-transparent mix-blend-overlay" style={{ animation: "sweep 7s 1.4s var(--ease) infinite" }} />
+              <span className="pointer-events-none absolute -inset-y-1/4 left-0 w-1/4 bg-linear-to-r from-transparent via-white/25 to-transparent mix-blend-overlay" style={{ animation: `sweep 7s ${D + 1.4}s var(--ease) infinite` }} />
               {desktop && <motion.span className="pointer-events-none absolute inset-0 mix-blend-overlay" style={{ background: gloss }} />}
             </motion.div>
           </motion.div>
@@ -146,14 +146,14 @@ export function Hero() {
             className="eyebrow mb-4 lg:mb-6"
             initial={{ opacity: 0, letterSpacing: "0.6em" }}
             animate={{ opacity: 1, letterSpacing: "0.35em" }}
-            transition={{ delay: 0.4, duration: 0.9, ease: EASE }}
+            transition={{ delay: D + 0.4, duration: 0.9, ease: EASE }}
           >
             Barbearia do FG · Esperança, Itaboraí
           </motion.p>
           <h1 className="font-display-x text-[clamp(32px,4.7vw,70px)] font-black uppercase italic leading-[0.92] tracking-[-0.02em]">
             {["Mais de 10 anos", "deixando o bairro", <Gold key="g">na régua.</Gold>].map((l, i) => (
               <span key={i} className="-mt-[0.16em] block overflow-hidden pb-[0.08em] pr-[0.12em] pt-[0.16em]">
-                <motion.span className="block" initial={{ y: "110%" }} animate={{ y: "0%" }} transition={{ delay: 0.5 + i * 0.09, duration: 0.9, ease: EASE }}>
+                <motion.span className="block" initial={{ y: "110%" }} animate={{ y: "0%" }} transition={{ delay: D + 0.5 + i * 0.09, duration: 0.9, ease: EASE }}>
                   {l}
                 </motion.span>
               </span>
@@ -161,13 +161,13 @@ export function Hero() {
           </h1>
           <motion.p
             className="mx-auto mt-4 max-w-[52ch] text-[15.5px] lg:mt-6 leading-relaxed text-text-2 md:text-[18px] lg:mx-0"
-            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.8, ease: EASE }}
+            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: D + 0.9, duration: 0.8, ease: EASE }}
           >
             Disfarçado no capricho, barba alinhada e um atendimento que faz você voltar. Aqui quem te atende é o Fábio, do começo ao fim.
           </motion.p>
           <motion.div
             className="mt-6 flex flex-col items-center gap-4 lg:mt-8 lg:items-start lg:gap-5"
-            initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.1, duration: 0.6, ease: EASE }}
+            initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: D + 1.1, duration: 0.6, ease: EASE }}
           >
             <StatusBadge />
             <div className="flex w-full flex-col items-center gap-5 sm:w-auto sm:flex-row">

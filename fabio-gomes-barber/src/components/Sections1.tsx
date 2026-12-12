@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, type MotionValue, motion, useInView, useMotionValueEvent, useScroll, useTransform, useVelocity, useSpring, useAnimationFrame, useMotionValue } from "framer-motion";
 import { SERVICE_GROUPS, serviceMsg, waLink, type Service } from "@/lib/fg";
-import { EASE, Eyebrow, FadeLines, Gold, Magnetic, Pole, Reveal, RevealHeading, WaButton, spotHandlers, useIsDesktop, useMedia } from "./primitives";
+import { EASE, Eyebrow, FadeLines, Gold, GuardIcon, Magnetic, Pole, ScissorsIcon, Reveal, RevealHeading, WaButton, spotHandlers, useIsDesktop, useMedia } from "./primitives";
 import { cn } from "@/lib/utils";
+import { scrollToEl } from "@/lib/scroll";
 
 /* ───────────── Marquee ───────────── */
-const WORDS = ["Disfarçado", "Degradê", "Barba", "Corte na tesoura", "Risco", "Sobrancelha", "Pigmentação", "Platinado", "Luzes", "Selagem", "Hidratação", "Kids"];
+const WORDS = ["Disfarçado", "Degradê", "Barba", "Corte na tesoura", "Risco", "Sobrancelha", "Pigmentação", "Platinado", "Luzes", "Selagem", "Kids"];
 
 function MarqueeRow({ reverse = false, outline = false }: { reverse?: boolean; outline?: boolean }) {
   const reduce = useMedia("(prefers-reduced-motion: reduce)");
@@ -39,7 +40,7 @@ function MarqueeRow({ reverse = false, outline = false }: { reverse?: boolean; o
 
 export function Marquee() {
   return (
-    <section aria-label="Serviços em destaque" className="relative border-y border-line bg-bg-deep py-8 md:py-10">
+    <section aria-label="Serviços em destaque" className="relative border-y border-line bg-bg-deep/75 py-8 md:py-10">
       <MarqueeRow />
       <MarqueeRow reverse outline />
       <Pole className="mx-auto mt-8 max-w-5xl px-6" />
@@ -64,14 +65,7 @@ export function Facts() {
   const items = [
     { big: <Counter to={10} suffix="+" />, label: "anos de experiência" },
     { big: <Counter to={6} />, label: "dias por semana" },
-    {
-      big: (
-        <span className="block overflow-hidden">
-          <motion.span className="block" initial={{ y: "100%" }} whileInView={{ y: "0%" }} viewport={{ once: true }} transition={{ duration: 0.9, ease: EASE, delay: 0.3 }}>8h–20h</motion.span>
-        </span>
-      ),
-      label: "horário corrido",
-    },
+    { big: <Counter to={12} suffix="h" />, label: "por dia, das 8h às 20h" },
     { big: <Counter to={1} />, label: "barbeiro: o Fábio te atende do início ao fim" },
   ];
   return (
@@ -140,7 +134,15 @@ export function Diferenciais() {
 }
 
 /* ───────────── Disfarçado ───────────── */
-const RULER = ["0", "0,5", "1", "1,5", "2", "3", "Tesoura"];
+const RULER: Array<{ label: string; teeth: number | null }> = [
+  { label: "0", teeth: 0 },
+  { label: "0,5", teeth: 2 },
+  { label: "1", teeth: 4 },
+  { label: "1,5", teeth: 6 },
+  { label: "2", teeth: 8 },
+  { label: "3", teeth: 11 },
+  { label: "Tesoura", teeth: null },
+];
 
 function DisfarcadoWord({ progress }: { progress: MotionValue<number> }) {
   // progress 0..1 → the solid part of the word rises from the bottom to the top, like a fade being cut
@@ -152,10 +154,9 @@ function DisfarcadoWord({ progress }: { progress: MotionValue<number> }) {
     <motion.h2
       aria-label="Disfarçado"
       style={{ maskImage: mask, WebkitMaskImage: mask }}
-      className="font-display-x text-gold select-none text-[clamp(46px,8.4vw,140px)] font-black uppercase italic leading-[0.9] tracking-[-0.02em]"
+      className="font-display-x text-gold select-none whitespace-nowrap pr-[0.08em] text-[10.4vw] font-black uppercase italic leading-[0.9] tracking-[-0.02em] lg:text-[clamp(46px,8.4vw,140px)]"
     >
-      <span className="hidden pr-[0.08em] sm:inline">Disfarçado</span>
-      <span className="sm:hidden">Disfar-<br />çado</span>
+      Disfarçado
     </motion.h2>
   );
 }
@@ -164,13 +165,15 @@ function Ruler({ progress, vertical }: { progress: MotionValue<number>; vertical
   const [p, setP] = useState(0);
   useMotionValueEvent(progress, "change", setP);
   return (
-    <ol className={cn("flex text-[12px] font-semibold tracking-[0.2em]", vertical ? "flex-col-reverse gap-5 border-l border-line pl-4" : "justify-between border-t border-line pt-3")} aria-label="Escala de pentes, do zero à tesoura">
+    <ol className={cn("flex text-[12px] font-semibold tracking-[0.12em]", vertical ? "flex-col-reverse gap-3 border-l border-line pl-4" : "justify-between border-t border-line pt-4")} aria-label="Escala de pentes da máquina, do zero à tesoura">
       {RULER.map((r, i) => {
         const lit = p >= (i + 0.5) / RULER.length;
+        const icon = r.teeth === null ? <ScissorsIcon className={vertical ? "h-7 w-6" : "h-6 w-5"} /> : <GuardIcon teeth={r.teeth} className={vertical ? "h-7 w-6" : "h-6 w-5"} />;
         return (
-          <li key={r} className={cn("relative uppercase transition-colors duration-300", lit ? "text-gold" : "text-text-3")}>
+          <li key={r.label} className={cn("relative flex items-center uppercase transition-colors duration-300", vertical ? "gap-3" : "flex-col gap-1.5", lit ? "text-gold" : "text-text-3")}>
             {vertical && <span className={cn("absolute -left-[19px] top-1/2 h-px w-2.5 -translate-y-1/2 transition-colors", lit ? "bg-gold" : "bg-line-strong")} />}
-            {r}
+            {icon}
+            <span className={cn(!vertical && r.label === "Tesoura" && "text-[9.5px] tracking-[0.08em]")}>{r.label}</span>
           </li>
         );
       })}
@@ -212,7 +215,7 @@ export function Disfarcado() {
   );
 
   return (
-    <section ref={ref} aria-label="Disfarçado, a especialidade" className={cn("relative bg-bg-deep", desktop ? "h-[260vh]" : "py-24")}>
+    <section ref={ref} aria-label="Disfarçado, a especialidade" className={cn("relative bg-bg-deep/70", desktop ? "h-[260vh]" : "py-24")}>
       <div className={cn("overflow-hidden", desktop && "sticky top-0 flex h-[100svh] items-center")}>
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_60%,rgba(210,184,151,0.1),transparent_60%)]" aria-hidden="true" />
         <FadeLines opacity={0.1} />
@@ -257,10 +260,14 @@ function ServiceCard({ s, className }: { s: Service; className?: string }) {
 export function Servicos() {
   const desktop = useMedia("(min-width: 1024px)");
   const [active, setActive] = useState(SERVICE_GROUPS[0].id);
+  // While a chip-triggered scroll is running, ignore the "group in view" updates it causes.
+  const lockUntil = useRef(0);
   const jump = (id: string) => {
     setActive(id);
-    document.getElementById(`grp-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    lockUntil.current = Date.now() + 1500;
+    scrollToEl(document.getElementById(`grp-${id}`), -136);
   };
+  const seen = (id: string) => { if (Date.now() > lockUntil.current) setActive(id); };
   return (
     <section id="servicos" aria-labelledby="serv-title" className="relative py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
@@ -291,7 +298,13 @@ export function Servicos() {
 
         <div className="mt-10 flex flex-col gap-14 md:mt-16">
           {SERVICE_GROUPS.map((g) => (
-            <div key={g.id} id={`grp-${g.id}`} className="scroll-mt-36">
+            <motion.div
+              key={g.id}
+              id={`grp-${g.id}`}
+              className="scroll-mt-36"
+              viewport={{ margin: "-40% 0px -55% 0px" }}
+              onViewportEnter={() => seen(g.id)}
+            >
               <p className="eyebrow mb-5 flex items-center gap-4">
                 {g.label} <span className="h-px flex-1 bg-line" />
               </p>
@@ -309,12 +322,11 @@ export function Servicos() {
                   className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2"
                   initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.1 }}
                   variants={{ hidden: {}, show: { transition: { staggerChildren: 0.06 } } }}
-                  onViewportEnter={() => setActive(g.id)}
                 >
                   {g.items.map((s) => <ServiceCard key={s.name} s={s} className={cn("shrink-0 snap-start", g.items.length === 1 ? "w-full" : s.feature ? "w-[86%]" : "w-[78%]")} />)}
                 </motion.div>
               )}
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

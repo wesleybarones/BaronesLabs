@@ -7,11 +7,14 @@ import { Clube, ComoAgendar, CtaFinal, Faq, Fabio, Footer, Galeria, OndeFica } f
 import { Cursor, ScrollProgress, StickyCta, Toast, useToast } from "./components/Overlays";
 import { Blade } from "./components/primitives";
 import { setLenis } from "./lib/scroll";
+import { INTRO_HOLD, Intro, shouldShowIntro } from "./components/Intro";
 
 export default function App() {
   const [ctaVisible, setCtaVisible] = useState(false);
   const onCtaVisible = useCallback((v: boolean) => setCtaVisible(v), []);
   const toast = useToast();
+  const [intro] = useState(shouldShowIntro);
+  const [introDone, setIntroDone] = useState(!intro);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -25,11 +28,12 @@ export default function App() {
 
   return (
     <>
+      {intro && !introDone && <Intro onDone={() => setIntroDone(true)} />}
       <ScrollProgress />
       <Cursor />
       <Nav />
       <main>
-        <Hero />
+        <Hero delay={intro ? INTRO_HOLD + 0.25 : 0} />
         <Marquee />
         <Facts />
         <Blade />

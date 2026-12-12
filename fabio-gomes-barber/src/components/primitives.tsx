@@ -240,3 +240,32 @@ export function spotHandlers() {
     },
   };
 }
+
+/** Clipper guard ("pente da máquina") seen from the side: teeth get longer with the guard number. */
+export function GuardIcon({ teeth, className }: { teeth: number; className?: string }) {
+  const xs = [5, 8.5, 12, 15.5, 19];
+  return (
+    <svg viewBox="0 0 24 26" className={className} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+      <rect x="3" y="2.5" width="18" height="4.5" rx="1.6" fill="currentColor" fillOpacity="0.18" />
+      {teeth === 0 ? (
+        // no guard: just the clipper blade
+        <path d="M4 9.5h16M5 9.5v1.6M8.5 9.5v1.6M12 9.5v1.6M15.5 9.5v1.6M19 9.5v1.6" />
+      ) : (
+        <>
+          {xs.map((x) => <path key={x} d={`M${x} 7v${teeth}`} />)}
+          <path d={`M3.5 7 Q3 ${7 + teeth} 5 ${7 + teeth}`} strokeOpacity="0.6" />
+        </>
+      )}
+    </svg>
+  );
+}
+
+export function ScissorsIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 26" className={className} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+      <circle cx="6.5" cy="19.5" r="3" />
+      <circle cx="17.5" cy="19.5" r="3" />
+      <path d="M8.6 17.4 18 3M15.4 17.4 6 3" />
+    </svg>
+  );
+}

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import logo from "@/assets/logo.webp";
-import { ADDRESS, HOURS, INSTAGRAM, MSG, WA_DISPLAY, mapsEmbed, mapsLink, spClock, waLink, wazeLink } from "@/lib/fg";
+import { ADDRESS, HOURS, INSTAGRAM, MSG, WA_DISPLAY, directionsLink, mapsEmbed, spClock, waLink, wazeLink } from "@/lib/fg";
 import { EASE, Eyebrow, FadeLines, Gold, Magnetic, Monogram, PhotoFrame, Pole, Reveal, RevealHeading, StatusBadge, WaButton, useIsDesktop, useMedia } from "./primitives";
 import { cn } from "@/lib/utils";
 import { scrollToId } from "@/lib/scroll";
@@ -14,13 +14,31 @@ const STEPS = [
 ];
 
 export function ComoAgendar() {
+  const desktop = useMedia("(min-width: 768px)");
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 80%", "end 55%"] });
   const line = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
   const [p, setP] = useState(0);
-  useEffect(() => line.on("change", setP), [line]);
+  useEffect(() => line.on("change", (v) => { if (desktop) setP(v); }), [line, desktop]);
+
+  // mobile: horizontal swipe, progress follows the carousel
+  const track = useRef<HTMLOListElement>(null);
+  const [hp, setHp] = useState(0);
+  const onTrackScroll = () => {
+    const t = track.current;
+    if (!t) return;
+    const max = t.scrollWidth - t.clientWidth;
+    setHp(max > 0 ? t.scrollLeft / max : 0);
+  };
+  const progress = desktop ? p : hp;
+  const goTo = (i: number) => {
+    const t = track.current;
+    const card = t?.children[i] as HTMLElement | undefined;
+    if (t && card) t.scrollTo({ left: card.offsetLeft - t.offsetLeft - 20, behavior: "smooth" });
+  };
+
   return (
-    <section aria-labelledby="como-title" className="relative border-y border-line bg-bg-deep py-24 md:py-32">
+    <section aria-labelledby="como-title" className="relative border-y border-line bg-bg-deep/70 py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="text-center">
           <Eyebrow>Como agendar</Eyebrow>
@@ -28,33 +46,47 @@ export function ComoAgendar() {
             <RevealHeading className="mt-5 text-[clamp(32px,4.2vw,58px)] leading-[0.98]" lines={["Três passos.", <Gold key="g">Sem enrolação.</Gold>]} />
           </div>
         </div>
-        <div ref={ref} className="relative mt-16 md:mt-20">
-          {/* desktop line */}
-          <div className="absolute left-[16.66%] right-[16.66%] top-7 hidden h-px bg-line md:block" aria-hidden="true">
-            <motion.div className="h-full origin-left bg-gold" style={{ scaleX: line }} />
-          </div>
-          {/* mobile line */}
-          <div className="absolute bottom-6 left-7 top-7 w-px bg-line md:hidden" aria-hidden="true">
-            <motion.div className="h-full w-full origin-top bg-gold" style={{ scaleY: line }} />
-          </div>
-          <ol className="grid gap-12 md:grid-cols-3 md:gap-8">
+        <div ref={ref} className="relative mt-14 md:mt-20">
+          {desktop ? (
+            <div className="absolute left-[16.66%] right-[16.66%] top-7 h-px bg-line" aria-hidden="true">
+              <motion.div className="h-full origin-left bg-gold" style={{ scaleX: line }} />
+            </div>
+          ) : (
+            <div className="mb-6 flex items-center gap-3" aria-hidden="true">
+              <div className="h-px flex-1 bg-line">
+                <div className="h-full origin-left bg-gold transition-transform duration-150" style={{ transform: `scaleX(${0.18 + hp * 0.82})` }} />
+              </div>
+              <span className="text-[12px] font-semibold tracking-[0.2em] text-text-3">ARRASTE →</span>
+            </div>
+          )}
+          <ol
+            ref={track}
+            onScroll={desktop ? undefined : onTrackScroll}
+            className={cn(desktop ? "grid grid-cols-3 gap-8" : "no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2")}
+          >
             {STEPS.map((s, i) => {
-              const lit = p >= i / 2 - 0.02;
+              const lit = progress >= i / 2 - 0.02;
               return (
-                <li key={s.t} className="relative flex gap-6 md:flex-col md:items-center md:text-center">
+                <li
+                  key={s.t}
+                  onClick={desktop ? undefined : () => goTo(i)}
+                  className={cn(
+                    "relative flex flex-col",
+                    desktop ? "items-center text-center" : "w-[78%] shrink-0 snap-start rounded-[14px] border border-line bg-surface/80 p-6",
+                    !desktop && lit && "border-line-strong",
+                  )}
+                >
                   <span className={cn("font-display-x relative z-10 grid size-14 shrink-0 place-items-center rounded-full border text-[20px] font-black italic transition-all duration-500", lit ? "border-gold bg-gold text-ink shadow-[0_0_30px_rgba(210,184,151,0.35)]" : "border-line-strong bg-bg-deep text-text-3")}>
                     {i + 1}
                   </span>
-                  <div>
-                    <h3 className="font-display-x text-[22px] font-bold uppercase leading-tight md:mt-6">{s.t}</h3>
-                    <p className="mt-2 text-[15.5px] leading-relaxed text-text-2">{s.d}</p>
-                  </div>
+                  <h3 className="font-display-x mt-6 text-[22px] font-bold uppercase leading-tight">{s.t}</h3>
+                  <p className="mt-2 text-[15.5px] leading-relaxed text-text-2">{s.d}</p>
                 </li>
               );
             })}
           </ol>
         </div>
-        <Reveal className="mt-16 flex justify-center">
+        <Reveal className="mt-14 flex justify-center md:mt-16">
           <Magnetic><WaButton /></Magnetic>
         </Reveal>
       </div>
@@ -238,7 +270,7 @@ function MemberCard() {
 
 export function Clube() {
   return (
-    <section id="clube" aria-labelledby="clube-title" className="relative overflow-hidden bg-bg-deep py-24 md:py-36">
+    <section id="clube" aria-labelledby="clube-title" className="relative overflow-hidden bg-bg-deep/70 py-24 md:py-36">
       <div className="pointer-events-none absolute right-[10%] top-1/2 size-[640px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(210,184,151,0.14),transparent_65%)]" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 md:px-8 lg:grid-cols-12">
         <div className="order-2 lg:order-1 lg:col-span-6">
@@ -393,7 +425,7 @@ export function OndeFica({ onCopy }: { onCopy: () => void }) {
     try { await navigator.clipboard.writeText(ADDRESS); onCopy(); } catch { /* ignore */ }
   };
   return (
-    <section id="onde-fica" aria-labelledby="onde-title" className="relative border-t border-line bg-surface/40 py-24 md:py-32">
+    <section id="onde-fica" aria-labelledby="onde-title" className="relative border-t border-line bg-bg-deep/40 py-24 md:py-32">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 md:px-8 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Eyebrow>Onde fica</Eyebrow>
@@ -409,8 +441,11 @@ export function OndeFica({ onCopy }: { onCopy: () => void }) {
             </div>
             <p className="mt-3 text-[14.5px] text-gold-light">Fácil acesso · estacione na rua, em frente à barbearia</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <a href={mapsLink} target="_blank" rel="noopener noreferrer" className="btn-line h-12 px-5 text-[14.5px]">Abrir no Google Maps</a>
-              <a href={wazeLink} target="_blank" rel="noopener noreferrer" className="btn-line h-12 px-5 text-[14.5px]">Abrir no Waze</a>
+              <a href={directionsLink} target="_blank" rel="noopener noreferrer" className="btn-gold h-12 px-5 text-[14.5px]">
+                <svg viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z" /></svg>
+                Como chegar (traçar rota)
+              </a>
+              <a href={wazeLink} target="_blank" rel="noopener noreferrer" className="btn-line h-12 px-5 text-[14.5px]">Ir pelo Waze</a>
             </div>
           </Reveal>
           <Reveal className="mt-10" delay={0.1}>
@@ -477,7 +512,7 @@ export function CtaFinal({ onVisible }: { onVisible: (v: boolean) => void }) {
 /* ───────────── Rodapé ───────────── */
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-bg-deep pb-28 pt-16 md:pb-12">
+    <footer className="border-t border-line bg-bg-deep/85 pb-28 pt-16 md:pb-12">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 md:px-8 lg:grid-cols-12">
         <div className="flex items-center gap-5 lg:col-span-4">
           <img src={logo} alt="Fábio Gomes Barber" width={96} height={96} loading="lazy" className="size-24 rounded-full object-cover" style={{ maskImage: "radial-gradient(circle, #000 60%, transparent 72%)", WebkitMaskImage: "radial-gradient(circle, #000 60%, transparent 72%)" }} />
@@ -505,6 +540,10 @@ export function Footer() {
       <div className="mx-auto mt-14 max-w-7xl border-t border-line px-5 pt-8 text-center md:px-8">
         <p className="text-[13px] italic text-text-3">“…que a mão do Senhor fez isso.” <span className="not-italic">(Isaías 41:20)</span></p>
         <p className="mt-3 text-[12px] text-text-3">© {new Date().getFullYear()} Fábio Gomes Barber</p>
+        <p className="mt-4 text-[12.5px] text-text-3">
+          Feito por{" "}
+          <a href="https://baroneslabs.com.br" target="_blank" rel="noopener" className="link-u font-semibold text-gold-light">BaronesLabs</a>
+        </p>
       </div>
     </footer>
   );

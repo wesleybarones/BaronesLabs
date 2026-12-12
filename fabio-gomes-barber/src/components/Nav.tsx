@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { ADDRESS } from "@/lib/fg";
-import { EASE, Monogram, StatusBadge, WaButton } from "./primitives";
+import logo from "@/assets/logo.webp";
+import { EASE, StatusBadge, WaButton } from "./primitives";
 import { cn } from "@/lib/utils";
 import { scrollToId } from "@/lib/scroll";
 
@@ -45,7 +46,14 @@ export function Nav() {
       >
         <nav className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 md:px-8" aria-label="Principal">
           <a href="#topo" onClick={(e) => { e.preventDefault(); go("topo"); }} className="flex items-center gap-3" aria-label="Fábio Gomes Barber, início">
-            <Monogram className="text-3xl" />
+            <img
+              src={logo}
+              alt=""
+              width={52}
+              height={52}
+              className="size-[52px] rounded-full object-cover"
+              style={{ maskImage: "radial-gradient(circle, #000 64%, transparent 71%)", WebkitMaskImage: "radial-gradient(circle, #000 64%, transparent 71%)" }}
+            />
             <span className="hidden text-[11px] font-semibold uppercase leading-tight tracking-[0.3em] text-text-2 sm:block">
               Fábio Gomes
               <br />
@@ -84,7 +92,7 @@ export function Nav() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-40 flex flex-col bg-bg-deep px-6 pb-10 pt-28 lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col bg-bg-deep/95 backdrop-blur-md px-6 pb-10 pt-28 lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

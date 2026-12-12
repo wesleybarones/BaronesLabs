@@ -15,9 +15,12 @@ export const serviceMsg = (name: string) =>
 export const waLink = (msg: string = MSG.geral) =>
   `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
 
-export const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`;
-export const wazeLink = `https://waze.com/ul?q=${encodeURIComponent(ADDRESS)}&navigate=yes`;
-export const mapsEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS)}&z=16&output=embed`;
+/** Full address used for map lookups (no "Reta Velha" here: it made Google pick the wrong spot). */
+const MAP_QUERY = "Avenida Frei Vicente Bocard, 23 - Esperança, Itaboraí - RJ, Brasil";
+/** Opens Google Maps with the route already traced from the visitor's location. */
+export const directionsLink = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(MAP_QUERY)}&travelmode=driving`;
+export const wazeLink = `https://waze.com/ul?q=${encodeURIComponent(MAP_QUERY)}&navigate=yes`;
+export const mapsEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&z=17&hl=pt-BR&output=embed`;
 
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -82,20 +85,18 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
   {
     id: "barba", label: "Barba", chip: "Barba", cols: "lg:grid-cols-5",
     items: [
-      { name: "Barba", desc: "Desenho alinhado, toalha quente e navalha.", span: "lg:col-span-2" },
+      { name: "Barba", desc: "Desenho alinhado e contorno feito na navalha.", span: "lg:col-span-2" },
       { name: "Combo corte + barba", desc: "O pacote completo numa sentada só.", span: "lg:col-span-2", badge: "MAIS PEDIDO JUNTO" },
       { name: "Sobrancelha", desc: "Limpeza discreta, sem exagero." },
     ],
   },
   {
-    id: "quimica", label: "Química e tratamento", chip: "Química", cols: "lg:grid-cols-4",
+    id: "quimica", label: "Química", chip: "Química", cols: "lg:grid-cols-5",
     items: [
       { name: "Pigmentação", desc: "Realça falhas e deixa o corte e a barba mais definidos.", span: "lg:col-span-2" },
       { name: "Platinado", desc: "Descoloração cuidadosa pro loiro gelo." },
       { name: "Luzes", desc: "Mechas pra dar contraste no visual." },
       { name: "Selagem", desc: "Fio alinhado e com menos volume." },
-      { name: "Relaxamento", desc: "Diminui o volume e facilita o dia a dia." },
-      { name: "Hidratação", desc: "Fio macio e com brilho depois da química.", span: "lg:col-span-2" },
     ],
   },
   {
