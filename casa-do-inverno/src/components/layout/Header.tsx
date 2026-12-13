@@ -27,7 +27,7 @@ export function Header({ cartCount, onCartClick }: Props) {
           </svg>
         </button>
 
-        <Link href="/" aria-label="Casa do Inverno, página inicial" className="flex items-center">
+        <Link href="/" className="flex items-center">
           <Logo size="sm" />
         </Link>
 

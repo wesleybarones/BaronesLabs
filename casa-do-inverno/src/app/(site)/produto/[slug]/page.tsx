@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd, productJsonLd } from "@/components/seo/JsonLd";
 import { notFound } from "next/navigation";
 import { AddToCart } from "@/components/product/AddToCart";
 import { Gallery } from "@/components/product/Gallery";
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: p.name,
     description,
     alternates: { canonical: `/produto/${p.slug}` },
-    openGraph: { title: p.name, description, images: p.images[0] ? [imageUrl(p.images[0])] : [] },
+    openGraph: { type: "website", locale: "pt_BR", siteName: "Casa do Inverno", title: p.name, description, images: p.images[0] ? [{ url: imageUrl(p.images[0]), alt: p.image_alts[0] || p.name }] : [] },
   };
 }
 
@@ -39,6 +40,7 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <main data-theme={theme} className="mx-auto max-w-6xl px-5 py-8">
+      <JsonLd data={productJsonLd(product)} />
       <nav aria-label="Você está em" className="eyebrow mb-6 text-ink-soft">
         <Link href="/" className="hover:underline">Início</Link> / <Link href={`/${product.category}`} className="hover:underline">{CATEGORIES[product.category].label}</Link>
       </nav>

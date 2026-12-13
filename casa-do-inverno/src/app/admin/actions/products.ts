@@ -99,10 +99,25 @@ export async function duplicateProduct(id: string): Promise<ActionResult> {
   // Base = slug inteiro: nomes que terminam em número ("biquini-tam-12") não perdem o número.
   const base = p.slug as string;
   const slug = uniqueSlug(base, await takenSlugs(supabase, base));
-  const { id: _id, created_at: _c, updated_at: _u, slug: _s, ...rest } = p;
+  const copy = {
+    slug,
+    name: `${p.name} (cópia)`,
+    description: p.description,
+    category: p.category,
+    theme: p.theme,
+    audience: p.audience,
+    price: p.price,
+    promo_price: p.promo_price,
+    sizes: p.sizes,
+    colors: p.colors,
+    images: p.images,
+    image_alts: p.image_alts,
+    featured: false,
+    visible: false,
+  };
   const { data, error } = await supabase
     .from("products")
-    .insert({ ...rest, slug, name: `${p.name} (cópia)`, visible: false, featured: false })
+    .insert(copy)
     .select("id")
     .single();
   if (error || !data) return { ok: false, error: GENERIC_ERROR };

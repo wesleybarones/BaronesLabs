@@ -34,7 +34,7 @@ export function Logo({ variant = "ink", size = "sm", className = "" }: Props) {
   const s = sizes[size];
   const color = variant === "white" ? "text-white" : "text-ink";
   return (
-    <span className={`inline-flex items-center ${size === "lg" ? "flex-col gap-3" : "gap-2"} ${color} ${className}`} aria-label="Casa do Inverno">
+    <span className={`inline-flex items-center ${size === "lg" ? "flex-col gap-3" : "gap-2"} ${color} ${className}`} role="img" aria-label="Casa do Inverno">
       <SnowHouseMark className={s.mark} />
       <span className="flex flex-col items-center leading-none font-serif" aria-hidden="true">
         <span className={`${s.small} lowercase`}>casa do</span>

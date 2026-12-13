@@ -3,6 +3,7 @@ import { FeaturedProducts } from "@/components/home/FeaturedProducts";
 import { HeroCarousel } from "@/components/home/HeroCarousel";
 import { Testimonials } from "@/components/home/Testimonials";
 import { VisitUs } from "@/components/home/VisitUs";
+import { JsonLd, storeJsonLd } from "@/components/seo/JsonLd";
 import { isSpecialHoursActive } from "@/lib/hours";
 import { getBanners, getProducts, getSettings, getTestimonials } from "@/lib/queries";
 
@@ -17,6 +18,7 @@ export default async function Home() {
   ]);
   return (
     <main data-theme="home">
+      <JsonLd data={storeJsonLd(settings)} />
       <h1 className="sr-only">Casa do Inverno — moda praia, inverno e fantasias em Alcântara</h1>
       <HeroCarousel banners={banners} />
       <AboutStall text={settings.about_text} />

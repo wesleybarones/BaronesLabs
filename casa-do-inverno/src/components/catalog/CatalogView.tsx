@@ -42,7 +42,7 @@ export function CatalogView({ category, products }: { category: Category; produc
     <main data-theme={theme}>
       <section className="bg-accent text-accent-ink transition-colors">
         <div className="mx-auto max-w-6xl px-5 py-14 text-center">
-          <p className="eyebrow opacity-80">Casa do Inverno</p>
+          <p className="eyebrow">Casa do Inverno</p>
           <h1 className="title-serif mt-2 text-5xl sm:text-6xl">
             {filters.theme === "halloween" ? "Halloween" : filters.theme === "carnaval" ? "Carnaval" : CATEGORIES[category].label}
           </h1>
