@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #f2eee7;
+  --cream-deep: #e8e2d8;
+  --ink: #2b2826;
+  --ink-soft: #5c5753;
+  --accent: #2b2826;
+  --accent-ink: #f2eee7;
+}
+
+/* Cor de destaque por página: a base nunca muda. Tons escolhidos para AA sobre o creme. */
+[data-theme="inverno"] { --accent: #2f5d7c; --accent-ink: #ffffff; }
+[data-theme="verao"] { --accent: #b5452f; --accent-ink: #ffffff; }
+[data-theme="fantasias"] { --accent: #5b2a86; --accent-ink: #ffffff; }
+[data-theme="halloween"] { --accent: #a84a00; --accent-ink: #ffffff; }
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-cream-deep: var(--cream-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-gold: #b08d3c;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* Filete com losango, como na logo */
+.rule-diamond {
+  display: flex; align-items: center; gap: 0.75rem; color: var(--ink);
+}
+.rule-diamond::before, .rule-diamond::after {
+  content: ""; height: 1px; flex: 1; background: currentColor; opacity: 0.5;
+}
+.eyebrow {
+  font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 0.22em; font-size: 0.72rem;
+}
+.title-serif {
+  font-family: var(--font-serif); font-weight: 500; letter-spacing: 0.02em; line-height: 1.05;
+}
