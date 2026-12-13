@@ -1,11 +1,11 @@
 "use client";
 
+import { useStoreWhatsApp } from "@/components/layout/StoreContext";
 import { useState } from "react";
 import { useCart } from "@/components/cart/CartProvider";
 import { WhatsAppIcon } from "@/components/layout/WhatsAppFab";
 import { effectivePrice, isSoldOut } from "@/lib/catalog";
 import { buildWhatsAppUrl } from "@/lib/cart/whatsapp";
-import { SITE } from "@/lib/site";
 import type { Product } from "@/lib/types";
 
 function OptionGroup({ legend, children }: { legend: string; children: React.ReactNode }) {
@@ -29,7 +29,9 @@ function Chip({ label, name, checked, disabled, onChange, ariaLabel }: {
   );
 }
 
-export function AddToCart({ product, phone = SITE.whatsapp, productUrl }: { product: Product; phone?: string; productUrl?: string }) {
+export function AddToCart({ product, phone: phoneProp, productUrl }: { product: Product; phone?: string; productUrl?: string }) {
+  const storePhone = useStoreWhatsApp();
+  const phone = phoneProp ?? storePhone;
   const { add, open } = useCart();
   const [size, setSize] = useState<string | null>(null);
   const [color, setColor] = useState<string | null>(null);

@@ -1,12 +1,14 @@
 "use client";
 
+import { useStoreWhatsApp } from "@/components/layout/StoreContext";
 import { useState } from "react";
 import { WhatsAppIcon } from "@/components/layout/WhatsAppFab";
 import { buildWhatsAppMessage, buildWhatsAppUrl, type Checkout } from "@/lib/cart/whatsapp";
-import { SITE } from "@/lib/site";
 import { useCart } from "./CartProvider";
 
-export function CheckoutForm({ phone = SITE.whatsapp }: { phone?: string }) {
+export function CheckoutForm({ phone: phoneProp }: { phone?: string }) {
+  const storePhone = useStoreWhatsApp();
+  const phone = phoneProp ?? storePhone;
   const { items, clear } = useCart();
   const [name, setName] = useState("");
   const [delivery, setDelivery] = useState<Checkout["delivery"]>("retirada");
