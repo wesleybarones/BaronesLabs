@@ -6,9 +6,11 @@ Status: aguardando aprovação
 ## 1. Intenção
 
 A Casa do Inverno é uma **barraca de camelô com mais de 30 anos no mesmo ponto**, na
-Rua Antônio Alves, Alcântara, São Gonçalo (RJ). É a primeira barraca da rua, ao lado da
-lanchonete do Chinês. Apesar do nome, vende **moda verão** (biquíni, maiô, sunga, saída de
-praia, proteção UV), **moda inverno** e **fantasias** de carnaval e Halloween. Grande parte
+R. Antônio Alves, Alcântara, São Gonçalo (RJ), CEP 24710-390 (Plus Code 5XJW+5W). É a
+primeira barraca da rua, ao lado da lanchonete do Chinês. No Google Maps, a loja aparece
+como "Casa do Inverno Alcântara", com nota 5,0 em 9 avaliações. Apesar do nome, vende **moda verão** (biquíni, maiô, sunga, saída de
+praia, proteção UV), **moda inverno** (segundo as avaliações do Google, gorros, meias,
+luvas e acessórios de frio) e **fantasias** de carnaval e Halloween. Grande parte
 do catálogo é **infantil** (tamanhos 2 a 12) e os adultos vão de P a G.
 
 Hoje a loja vende pelo Instagram (@casadoinvernoalcantara, perfil novo, cerca de 940
@@ -98,8 +100,10 @@ no plano grátis. O cliente preferiu a Vercel.
 5. **Contato e endereço:**
    - endereço por escrito e a referência "primeira barraca da rua, ao lado da lanchonete do Chinês";
    - horário vindo do admin (normal: seg. a sáb., 9h às 19h; aviso especial: dezembro, 8h às 20h);
-   - mapa do Google Maps incorporado por busca de endereço, mais o botão "Abrir no Maps"
-     com o link curto do cliente (`https://maps.app.goo.gl/3Fi5s1XdfH2qZ8r39`);
+   - mapa do Google Maps incorporado pela busca "Casa do Inverno Alcântara, R. Antônio Alves,
+     São Gonçalo - RJ, 24710-390" (embed sem chave de API), mais o botão "Como chegar" com o
+     link do cliente (`https://maps.app.goo.gl/RpJtyqahYvySQNmS7`);
+   - selo "5,0 no Google", com link para as avaliações;
    - botões de WhatsApp e Instagram.
 6. **Rodapé:** logo, menu, horário, redes, "Feito por Barones Labs" (o builder confirma
    isso com o cliente).
