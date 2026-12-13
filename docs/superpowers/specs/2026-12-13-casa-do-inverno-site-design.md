@@ -1,7 +1,7 @@
 # Casa do Inverno: site com catálogo, carrinho e admin (design / prompt mestre)
 
 Data: 2026-12-13
-Status: aguardando aprovação
+Status: aprovado pelo cliente em 2026-12-13
 
 ## 1. Intenção
 
@@ -97,7 +97,15 @@ no plano grátis. O cliente preferiu a Vercel.
    a história real (fundador, ano, lembrança marcante) e as fotos.
 4. **Destaques:** grade com os produtos marcados como "destaque" no admin (até 8), com
    atalhos para as 3 categorias.
-5. **Contato e endereço:**
+5. **Depoimentos:** 2 ou 3 avaliações reais do Google, só com o primeiro nome de quem
+   escreveu, mais o selo "5,0 no Google". São editáveis no admin. Seed inicial:
+   - Evellyn: "Atendimento excelente! Produtos de qualidade! Compro com eles há anos!"
+   - William: "Melhor lugar para comprar toucas, meias, luvas e acessórios de frio. E ainda tem fantasias!"
+   - Joyce: "O melhor lugar para comprar acessórios de inverno! Qualidade, atendimento e preço justo!"
+
+   (Os textos acima foram traduzidos de volta a partir da versão em inglês do Google. O
+   builder deve conferir o original em português no Google Maps antes de publicar.)
+6. **Contato e endereço:**
    - endereço por escrito e a referência "primeira barraca da rua, ao lado da lanchonete do Chinês";
    - horário vindo do admin (normal: seg. a sáb., 9h às 19h; aviso especial: dezembro, 8h às 20h);
    - mapa do Google Maps incorporado pela busca "Casa do Inverno Alcântara, R. Antônio Alves,
@@ -105,9 +113,9 @@ no plano grátis. O cliente preferiu a Vercel.
      link do cliente (`https://maps.app.goo.gl/RpJtyqahYvySQNmS7`);
    - selo "5,0 no Google", com link para as avaliações;
    - botões de WhatsApp e Instagram.
-6. **Rodapé:** logo, menu, horário, redes, "Feito por Barones Labs" (o builder confirma
+7. **Rodapé:** logo, menu, horário, redes, "Feito por Barones Labs" (o builder confirma
    isso com o cliente).
-7. **Botão flutuante de WhatsApp** em todas as páginas públicas.
+8. **Botão flutuante de WhatsApp** em todas as páginas públicas.
 
 ### 6.2 Páginas de categoria: `/inverno`, `/verao`, `/fantasias`
 - Faixa de título com a cor da página e uma frase curta.
@@ -161,6 +169,7 @@ no plano grátis. O cliente preferiu a Vercel.
     câmera, reordenáveis, a primeira é a capa), destaque na home (sim/não), visível (sim/não).
   - O slug é gerado a partir do nome.
 - **Banners:** criar, ordenar, ativar/desativar, com imagem, textos e link.
+- **Depoimentos:** criar, editar, ordenar e ocultar (nome, texto, nota).
 - **Informações da loja:** WhatsApp, endereço, referência, horário normal, aviso de
   horário especial (com data de fim opcional, para sumir sozinho), Instagram, texto do "Sobre".
 
@@ -172,6 +181,7 @@ no plano grátis. O cliente preferiu a Vercel.
 - `banners`: id, image, title, subtitle, cta_label, cta_href, position, active.
 - `store_settings`: linha única com whatsapp, address, reference, hours, special_hours_text,
   special_hours_until, instagram, about_text.
+- `testimonials`: id, name, text, rating, position, active.
 - `admins`: user_id (referência a auth.users).
 - **RLS:**
   - o público lê produtos visíveis, banners ativos e as configurações;
