@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
-import { Header } from "@/components/layout/Header";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { CartProvider } from "@/components/cart/CartProvider";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
 import { SITE } from "@/lib/site";
@@ -19,10 +20,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="pt-BR" className={`${cormorant.variable} ${inter.variable}`}>
       <body className="min-h-screen">
-        <Header cartCount={0} />
-        {children}
-        <Footer />
-        <WhatsAppFab />
+        <CartProvider>
+          <SiteHeader />
+          {children}
+          <Footer />
+          <WhatsAppFab />
+        </CartProvider>
       </body>
     </html>
   );
