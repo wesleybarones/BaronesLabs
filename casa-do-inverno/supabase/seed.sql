@@ -49,7 +49,7 @@ insert into public.products (slug, name, description, category, theme, audience,
  '[]', '{}', '{/seed/foto-em-breve.webp}', false, false);
 
 insert into public.banners (image, title, subtitle, cta_label, cta_href, position) values
-('/seed/biquini-cortininha-1.webp', 'O nome é inverno, mas aqui o verão é o ano todo', 'Biquínis, maiôs e sungas do 2 ao G', 'Ver moda verão', '/verao', 0),
+('/seed/biquini-shortinho.webp', 'O nome é inverno, mas aqui o verão é o ano todo', 'Biquínis, maiôs e sungas do 2 ao G', 'Ver moda verão', '/verao', 0),
 ('/seed/fantasia-moana-1.webp', 'Carnaval 2027 começa aqui', 'Fantasias completas para a criançada', 'Ver fantasias', '/fantasias', 1),
 ('/seed/cauda-sereia-3.webp', 'Chegou a cauda de sereia', 'Biquíni + cauda, do 2 ao 8', 'Quero ver', '/produto/biquini-cauda-de-sereia', 2);
 
