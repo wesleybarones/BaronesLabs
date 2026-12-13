@@ -81,7 +81,11 @@ mobile para a Casa do Inverno, rodando de graça na Vercel com Supabase.
   - upload no bucket → erro.
 - [ ] **Step 3:** rodar → FAIL (as tabelas não existem).
 - [ ] **Step 4:** aplicar as migrations (`apply_migration`). As políticas são: leitura pública de `visible`/`active`, e escrita `using (is_admin()) with check (is_admin())`. Aplicar o seed com:
-  - os 9 produtos do Instagram listados na seção 7 do spec, com imagens provisórias `TODO(cliente)`;
+  - os 9 produtos do Instagram listados na seção 7 do spec, com as fotos reais dos posts que já
+    estão em `assets/casa-do-inverno/instagram/` (copiar para o repositório novo e subir no bucket).
+    Preços vistos nos posts: sunga infantil R$ 29,99; maiô com zíper infantil R$ 60,00 (tam. 2 a 12).
+    Os demais preços ficam provisórios, marcados com `TODO(cliente)`. A foto da barraca
+    (`fantasias-carnaval_*`, 360×640) vai provisoriamente na seção "Nossa história";
   - 2 produtos de inverno (gorro e luva);
   - 1 produto oculto;
   - 1 produto sem tamanhos;
