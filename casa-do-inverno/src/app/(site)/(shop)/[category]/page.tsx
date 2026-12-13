@@ -6,7 +6,6 @@ import { getProducts } from "@/lib/queries";
 import { CATEGORIES, type Category } from "@/lib/types";
 
 export const revalidate = 300;
-export const dynamicParams = false;
 
 export function generateStaticParams() {
   return (Object.keys(CATEGORIES) as Category[]).map((category) => ({ category }));
