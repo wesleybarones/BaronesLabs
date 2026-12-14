@@ -26,7 +26,7 @@ export const ABOUT_PHOTO = wesleyPhoto
   Só entram avaliações com comentário (as só de estrelas ficam de fora).
 */
 export const GOOGLE_REVIEWS_URL = 'https://www.google.com/maps?cid=14365799348690095596'
-export const GOOGLE_RATING = { score: '5,0', count: 13 }
+export const GOOGLE_RATING = { score: '5,0', count: 14 }
 export const REVIEWS = [
   {
     name: 'Iury Ferreira',
@@ -58,6 +58,12 @@ export const REVIEWS = [
     stars: 5,
     when: 'dez. 2026',
     text: 'Excelente atendimento! Profissionalismo, atenção e qualidade em todo o processo. O resultado ficou ótimo e superou minhas expectativas. Recomendo!',
+  },
+  {
+    name: 'Nutri Felipe Azeredo Sodré',
+    stars: 5,
+    when: 'dez. 2026',
+    text: 'Excelente!!! Fez o site no tempo combinado e com qualidade maior do que eu esperava. Vale o investimento!',
   },
   {
     name: 'Rafael Azeredo Cardoso',
