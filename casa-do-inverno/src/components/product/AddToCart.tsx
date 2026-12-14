@@ -6,6 +6,7 @@ import { useCart } from "@/components/cart/CartProvider";
 import { WhatsAppIcon } from "@/components/layout/WhatsAppFab";
 import { effectivePrice, isSoldOut } from "@/lib/catalog";
 import { buildWhatsAppUrl } from "@/lib/cart/whatsapp";
+import { isSingleSize } from "@/lib/format";
 import type { Product } from "@/lib/types";
 
 function OptionGroup({ legend, children }: { legend: string; children: React.ReactNode }) {
@@ -37,7 +38,8 @@ export function AddToCart({ product, phone: phoneProp, productUrl }: { product: 
   const [color, setColor] = useState<string | null>(null);
   const [qty, setQty] = useState(1);
   const soldOut = isSoldOut(product);
-  const needsSize = product.sizes.length > 0;
+  const singleSize = product.sizes.length === 1 && isSingleSize(product.sizes[0].label);
+  const needsSize = product.sizes.length > 0 && !singleSize;
   const needsColor = product.colors.length > 0;
   const ready = (!needsSize || size) && (!needsColor || color);
 
@@ -54,6 +56,7 @@ export function AddToCart({ product, phone: phoneProp, productUrl }: { product: 
 
   return (
     <div>
+      {singleSize && <p className="mt-6 text-sm text-ink-soft">Tamanho único</p>}
       {needsSize && (
         <OptionGroup legend="Tamanho">
           {product.sizes.map((s) => (

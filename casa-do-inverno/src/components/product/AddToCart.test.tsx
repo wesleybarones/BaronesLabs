@@ -27,6 +27,16 @@ describe("AddToCart", () => {
     expect(screen.getByRole("radio", { name: "M (esgotado)" })).toBeDisabled();
   });
 
+  it("adds directly with size null when the only size is 'Único'", async () => {
+    setup(makeProduct({ sizes: [{ label: "Único", available: true }] }));
+    expect(screen.queryByRole("radio", { name: "Único" })).toBeNull();
+    expect(screen.getByText("Tamanho único")).toBeInTheDocument();
+    const add = screen.getByRole("button", { name: "Adicionar ao carrinho" });
+    expect(add).toBeEnabled();
+    await userEvent.click(add);
+    expect(stored()[0]).toMatchObject({ size: null, qty: 1 });
+  });
+
   it("adds directly with size null when the product has no sizes", async () => {
     setup(makeProduct({ sizes: [] }));
     await userEvent.click(screen.getByRole("button", { name: "Adicionar ao carrinho" }));

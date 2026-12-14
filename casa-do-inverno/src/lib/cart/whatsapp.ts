@@ -1,4 +1,4 @@
-import { formatBRL } from "../format";
+import { formatBRL, isSingleSize } from "../format";
 import { cartTotal, type CartItem } from "./reducer";
 
 export type Checkout = { name: string; delivery: "retirada" | "moto"; address?: string; notes?: string };
@@ -6,7 +6,7 @@ export type Checkout = { name: string; delivery: "retirada" | "moto"; address?: 
 const money = (n: number) => formatBRL(n).replace(/ /g, " ");
 
 function line(i: CartItem): string {
-  const details = [i.size ? `Tam. ${i.size}` : null, i.color ? `Cor ${i.color}` : null].filter(Boolean).join(", ");
+  const details = [i.size && !isSingleSize(i.size) ? `Tam. ${i.size}` : null, i.color ? `Cor ${i.color}` : null].filter(Boolean).join(", ");
   return `• ${i.qty}x ${i.name}${details ? `: ${details}` : ""}: ${money(i.unitPrice * i.qty)}`;
 }
 

@@ -30,6 +30,12 @@ describe("buildWhatsAppMessage", () => {
     expect(text).toContain("• 1x Biquíni Tomara que Caia: R$ 59,90");
     expect(text).not.toContain("Tam.");
   });
+  it("omits 'Tam.' for 'Único' sizes saved in older carts", () => {
+    const text = buildWhatsAppMessage([{ ...items[1], size: "Único", qty: 1 }], { name: "Ana", delivery: "retirada" });
+    expect(text).toContain("• 1x Sunga Infantil: R$ 35,00");
+    expect(text).not.toContain("Tam.");
+  });
+
   it("says pickup and has no address line for pickup", () => {
     const text = buildWhatsAppMessage(items, { name: "Ana", delivery: "retirada", address: "ignorado" });
     expect(text).toContain("Receber: Retirar na barraca");
