@@ -7,8 +7,9 @@ import { formatBRL } from "@/lib/format";
 import { imageUrl } from "@/lib/images";
 import { useCart } from "./CartProvider";
 import { CheckoutForm } from "./CheckoutForm";
+import type { PriceStatus } from "./useReconcile";
 
-export function CartContents({ notices, onNavigate, phone }: { notices: string[]; onNavigate?: () => void; phone?: string }) {
+export function CartContents({ notices, priceStatus, onRetry, onNavigate, phone }: { notices: string[]; priceStatus: PriceStatus; onRetry: () => void; onNavigate?: () => void; phone?: string }) {
   const { items, total, setQty, remove } = useCart();
   return (
     <div className="space-y-6">
@@ -53,7 +54,7 @@ export function CartContents({ notices, onNavigate, phone }: { notices: string[]
             <span>Total dos produtos</span>
             <span className="font-semibold">{formatBRL(total)}</span>
           </div>
-          <CheckoutForm phone={phone} />
+          <CheckoutForm phone={phone} priceStatus={priceStatus} onRetry={onRetry} />
         </>
       )}
     </div>

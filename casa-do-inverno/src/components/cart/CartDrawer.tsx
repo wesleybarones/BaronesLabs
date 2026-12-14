@@ -7,7 +7,7 @@ import { useReconcile } from "./useReconcile";
 
 export function CartDrawer({ phone }: { phone?: string }) {
   const { isOpen, close } = useCart();
-  const { notices, dismiss } = useReconcile(isOpen);
+  const { notices, dismiss, status, retry } = useReconcile(isOpen);
   const panel = useRef<HTMLDivElement>(null);
   const opener = useRef<Element | null>(null);
 
@@ -48,7 +48,7 @@ export function CartDrawer({ phone }: { phone?: string }) {
           <button type="button" onClick={close} aria-label="Fechar carrinho" className="p-2 text-2xl leading-none">×</button>
         </div>
         <div className="flex-1 overflow-y-auto px-5 py-5">
-          <CartContents notices={notices} onNavigate={close} phone={phone} />
+          <CartContents notices={notices} priceStatus={status} onRetry={retry} onNavigate={close} phone={phone} />
           <button type="button" onClick={close} className="mt-6 w-full py-2 text-sm underline">Continuar comprando</button>
         </div>
       </div>

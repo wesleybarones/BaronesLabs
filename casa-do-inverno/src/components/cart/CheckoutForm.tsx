@@ -5,8 +5,9 @@ import { useState } from "react";
 import { WhatsAppIcon } from "@/components/layout/WhatsAppFab";
 import { buildWhatsAppMessage, buildWhatsAppUrl, type Checkout } from "@/lib/cart/whatsapp";
 import { useCart } from "./CartProvider";
+import type { PriceStatus } from "./useReconcile";
 
-export function CheckoutForm({ phone: phoneProp }: { phone?: string }) {
+export function CheckoutForm({ phone: phoneProp, priceStatus, onRetry }: { phone?: string; priceStatus: PriceStatus; onRetry?: () => void }) {
   const storePhone = useStoreWhatsApp();
   const phone = phoneProp ?? storePhone;
   const { items, clear } = useCart();
@@ -60,10 +61,24 @@ export function CheckoutForm({ phone: phoneProp }: { phone?: string }) {
         <textarea id="checkout-notes" rows={2} className={field} value={notes} onChange={(e) => setNotes(e.target.value)} />
       </div>
       {error && <p role="alert" className="text-sm font-semibold text-[#9b2c1f]">{error}</p>}
-      <a href={href} target="_blank" rel="noopener noreferrer" onClick={validate}
-        className="flex h-12 w-full items-center justify-center gap-2 bg-[#1f7a4d] text-xs font-semibold uppercase tracking-[0.18em] text-white">
-        <WhatsAppIcon className="h-5 w-5" /> Enviar pedido pelo WhatsApp
-      </a>
+      {priceStatus === "ok" ? (
+        <a href={href} target="_blank" rel="noopener noreferrer" onClick={validate}
+          className="flex h-12 w-full items-center justify-center gap-2 bg-[#1f7a4d] text-xs font-semibold uppercase tracking-[0.18em] text-white">
+          <WhatsAppIcon className="h-5 w-5" /> Enviar pedido pelo WhatsApp
+        </a>
+      ) : priceStatus === "checking" ? (
+        <button type="button" disabled aria-live="polite"
+          className="flex h-12 w-full items-center justify-center gap-2 bg-[#1f7a4d]/60 text-xs font-semibold uppercase tracking-[0.18em] text-white">
+          Conferindo preços…
+        </button>
+      ) : (
+        <div className="space-y-2">
+          <p role="alert" className="text-sm font-semibold text-[#9b2c1f]">Não conseguimos conferir os preços atualizados. Verifique a internet.</p>
+          <button type="button" onClick={onRetry} className="h-12 w-full border border-ink text-xs font-semibold uppercase tracking-[0.18em]">
+            Tentar de novo
+          </button>
+        </div>
+      )}
       {sent && (
         <button type="button" onClick={() => { clear(); setSent(false); }} className="w-full border border-ink py-3 text-sm">
           Pedido enviado? Limpar carrinho
