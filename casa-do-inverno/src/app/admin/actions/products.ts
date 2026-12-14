@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/admin";
 import { type ProductInput, uniqueSlug, validateProductInput } from "@/lib/admin/product-input";
-import { BUCKET } from "@/lib/images";
+import { removeStoredImages } from "@/lib/admin/remove-images";
 import { slugify } from "@/lib/format";
 
 export type ActionResult = { ok: true; id: string; slug: string } | { ok: false; error: string };
@@ -32,7 +32,7 @@ async function removeOrphanImages(supabase: Supabase, paths: string[], excludeId
   const { data } = await supabase.from("products").select("images").neq("id", excludeId).overlaps("images", stored);
   const stillUsed = new Set((data ?? []).flatMap((r) => r.images as string[]));
   const orphans = stored.filter((p) => !stillUsed.has(p));
-  if (orphans.length) await supabase.storage.from(BUCKET).remove(orphans);
+  if (orphans.length) await removeStoredImages(supabase, orphans);
 }
 
 function clean(input: ProductInput): ProductInput {

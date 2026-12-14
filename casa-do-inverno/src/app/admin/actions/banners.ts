@@ -4,11 +4,10 @@ import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/admin";
 import { type BannerInput, validateBanner } from "@/lib/admin/content-input";
 import { moveRow, nextPosition, type SimpleResult } from "@/lib/admin/positions";
-import { BUCKET } from "@/lib/images";
+import { removeStoredImages } from "@/lib/admin/remove-images";
 
 const ERR = "Não foi possível salvar. Verifique a conexão e tente de novo.";
 const blank = (s: string | null | undefined) => (s?.trim() ? s.trim() : null);
-const isStored = (p: string) => !!p && !p.startsWith("/") && !p.startsWith("http");
 
 export async function saveBanner(input: BannerInput): Promise<SimpleResult> {
   const { supabase } = await requireAdmin();
@@ -26,7 +25,7 @@ export async function saveBanner(input: BannerInput): Promise<SimpleResult> {
     const { data: before } = await supabase.from("banners").select("image").eq("id", input.id).maybeSingle();
     const { error } = await supabase.from("banners").update(row).eq("id", input.id);
     if (error) return { ok: false, error: ERR };
-    if (before && before.image !== row.image && isStored(before.image as string)) await supabase.storage.from(BUCKET).remove([before.image as string]);
+    if (before && before.image !== row.image) await removeStoredImages(supabase, [before.image as string]);
   } else {
     const { error } = await supabase.from("banners").insert({ ...row, position: await nextPosition(supabase, "banners") });
     if (error) return { ok: false, error: ERR };
@@ -54,7 +53,7 @@ export async function deleteBanner(id: string): Promise<SimpleResult> {
   const { supabase } = await requireAdmin();
   const { data, error } = await supabase.from("banners").delete().eq("id", id).select("image").maybeSingle();
   if (error || !data) return { ok: false, error: "Não foi possível excluir. Tente de novo." };
-  if (isStored(data.image as string)) await supabase.storage.from(BUCKET).remove([data.image as string]);
+  await removeStoredImages(supabase, [data.image as string]);
   revalidatePath("/");
   return { ok: true };
 }
