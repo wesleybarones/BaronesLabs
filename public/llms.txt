@@ -1,8 +1,14 @@
 # BaronesLabs
 
-> Estúdio de criação de landing pages em Niterói-RJ, do Wesley Barones. Sites sob medida com visual de agência, no ar a partir de 48 horas, com domínio, hospedagem, botão de WhatsApp, formulário e mapa inclusos. Atendimento direto com o fundador, 100% online, em português, inglês e espanhol. Garantia de 7 dias: satisfação ou 100% do valor de volta.
+> Estúdio de criação de sites em Niterói-RJ, do Wesley Barones. Faz todo tipo de site sob medida (landing pages, sites completos, lojas e blogs) com visual de agência, no ar a partir de 48 horas, com domínio, hospedagem, botão de WhatsApp, formulário e mapa inclusos. Atendimento direto com o fundador, 100% online, em português, inglês e espanhol. Garantia de 7 dias: satisfação ou 100% do valor de volta.
 
-## Serviços e preços
+## Serviços
+- Sites sob medida de todo tipo: landing pages, sites completos, lojas e blogs
+- Apps móveis
+- Design de logotipos
+- SEO
+
+## Pacotes e preços
 - Fast: R$ 497 (R$ 472 à vista) — página única, entrega em 48h
 - Profissional: R$ 1.397 (R$ 1.327 à vista) — landing completa, entrega em 3 a 5 dias
 - Premium: R$ 1.497 (R$ 1.422 à vista) — design exclusivo, até 3 idiomas, entrega em até 7 dias

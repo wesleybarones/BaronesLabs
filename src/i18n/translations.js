@@ -8,9 +8,9 @@ const pt = {
   meta: {
     htmlLang: 'pt-BR',
     ogLocale: 'pt_BR',
-    title: 'Criação de Landing Pages em Niterói-RJ | BaronesLabs',
+    title: 'Criação de Sites em Niterói-RJ | BaronesLabs',
     description:
-      'Landing pages com visual de agência em Niterói-RJ, no ar a partir de 48h, com domínio, hospedagem e WhatsApp inclusos. Peça seu orçamento agora pelo WhatsApp.',
+      'Sites sob medida em Niterói-RJ: landing pages, sites completos, lojas e blogs para o seu negócio, no ar a partir de 48h, com garantia de 7 dias. Peça seu orçamento pelo WhatsApp.',
     ogTitle: 'BaronesLabs | Conectando pessoas. Construindo negócios.',
     imageAlt: 'Wesley Barones com óculos futurista e a frase em neon projetos do zero',
   },
@@ -40,9 +40,9 @@ const pt = {
   },
   hero: {
     status: 'Disponível para novos projetos',
-    kicker: 'Criação de landing pages em Niterói-RJ',
+    kicker: 'Criação de sites em Niterói-RJ',
     title: 'Seu site profissional no ar em *48h*.',
-    sub: 'Landing pages com visual de agência, no ar a partir de 48h. Domínio, hospedagem e WhatsApp inclusos, sem dor de cabeça técnica.',
+    sub: 'Sites sob medida com visual de agência, no ar a partir de 48h. Domínio, hospedagem e WhatsApp inclusos, sem dor de cabeça técnica.',
     cta: 'Quero meu site',
     priceNote: 'A partir de R$ 497 · ou 50% na entrada',
     secondary: 'Ver projetos',
@@ -128,8 +128,8 @@ const pt = {
     mobile: 'Celular',
     soon: 'Link em breve',
     preview: 'Preview',
-    shotDesktop: 'Print da landing page {name} no computador',
-    shotMobile: 'Print da landing page {name} no celular',
+    shotDesktop: 'Print do site {name} no computador',
+    shotMobile: 'Print do site {name} no celular',
     segments: {
       lizano: 'Marca de semijoias',
       papeldeparederj: 'Papel de parede · Rio de Janeiro',
@@ -344,11 +344,15 @@ const pt = {
       },
       {
         q: "Quem faz landing page para barbearia, salão ou restaurante?",
-        a: "A BaronesLabs cria landing pages sob medida para barbearias, salões, restaurantes e profissionais liberais, pensadas para transformar visita em conversa no WhatsApp.",
+        a: "A BaronesLabs cria sites e landing pages sob medida para barbearias, salões, restaurantes e profissionais liberais, pensadas para transformar visita em conversa no WhatsApp.",
       },
       {
         q: "Vocês atendem fora de Niterói?",
         a: "Sim. O atendimento é 100% online, em português, inglês e espanhol, para clientes do Rio de Janeiro e de qualquer lugar.",
+      },
+      {
+        q: "Vocês fazem só landing page?",
+        a: "Não. A BaronesLabs faz todo tipo de site: landing page, site completo, loja e blog. Também fazemos apps móveis, design de logotipos e SEO.",
       },
     ],
   },
@@ -358,7 +362,7 @@ const pt = {
     cta: 'Quero meu site agora',
   },
   footer: {
-    tagline: 'Estúdio de landing pages. Visual de agência, entrega rápida, atendimento direto.',
+    tagline: 'Estúdio de criação de sites. Visual de agência, entrega rápida, atendimento direto.',
     links: 'Navegação',
     contact: 'Contato',
     language: 'Idioma',
@@ -376,9 +380,9 @@ const en = {
   meta: {
     htmlLang: 'en',
     ogLocale: 'en_US',
-    title: 'Landing Page Design in Niterói, Brazil | BaronesLabs',
+    title: 'Website Design in Niterói, Brazil | BaronesLabs',
     description:
-      'Agency-grade landing pages made in Niterói, Brazil, live in as little as 48h with domain, hosting and WhatsApp included. Message me on WhatsApp for a quote.',
+      'Custom websites made in Niterói, Brazil: landing pages, full websites, online stores and blogs for your business, live in as little as 48h, with a 7-day guarantee. Message me on WhatsApp for a quote.',
     ogTitle: 'BaronesLabs | Connecting people. Building businesses.',
     imageAlt: 'Wesley Barones wearing futuristic glasses next to the neon words projects from scratch',
   },
@@ -408,9 +412,9 @@ const en = {
   },
   hero: {
     status: 'Available for new projects',
-    kicker: 'Landing page design in Niterói, Brazil',
+    kicker: 'Website design in Niterói, Brazil',
     title: 'Your professional website, live in *48h*.',
-    sub: 'Agency-grade landing pages, live in as little as 48 hours. Domain, hosting and WhatsApp included — zero technical headaches.',
+    sub: 'Agency-grade custom websites, live in as little as 48 hours. Domain, hosting and WhatsApp included — zero technical headaches.',
     cta: 'I want my website',
     priceNote: 'Projects starting at US$ 147',
     secondary: 'See projects',
@@ -496,8 +500,8 @@ const en = {
     mobile: 'Mobile',
     soon: 'Link coming soon',
     preview: 'Preview',
-    shotDesktop: 'Screenshot of the {name} landing page on desktop',
-    shotMobile: 'Screenshot of the {name} landing page on mobile',
+    shotDesktop: 'Screenshot of the {name} website on desktop',
+    shotMobile: 'Screenshot of the {name} website on mobile',
     segments: {
       lizano: 'Fine jewelry brand',
       papeldeparederj: 'Wallpaper · Rio de Janeiro',
@@ -711,11 +715,15 @@ const en = {
       },
       {
         q: "Who builds landing pages for barbershops, salons or restaurants?",
-        a: "BaronesLabs builds custom landing pages for barbershops, salons, restaurants and independent professionals, designed to turn visits into WhatsApp conversations.",
+        a: "BaronesLabs builds custom websites and landing pages for barbershops, salons, restaurants and independent professionals, designed to turn visits into WhatsApp conversations.",
       },
       {
         q: "Do you work with clients outside Niterói?",
         a: "Yes. Everything is 100% online, in Portuguese, English and Spanish, for clients in Rio de Janeiro and anywhere else.",
+      },
+      {
+        q: "Do you only build landing pages?",
+        a: "No. BaronesLabs builds every kind of website: landing pages, full websites, online stores and blogs. We also do mobile apps, logo design and SEO.",
       },
     ],
   },
@@ -725,7 +733,7 @@ const en = {
     cta: 'I want my website now',
   },
   footer: {
-    tagline: 'Landing page studio. Agency-grade design, fast delivery, direct support.',
+    tagline: 'Website design studio. Agency-grade design, fast delivery, direct support.',
     links: 'Navigate',
     contact: 'Contact',
     language: 'Language',
@@ -743,9 +751,9 @@ const es = {
   meta: {
     htmlLang: 'es',
     ogLocale: 'es_ES',
-    title: 'Creación de Landing Pages en Niterói, Brasil | BaronesLabs',
+    title: 'Creación de Sitios Web en Niterói, Brasil | BaronesLabs',
     description:
-      'Landing pages con diseño de agencia desde Niterói, Brasil, en línea desde 48h, con dominio, hosting y WhatsApp incluidos. Pide tu presupuesto por WhatsApp.',
+      'Sitios web a medida desde Niterói, Brasil: landing pages, sitios completos, tiendas y blogs para tu negocio, en línea desde 48h, con garantía de 7 días. Pide tu presupuesto por WhatsApp.',
     ogTitle: 'BaronesLabs | Conectando personas. Construyendo negocios.',
     imageAlt: 'Wesley Barones con lentes futuristas junto a la frase en neón proyectos desde cero',
   },
@@ -775,9 +783,9 @@ const es = {
   },
   hero: {
     status: 'Disponible para nuevos proyectos',
-    kicker: 'Creación de landing pages en Niterói, Brasil',
+    kicker: 'Creación de sitios web en Niterói, Brasil',
     title: 'Tu sitio profesional en línea en *48h*.',
-    sub: 'Landing pages con diseño de agencia, en línea desde 48 horas. Dominio, hosting y WhatsApp incluidos, sin complicaciones técnicas.',
+    sub: 'Sitios web a medida con diseño de agencia, en línea desde 48 horas. Dominio, hosting y WhatsApp incluidos, sin complicaciones técnicas.',
     cta: 'Quiero mi sitio',
     priceNote: 'Proyectos desde US$ 147',
     secondary: 'Ver proyectos',
@@ -863,8 +871,8 @@ const es = {
     mobile: 'Móvil',
     soon: 'Enlace próximamente',
     preview: 'Preview',
-    shotDesktop: 'Captura de la landing page {name} en computadora',
-    shotMobile: 'Captura de la landing page {name} en celular',
+    shotDesktop: 'Captura del sitio {name} en computadora',
+    shotMobile: 'Captura del sitio {name} en celular',
     segments: {
       lizano: 'Marca de joyería',
       papeldeparederj: 'Papel tapiz · Río de Janeiro',
@@ -1078,11 +1086,15 @@ const es = {
       },
       {
         q: "¿Quién hace landing pages para barberías, salones o restaurantes?",
-        a: "BaronesLabs crea landing pages a medida para barberías, salones, restaurantes y profesionales independientes, pensadas para convertir visitas en conversaciones por WhatsApp.",
+        a: "BaronesLabs crea sitios web y landing pages a medida para barberías, salones, restaurantes y profesionales independientes, pensadas para convertir visitas en conversaciones por WhatsApp.",
       },
       {
         q: "¿Atienden fuera de Niterói?",
         a: "Sí. La atención es 100% online, en portugués, inglés y español, para clientes de Río de Janeiro y de cualquier lugar.",
+      },
+      {
+        q: "¿Solo hacen landing pages?",
+        a: "No. BaronesLabs hace todo tipo de sitios web: landing pages, sitios completos, tiendas y blogs. También hacemos apps móviles, diseño de logotipos y SEO.",
       },
     ],
   },
@@ -1092,7 +1104,7 @@ const es = {
     cta: 'Quiero mi sitio ahora',
   },
   footer: {
-    tagline: 'Estudio de landing pages. Diseño de agencia, entrega rápida, atención directa.',
+    tagline: 'Estudio de creación de sitios web. Diseño de agencia, entrega rápida, atención directa.',
     links: 'Navegación',
     contact: 'Contacto',
     language: 'Idioma',
