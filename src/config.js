@@ -36,6 +36,12 @@ export const REVIEWS = [
     text: 'Amei o meu site, sou um dos donos da microempresa Papel de parede rj e precisava muito de um site com a minha cara e a Baroneslabs me deu isso!!! Muito top o trabalho realizado, meu site ficou dinâmico, interativa, fácil de mexer, fácil do público entender o que eu queria explicar, não ficou pesado, muito pelo contrário  ficou muito suave de mexer, muito Boom !!!\nEstou super satisfeito mesmo!!!\nEu recomendo fácil!!!!\nA atenção dada pra fazer o site do seu jeito é surreal, excelente profissional!!!!',
   },
   {
+    name: 'Laryssa Vargas',
+    stars: 5,
+    when: 'dez. 2026',
+    text: "Quero agradecer ao Wesley pelo excelente trabalho na criação do meu site! Ficou simplesmente maravilhoso, muito profissional, moderno e exatamente como eu queria. Dá para perceber o cuidado e a dedicação em cada detalhe.\n\nAlém de entregar um resultado incrível, o Wesley foi extremamente atencioso, paciente, prestativo e sempre muito solícito durante todo o processo. É muito bom encontrar profissionais que trabalham com tanto comprometimento e carinho pelo que fazem.\n\nSuper recomendo seu trabalho! Muito obrigada, Wesley! ❤️",
+  },
+  {
     name: 'Brenda Elis',
     stars: 5,
     when: 'nov. 2026',
@@ -52,12 +58,6 @@ export const REVIEWS = [
     stars: 5,
     when: 'dez. 2026',
     text: 'Excelente atendimento! Profissionalismo, atenção e qualidade em todo o processo. O resultado ficou ótimo e superou minhas expectativas. Recomendo!',
-  },
-  {
-    name: 'Laryssa Vargas',
-    stars: 5,
-    when: 'dez. 2026',
-    text: "Quero agradecer ao Wesley pelo excelente trabalho na criação do meu site! Ficou simplesmente maravilhoso, muito profissional, moderno e exatamente como eu queria. Dá para perceber o cuidado e a dedicação em cada detalhe.\n\nAlém de entregar um resultado incrível, o Wesley foi extremamente atencioso, paciente, prestativo e sempre muito solícito durante todo o processo. É muito bom encontrar profissionais que trabalham com tanto comprometimento e carinho pelo que fazem.\n\nSuper recomendo seu trabalho! Muito obrigada, Wesley! ❤️",
   },
   {
     name: 'Rafael Azeredo Cardoso',
