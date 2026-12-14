@@ -1,5 +1,5 @@
 /*
-  Traduções da Barones Labs.
+  Traduções da BaronesLabs.
   Convenção: palavras entre *asteriscos* nos títulos recebem o destaque
   ciano com duplo magenta (ex.: "Seu site profissional no ar em *48h*.").
 */
@@ -8,17 +8,17 @@ const pt = {
   meta: {
     htmlLang: 'pt-BR',
     ogLocale: 'pt_BR',
-    title: 'Criação de Landing Pages em Niterói-RJ | Barones Labs',
+    title: 'Criação de Landing Pages em Niterói-RJ | BaronesLabs',
     description:
       'Landing pages com visual de agência em Niterói-RJ, no ar a partir de 48h, com domínio, hospedagem e WhatsApp inclusos. Peça seu orçamento agora pelo WhatsApp.',
-    ogTitle: 'Barones Labs | Conectando pessoas. Construindo negócios.',
+    ogTitle: 'BaronesLabs | Conectando pessoas. Construindo negócios.',
     imageAlt: 'Wesley Barones com óculos futurista e a frase em neon projetos do zero',
   },
   langName: 'Português',
   wa: {
-    default: 'Olá! Vim pelo site da Barones Labs e quero um orçamento.',
-    plan: (name) => `Olá! Vim pelo site da Barones Labs e quero o pacote ${name}.`,
-    maintenance: 'Olá! Vim pelo site da Barones Labs e quero saber da manutenção mensal.',
+    default: 'Olá! Vim pelo site da BaronesLabs e quero um orçamento.',
+    plan: (name) => `Olá! Vim pelo site da BaronesLabs e quero o pacote ${name}.`,
+    maintenance: 'Olá! Vim pelo site da BaronesLabs e quero saber da manutenção mensal.',
   },
   boot: { skip: 'pular', loading: 'INICIALIZANDO' },
   a11y: {
@@ -29,7 +29,7 @@ const pt = {
     whatsapp: 'Falar no WhatsApp',
     prev: 'Anterior',
     next: 'Próximo',
-    home: 'Barones Labs, voltar ao início',
+    home: 'BaronesLabs, voltar ao início',
   },
   nav: {
     projects: 'Projetos',
@@ -79,7 +79,7 @@ const pt = {
   tunnel: { label: 'Conectando você ao seu cliente' },
   solution: {
     label: '// 02_SOLUÇÃO',
-    title: 'A Barones Labs resolve isso em *3 frentes*.',
+    title: 'A BaronesLabs resolve isso em *3 frentes*.',
     blocks: [
       {
         tag: 'Velocidade',
@@ -264,7 +264,7 @@ const pt = {
   bonus: {
     label: '// BÔNUS',
     title: 'E-books *bônus* para vender mais.',
-    text: 'Guias práticos da Barones Labs para o seu site começar a trazer clientes desde o primeiro dia.',
+    text: 'Guias práticos da BaronesLabs para o seu site começar a trazer clientes desde o primeiro dia.',
     books: [
       { vol: 'VOL.01', title: 'Como divulgar seu site', desc: 'Do link na bio ao Google: 30 dias para levar clientes até o seu site.', badge: 'Todos os pacotes', short: 'Bônus', premium: false },
       { vol: 'VOL.02', title: 'Feche vendas pelo WhatsApp', desc: 'Roteiros prontos para transformar conversa em venda, no WhatsApp e no telefone.', badge: 'Exclusivo Premium', short: 'Premium', premium: true },
@@ -281,7 +281,7 @@ const pt = {
   },
   testimonials: {
     label: '// 07_DEPOIMENTOS',
-    title: 'Quem já tem um site *Barones Labs*.',
+    title: 'Quem já tem um site *BaronesLabs*.',
     source: 'Avaliação no Google',
     reviews: 'avaliações no Google',
     seeAll: 'Ver todas no Google',
@@ -298,7 +298,7 @@ const pt = {
     label: '// QUEM ESTÁ POR TRÁS',
     title: 'Prazer, *Wesley Barones*.',
     paragraphs: [
-      'Eu crio sites que fazem negócios crescerem. Cada projeto da Barones Labs nasce de uma conversa direta comigo, sem intermediários, sem atendimento robótico.',
+      'Eu crio sites que fazem negócios crescerem. Cada projeto da BaronesLabs nasce de uma conversa direta comigo, sem intermediários, sem atendimento robótico.',
       'Meu foco é simples: entrega rápida, com acabamento de agência, e um site que traz resultado de verdade para quem vende pelo WhatsApp e pelo Instagram.',
     ],
     stats: [
@@ -306,7 +306,7 @@ const pt = {
       { k: 'Prazo', v: '48h–7 dias' },
       { k: 'Idiomas', v: 'PT · EN · ES' },
     ],
-    photoAlt: 'Foto de Wesley Barones, fundador da Barones Labs',
+    photoAlt: 'Foto de Wesley Barones, fundador da BaronesLabs',
     photoPlaceholder: 'Foto em breve',
     instagram: 'Siga no Instagram',
   },
@@ -338,6 +338,18 @@ const pt = {
         q: 'E se eu não gostar do resultado?',
         a: 'Você tem garantia de 7 dias após a entrega. Se não estiver satisfeito, devolvo 100% do valor, com reembolso em até 90 dias.',
       },
+      {
+        q: "Quanto custa fazer um site em Niterói?",
+        a: "Na BaronesLabs, a partir de R$ 497, com domínio, hospedagem e botão de WhatsApp inclusos. Os pacotes vão até R$ 5.997, conforme o tamanho do projeto, e dá pra pagar 50% na entrada e 50% na entrega.",
+      },
+      {
+        q: "Quem faz landing page para barbearia, salão ou restaurante?",
+        a: "A BaronesLabs cria landing pages sob medida para barbearias, salões, restaurantes e profissionais liberais, pensadas para transformar visita em conversa no WhatsApp.",
+      },
+      {
+        q: "Vocês atendem fora de Niterói?",
+        a: "Sim. O atendimento é 100% online, em português, inglês e espanhol, para clientes do Rio de Janeiro e de qualquer lugar.",
+      },
     ],
   },
   final: {
@@ -350,7 +362,8 @@ const pt = {
     links: 'Navegação',
     contact: 'Contato',
     language: 'Idioma',
-    rights: '© Barones Labs. Todos os direitos reservados.',
+    rights: '© BaronesLabs. Todos os direitos reservados.',
+    nap: 'BaronesLabs · Niterói-RJ · (21) 99029-6352 · @wesleybarones',
     status: 'System online',
     back: 'Voltar ao topo',
     seal: { edition: 'EDIÇÃO ASSINADA', back: 'Este site é um projeto Signature.', cta: 'VER O PACOTE →', ariaFront: 'Selo Barones Signature: toque para virar', ariaBack: 'Ver o pacote Barones Signature' },
@@ -363,17 +376,17 @@ const en = {
   meta: {
     htmlLang: 'en',
     ogLocale: 'en_US',
-    title: 'Landing Page Design in Niterói, Brazil | Barones Labs',
+    title: 'Landing Page Design in Niterói, Brazil | BaronesLabs',
     description:
       'Agency-grade landing pages made in Niterói, Brazil, live in as little as 48h with domain, hosting and WhatsApp included. Message me on WhatsApp for a quote.',
-    ogTitle: 'Barones Labs | Connecting people. Building businesses.',
+    ogTitle: 'BaronesLabs | Connecting people. Building businesses.',
     imageAlt: 'Wesley Barones wearing futuristic glasses next to the neon words projects from scratch',
   },
   langName: 'English',
   wa: {
-    default: "Hi! I found Barones Labs' website and I'd like a quote.",
-    plan: (name) => `Hi! I found Barones Labs' website and I'm interested in the ${name} package.`,
-    maintenance: "Hi! I found Barones Labs' website and I'd like to know about monthly maintenance.",
+    default: "Hi! I found BaronesLabs' website and I'd like a quote.",
+    plan: (name) => `Hi! I found BaronesLabs' website and I'm interested in the ${name} package.`,
+    maintenance: "Hi! I found BaronesLabs' website and I'd like to know about monthly maintenance.",
   },
   boot: { skip: 'skip', loading: 'BOOTING' },
   a11y: {
@@ -384,7 +397,7 @@ const en = {
     whatsapp: 'Chat on WhatsApp',
     prev: 'Previous',
     next: 'Next',
-    home: 'Barones Labs, back to top',
+    home: 'BaronesLabs, back to top',
   },
   nav: {
     projects: 'Work',
@@ -434,7 +447,7 @@ const en = {
   tunnel: { label: 'Connecting you to your customer' },
   solution: {
     label: '// 02_SOLUTION',
-    title: 'Barones Labs fixes this on *3 fronts*.',
+    title: 'BaronesLabs fixes this on *3 fronts*.',
     blocks: [
       {
         tag: 'Speed',
@@ -617,7 +630,7 @@ const en = {
   bonus: {
     label: '// BONUS',
     title: 'Bonus *e-books* to sell more.',
-    text: 'Practical Barones Labs guides to get your website bringing in clients from day one.',
+    text: 'Practical BaronesLabs guides to get your website bringing in clients from day one.',
     books: [
       { vol: 'VOL.01', title: 'How to promote your website', desc: 'From your bio link to Google: 30 days to bring customers to your site.', badge: 'Every package', short: 'Bonus', premium: false },
       { vol: 'VOL.02', title: 'Close sales on WhatsApp', desc: 'Ready-made scripts to turn conversations into sales, on WhatsApp and on the phone.', badge: 'Premium only', short: 'Premium', premium: true },
@@ -634,7 +647,7 @@ const en = {
   },
   testimonials: {
     label: '// 07_TESTIMONIALS',
-    title: 'People who already have a *Barones Labs* site.',
+    title: 'People who already have a *BaronesLabs* site.',
     source: 'Google review',
     reviews: 'reviews on Google',
     seeAll: 'See all on Google',
@@ -652,7 +665,7 @@ const en = {
     label: "// WHO'S BEHIND IT",
     title: "Hi, I'm *Wesley Barones*.",
     paragraphs: [
-      'I build websites that help businesses grow. Every Barones Labs project starts with a direct conversation with me — no middlemen, no robotic support.',
+      'I build websites that help businesses grow. Every BaronesLabs project starts with a direct conversation with me — no middlemen, no robotic support.',
       'My focus is simple: fast delivery, agency-level polish, and a website that brings real results to people who sell through WhatsApp and Instagram.',
     ],
     stats: [
@@ -660,7 +673,7 @@ const en = {
       { k: 'Timeline', v: '48h–7 days' },
       { k: 'Languages', v: 'PT · EN · ES' },
     ],
-    photoAlt: 'Photo of Wesley Barones, founder of Barones Labs',
+    photoAlt: 'Photo of Wesley Barones, founder of BaronesLabs',
     photoPlaceholder: 'Photo coming soon',
     instagram: 'Follow on Instagram',
   },
@@ -692,6 +705,18 @@ const en = {
         q: "What if I don't like the result?",
         a: "You're covered by a 7-day guarantee after delivery. If you're not satisfied, I refund 100%, paid back within 90 days.",
       },
+      {
+        q: "How much does a website cost in Niterói?",
+        a: "At BaronesLabs, from R$ 497, with domain, hosting and a WhatsApp button included. Packages go up to R$ 5,997 depending on the size of the project, and you can pay 50% upfront and 50% on delivery.",
+      },
+      {
+        q: "Who builds landing pages for barbershops, salons or restaurants?",
+        a: "BaronesLabs builds custom landing pages for barbershops, salons, restaurants and independent professionals, designed to turn visits into WhatsApp conversations.",
+      },
+      {
+        q: "Do you work with clients outside Niterói?",
+        a: "Yes. Everything is 100% online, in Portuguese, English and Spanish, for clients in Rio de Janeiro and anywhere else.",
+      },
     ],
   },
   final: {
@@ -704,7 +729,8 @@ const en = {
     links: 'Navigate',
     contact: 'Contact',
     language: 'Language',
-    rights: '© Barones Labs. All rights reserved.',
+    rights: '© BaronesLabs. All rights reserved.',
+    nap: 'BaronesLabs · Niterói, RJ, Brazil · +55 21 99029-6352 · @wesleybarones',
     status: 'System online',
     back: 'Back to top',
     seal: { edition: 'SIGNED EDITION', back: 'This website is a Signature project.', cta: 'SEE THE PACKAGE →', ariaFront: 'Barones Signature seal: tap to flip', ariaBack: 'See the Barones Signature package' },
@@ -717,17 +743,17 @@ const es = {
   meta: {
     htmlLang: 'es',
     ogLocale: 'es_ES',
-    title: 'Creación de Landing Pages en Niterói, Brasil | Barones Labs',
+    title: 'Creación de Landing Pages en Niterói, Brasil | BaronesLabs',
     description:
       'Landing pages con diseño de agencia desde Niterói, Brasil, en línea desde 48h, con dominio, hosting y WhatsApp incluidos. Pide tu presupuesto por WhatsApp.',
-    ogTitle: 'Barones Labs | Conectando personas. Construyendo negocios.',
+    ogTitle: 'BaronesLabs | Conectando personas. Construyendo negocios.',
     imageAlt: 'Wesley Barones con lentes futuristas junto a la frase en neón proyectos desde cero',
   },
   langName: 'Español',
   wa: {
-    default: '¡Hola! Vi el sitio de Barones Labs y quiero un presupuesto.',
-    plan: (name) => `¡Hola! Vi el sitio de Barones Labs y me interesa el paquete ${name}.`,
-    maintenance: '¡Hola! Vi el sitio de Barones Labs y quiero saber sobre el mantenimiento mensual.',
+    default: '¡Hola! Vi el sitio de BaronesLabs y quiero un presupuesto.',
+    plan: (name) => `¡Hola! Vi el sitio de BaronesLabs y me interesa el paquete ${name}.`,
+    maintenance: '¡Hola! Vi el sitio de BaronesLabs y quiero saber sobre el mantenimiento mensual.',
   },
   boot: { skip: 'saltar', loading: 'INICIANDO' },
   a11y: {
@@ -738,7 +764,7 @@ const es = {
     whatsapp: 'Hablar por WhatsApp',
     prev: 'Anterior',
     next: 'Siguiente',
-    home: 'Barones Labs, volver al inicio',
+    home: 'BaronesLabs, volver al inicio',
   },
   nav: {
     projects: 'Proyectos',
@@ -788,7 +814,7 @@ const es = {
   tunnel: { label: 'Conectándote con tu cliente' },
   solution: {
     label: '// 02_SOLUCIÓN',
-    title: 'Barones Labs lo resuelve en *3 frentes*.',
+    title: 'BaronesLabs lo resuelve en *3 frentes*.',
     blocks: [
       {
         tag: 'Velocidad',
@@ -971,7 +997,7 @@ const es = {
   bonus: {
     label: '// BONO',
     title: 'E-books *de regalo* para vender más.',
-    text: 'Guías prácticas de Barones Labs para que tu sitio empiece a traer clientes desde el primer día.',
+    text: 'Guías prácticas de BaronesLabs para que tu sitio empiece a traer clientes desde el primer día.',
     books: [
       { vol: 'VOL.01', title: 'Cómo promocionar tu sitio', desc: 'Del link en la bio a Google: 30 días para llevar clientes a tu sitio.', badge: 'Todos los paquetes', short: 'Bono', premium: false },
       { vol: 'VOL.02', title: 'Cierra ventas por WhatsApp', desc: 'Guiones listos para convertir conversaciones en ventas, por WhatsApp y por teléfono.', badge: 'Exclusivo Premium', short: 'Premium', premium: true },
@@ -988,7 +1014,7 @@ const es = {
   },
   testimonials: {
     label: '// 07_TESTIMONIOS',
-    title: 'Quienes ya tienen un sitio *Barones Labs*.',
+    title: 'Quienes ya tienen un sitio *BaronesLabs*.',
     source: 'Reseña en Google',
     reviews: 'reseñas en Google',
     seeAll: 'Ver todas en Google',
@@ -1006,7 +1032,7 @@ const es = {
     label: '// QUIÉN ESTÁ DETRÁS',
     title: 'Mucho gusto, *Wesley Barones*.',
     paragraphs: [
-      'Creo sitios que hacen crecer negocios. Cada proyecto de Barones Labs nace de una conversación directa conmigo, sin intermediarios ni atención robotizada.',
+      'Creo sitios que hacen crecer negocios. Cada proyecto de BaronesLabs nace de una conversación directa conmigo, sin intermediarios ni atención robotizada.',
       'Mi enfoque es simple: entrega rápida, acabado de agencia y un sitio que trae resultados reales a quien vende por WhatsApp e Instagram.',
     ],
     stats: [
@@ -1014,7 +1040,7 @@ const es = {
       { k: 'Plazo', v: '48h–7 días' },
       { k: 'Idiomas', v: 'PT · EN · ES' },
     ],
-    photoAlt: 'Foto de Wesley Barones, fundador de Barones Labs',
+    photoAlt: 'Foto de Wesley Barones, fundador de BaronesLabs',
     photoPlaceholder: 'Foto próximamente',
     instagram: 'Sígueme en Instagram',
   },
@@ -1046,6 +1072,18 @@ const es = {
         q: '¿Y si no me gusta el resultado?',
         a: 'Tienes una garantía de 7 días después de la entrega. Si no estás satisfecho, te devuelvo el 100%, con reembolso en hasta 90 días.',
       },
+      {
+        q: "¿Cuánto cuesta hacer un sitio web en Niterói?",
+        a: "En BaronesLabs, desde R$ 497, con dominio, hosting y botón de WhatsApp incluidos. Los paquetes llegan hasta R$ 5.997 según el tamaño del proyecto, y puedes pagar 50% al inicio y 50% en la entrega.",
+      },
+      {
+        q: "¿Quién hace landing pages para barberías, salones o restaurantes?",
+        a: "BaronesLabs crea landing pages a medida para barberías, salones, restaurantes y profesionales independientes, pensadas para convertir visitas en conversaciones por WhatsApp.",
+      },
+      {
+        q: "¿Atienden fuera de Niterói?",
+        a: "Sí. La atención es 100% online, en portugués, inglés y español, para clientes de Río de Janeiro y de cualquier lugar.",
+      },
     ],
   },
   final: {
@@ -1058,7 +1096,8 @@ const es = {
     links: 'Navegación',
     contact: 'Contacto',
     language: 'Idioma',
-    rights: '© Barones Labs. Todos los derechos reservados.',
+    rights: '© BaronesLabs. Todos los derechos reservados.',
+    nap: 'BaronesLabs · Niterói, RJ, Brasil · +55 21 99029-6352 · @wesleybarones',
     status: 'System online',
     back: 'Volver arriba',
     seal: { edition: 'EDICIÓN FIRMADA', back: 'Este sitio es un proyecto Signature.', cta: 'VER EL PAQUETE →', ariaFront: 'Sello Barones Signature: toca para girar', ariaBack: 'Ver el paquete Barones Signature' },

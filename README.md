@@ -1,4 +1,4 @@
-# Barones Labs — landing page oficial
+# BaronesLabs — landing page oficial
 
 React 18 + Vite + Tailwind CSS v4 + Motion (Framer Motion) + Lenis. Somente front-end; todos os CTAs abrem o WhatsApp.
 

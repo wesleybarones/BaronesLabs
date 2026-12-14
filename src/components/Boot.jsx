@@ -71,7 +71,7 @@ export default function Boot({ onDone, onMountSite, onReveal }) {
   const half = { transition: { duration: 0.42, ease: [0.7, 0, 0.3, 1], delay: T.open } }
 
   return (
-    <motion.div className="fixed inset-0 z-[200] overflow-hidden" exit={{ opacity: 0, transition: { duration: 0.2 } }} aria-live="polite" aria-label="Barones Labs">
+    <motion.div className="fixed inset-0 z-[200] overflow-hidden" exit={{ opacity: 0, transition: { duration: 0.2 } }} aria-live="polite" aria-label="BaronesLabs">
       {/* the two halves of the screen that split apart at the end */}
       <motion.div className="absolute inset-x-0 top-0 h-1/2 bg-bg" {...half} animate={{ y: '-100%' }} />
       <motion.div className="absolute inset-x-0 bottom-0 h-1/2 bg-bg" {...half} animate={{ y: '100%' }} />

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Página não encontrada | Barones Labs</title>
+<title>Página não encontrada | BaronesLabs</title>
 <meta name="robots" content="noindex, follow" />
 <meta name="theme-color" content="#07080D" />
 <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
 <!--
-  Página de erro da Barones Labs (endereço que não existe). Servida com status 404 pela Vercel (vercel.json),
+  Página de erro da BaronesLabs (endereço que não existe). Servida com status 404 pela Vercel (vercel.json),
   fica fora do Google (noindex) e não carrega o app: só este HTML, leve, com dois caminhos de volta.
 -->
 <style>
@@ -141,7 +141,7 @@
 
   <div class="frame">
     <header>
-      <a class="brand" href="/" aria-label="Barones Labs, página inicial">
+      <a class="brand" href="/" aria-label="BaronesLabs, página inicial">
         <img src="/404-symbol.webp" alt="" width="40" height="44" />
         <b>BARONES<span>LABS</span></b>
       </a>
@@ -157,7 +157,7 @@
         <div class="term">
           <div>&gt; GET <span class="path" id="path">/</span> · <span class="err">404 NOT_FOUND</span></div>
           <div class="game">
-            <canvas id="game" tabindex="0" role="img" aria-label="Mini jogo Bug Runner: o hexágono da Barones Labs pula os bugs. Espaço, seta para cima, clique ou toque para pular."></canvas>
+            <canvas id="game" tabindex="0" role="img" aria-label="Mini jogo Bug Runner: o hexágono da BaronesLabs pula os bugs. Espaço, seta para cima, clique ou toque para pular."></canvas>
           </div>
           <div>&gt; <span class="ok">enquanto isso: pule os bugs</span> <span class="hint kb">· espaço, ↑ ou clique</span><span class="hint touch">· toque no jogo</span><span class="caret" aria-hidden="true"></span></div>
         </div>
@@ -175,14 +175,14 @@
     </main>
 
     <footer>
-      <span>© Barones Labs · baroneslabs.com.br</span>
+      <span>© BaronesLabs · baroneslabs.com.br</span>
       <span class="on">System online</span>
     </footer>
   </div>
 
   <script>
     /*
-      Bug Runner: original endless-runner for the 404 page. The Barones Labs hexagon runs along a neon line and
+      Bug Runner: original endless-runner for the 404 page. The BaronesLabs hexagon runs along a neon line and
       jumps over glitch bugs; lime diamonds are bonus points; it speeds up over time. Best score stays on this device.
       Space / ↑ / click / tap to jump (and to start or restart).
     */
@@ -304,7 +304,7 @@
           for (var k = 0; k < o.h; k += 7) if (((k + Math.floor(o.seed)) / 7) % 2 < 1) ctx.fillRect(o.x - jit, top + k, o.w, 1.5)
           ctx.fillStyle = C.ink; ctx.fillRect(o.x + o.w * 0.25 - jit, top + 5, 3, 3); ctx.fillRect(o.x + o.w * 0.62 - jit, top + 5, 3, 3)
         }
-        // player: the Barones Labs hexagon with its lime LED
+        // player: the BaronesLabs hexagon with its lime LED
         var py = GROUND - P.y - P.r
         ctx.save(); ctx.shadowColor = C.cyan; ctx.shadowBlur = 14
         hex(P.x, py, P.r, P.rot); ctx.fillStyle = '#0B0E16'; ctx.fill(); ctx.strokeStyle = C.cyan; ctx.lineWidth = 2; ctx.stroke(); ctx.restore()

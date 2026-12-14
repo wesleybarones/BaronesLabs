@@ -1,4 +1,4 @@
-# Barones Labs - https://baroneslabs.com.br
+# BaronesLabs - https://baroneslabs.com.br
 User-agent: *
 Allow: /
 
@@ -8,5 +8,24 @@ Disallow: /api/
 Disallow: /design-refs/
 Disallow: /*?*utm_
 Disallow: /*?*fbclid
+
+# Buscadores de IA (ChatGPT, Perplexity, Claude, Google AI)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
 
 Sitemap: https://baroneslabs.com.br/sitemap.xml

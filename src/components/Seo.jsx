@@ -20,7 +20,7 @@ export default function Seo() {
       <link rel="canonical" href={url} />
 
       <meta property="og:type" content="website" />
-      <meta property="og:site_name" content="Barones Labs" />
+      <meta property="og:site_name" content="BaronesLabs" />
       <meta property="og:locale" content={m.ogLocale} />
       <meta property="og:url" content={url} />
       <meta property="og:title" content={m.ogTitle} />

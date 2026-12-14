@@ -25,6 +25,7 @@ export default function Footer() {
         <div className="md:col-span-3 lg:max-w-[320px]">
           <FooterLogo />
           <p className="mt-5 max-w-[340px] text-[15px] leading-relaxed text-ink-2">{t.footer.tagline}</p>
+          <p className="mt-3 max-w-[340px] font-mono text-[12px] leading-relaxed tracking-[0.04em] text-ink-3">{t.footer.nap}</p>
         </div>
         <nav aria-label={t.footer.links}>
           <h2 className="hud mb-5 text-[11px] text-ink-3">{t.footer.links}</h2>

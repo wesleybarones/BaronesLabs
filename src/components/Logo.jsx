@@ -1,5 +1,5 @@
 /*
-  Barones Labs — marca oficial (arquivos em src/assets/brand, gerados a partir dos PNGs na raiz do repositório).
+  BaronesLabs — marca oficial (arquivos em src/assets/brand, gerados a partir dos PNGs na raiz do repositório).
   Os paths SVG abaixo reproduzem o símbolo em traço e são usados só onde ele precisa ser "desenhado"
   (animação de boot e selo de garantia).
 */
@@ -66,7 +66,7 @@ export function LogoHorizontal({ className = '', bold = false, loading = 'eager'
         width={720}
         height={296}
         loading={loading}
-        alt="Barones Labs"
+        alt="BaronesLabs"
         draggable={false}
         decoding="async"
         className={`h-full w-full select-none object-contain ${bold ? '[filter:drop-shadow(0_0_5px_rgba(0,240,255,0.55))]' : ''}`}
