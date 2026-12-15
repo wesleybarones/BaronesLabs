@@ -26,7 +26,7 @@ export const ABOUT_PHOTO = wesleyPhoto
   Só entram avaliações com comentário (as só de estrelas ficam de fora).
 */
 export const GOOGLE_REVIEWS_URL = 'https://www.google.com/maps?cid=14365799348690095596'
-export const GOOGLE_RATING = { score: '5,0', count: 14 }
+export const GOOGLE_RATING = { score: '5,0', count: 15 }
 export const REVIEWS = [
   {
     name: 'Iury Ferreira',
@@ -64,6 +64,12 @@ export const REVIEWS = [
     stars: 5,
     when: 'dez. 2026',
     text: 'Excelente!!! Fez o site no tempo combinado e com qualidade maior do que eu esperava. Vale o investimento!',
+  },
+  {
+    name: 'Kaio Martins Soler',
+    stars: 5,
+    when: 'dez. 2026',
+    text: 'Excelente empresa! A BaronesLabs se destaca pelo profissionalismo, comprometimento e atenção aos detalhes. Uma empresa que valoriza a inovação, a qualidade e a satisfação dos clientes. Recomendo a todos que buscam soluções eficientes, atendimento diferenciado e confiança.',
   },
   {
     name: 'Rafael Azeredo Cardoso',
