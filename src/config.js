@@ -54,12 +54,6 @@ export const REVIEWS = [
     text: 'Excelente experiência! Desde o primeiro contato, demonstraram profissionalismo, atenção e comprometimento. O trabalho ficou excelente, superando minhas expectativas. Atendimento de qualidade, comunicação clara e muita competência em todas as etapas. Recomendo com certeza!',
   },
   {
-    name: 'Ingrid Lima',
-    stars: 5,
-    when: 'dez. 2026',
-    text: 'Excelente atendimento! Profissionalismo, atenção e qualidade em todo o processo. O resultado ficou ótimo e superou minhas expectativas. Recomendo!',
-  },
-  {
     name: 'Nutri Felipe Azeredo Sodré',
     stars: 5,
     when: 'dez. 2026',
@@ -70,6 +64,12 @@ export const REVIEWS = [
     stars: 5,
     when: 'dez. 2026',
     text: 'Excelente empresa! A BaronesLabs se destaca pelo profissionalismo, comprometimento e atenção aos detalhes. Uma empresa que valoriza a inovação, a qualidade e a satisfação dos clientes. Recomendo a todos que buscam soluções eficientes, atendimento diferenciado e confiança.',
+  },
+  {
+    name: 'Ingrid Lima',
+    stars: 5,
+    when: 'dez. 2026',
+    text: 'Excelente atendimento! Profissionalismo, atenção e qualidade em todo o processo. O resultado ficou ótimo e superou minhas expectativas. Recomendo!',
   },
   {
     name: 'Rafael Azeredo Cardoso',
