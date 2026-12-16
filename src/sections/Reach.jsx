@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useLang } from '../i18n/LangContext'
-import { waLink } from '../config'
+import { waLink, GOOGLE_RATING } from '../config'
 import RevealHeading from '../components/ui/RevealHeading'
 import SectionLabel from '../components/ui/SectionLabel'
 import Reveal from '../components/ui/Reveal'
@@ -73,6 +73,27 @@ export default function Reach() {
         </div>
         <Reveal delay={0.1} className="lg:col-span-7">
           <DotGlobe targets={targets} hint={r.hint} className="mx-auto aspect-square w-[70%] max-w-[640px] sm:w-[80%] lg:w-full" />
+        </Reveal>
+      </div>
+      <div className="mx-auto mt-16 max-w-[1360px] px-4 md:mt-20 md:px-8">
+        <Reveal>
+          <p className="font-mono text-[11.5px] uppercase tracking-[0.2em] text-cyan/80">{r.local.label}</p>
+          <h3 className="mt-3 max-w-[30ch] font-display text-[22px] font-semibold leading-tight text-ink md:text-[26px]">{r.local.title}</h3>
+        </Reveal>
+        <Reveal delay={0.1} className="mt-6">
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {r.local.items.map((it) => (
+              <li key={it.k} className="glass chamfer-sm border border-line px-5 py-4">
+                <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-3">
+                  <span aria-hidden className="h-1.5 w-1.5 bg-cyan shadow-[0_0_6px_#00F0FF]" />
+                  {it.k}
+                </span>
+                <p className="mt-2 text-[15px] leading-snug text-ink">
+                  {it.v.replace('{score}', GOOGLE_RATING.score).replace('{count}', GOOGLE_RATING.count)}
+                </p>
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </div>
     </section>

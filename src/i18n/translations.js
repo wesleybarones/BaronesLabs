@@ -42,7 +42,7 @@ const pt = {
     status: 'Disponível para novos projetos',
     kicker: 'Criação de sites em Niterói-RJ',
     title: 'Seu site profissional no ar em *48h*.',
-    sub: 'Sites sob medida com visual de agência, no ar a partir de 48h. Domínio, hospedagem e WhatsApp inclusos, sem dor de cabeça técnica.',
+    sub: 'A BaronesLabs cria sites sob medida em Niterói e atende São Gonçalo e Rio de Janeiro, 100% online. No ar a partir de 48h, com domínio, hospedagem e WhatsApp inclusos.',
     cta: 'Quero meu site',
     priceNote: 'A partir de R$ 497 · ou 50% na entrada',
     secondary: 'Ver projetos',
@@ -293,6 +293,16 @@ const pt = {
     points: ['PT · EN · ES', '100% online', 'Atendimento direto comigo'],
     cta: 'Falar comigo',
     hint: 'arraste para girar',
+    local: {
+      label: '// NITERÓI · SÃO GONÇALO · RIO',
+      title: 'Criação de sites em Niterói, São Gonçalo e Rio de Janeiro',
+      items: [
+        { k: 'Google', v: '{score} no Google com {count} avaliações' },
+        { k: 'Prazo', v: 'Site no ar a partir de 48 horas, com garantia de 7 dias' },
+        { k: 'Atendimento', v: 'Direto com o fundador, Wesley Barones' },
+        { k: 'Tipos de site', v: 'Landing page, site completo, loja e blog' },
+      ],
+    },
   },
   about: {
     label: '// QUEM ESTÁ POR TRÁS',
@@ -349,6 +359,10 @@ const pt = {
       {
         q: "Vocês atendem fora de Niterói?",
         a: "Sim. O atendimento é 100% online, em português, inglês e espanhol, para clientes do Rio de Janeiro e de qualquer lugar.",
+      },
+      {
+        q: "Vocês atendem São Gonçalo e Rio de Janeiro?",
+        a: "Sim. O atendimento é 100% online, e a cobertura da BaronesLabs no Google é Niterói, São Gonçalo e Rio de Janeiro.",
       },
       {
         q: "Vocês fazem só landing page?",
@@ -414,7 +428,7 @@ const en = {
     status: 'Available for new projects',
     kicker: 'Website design in Niterói, Brazil',
     title: 'Your professional website, live in *48h*.',
-    sub: 'Agency-grade custom websites, live in as little as 48 hours. Domain, hosting and WhatsApp included — zero technical headaches.',
+    sub: 'BaronesLabs builds custom websites in Niterói, serving São Gonçalo and Rio de Janeiro 100% online. Live in as little as 48 hours, with domain, hosting and WhatsApp included.',
     cta: 'I want my website',
     priceNote: 'Projects starting at US$ 147',
     secondary: 'See projects',
@@ -664,6 +678,16 @@ const en = {
     points: ['PT · EN · ES', '100% online', 'Straight to me'],
     cta: 'Talk to me',
     hint: 'drag to spin',
+    local: {
+      label: '// NITERÓI · SÃO GONÇALO · RIO',
+      title: 'Website design in Niterói, São Gonçalo and Rio de Janeiro',
+      items: [
+        { k: 'Google', v: '{score} on Google from {count} reviews' },
+        { k: 'Timeline', v: 'Website live in as little as 48 hours, with a 7-day guarantee' },
+        { k: 'Service', v: 'Directly with the founder, Wesley Barones' },
+        { k: 'Website types', v: 'Landing page, full website, online store and blog' },
+      ],
+    },
   },
   about: {
     label: "// WHO'S BEHIND IT",
@@ -720,6 +744,10 @@ const en = {
       {
         q: "Do you work with clients outside Niterói?",
         a: "Yes. Everything is 100% online, in Portuguese, English and Spanish, for clients in Rio de Janeiro and anywhere else.",
+      },
+      {
+        q: "Do you serve São Gonçalo and Rio de Janeiro?",
+        a: "Yes. Everything is 100% online, and BaronesLabs' Google coverage area is Niterói, São Gonçalo and Rio de Janeiro.",
       },
       {
         q: "Do you only build landing pages?",
@@ -785,7 +813,7 @@ const es = {
     status: 'Disponible para nuevos proyectos',
     kicker: 'Creación de sitios web en Niterói, Brasil',
     title: 'Tu sitio profesional en línea en *48h*.',
-    sub: 'Sitios web a medida con diseño de agencia, en línea desde 48 horas. Dominio, hosting y WhatsApp incluidos, sin complicaciones técnicas.',
+    sub: 'BaronesLabs crea sitios web a medida en Niterói y atiende São Gonçalo y Río de Janeiro, 100% online. En línea desde 48 horas, con dominio, hosting y WhatsApp incluidos.',
     cta: 'Quiero mi sitio',
     priceNote: 'Proyectos desde US$ 147',
     secondary: 'Ver proyectos',
@@ -1035,6 +1063,16 @@ const es = {
     points: ['PT · EN · ES', '100% online', 'Atención directa conmigo'],
     cta: 'Hablar conmigo',
     hint: 'arrastra para girar',
+    local: {
+      label: '// NITERÓI · SÃO GONÇALO · RÍO',
+      title: 'Creación de sitios web en Niterói, São Gonçalo y Río de Janeiro',
+      items: [
+        { k: 'Google', v: '{score} en Google con {count} reseñas' },
+        { k: 'Plazo', v: 'Sitio en línea desde 48 horas, con garantía de 7 días' },
+        { k: 'Atención', v: 'Directa con el fundador, Wesley Barones' },
+        { k: 'Tipos de sitio', v: 'Landing page, sitio completo, tienda y blog' },
+      ],
+    },
   },
   about: {
     label: '// QUIÉN ESTÁ DETRÁS',
@@ -1091,6 +1129,10 @@ const es = {
       {
         q: "¿Atienden fuera de Niterói?",
         a: "Sí. La atención es 100% online, en portugués, inglés y español, para clientes de Río de Janeiro y de cualquier lugar.",
+      },
+      {
+        q: "¿Atienden São Gonçalo y Río de Janeiro?",
+        a: "Sí. La atención es 100% online, y la cobertura de BaronesLabs en Google es Niterói, São Gonçalo y Río de Janeiro.",
       },
       {
         q: "¿Solo hacen landing pages?",
