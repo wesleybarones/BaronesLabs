@@ -20,7 +20,8 @@ function Item({ q, a, open, onToggle, idx }) {
           onClick={onToggle}
           className="focus-ring-inset flex min-h-[64px] w-full items-center gap-5 px-5 py-5 text-left md:px-7"
         >
-          <span className="font-mono text-[11px] tracking-[0.18em] text-cyan/60">{String(idx + 1).padStart(2, '0')}</span>
+          {/* number drawn by CSS so the heading's text is only the question */}
+          <span aria-hidden data-n={String(idx + 1).padStart(2, '0')} className="font-mono text-[11px] tracking-[0.18em] text-cyan/60 before:content-[attr(data-n)]" />
           <span className="flex-1 font-display text-[18px] font-semibold leading-snug text-ink md:text-[20px]">{q}</span>
           <motion.span
             animate={{ rotate: open ? 45 : 0 }}

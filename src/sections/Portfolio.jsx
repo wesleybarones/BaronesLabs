@@ -85,7 +85,7 @@ function NextSlot() {
       </div>
       <div className="lg:col-span-4">
         <span className="hud text-[11px] text-ink-3">+</span>
-        <h3 className="mt-3 font-display text-[36px] font-bold leading-none text-ink md:text-[52px]">{n.title}</h3>
+        <p className="mt-3 font-display text-[36px] font-bold leading-none text-ink md:text-[52px]">{n.title}</p>
         <p className="lead mt-4">{n.text}</p>
         <div className="mt-8">
           <Button href={waLink(t.wa.default)} icon={<IconArrow className="h-4 w-4" />}>

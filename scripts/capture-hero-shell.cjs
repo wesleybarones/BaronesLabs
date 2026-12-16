@@ -40,6 +40,8 @@ const server = http
       const main = root.querySelector('main')
       // keep only the hero inside <main>
       ;[...main.children].slice(1).forEach((n) => n.remove())
+      // and every deferred section outside it (the footer lives after <main>)
+      root.querySelectorAll('[data-sec]').forEach((n) => n.remove())
       // drop things that only make sense once React runs
       root.querySelectorAll('canvas, video, [data-shell-skip]').forEach((n) => n.remove())
       // the live portrait layers mount later anyway
@@ -60,7 +62,7 @@ const server = http
     })
     const s = await ctx.newPage()
     await s.goto(`http://localhost:${port}/`)
-    await s.waitForFunction(() => document.querySelectorAll('main [data-sec]').length >= 16 && !!document.querySelector('[data-sec="footer"] footer'), null, { timeout: 30000 })
+    await s.waitForFunction(() => document.querySelectorAll('#root [data-sec]').length >= 16 && !!document.querySelector('[data-sec="footer"] footer'), null, { timeout: 30000 })
     await s.waitForTimeout(1500)
     const H = await s.evaluate(() => document.documentElement.scrollHeight)
     for (let y = 0; y < H; y += 500) {
@@ -70,7 +72,7 @@ const server = http
     await s.waitForTimeout(2500)
     const sections = await s.evaluate(() => {
       const out = []
-      for (const w of document.querySelectorAll('main [data-sec]')) {
+      for (const w of document.querySelectorAll('#root [data-sec]')) {
         const c = w.cloneNode(true)
         // live-only pieces: canvases (globe, tunnel, rain), videos, embedded sites
         c.querySelectorAll('canvas, video, iframe, script, [data-shell-skip]').forEach((n) => n.remove())

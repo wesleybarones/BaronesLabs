@@ -28,7 +28,7 @@ export default function Footer() {
           <p className="mt-3 max-w-[340px] font-mono text-[12px] leading-relaxed tracking-[0.04em] text-ink-3">{t.footer.nap}</p>
         </div>
         <nav aria-label={t.footer.links}>
-          <h2 className="hud mb-5 text-[11px] text-ink-3">{t.footer.links}</h2>
+          <p className="hud mb-5 text-[11px] text-ink-3">{t.footer.links}</p>
           <ul className="space-y-0">
             {links.map(([id, label]) => (
               <li key={id}>
@@ -44,7 +44,7 @@ export default function Footer() {
           <SignatureSeal onOpen={() => scrollToId('signature', lenis)} />
         </div>
         <div>
-          <h2 className="hud mb-5 text-[11px] text-ink-3">{t.footer.contact}</h2>
+          <p className="hud mb-5 text-[11px] text-ink-3">{t.footer.contact}</p>
           <ul className="space-y-0">
             <li>
               <a href={waLink(t.wa.default)} target="_blank" rel="noopener noreferrer" className="link-u link-u-tall inline-flex min-h-12 items-center gap-2.5 whitespace-nowrap text-[15px] text-ink-2 hover:text-ink">
@@ -60,7 +60,7 @@ export default function Footer() {
           </ul>
         </div>
         <div>
-          <h2 className="hud mb-5 text-[11px] text-ink-3">{t.footer.language}</h2>
+          <p className="hud mb-5 text-[11px] text-ink-3">{t.footer.language}</p>
           <Flags />
         </div>
       </div>

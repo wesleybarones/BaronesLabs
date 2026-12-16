@@ -225,12 +225,15 @@ export default function App() {
           <Deferred name="finalcta">
             <S.FinalCTA />
           </Deferred>
-          <Deferred name="footer">
-            <S.Footer />
-          </Deferred>
             </>
           )}
         </main>
+        {/* outside <main>: navigation and contact links are not page content */}
+        {siteMounted && (
+          <Deferred name="footer">
+            <S.Footer />
+          </Deferred>
+        )}
         {siteMounted && <WhatsAppFloat />}
         {siteMounted && <ConsentBanner />}
         <AnimatePresence>{booting && <Boot onDone={endBoot} onMountSite={mountSite} onReveal={reveal} />}</AnimatePresence>
