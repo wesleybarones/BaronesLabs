@@ -63,7 +63,7 @@ export const ReelsLinkBioCover: React.FC = () => (
     {/* rodapé: linha fina + provas + CTA discreto */}
     <div style={{ position: 'absolute', top: 1572, left: 0, right: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 22, fontFamily: MONO, fontSize: 22, letterSpacing: 4, color: 'rgba(255,255,255,.55)' }}>
       <span style={{ width: 70, height: 1, background: 'rgba(0,240,255,.5)' }} />
-      NO AR EM 48H · GARANTIA DE 7 DIAS
+      NO AR EM ATÉ 48 HRS · GARANTIA DE 7 DIAS
       <span style={{ width: 70, height: 1, background: 'rgba(0,240,255,.5)' }} />
     </div>
     <div style={{ position: 'absolute', top: 1614, left: 0, right: 0, textAlign: 'center', fontWeight: 600, fontSize: 40, letterSpacing: -0.5 }}>
