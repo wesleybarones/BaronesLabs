@@ -1,6 +1,7 @@
 # Estúdio de motion BaronesLabs
 
-Identidade: fundo `#0B0C11`, ciano `#00F0FF`, logo original (`barones-labs-logo.png`, sem redesenho),
+Identidade: fundo `#0B0C11`, ciano `#00F0FF`, **logo neon novo** (`motion/brand/logo-neon-icone.png`, sem redesenho;
+veio de `reel-showreel/fonte/assets/icon2.png`), nome "BARONESLABS" em texto abaixo do símbolo,
 CTA "Me chama no direct", sem preços. Entrega: 1080x1920, 30fps, H.264 High@4.1, yuv420p, AAC-LC, faststart.
 
 ## Skills instaladas (`.claude/skills/`)
@@ -24,5 +25,6 @@ cd motion/manim && ../../.venv-manim/bin/manim -qh --fps 30 -r 1080,1920 fluxo_a
 sh motion/scripts/master.sh entrada.mp4 saida.mp4
 ```
 
-Logo: usar `barones-labs-logo.png` com `mix-blend-mode: lighten` (Remotion) ou pré-composta em `#0B0C11`
+Logo ANTIGO (não usar em vídeos novos): `barones-labs-logo*.png` e `barones-labs-icone*.png` na raiz.
+Os testes iniciais (ShotCraft/Manim/Lemo) ainda usam o antigo. Ele era usado com `mix-blend-mode: lighten` (Remotion) ou pré-composta em `#0B0C11`
 (Manim, `motion/manim/assets/logo-on-bg.png`). A versão transparente perde o brilho do neon ao compor.

@@ -204,6 +204,7 @@ export const ReelsLinkBio: React.FC = () => {
   const brake = f >= s(22.55) && f <= s(22.9) ? Math.sin(Math.PI * prog(f, s(22.55), s(22.9))) * 0.06 : 0;
   const ringScale = 5.4 + (1 - 5.4) * easeInOutCubic(ringP) + brake;
   const logoIn = prog(f, s(22.45), s(22.8));
+  const wordIn = easeOutCubic(prog(f, s(22.7), s(23.1)));
   const cta = back(prog(f, s(22.06), s(22.06) + 12));
   const handle = prog(f, s(23.4), s(23.9));
 
@@ -273,19 +274,20 @@ export const ReelsLinkBio: React.FC = () => {
       {s5 && (
         <AbsoluteFill>
           <svg width={1080} height={1920} style={{ position: 'absolute' }}>
-            <g transform={`translate(540 860) scale(${ringScale}) rotate(${f * 3})`} opacity={1 - prog(f, s(22.4), s(22.75))}>
+            <g transform={`translate(540 740) scale(${ringScale}) rotate(${f * 3})`} opacity={1 - prog(f, s(22.4), s(22.75))}>
               <circle r={190} fill="none" stroke={BRAND.cyan} strokeOpacity={0.15} strokeWidth={30 / ringScale} pathLength={1} strokeDasharray="0.44 0.06" />
               <circle r={190} fill="none" stroke={BRAND.cyan} strokeWidth={8 / ringScale} pathLength={1} strokeDasharray="0.44 0.06" />
             </g>
           </svg>
-          {/* logo REAL, sem redesenho: só escala/opacidade (fundo some por lighten) */}
-          <Img src={staticFile('logo-full.png')} style={{ position: 'absolute', width: 980, left: 50, top: 860 - 209, mixBlendMode: 'lighten', opacity: logoIn, transform: `scale(${1 + brake})` }} />
-          <div style={{ position: 'absolute', top: 1190, width: '100%', display: 'flex', justifyContent: 'center' }}>
+          {/* logo neon NOVO (motion/brand/logo-neon-icone.png), sem redesenho: só escala/opacidade */}
+          <Img src={staticFile('logo-neon.png')} style={{ position: 'absolute', width: 620, left: 230, top: 740 - 310, opacity: logoIn, transform: `scale(${1 + brake})` }} />
+          <div style={{ position: 'absolute', top: 1075, width: '100%', textAlign: 'center', fontSize: 76, fontWeight: 900, letterSpacing: 6, color: BRAND.white, opacity: wordIn, transform: `translateY(${(1 - wordIn) * 20}px)` }}>BARONESLABS</div>
+          <div style={{ position: 'absolute', top: 1250, width: '100%', display: 'flex', justifyContent: 'center' }}>
             <div style={{ transform: `scale(${cta})`, border: `4px solid ${BRAND.cyan}`, borderRadius: 999, padding: '30px 64px', fontSize: 70, fontWeight: 800, color: BRAND.white, boxShadow: '0 0 40px rgba(0,240,255,0.35), inset 0 0 30px rgba(0,240,255,0.15)' }}>
               {BRAND.cta} <span style={{ color: BRAND.cyan }}>→</span>
             </div>
           </div>
-          <div style={{ position: 'absolute', top: 1380, width: '100%', textAlign: 'center', fontSize: 40, color: BRAND.muted, fontWeight: 600, opacity: handle }}>@wesleybarones</div>
+          <div style={{ position: 'absolute', top: 1445, width: '100%', textAlign: 'center', fontSize: 40, color: BRAND.muted, fontWeight: 600, opacity: handle }}>@wesleybarones</div>
         </AbsoluteFill>
       )}
 

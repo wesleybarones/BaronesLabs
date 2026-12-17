@@ -7,5 +7,5 @@ Limpeza: `scripts/clean_voice.py` (máscara espectral nos tons + gate fora da fa
 
 Trechos de fala (s): 0,28–4,28 · 5,38–10,12 · 11,24–14,70 · 15,66–21,48 · 22,06–23,32
 
-Visual: `motion/remotion/src/reels-link-bio/ReelsLinkBio.tsx` (765 frames, 25,5 s).
+Visual: `motion/remotion/src/reels-link-bio/ReelsLinkBio.tsx` (765 frames, 25,5 s). Final com o logo neon novo.
 Saída: `motion/out/reels-link-da-bio-v7.mp4` (masterizada com `motion/scripts/master.sh`).
