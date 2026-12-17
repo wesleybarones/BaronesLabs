@@ -1,0 +1,4 @@
+node_modules/
+.venv-manim/
+motion/remotion/out/
+__pycache__/
