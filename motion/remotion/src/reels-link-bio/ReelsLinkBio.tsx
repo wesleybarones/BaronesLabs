@@ -99,7 +99,7 @@ const LinkTree: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
-const Site: React.FC<{ f: number }> = ({ f }) => {
+export const Site: React.FC<{ f: number }> = ({ f }) => {
   const rise = (at: number) => { const p = easeOutCubic(prog(f, s(at), s(at) + 10)); return { opacity: p, transform: `translateY(${(1 - p) * 30}px)` }; };
   return (
     <AbsoluteFill style={{ background: '#f6f8fb', fontFamily: BRAND.font, color: '#0d1117', padding: '70px 28px 0' }}>
