@@ -68,8 +68,8 @@ for i in (1,2,3):add(26.0+.8+i*.45+.06,toggle(),.22)
 add(28.38,ding((1046.5,1568),.45),.22)
 # final: typing, CTA, guarantee
 F0=29.733
-for k in range(30):add(F0+.45+k*(.55/30)+rng.uniform(0,.006),typek(),.10,pan=rng.uniform(-.2,.2))
-add(F0+1.05,pop(600,1300,.08),.35);add(F0+1.25,ding((1568,2093),.35),.12)
+for k in range(30):add(F0+.3+k*(.35/30)+rng.uniform(0,.006),typek(),.10,pan=rng.uniform(-.2,.2))
+add(F0+.7,pop(600,1300,.08),.35);add(F0+.82,ding((1568,2093),.35),.12)
 
 m=np.stack([L,R],1);m/=np.abs(m).max();m*=10**(-3/20)
 fo=int(.6*sr);m[-fo:]*=np.linspace(1,0,fo)[:,None]
