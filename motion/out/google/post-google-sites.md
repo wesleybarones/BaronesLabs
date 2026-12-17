@@ -15,6 +15,6 @@ Na BaronesLabs eu crio sites para negócios de Niterói, São Gonçalo e de todo
 ✔ Garantia de 7 dias: se não gostar, devolvo 100%
 ✔ Nota 5,0 aqui no Google
 
-Já tem site no ar de clínica de harmonização, marca de semijoias e empresa de papel de parede. Toque em "Saiba mais" e veja os projetos.
+Alguns projetos no ar: clínica de harmonização facial, marca de semijoias e empresa de papel de parede. Toque em "Saiba mais" para ver.
 
 Quer o seu? Me chama no direct do Instagram @wesleybarones.
