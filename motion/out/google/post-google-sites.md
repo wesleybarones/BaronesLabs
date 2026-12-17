@@ -41,7 +41,7 @@ Seu negócio pode ser o próximo do portfólio. Toque em "Saiba mais" e veja os 
 
 "Precisava muito de um site com a minha cara e a BaronesLabs me deu isso!" · Iury, Papel de Parede RJ
 
-A BaronesLabs, criação de sites em Niterói, tem nota 5,0 aqui no Google em todas as avaliações de clientes.
+A BaronesLabs, criação de sites em Niterói, tem nota 5,0 aqui no Google.
 
 O que os clientes mais elogiam: atenção a cada detalhe, entrega no prazo combinado e um site leve, bonito e fácil de usar no celular.
 
