@@ -80,7 +80,7 @@ export const GooglePostReview: React.FC = () => (
   </Base>
 );
 
-// D · Antes e depois: link da bio vs site próprio (Lizano)
+// D · Comparação: página de links genérica vs site próprio (exemplo: Lizano). Não é antes/depois real.
 export const GooglePostAntesDepois: React.FC = () => {
   const linkBtn = (t: string) => (
     <div style={{ height: 54, borderRadius: 14, border: '2px solid #313948', background: '#171b25', color: '#c9d0dc', fontSize: 20, fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{t}</div>
@@ -89,14 +89,14 @@ export const GooglePostAntesDepois: React.FC = () => {
     <Base halo="72% 55%">
       <Brand center top={56} />
       <div style={{ position: 'absolute', top: 128, left: 0, right: 0, textAlign: 'center', fontSize: 50 }}>
-        <span style={{ fontWeight: 250 }}>Do link da bio ao </span>
+        <span style={{ fontWeight: 250 }}>Link da bio ou </span>
         <span style={{ fontWeight: 900 }}>
-          site próprio<span style={{ color: BRAND.cyan }}>.</span>
+          site próprio<span style={{ color: BRAND.cyan }}>?</span>
         </span>
       </div>
       {/* antes */}
       <div style={{ position: 'absolute', left: 200, top: 250, width: 300 }}>
-        <div style={{ fontFamily: MONO, fontSize: 17, letterSpacing: 5, color: BRAND.muted, textAlign: 'center' }}>ANTES</div>
+        <div style={{ fontFamily: MONO, fontSize: 17, letterSpacing: 5, color: BRAND.muted, textAlign: 'center' }}>LINK DA BIO</div>
         <div style={{ marginTop: 16, height: 560, borderRadius: 40, border: '6px solid #1d2230', background: '#0f1219', padding: '60px 28px', display: 'flex', flexDirection: 'column', gap: 18, opacity: 0.8, filter: 'saturate(0.4)' }}>
           <div style={{ alignSelf: 'center', width: 90, height: 90, borderRadius: 45, background: '#232a38' }} />
           <div style={{ alignSelf: 'center', width: 140, height: 14, borderRadius: 7, background: '#232a38', marginBottom: 12 }} />
@@ -106,10 +106,10 @@ export const GooglePostAntesDepois: React.FC = () => {
           {linkBtn('Localização')}
         </div>
       </div>
-      <div style={{ position: 'absolute', left: 540, top: 500, fontSize: 64, color: BRAND.cyan, textShadow: '0 0 24px rgba(0,240,255,0.7)' }}>→</div>
+      <div style={{ position: 'absolute', left: 535, top: 515, fontSize: 40, fontFamily: MONO, letterSpacing: 4, color: BRAND.cyan, textShadow: '0 0 24px rgba(0,240,255,0.7)' }}>VS</div>
       {/* depois */}
       <div style={{ position: 'absolute', left: 660, top: 250, width: 300 }}>
-        <div style={{ fontFamily: MONO, fontSize: 17, letterSpacing: 5, color: BRAND.cyan, textAlign: 'center' }}>DEPOIS</div>
+        <div style={{ fontFamily: MONO, fontSize: 17, letterSpacing: 5, color: BRAND.cyan, textAlign: 'center' }}>SITE PRÓPRIO</div>
         <div
           style={{
             marginTop: 16, height: 560, borderRadius: 40, overflow: 'hidden', border: '6px solid #151821',

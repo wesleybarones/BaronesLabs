@@ -49,14 +49,14 @@ Quer um site profissional para a sua empresa com esse mesmo cuidado? Toque em "S
 
 ---
 
-## Semana 4 · Opção D (`opcao-D-antes-depois.jpg`)
+## Semana 4 · Opção D (`opcao-D-link-vs-site.jpg`)
 **Botão:** Saiba mais → https://baroneslabs.com.br
 
 Link da bio ou site próprio? Para pequenas empresas de Niterói e São Gonçalo, essa escolha muda quantos clientes chegam até você.
 
 Página de links mostra só botões. Um site próprio mostra seus produtos e serviços, aparece no Google quando alguém pesquisa na sua região e passa mais confiança para quem ainda não te conhece.
 
-É o caso da Lizano, marca de semijoias: em vez de uma lista de links, uma vitrine com a cara da marca.
+Veja o site da Lizano, marca de semijoias: uma vitrine com a cara da marca, com coleções, revenda e atendimento no WhatsApp.
 
 ✔ No ar em até 48 hrs
 ✔ Funciona como link da bio no Instagram
