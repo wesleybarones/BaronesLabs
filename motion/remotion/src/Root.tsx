@@ -6,6 +6,7 @@ import { VIDEO } from './brand';
 import { ReelsLinkBio } from './reels-link-bio/ReelsLinkBio';
 import { ReelsLinkBioCover } from './reels-link-bio/Cover';
 import { GooglePost } from './google-post/GooglePost';
+import { GooglePostTrio, GooglePostReview, GooglePostAntesDepois } from './google-post/GooglePostOptions';
 import { StoryAbertura, StoryProjeto1, StoryProjeto2, StoryProjeto3, StoryPergunta, StoryFechamento } from './stories-projetos/Stories';
 
 export const Root: React.FC = () => (
@@ -21,5 +22,8 @@ export const Root: React.FC = () => (
     <Composition id="Story5Pergunta" component={StoryPergunta} durationInFrames={180} {...VIDEO} />
     <Composition id="Story6Fechamento" component={StoryFechamento} durationInFrames={180} {...VIDEO} />
     <Still id="GooglePost" component={GooglePost} width={1200} height={900} />
+    <Still id="GooglePostTrio" component={GooglePostTrio} width={1200} height={900} />
+    <Still id="GooglePostReview" component={GooglePostReview} width={1200} height={900} />
+    <Still id="GooglePostAntesDepois" component={GooglePostAntesDepois} width={1200} height={900} />
   </>
 );

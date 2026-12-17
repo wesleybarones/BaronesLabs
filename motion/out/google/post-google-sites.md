@@ -1,7 +1,7 @@
 # Post · Perfil da Empresa no Google
 
 Tipo: **Novidade** (Adicionar atualização)
-Imagem: `post-google-sites.jpg` (1200x900)
+Imagem: escolha uma das opções `opcao-*.jpg` (1200x900)
 Botão: **Saiba mais** → https://baroneslabs.com.br/portfolio
 
 ## Texto
