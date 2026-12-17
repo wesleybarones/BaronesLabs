@@ -5,6 +5,7 @@ import { LemoNeonTest } from './LemoNeonTest';
 import { VIDEO } from './brand';
 import { ReelsLinkBio } from './reels-link-bio/ReelsLinkBio';
 import { ReelsLinkBioCover } from './reels-link-bio/Cover';
+import { StoryAbertura, StoryProjeto1, StoryProjeto2, StoryProjeto3, StoryPergunta, StoryFechamento } from './stories-projetos/Stories';
 
 export const Root: React.FC = () => (
   <>
@@ -12,5 +13,11 @@ export const Root: React.FC = () => (
     <Composition id="LemoNeonTest" component={LemoNeonTest} durationInFrames={300} {...VIDEO} />
     <Composition id="ReelsLinkBio" component={ReelsLinkBio} durationInFrames={765} {...VIDEO} />
     <Still id="ReelsLinkBioCover" component={ReelsLinkBioCover} width={1080} height={1920} />
+    <Composition id="Story1Abertura" component={StoryAbertura} durationInFrames={150} {...VIDEO} />
+    <Composition id="Story2Lizano" component={StoryProjeto1} durationInFrames={210} {...VIDEO} />
+    <Composition id="Story3Laryssa" component={StoryProjeto2} durationInFrames={210} {...VIDEO} />
+    <Composition id="Story4PapelDeParede" component={StoryProjeto3} durationInFrames={210} {...VIDEO} />
+    <Composition id="Story5Pergunta" component={StoryPergunta} durationInFrames={180} {...VIDEO} />
+    <Composition id="Story6Fechamento" component={StoryFechamento} durationInFrames={180} {...VIDEO} />
   </>
 );
