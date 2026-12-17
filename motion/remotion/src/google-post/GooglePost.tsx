@@ -49,10 +49,21 @@ export const GooglePost: React.FC = () => (
           <div key={i} style={{ width: 11, height: 11, borderRadius: 6, background: '#3a4152' }} />
         ))}
         <div style={{ marginLeft: 14, height: 26, flex: 1, borderRadius: 13, background: '#0D0F15', display: 'flex', alignItems: 'center', padding: '0 14px', fontFamily: MONO, fontSize: 15, color: '#B9C2D3' }}>
-          <span style={{ color: BRAND.cyan, marginRight: 8 }}>●</span>dralaryssavargas.com.br
+          <span style={{ color: BRAND.cyan, marginRight: 8 }}>●</span>papeldeparederj.com.br
         </div>
       </div>
-      <Img src={staticFile('stories/laryssa_full.png')} style={{ width: 700 }} />
+      <Img src={staticFile('stories/papel_full.png')} style={{ width: 700 }} />
+    </div>
+
+
+    {/* celular com outro projeto */}
+    <div
+      style={{
+        position: 'absolute', left: 560, top: 470, width: 200, height: 410, borderRadius: 30, overflow: 'hidden', background: '#000',
+        border: '6px solid #151821', boxShadow: '0 0 0 2px rgba(0,240,255,0.55), 0 0 50px rgba(0,240,255,0.25), 0 30px 60px rgba(0,0,0,0.7)',
+      }}
+    >
+      <Img src={staticFile('stories/lizano-mobile.webp')} style={{ width: '100%' }} />
     </div>
 
     {/* granulação + vinheta */}
