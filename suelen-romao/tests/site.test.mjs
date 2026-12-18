@@ -134,6 +134,15 @@ await test('map follows SR.ADDRESS', async p => {
   assert(ok, 'mapa não usa SR.ADDRESS');
 });
 
+await test('studio logo in nav and as favicon', async p => {
+  const logo = await p.$eval('.nav__brand img', i => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 }));
+  assert(/logo-s\.(webp|png)$/.test(logo.src) && logo.ok, `logo ausente: ${JSON.stringify(logo)}`);
+  assert(await p.locator('.nav__mono').count() === 0, 'monograma antigo ainda presente');
+  const icon = await p.$eval('link[rel="icon"]', l => l.getAttribute('href'));
+  const r = await p.request.get(URL + icon);
+  assert(r.ok(), `favicon ${icon} não encontrado`);
+});
+
 await test('address shown', async p => {
   const addr = await p.evaluate(() => window.SR.ADDRESS);
   const txt = await p.locator('#agende').textContent();

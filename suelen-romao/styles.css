@@ -59,13 +59,13 @@ em { font-style: italic; }
 .nav { position: fixed; inset: 0 0 auto 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px var(--pad); color: var(--cream); transition: background .4s var(--ease), padding .4s var(--ease), backdrop-filter .4s; }
 .nav.is-solid { background: rgba(11, 10, 9, .82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding-top: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line-dark); }
 .nav__brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.nav__mono { width: 38px; height: 38px; border: 1px solid var(--copper-light); border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--copper-light); }
+.nav__logo { height: 54px; width: auto; margin: -6px 0; }
 .nav__name { font-family: var(--serif); font-size: 21px; line-height: 1; }
 .nav__name em { color: var(--copper-light); }
 .nav__links { display: flex; gap: 30px; }
 .nav__links a { text-decoration: none; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; opacity: .8; transition: opacity .2s; }
 .nav__links a:hover { opacity: 1; }
-@media (max-width: 860px) { .nav__links { display: none; } .nav__name { font-size: 18px; } }
+@media (max-width: 860px) { .nav__links { display: none; } .nav__name { font-size: 18px; } .nav__logo { height: 46px; } }
 
 /* Topo */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; text-align: center; overflow: hidden; isolation: isolate; }
