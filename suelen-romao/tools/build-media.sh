@@ -50,7 +50,7 @@ loop "$VID/gestante.mp4" 48 "$VID/gestante-loop.mp4"
 
 # Fotos
 # Retrato: quadro da entrevista (8s), recortado acima da legenda gravada
-# Retrato da Suelen: foto enviada pelo cliente, já salva em assets/img/suelen-fundadora.webp (não é regerada aqui).
+# Retrato da Suelen: foto enviada pelo cliente, já salva em assets/img/suelen-fundadora-2.webp (não é regerada aqui).
 i=1
 for f in Dg56FpETsrg_0 Dg7_zcuvvLj_0 DgpY1vjmJ7h_0 DgpY1vjmJ7h_1 DgyEGR0JRTv_0 DgyEGR0JRTv_2 DgyEGR0JRTv_6 Dg8qpzfC4WF_0; do
   photo "$SRC/$f.jpg" "$IMG/resultado-$i.webp"; i=$((i+1))
