@@ -25,7 +25,7 @@
     ld.textContent = JSON.stringify({
       '@context': 'https://schema.org', '@type': 'HairSalon',
       name: 'Studio Suelen Romão Barra', telephone: '+55 21 97109-4507',
-      image: new URL('assets/img/og.jpg', location.href).href,
+      image: 'https://suelen-romao-barra.vercel.app/assets/img/compartilhar.jpg',
       address: { '@type': 'PostalAddress', streetAddress: SR.ADDRESS, addressLocality: 'Rio de Janeiro', addressRegion: 'RJ', addressCountry: 'BR' },
       openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Wednesday', 'Friday', 'Saturday'] }],
       sameAs: ['https://www.instagram.com/suelenromaobarra/', 'https://www.instagram.com/suelenromao_/']
@@ -234,11 +234,18 @@
     el.addEventListener('click', finish);
   }
 
+  function initOffline() {
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
+    }
+  }
+
   initIntro();
   initMarquee();
   initNav();
   initReveal();
   initParallax();
+  initOffline();
   initAmbientVideos();
   initPlayer();
 })();

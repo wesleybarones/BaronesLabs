@@ -259,6 +259,40 @@ await test('footer shows icons, handles, number, brand and logo watermark', asyn
   assert(await f.locator('.nav__logo').count() === 1, 'sem logo ao lado do nome');
 });
 
+await test('share preview uses absolute image and url', async p => {
+  const meta = await p.evaluate(() => {
+    const g = n => document.querySelector(`meta[property="${n}"], meta[name="${n}"]`)?.content;
+    return { img: g('og:image'), url: g('og:url'), card: g('twitter:card'), w: g('og:image:width') };
+  });
+  const SITE = 'https://suelen-romao-barra.vercel.app/';
+  assert(meta.img && meta.img.startsWith(SITE), `og:image não é absoluta: ${meta.img}`);
+  assert(meta.url === SITE, `og:url errada: ${meta.url}`);
+  assert(meta.card === 'summary_large_image', 'sem twitter:card');
+  assert(meta.w === '1200', 'sem tamanho da imagem');
+  const r = await p.request.get(URL + meta.img.slice(SITE.length));
+  assert(r.ok(), 'imagem de compartilhamento não existe');
+});
+
+await test('error page offers a way back', async p => {
+  const r = await p.goto(URL + '404.html');
+  assert(r.ok(), '404.html ausente');
+  assert(/não encontrada/i.test(await p.locator('h1').textContent()), 'título da página de erro');
+  assert(await p.locator('a[href="/"]').count() >= 1, 'sem link para o início');
+  await p.waitForFunction(() => [...document.images].every(i => i.complete && i.naturalWidth > 0));
+});
+
+await test('offline page shows when there is no internet', async p => {
+  const ok = await p.evaluate(() => Promise.race([navigator.serviceWorker.ready.then(() => true), new Promise(r => setTimeout(() => r(false), 4000))]));
+  assert(ok, 'service worker não registrado');
+  await p.reload();
+  await p.context().setOffline(true);
+  await p.reload();
+  const txt = await p.locator('body').textContent();
+  assert(/sem internet/i.test(txt), 'página sem internet não apareceu');
+  assert(await p.locator('a[href^="tel:"]').count() === 1, 'sem telefone para ligar');
+  await p.context().setOffline(false);
+});
+
 await browser.close();
 server.kill();
 let fail = 0;
