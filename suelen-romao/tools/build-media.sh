@@ -50,8 +50,7 @@ loop "$VID/gestante.mp4" 48 "$VID/gestante-loop.mp4"
 
 # Fotos
 # Retrato: quadro da entrevista (8s), recortado acima da legenda gravada
-ffmpeg -v error -y -ss 8 -i "$SRC/DNoVfyvyCRU_0.mp4" -frames:v 1 /tmp/sr-retrato.png
-photo /tmp/sr-retrato.png "$IMG/suelen-retrato.webp" 40,200,640,640
+# Retrato da Suelen: foto enviada pelo cliente, já salva em assets/img/suelen-retrato.webp (não é regerada aqui).
 i=1
 for f in Dg56FpETsrg_0 Dg7_zcuvvLj_0 DgpY1vjmJ7h_0 DgpY1vjmJ7h_1 DgyEGR0JRTv_0 DgyEGR0JRTv_2 DgyEGR0JRTv_6 Dg8qpzfC4WF_0; do
   photo "$SRC/$f.jpg" "$IMG/resultado-$i.webp"; i=$((i+1))
