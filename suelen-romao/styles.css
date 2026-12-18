@@ -173,9 +173,9 @@ em { font-style: italic; }
 .reel::before { content: ''; position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; background: rgba(244, 236, 227, .9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 1.5v9l7.5-4.5z' fill='%230B0A09'/%3E%3C/svg%3E") 56% 50% / 13px no-repeat; z-index: 2; }
 .reel__label { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 2; color: var(--cream); font-family: var(--serif); font-size: 24px; line-height: 1.1; text-align: left; }
 @media (max-width: 600px) { .reels { grid-auto-columns: 68%; } }
-.gallery { margin-top: 56px; columns: 3 260px; column-gap: 14px; }
-.gallery img { width: 100%; margin: 0 0 14px; border-radius: 4px; break-inside: avoid; }
-@media (max-width: 600px) { .gallery { columns: 2; column-gap: 10px; } .gallery img { margin-bottom: 10px; } }
+.gallery { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.gallery img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 25%; border-radius: 4px; display: block; }
+@media (max-width: 600px) { .gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
 
 /* Instagram */
 .insta { position: relative; overflow: hidden; isolation: isolate; padding: clamp(110px, 16vw, 200px) 0; text-align: center; }
