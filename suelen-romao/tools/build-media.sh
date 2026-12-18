@@ -41,6 +41,13 @@ poster "$VID/luz.mp4"         "$VID/luz-poster.webp" 6
 poster "$VID/como-chegar.mp4" "$VID/como-chegar-poster.webp" 4
 poster "$VID/caminho.mp4"     "$VID/caminho-poster.webp" 20
 
+# Loops curtos e mudos para a faixa de Resultados (o arquivo completo só abre no player)
+loop() { ffmpeg -v error -y -ss "$2" -t 6 -i "$1" -an -c:v libx264 -preset slow -crf 30 -vf scale=480:-2 -pix_fmt yuv420p -movflags +faststart "$3"; }
+loop "$VID/reacao.mp4"   10 "$VID/reacao-loop.mp4"
+loop "$VID/luz.mp4"       2 "$VID/luz-loop.mp4"
+loop "$VID/renovada.mp4" 18 "$VID/renovada-loop.mp4"
+loop "$VID/gestante.mp4" 48 "$VID/gestante-loop.mp4"
+
 # Fotos
 # Retrato: quadro da entrevista (8s), recortado acima da legenda gravada
 ffmpeg -v error -y -ss 8 -i "$SRC/DNoVfyvyCRU_0.mp4" -frames:v 1 /tmp/sr-retrato.png

@@ -15,6 +15,8 @@
     document.querySelectorAll('[data-address]').forEach(function (el) { el.textContent = SR.ADDRESS; });
     document.querySelectorAll('[data-city]').forEach(function (el) { el.textContent = SR.CITY; });
     document.querySelectorAll('[data-days]').forEach(function (el) { el.textContent = SR.DAYS; });
+    var map = document.querySelector('[data-map]');
+    if (map) map.src = 'https://www.google.com/maps?q=' + encodeURIComponent(SR.ADDRESS + ', Barra da Tijuca, Rio de Janeiro') + '&output=embed';
     var y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
 
     var ld = document.createElement('script');

@@ -96,6 +96,44 @@ await test('hero shows one video on phone', async p => {
   assert(n === 1, `esperava 1 vídeo visível no celular, achei ${n}`);
 }, { viewport: { width: 390, height: 844 } });
 
+await test('reel strip uses short muted loops', async p => {
+  const srcs = await p.$$eval('.reel video[data-src]', vs => vs.map(v => v.dataset.src));
+  assert(srcs.length === 4, `esperava 4 reels, achei ${srcs.length}`);
+  for (const s of srcs) {
+    assert(/-loop\.mp4$/.test(s), `reel usa arquivo completo: ${s}`);
+    const r = await p.request.head(URL + s);
+    const len = Number(r.headers()['content-length']);
+    assert(r.ok() && len < 1200000, `${s} com ${len} bytes`);
+  }
+});
+
+await test('player close button visible on small phone', async p => {
+  await p.locator('.reel-open').click();
+  const top = await p.locator('#player [data-close]').evaluate(b => b.getBoundingClientRect().top);
+  assert(top >= 0, `botão fechar fora da tela (top ${top})`);
+}, { viewport: { width: 375, height: 667 } });
+
+await test('reels exposed as buttons', async p => {
+  const n = await p.getByRole('button', { name: 'Essa reação diz tudo' }).count();
+  assert(n === 1, `reel não aparece como botão (achei ${n})`);
+});
+
+await test('small copper text on cream meets AA contrast', async p => {
+  const ratios = await p.$$eval('.light .eyebrow, .light .accent, .book__facts dt', els => {
+    const lum = c => { const [r, g, b] = c.match(/\d+/g).slice(0, 3).map(Number).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+    const bg = lum('rgb(244, 236, 227)');
+    return els.map(e => { const l = lum(getComputedStyle(e).color); return (Math.max(l, bg) + .05) / (Math.min(l, bg) + .05); });
+  });
+  assert(ratios.length > 0, 'nenhum elemento');
+  const min = Math.min(...ratios);
+  assert(min >= 4.5, `contraste mínimo ${min.toFixed(2)}`);
+});
+
+await test('map follows SR.ADDRESS', async p => {
+  const ok = await p.evaluate(() => document.querySelector('.book__map').src.includes(encodeURIComponent(window.SR.ADDRESS)));
+  assert(ok, 'mapa não usa SR.ADDRESS');
+});
+
 await test('address shown', async p => {
   const addr = await p.evaluate(() => window.SR.ADDRESS);
   const txt = await p.locator('#agende').textContent();
