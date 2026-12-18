@@ -17,9 +17,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>try{if(!localStorage.getItem('sr-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('opening-on')}catch(e){}</script>
   <script src="menu.js"></script>
 </head>
 <body>
+  <div class="opening" aria-hidden="true">
+    <div class="opening__inner">
+      <img class="opening__logo" src="assets/img/logo-s.webp" alt="" width="266" height="360">
+      <p class="opening__name">Suelen Romão<small>Barra</small></p>
+      <div class="opening__bar"><span></span></div>
+      <div class="opening__meta"><span>Barra da Tijuca</span><span class="opening__count">0</span></div>
+    </div>
+  </div>
   <a class="skip" href="#menu">Pular para o menu</a>
 
   <header class="nav" id="nav">

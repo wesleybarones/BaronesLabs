@@ -157,6 +157,34 @@
 
   fillData();
   renderMenu(document.getElementById('menu-list'), SR.MENU);
+  function initIntro() {
+    var root = document.documentElement;
+    var el = document.querySelector('.opening');
+    if (!el || !root.classList.contains('opening-on')) { if (el) el.remove(); return; }
+    try { localStorage.setItem('sr-intro', '1'); } catch (e) {}
+    var bar = el.querySelector('.opening__bar span');
+    var count = el.querySelector('.opening__count');
+    var DURATION = 1900, start = null, done = false;
+    function finish() {
+      if (done) return; done = true;
+      count.textContent = '100'; bar.style.width = '100%';
+      el.classList.add('is-leaving');
+      setTimeout(function () { root.classList.remove('opening-on'); el.remove(); }, 1000);
+    }
+    function frame(t) {
+      if (done) return;
+      if (start === null) start = t;
+      var k = Math.min((t - start) / DURATION, 1);
+      var eased = 1 - Math.pow(1 - k, 3);
+      count.textContent = String(Math.round(eased * 100));
+      bar.style.width = (eased * 100) + '%';
+      if (k < 1) requestAnimationFrame(frame); else setTimeout(finish, 250);
+    }
+    requestAnimationFrame(frame);
+    el.addEventListener('click', finish);
+  }
+
+  initIntro();
   initMarquee();
   initNav();
   initReveal();

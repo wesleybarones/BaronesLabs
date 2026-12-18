@@ -18,7 +18,10 @@ await new Promise(r => setTimeout(r, 700));
 const browser = await chromium.launch();
 const results = [];
 async function test(name, fn, ctxOpts = {}) {
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...ctxOpts });
+  const { freshVisit, ...opts } = ctxOpts;
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...opts });
+  // Visita de retorno por padrão: a abertura não aparece e não cobre a página nos outros testes.
+  if (!freshVisit) await ctx.addInitScript(() => { try { localStorage.setItem('sr-intro', '1'); } catch (e) {} });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -159,6 +162,28 @@ await test('academy section sells via masterclass whatsapp', async p => {
   await img.scrollIntoViewIfNeeded();
   await p.waitForFunction(() => { const i = document.querySelector('#academy img'); return i && i.complete && i.naturalWidth > 0; });
 });
+
+await test('intro plays on first visit, counts to 100, then reveals site', async p => {
+  assert(await p.evaluate(() => document.documentElement.classList.contains('opening-on')), 'abertura não começou');
+  assert(await p.locator('.opening').isVisible(), 'abertura invisível');
+  await p.waitForFunction(() => document.querySelector('.opening__count')?.textContent === '100', null, { timeout: 4000 });
+  await p.waitForFunction(() => !document.documentElement.classList.contains('opening-on'), null, { timeout: 3000 });
+  assert(await p.locator('.opening').count() === 0 || !(await p.locator('.opening').isVisible()), 'abertura não saiu');
+  assert(await p.evaluate(() => localStorage.getItem('sr-intro')) === '1', 'não marcou a visita');
+}, { freshVisit: true });
+
+await test('intro can be skipped with a tap', async p => {
+  await p.locator('.opening').click();
+  await p.waitForFunction(() => !document.documentElement.classList.contains('opening-on'), null, { timeout: 1500 });
+}, { freshVisit: true });
+
+await test('intro skipped on return visit', async p => {
+  assert(!(await p.evaluate(() => document.documentElement.classList.contains('opening-on'))), 'abertura apareceu de novo');
+});
+
+await test('intro skipped with reduced motion', async p => {
+  assert(!(await p.evaluate(() => document.documentElement.classList.contains('opening-on'))), 'abertura com movimento reduzido');
+}, { freshVisit: true, reducedMotion: 'reduce' });
 
 await browser.close();
 server.kill();
