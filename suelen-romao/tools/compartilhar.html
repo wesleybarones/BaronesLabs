@@ -1,31 +1,26 @@
 <!DOCTYPE html>
-<!-- Gera assets/img/compartilhar.jpg (1200x630), a imagem que aparece ao compartilhar o link.
+<!-- Gera assets/img/compartilhar-cabelos.jpg (1200x630), a imagem que aparece ao compartilhar o link.
+     Seis fotos de cabelos feitos (do Instagram, fora da galeria do site), em tools/compartilhar-fotos/.
      Abra servindo a pasta do site e tire um print de 1200x630 desta página. -->
 <html lang="pt-BR"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#0B0A09;color:#F4ECE3}
-  .card{display:grid;grid-template-columns:470px 1fr;height:630px}
-  .photo{background:url(../assets/img/academy-suelen.webp) center 18%/cover}
-  .text{position:relative;padding:70px 72px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-  .mark{position:absolute;right:-60px;top:50%;height:120%;transform:translateY(-50%) rotate(-8deg);opacity:.07}
-  .brand{display:flex;align-items:center;gap:16px}
-  .brand img{height:72px}
-  .name{font:500 22px/1 Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;display:flex;flex-direction:column;gap:9px}
-  .name small{font-size:13px;font-weight:400;letter-spacing:.5em;color:#E9B48A}
-  h1{font:400 76px/.98 'Instrument Serif',serif;margin:46px 0 30px;letter-spacing:-.01em}
-  h1 em{color:#E9B48A}
-  .tags{font:500 15px/1.6 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,236,227,.7)}
-  .line{width:64px;height:1px;background:#E9B48A;margin:0 0 22px}
+  html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#0B0A09}
+  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;height:630px}
+  .grid div{background-size:cover;background-position:center 22%}
+  .badge{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;
+    padding:14px 26px 14px 18px;background:rgba(11,10,9,.82);backdrop-filter:blur(6px);border:1px solid rgba(233,180,138,.35)}
+  .badge img{height:46px}
+  .name{font:500 18px/1 Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#F4ECE3;display:flex;flex-direction:column;gap:7px;white-space:nowrap}
+  .name small{font-size:11px;font-weight:400;letter-spacing:.5em;color:#E9B48A}
 </style></head><body>
-<div class="card">
-  <div class="photo"></div>
-  <div class="text">
-    <img class="mark" src="../assets/img/logo-s.webp" alt="">
-    <div class="brand"><img src="../assets/img/logo-s.webp" alt=""><div class="name">Suelen Romão<small>Barra</small></div></div>
-    <h1>Seu cabelo,<br><em>do seu jeito.</em></h1>
-    <div class="line"></div>
-    <div class="tags">Mega hair · Mechas · Colorimetria<br>Barra da Tijuca · Rio de Janeiro</div>
-  </div>
+<div class="grid">
+  <div style="background-image:url(compartilhar-fotos/foto-1.jpg)"></div>
+  <div style="background-image:url(compartilhar-fotos/foto-2.jpg)"></div>
+  <div style="background-image:url(compartilhar-fotos/foto-3.jpg)"></div>
+  <div style="background-image:url(compartilhar-fotos/foto-4.jpg)"></div>
+  <div style="background-image:url(compartilhar-fotos/foto-5.jpg)"></div>
+  <div style="background-image:url(compartilhar-fotos/foto-6.jpg)"></div>
 </div>
+<div class="badge"><img src="../assets/img/logo-s.webp" alt=""><div class="name">Suelen Romão<small>Barra</small></div></div>
 </body></html>

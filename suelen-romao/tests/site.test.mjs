@@ -279,6 +279,9 @@ await test('share preview uses absolute image and url', async p => {
   assert(meta.w === '1200', 'sem tamanho da imagem');
   const r = await p.request.get(URL + meta.img.slice(SITE.length));
   assert(r.ok(), 'imagem de compartilhamento não existe');
+  assert(meta.img.endsWith('/compartilhar-cabelos.jpg'), `prévia não é a das 6 fotos de cabelos: ${meta.img}`);
+  const ld = await p.evaluate(() => document.querySelector('script[type="application/ld+json"]')?.textContent || '');
+  assert(ld.includes('compartilhar-cabelos.jpg'), 'dados do Google com imagem antiga');
 });
 
 await test('error page offers a way back', async p => {
