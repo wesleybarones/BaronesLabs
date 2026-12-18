@@ -212,13 +212,16 @@ em { font-style: italic; }
 @media (max-width: 480px) { .book__facts div { grid-template-columns: 1fr; gap: 4px; } }
 
 /* Rodapé */
-.footer { padding: 64px 0 28px; border-top: 1px solid var(--line-dark); }
-.footer__grid { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
-.footer__brand { font-family: var(--serif); font-size: 30px; margin: 0 0 6px; }
-.footer__brand em { color: var(--copper-light); }
-.footer__links { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; }
-.footer__links a { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; opacity: .8; }
+.footer { position: relative; overflow: hidden; isolation: isolate; padding: 72px 0 28px; border-top: 1px solid var(--line-dark); }
+.footer__mark { position: absolute; z-index: -1; right: 8%; top: 50%; height: 175%; width: auto; transform: translateY(-50%) rotate(-8deg); opacity: .08; pointer-events: none; }
+.footer__grid { display: flex; justify-content: space-between; align-items: flex-start; gap: 36px; flex-wrap: wrap; }
+.footer__brand { display: inline-flex; margin: 0 0 16px; }
+.footer__addr { margin: 0; }
+.footer__links { display: flex; flex-direction: column; gap: 16px; }
+.footer__links a { display: inline-flex; align-items: center; gap: 12px; font-size: 14px; letter-spacing: .04em; text-decoration: none; opacity: .85; transition: opacity .3s, color .3s; }
+.footer__links a svg { flex: none; color: var(--copper-light); }
 .footer__links a:hover { opacity: 1; color: var(--copper-light); }
+@media (max-width: 600px) { .footer__mark { height: 110%; right: -18%; } }
 .footer__note { margin-top: 48px; font-size: 12px; opacity: .5; }
 .footer__credit { text-decoration: underline; text-underline-offset: 3px; }
 .footer__credit:hover { color: var(--copper-light); }

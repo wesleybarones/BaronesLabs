@@ -243,6 +243,22 @@ await test('reduced motion shows reveals static', async p => {
   assert(t === 'none', `parallax ativo com movimento reduzido: ${t}`);
 }, { reducedMotion: 'reduce' });
 
+await test('footer shows icons, handles, number, brand and logo watermark', async p => {
+  const f = p.locator('footer');
+  for (const h of ['@suelenromaobarra', '@suelenromao_']) {
+    const a = f.locator('a', { hasText: h });
+    assert(await a.count() === 1, `sem link ${h}`);
+    assert(await a.locator('svg.icon-ig').count() === 1, `sem ícone do Instagram em ${h}`);
+  }
+  const wa = f.locator('a[data-cta="whatsapp"]');
+  assert((await wa.textContent()).includes('(21) 97109-4507'), 'número do WhatsApp ausente');
+  assert(await wa.locator('svg.icon-wa').count() === 1, 'sem ícone do WhatsApp');
+  assert(await f.locator('.footer__mark').count() === 1, 'sem logo ao fundo');
+  const font = await f.locator('.nav__name').evaluate(e => getComputedStyle(e).fontFamily);
+  assert(/Montserrat/.test(font), `nome sem a fonte do cabeçalho: ${font}`);
+  assert(await f.locator('.nav__logo').count() === 1, 'sem logo ao lado do nome');
+});
+
 await browser.close();
 server.kill();
 let fail = 0;
