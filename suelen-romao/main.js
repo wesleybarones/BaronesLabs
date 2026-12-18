@@ -211,7 +211,7 @@
     var root = document.documentElement;
     var el = document.querySelector('.opening');
     if (!el || !root.classList.contains('opening-on')) { if (el) el.remove(); return; }
-    try { localStorage.setItem('sr-intro', '1'); } catch (e) {}
+    try { sessionStorage.setItem('sr-intro', '1'); } catch (e) {}
     var bar = el.querySelector('.opening__bar span');
     var count = el.querySelector('.opening__count');
     var DURATION = 1900, start = null, done = false;
