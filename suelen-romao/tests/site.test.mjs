@@ -149,6 +149,17 @@ await test('address shown', async p => {
   assert(addr && txt.includes(addr), 'endereço ausente em #agende');
 });
 
+await test('academy section sells via masterclass whatsapp', async p => {
+  assert(await p.locator('#academy').count() === 1, 'seção #academy ausente');
+  assert(await p.locator('.nav__links a[href="#academy"]').count() === 1, 'menu sem link Academy');
+  const hrefs = await p.$$eval('#academy a[data-cta="academy"]', as => as.map(a => a.href));
+  assert(hrefs.length >= 1, 'sem botão da masterclass');
+  for (const h of hrefs) assert(h.startsWith('https://api.whatsapp.com/send?phone=5521966298323'), `href errado: ${h}`);
+  const img = p.locator('#academy img');
+  await img.scrollIntoViewIfNeeded();
+  await p.waitForFunction(() => { const i = document.querySelector('#academy img'); return i && i.complete && i.naturalWidth > 0; });
+});
+
 await browser.close();
 server.kill();
 let fail = 0;

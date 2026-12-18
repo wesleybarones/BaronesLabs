@@ -12,6 +12,7 @@
   // Dados fixos (endereço, dias, WhatsApp) vindos de menu.js
   function fillData() {
     document.querySelectorAll('[data-cta="whatsapp"]').forEach(function (a) { a.href = SR.WHATSAPP; });
+    document.querySelectorAll('[data-cta="academy"]').forEach(function (a) { a.href = SR.ACADEMY_WHATSAPP; });
     document.querySelectorAll('[data-address]').forEach(function (el) { el.textContent = SR.ADDRESS; });
     document.querySelectorAll('[data-city]').forEach(function (el) { el.textContent = SR.CITY; });
     document.querySelectorAll('[data-days]').forEach(function (el) { el.textContent = SR.DAYS; });

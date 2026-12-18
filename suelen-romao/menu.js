@@ -4,6 +4,7 @@ window.SR = {
   CITY: 'Barra da Tijuca · Rio de Janeiro',
   DAYS: 'Segunda, Quarta, Sexta e Sábado',
   WHATSAPP: 'https://api.whatsapp.com/send?phone=5521971094507&text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio.',
+  ACADEMY_WHATSAPP: 'https://api.whatsapp.com/send?phone=5521966298323&text=Ol%C3%A1!%20Quero%20saber%20sobre%20a%20masterclass%20Suelen%20Rom%C3%A3o%20Academy.',
   MENU: [
     { id: 'escova', title: 'Escova', items: [
       { name: 'Prancha comum', price: 'R$ 70' },
