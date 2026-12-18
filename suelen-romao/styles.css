@@ -206,6 +206,8 @@ em { font-style: italic; }
 .footer__links a { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; opacity: .8; }
 .footer__links a:hover { opacity: 1; color: var(--copper-light); }
 .footer__note { margin-top: 48px; font-size: 12px; opacity: .5; }
+.footer__credit { text-decoration: underline; text-underline-offset: 3px; }
+.footer__credit:hover { color: var(--copper-light); }
 
 /* Player */
 .player { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; width: 100%; height: 100%; }
