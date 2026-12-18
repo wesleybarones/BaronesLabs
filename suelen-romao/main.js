@@ -129,18 +129,68 @@
     });
   }
 
+  function splitWords(el) {
+    var n = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+        if (child.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            var w = document.createElement('span'); w.className = 'w';
+            var inner = document.createElement('span'); inner.style.setProperty('--i', n++); inner.textContent = part;
+            w.appendChild(inner); frag.appendChild(w);
+          });
+          child.parentNode.replaceChild(frag, child);
+        } else if (child.nodeType === 1) { walk(child); }
+      });
+    })(el);
+    el.classList.add('split');
+  }
+
   function initReveal() {
-    var els = document.querySelectorAll('.reveal');
+    document.querySelectorAll('h2.title, .academy__title').forEach(splitWords);
+    document.querySelectorAll('.gallery img').forEach(function (img, i) { img.style.setProperty('--i', i); });
+    document.querySelectorAll('#menu-list .cat-wrap').forEach(function (row, i) { row.style.setProperty('--i', i); });
+    var els = document.querySelectorAll('.reveal, .split, .curtain, .gallery, #menu-list');
     if (reduceMotion || !('IntersectionObserver' in window)) {
       els.forEach(function (el) { el.classList.add('is-in'); });
       return;
     }
+    // Uma foto ainda fechada pela cortina não conta como visível; observamos o bloco em volta dela.
+    var targets = new Map();
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+        if (!en.isIntersecting) return;
+        (targets.get(en.target) || []).forEach(function (t) { t.classList.add('is-in'); });
+        io.unobserve(en.target);
       });
     }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-    els.forEach(function (el) { io.observe(el); });
+    els.forEach(function (el) {
+      var watch = el.classList.contains('curtain') ? el.parentElement : el;
+      if (!targets.has(watch)) targets.set(watch, []);
+      targets.get(watch).push(el);
+      io.observe(watch);
+    });
+  }
+
+  function initParallax() {
+    var fig = document.querySelector('.intro__photo');
+    var layer = document.querySelector('.intro__parallax');
+    if (!fig || !layer || reduceMotion) return;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var r = fig.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      var progress = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+      progress = Math.max(-1, Math.min(1, progress));
+      layer.style.transform = 'translate3d(0,' + (progress * r.height * 0.09).toFixed(1) + 'px,0)';
+    }
+    addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
   }
 
   function initMarquee() {
@@ -188,6 +238,7 @@
   initMarquee();
   initNav();
   initReveal();
+  initParallax();
   initAmbientVideos();
   initPlayer();
 })();

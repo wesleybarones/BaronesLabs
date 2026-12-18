@@ -185,6 +185,64 @@ await test('intro skipped with reduced motion', async p => {
   assert(!(await p.evaluate(() => document.documentElement.classList.contains('opening-on'))), 'abertura com movimento reduzido');
 }, { freshVisit: true, reducedMotion: 'reduce' });
 
+await test('titles rise word by word and keep their text', async p => {
+  const h = p.locator('#sobre h2.title');
+  assert(await h.locator('.w').count() >= 4, 'título não foi dividido em palavras');
+  assert((await h.textContent()).replace(/\s+/g, ' ').trim() === 'Da favela para o mundo.', 'texto do título mudou');
+  assert(!(await h.evaluate(e => e.classList.contains('is-in'))), 'título já revelado antes de rolar');
+  await h.scrollIntoViewIfNeeded();
+  await p.waitForFunction(() => document.querySelector('#sobre h2.title').classList.contains('is-in'), null, { timeout: 3000 });
+  await p.waitForTimeout(1800);
+  const t = await h.locator('.w > span').last().evaluate(e => getComputedStyle(e).transform);
+  assert(t === 'none' || t === 'matrix(1, 0, 0, 1, 0, 0)', `palavra ainda deslocada: ${t}`);
+});
+
+await test('photos open like a curtain', async p => {
+  for (const sel of ['.intro__photo', '.about__portrait', '.academy__photo']) {
+    const f = p.locator(sel);
+    const before = await f.evaluate(e => getComputedStyle(e).clipPath);
+    assert(before !== 'none' && !/inset\(0px\)|circle\(50%/.test(before), `${sel} não começa fechada: ${before}`);
+    await f.scrollIntoViewIfNeeded();
+    await p.waitForFunction(s => document.querySelector(s).classList.contains('is-in'), sel, { timeout: 3000 });
+  }
+  await p.waitForTimeout(1800);
+  for (const sel of ['.intro__photo', '.about__portrait', '.academy__photo']) {
+    const after = await p.locator(sel).evaluate(e => getComputedStyle(e).clipPath);
+    assert(/^(none|inset\(0px\)|circle\(75% at 50% 50%\))$/.test(after), `${sel} não abriu: ${after}`);
+  }
+});
+
+await test('gallery and menu appear in sequence', async p => {
+  const delays = await p.$$eval('.gallery img', els => els.map(e => parseFloat(getComputedStyle(e).transitionDelay)));
+  assert(delays.length === 6 && delays.every((d, i) => i === 0 || d > delays[i - 1]), `galeria sem sequência: ${delays}`);
+  const rows = await p.$$eval('#menu-list .cat-wrap', els => els.map(e => parseFloat(getComputedStyle(e).transitionDelay)));
+  assert(rows.length >= 5 && rows.every((d, i) => i === 0 || d > rows[i - 1]), `menu sem cascata: ${rows}`);
+  await p.locator('.gallery').scrollIntoViewIfNeeded();
+  await p.waitForFunction(() => document.querySelector('.gallery').classList.contains('is-in'), null, { timeout: 3000 });
+  await p.locator('#menu-list').scrollIntoViewIfNeeded();
+  await p.waitForFunction(() => document.querySelector('#menu-list').classList.contains('is-in'), null, { timeout: 3000 });
+});
+
+await test('salon photo has parallax', async p => {
+  const el = p.locator('.intro__parallax');
+  assert(await el.count() === 1, 'sem camada de parallax');
+  await p.evaluate(() => { const f = document.querySelector('.intro__photo'); window.scrollTo(0, f.offsetTop - innerHeight); });
+  await p.waitForTimeout(300);
+  const a = await el.evaluate(e => getComputedStyle(e).transform);
+  await p.evaluate(() => window.scrollBy(0, 500));
+  await p.waitForTimeout(300);
+  const b = await el.evaluate(e => getComputedStyle(e).transform);
+  assert(a !== b, `foto não se moveu: ${a} = ${b}`);
+});
+
+await test('reduced motion shows reveals static', async p => {
+  assert(await p.locator('#sobre h2.title').evaluate(e => e.classList.contains('is-in')), 'título escondido');
+  const c = await p.locator('.intro__photo').evaluate(e => getComputedStyle(e).clipPath);
+  assert(c === 'none', `foto recortada com movimento reduzido: ${c}`);
+  const t = await p.locator('.intro__parallax').evaluate(e => getComputedStyle(e).transform);
+  assert(t === 'none', `parallax ativo com movimento reduzido: ${t}`);
+}, { reducedMotion: 'reduce' });
+
 await browser.close();
 server.kill();
 let fail = 0;
