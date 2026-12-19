@@ -1,6 +1,6 @@
 import { MyComposition } from "./Composition";
 import { CarrosselNatal } from "./Carrossel";
-import { ShowreelComp, ShowreelOriginalComp } from "./Showreel";
+import { CapaShowreelComp, ShowreelComp, ShowreelOriginalComp } from "./Showreel";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -9,6 +9,7 @@ export const RemotionRoot: React.FC = () => {
       <CarrosselNatal />
       <ShowreelComp />
       <ShowreelOriginalComp />
+      <CapaShowreelComp />
     </>
   );
 };

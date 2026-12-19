@@ -1,6 +1,7 @@
 import React from "react";
 import {
   OffthreadVideo,
+  Still,
   AbsoluteFill,
   Audio,
   Composition,
@@ -388,3 +389,28 @@ export const ShowreelOriginal: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+// ---------- Capa do showreel ----------
+const Capa: React.FC = () => {
+  useFonts();
+  useFonteFina();
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      <Img src={staticFile("capa-showreel-frame.png")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
+        <div
+          style={{
+            fontFamily: "InterDisplay", fontWeight: 300, fontSize: 112, color: "#fff", textAlign: "center",
+            lineHeight: 1.1, letterSpacing: -1, textShadow: "0 4px 40px #000, 0 0 80px #000",
+          }}
+        >
+          Precisa de
+          <br />
+          um <span style={{ color: C.cyan, textShadow: `0 0 30px ${C.cyan}aa, 0 4px 40px #000` }}>site</span>?
+        </div>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+export const CapaShowreelComp = () => <Still id="CapaShowreel" component={Capa} width={1080} height={1920} />;
