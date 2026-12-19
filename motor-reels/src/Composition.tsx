@@ -17,7 +17,7 @@ import {
 } from "remotion";
 
 // ---------- Marca BaronesLabs ----------
-const C = {
+export const C = {
   bg: "#0E1325",
   bg2: "#141A33",
   cyan: "#22E4F5",
@@ -95,7 +95,7 @@ export const MyComposition = () => (
 );
 
 // ---------- Fontes locais ----------
-const useFonts = () => {
+export const useFonts = () => {
   const [handle] = React.useState(() => delayRender("fonts"));
   React.useEffect(() => {
     const faces = [
@@ -117,7 +117,7 @@ const useSpring = (delay = 0, damping = 14) => {
 };
 
 // ---------- Fundo ----------
-const Fundo: React.FC = () => {
+export const Fundo: React.FC = () => {
   const frame = useCurrentFrame();
   const a = frame / 90;
   return (
