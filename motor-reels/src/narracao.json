@@ -1,1 +1,38 @@
-{}
+{
+  "gancho": {
+    "arquivo": "narracao/gancho.mp3",
+    "frames": 80
+  },
+  "abertura": {
+    "arquivo": "narracao/abertura.mp3",
+    "frames": 115
+  },
+  "r0": {
+    "arquivo": "narracao/r0.mp3",
+    "frames": 66
+  },
+  "r1": {
+    "arquivo": "narracao/r1.mp3",
+    "frames": 69
+  },
+  "r2": {
+    "arquivo": "narracao/r2.mp3",
+    "frames": 61
+  },
+  "r3": {
+    "arquivo": "narracao/r3.mp3",
+    "frames": 93
+  },
+  "r4": {
+    "arquivo": "narracao/r4.mp3",
+    "frames": 80
+  },
+  "check": {
+    "arquivo": "narracao/check.mp3",
+    "frames": 95
+  },
+  "final": {
+    "arquivo": "narracao/final.mp3",
+    "frames": 108
+  }
+}

@@ -397,8 +397,8 @@ export const ReelSite: React.FC<ReelProps> = (p) => {
       {p.recursos.map((r, i) => (
         <Sequence key={i} {...at(2 + i)}>
           <RecursoCena p={p} r={r} i={i} />
-          <Sfx nome="whoosh" volume={0.45} />
-          <Sfx nome="ding" em={3} volume={0.25} />
+          <Sfx nome="whoosh" volume={0.3} />
+          <Sfx nome="ding" em={3} volume={0.18} />
           <Voz id={`r${i}`} em={6} />
         </Sequence>
       ))}
