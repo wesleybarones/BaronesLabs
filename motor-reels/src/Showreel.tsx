@@ -15,7 +15,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { C, useFonts } from "./Composition";
+import { C, Fundo, useFonts } from "./Composition";
 
 // Showreel BaronesLabs: gancho hipnótico (lápis sendo apontado) + cartelas rápidas + logo.
 const FPS = 30;
@@ -390,23 +390,44 @@ export const ShowreelOriginal: React.FC = () => {
   );
 };
 
-// ---------- Capa do showreel ----------
+// ---------- Capa do showreel (identidade BaronesLabs) ----------
 const Capa: React.FC = () => {
   useFonts();
-  useFonteFina();
   return (
-    <AbsoluteFill style={{ background: "#000" }}>
-      <Img src={staticFile("capa-showreel-frame.png")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
+    <AbsoluteFill style={{ fontFamily: "Inter, sans-serif", color: C.white }}>
+      <Fundo />
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 300 }}>
+        {/* etiqueta */}
         <div
           style={{
-            fontFamily: "InterDisplay", fontWeight: 300, fontSize: 112, color: "#fff", textAlign: "center",
-            lineHeight: 1.1, letterSpacing: -1, textShadow: "0 4px 40px #000, 0 0 80px #000",
+            display: "inline-flex", alignItems: "center", gap: 14, padding: "12px 28px",
+            border: `2px solid ${C.cyan}66`, borderRadius: 999, color: C.cyan,
+            fontSize: 30, fontWeight: 700, letterSpacing: 4, textTransform: "uppercase",
           }}
         >
+          <span style={{ width: 12, height: 12, borderRadius: 6, background: C.yellow, boxShadow: `0 0 14px ${C.yellow}` }} />
+          BaronesLabs · Sites em 48h
+        </div>
+        {/* título */}
+        <div style={{ marginTop: 40, fontSize: 116, fontWeight: 900, lineHeight: 1.02, textAlign: "center" }}>
           Precisa de
           <br />
-          um <span style={{ color: C.cyan, textShadow: `0 0 30px ${C.cyan}aa, 0 4px 40px #000` }}>site</span>?
+          um{" "}
+          <span style={{ color: C.cyan, textShadow: `0 0 40px ${C.cyan}88, 5px 5px 0 ${C.magenta}` }}>site?</span>
+        </div>
+        {/* imagem do gancho em moldura neon */}
+        <div
+          style={{
+            marginTop: 56, width: 620, height: 730, borderRadius: 48, overflow: "hidden", position: "relative",
+            border: `4px solid ${C.cyan}`, boxShadow: `0 0 50px ${C.cyan}77, 0 0 0 10px ${C.bg}, 0 0 0 13px ${C.magenta}66`,
+          }}
+        >
+          <Img src={staticFile("capa-showreel-frame.png")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 62%" }} />
+        </div>
+        {/* assinatura */}
+        <div style={{ marginTop: 44, display: "flex", alignItems: "center", gap: 18, fontSize: 36, fontWeight: 700, color: C.muted }}>
+          <Img src={staticFile("barones-labs-icone-transparente.png")} style={{ width: 64, height: 64 }} />
+          @wesleybarones
         </div>
       </AbsoluteFill>
     </AbsoluteFill>
