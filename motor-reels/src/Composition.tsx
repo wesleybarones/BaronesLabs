@@ -1,4 +1,6 @@
 import React from "react";
+import narracao from "./narracao.json";
+import { Audio } from "remotion";
 import {
   AbsoluteFill,
   Composition,
@@ -67,7 +69,18 @@ const RECURSO = 78;
 const CHECK = 96;
 const OUTRO = 120;
 
-const total = (p: ReelProps) => HOOK + ABERTURA + RECURSO * p.recursos.length + CHECK + OUTRO;
+// Narração: gerada por scripts/gerar_narracao.py (arquivo + duração em frames por cena)
+type Fala = { arquivo: string; frames: number };
+const falas = narracao as Record<string, Fala | undefined>;
+const cenas = (p: ReelProps) => [
+  { id: "gancho", base: HOOK },
+  { id: "abertura", base: ABERTURA },
+  ...p.recursos.map((_, i) => ({ id: `r${i}`, base: RECURSO })),
+  { id: "check", base: CHECK },
+  { id: "final", base: OUTRO },
+].map((c) => ({ ...c, dur: Math.max(c.base, (falas[c.id]?.frames ?? 0) + 12) }));
+
+const total = (p: ReelProps) => cenas(p).reduce((a, c) => a + c.dur, 0);
 
 export const MyComposition = () => (
   <Composition
@@ -339,34 +352,67 @@ const Final: React.FC<{ p: ReelProps }> = ({ p }) => {
   );
 };
 
+// ---------- Efeitos sonoros ----------
+const Sfx: React.FC<{ nome: string; em?: number; volume?: number }> = ({ nome, em = 0, volume = 0.5 }) => (
+  <Sequence from={em} layout="none">
+    <Audio src={staticFile(`sfx/${nome}.wav`)} volume={volume} />
+  </Sequence>
+);
+
+const Voz: React.FC<{ id: string; em?: number }> = ({ id, em = 4 }) => {
+  const f = falas[id];
+  if (!f) return null;
+  return (
+    <Sequence from={em} layout="none">
+      <Audio src={staticFile(f.arquivo)} volume={1} />
+    </Sequence>
+  );
+};
+
 // ---------- Montagem ----------
 export const ReelSite: React.FC<ReelProps> = (p) => {
   useFonts();
+  const c = cenas(p);
   let t = 0;
-  const at = (d: number) => {
+  const at = (k: number) => {
     const from = t;
-    t += d;
-    return { from, durationInFrames: d };
+    t += c[k].dur;
+    return { from, durationInFrames: c[k].dur };
   };
+  const nR = p.recursos.length;
   return (
     <AbsoluteFill style={{ fontFamily: "Inter, sans-serif" }}>
       <Fundo />
-      <Sequence {...at(HOOK)}>
+      <Sequence {...at(0)}>
         <Gancho p={p} />
+        <Sfx nome="impact" volume={0.7} />
+        {[6, 15, 24].map((f) => <Sfx key={f} nome="pop" em={f} volume={0.35} />)}
+        <Voz id="gancho" em={2} />
       </Sequence>
-      <Sequence {...at(ABERTURA)}>
+      <Sequence {...at(1)}>
         <Abertura p={p} />
+        <Sfx nome="whoosh" volume={0.6} />
+        <Voz id="abertura" em={10} />
       </Sequence>
       {p.recursos.map((r, i) => (
-        <Sequence key={i} {...at(RECURSO)}>
+        <Sequence key={i} {...at(2 + i)}>
           <RecursoCena p={p} r={r} i={i} />
+          <Sfx nome="whoosh" volume={0.45} />
+          <Sfx nome="ding" em={3} volume={0.25} />
+          <Voz id={`r${i}`} em={6} />
         </Sequence>
       ))}
-      <Sequence {...at(CHECK)}>
+      <Sequence {...at(2 + nR)}>
         <Checklist p={p} />
+        {[8, 20, 32].map((f) => <Sfx key={f} nome="check" em={f} volume={0.35} />)}
+        <Voz id="check" em={6} />
+        <Sfx nome="riser" em={c[2 + nR].dur - 36} volume={0.4} />
       </Sequence>
-      <Sequence {...at(OUTRO)}>
+      <Sequence {...at(3 + nR)}>
         <Final p={p} />
+        <Sfx nome="impact" volume={0.6} />
+        <Sfx nome="pop" em={28} volume={0.5} />
+        <Voz id="final" em={8} />
       </Sequence>
     </AbsoluteFill>
   );
