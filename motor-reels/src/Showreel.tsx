@@ -1,5 +1,6 @@
 import React from "react";
 import {
+  OffthreadVideo,
   AbsoluteFill,
   Audio,
   Composition,
@@ -291,7 +292,7 @@ const Gancho: React.FC = () => {
 // ---------- Cena 2: cartelas ----------
 const Cartela: React.FC<{ c: (typeof CARTELAS)[number] }> = ({ c }) => {
   const frame = useCurrentFrame();
-  const esc = interpolate(frame, [0, CARTELA], [1.04, 1]);
+  const esc = interpolate(frame, [0, CARTELA], [1.04, 1], { extrapolateRight: "clamp" });
   const partes = c.destaque ? c.texto.split(c.destaque) : [c.texto];
   return (
     <AbsoluteFill
@@ -352,6 +353,37 @@ export const Showreel: React.FC = () => {
       <Sequence from={HOOK + CARTELAS.length * CARTELA} durationInFrames={LOGO}>
         <Logo />
         <Som nome="impact" em={0} volume={0.6} />
+      </Sequence>
+    </AbsoluteFill>
+  );
+};
+
+// ---------- Versão com o gancho original (vídeo autorizado) ----------
+// Cortes do vídeo de referência (em frames, 30fps): as cartelas entram exatamente
+// nos mesmos pontos, para casar com a trilha original.
+const CORTES = [244, 277, 309, 340, 370, 399];
+const FIM = 445;
+
+export const ShowreelOriginalComp = () => (
+  <Composition id="ShowreelOriginal" component={ShowreelOriginal} durationInFrames={FIM} fps={FPS} width={1080} height={1920} />
+);
+
+export const ShowreelOriginal: React.FC = () => {
+  useFonts();
+  useFonteFina();
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      <Audio src={staticFile("ref-dreampixel.mp4")} />
+      <Sequence durationInFrames={CORTES[0]}>
+        <OffthreadVideo src={staticFile("ref-dreampixel.mp4")} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      </Sequence>
+      {CARTELAS.map((c, i) => (
+        <Sequence key={i} from={CORTES[i]} durationInFrames={CORTES[i + 1] - CORTES[i]}>
+          <Cartela c={c} />
+        </Sequence>
+      ))}
+      <Sequence from={CORTES[5]} durationInFrames={FIM - CORTES[5]}>
+        <Logo />
       </Sequence>
     </AbsoluteFill>
   );
