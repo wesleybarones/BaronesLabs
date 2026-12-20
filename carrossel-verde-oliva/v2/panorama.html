@@ -54,8 +54,8 @@
   <div class="abs" style="left:1180px;top:290px;width:250px;height:150px;background:url(img/tex_carvalho.jpg) 0 0/600px;clip-path:polygon(60px 0,250px 0,190px 150px,0 150px);box-shadow:0 0 0 1px #fff"></div>
   <svg class="abs" style="left:0;top:0;overflow:visible" width="7560" height="1350">
     <polygon points="1258,302 1452,302 1392,455 1198,455" fill="none" stroke="#fff" stroke-width="2.5"/>
-    <line x1="1305" y1="455" x2="1305" y2="540" stroke="#fff" stroke-width="2.5"/>
-    <rect x="1299" y="534" width="12" height="12" fill="#fff" transform="rotate(20 1305 540)"/>
+    <line x1="1385" y1="455" x2="1385" y2="560" stroke="#fff" stroke-width="2.5"/>
+    <rect x="1379" y="554" width="12" height="12" fill="#fff" transform="rotate(20 1385 560)"/>
     <!-- Verde Oliva -> porta da torre -->
     <polygon points="1690,695 1885,695 1825,848 1630,848" fill="none" stroke="#fff" stroke-width="2.5"/>
     <line x1="1825" y1="695" x2="1825" y2="410" stroke="#fff" stroke-width="2.5"/>
@@ -80,19 +80,19 @@
   </svg>
 
   <!-- ===== Slides 5–6: rolos ===== -->
-  <svg id="rolls" class="abs" style="left:0;top:0;overflow:visible" width="7560" height="1350"></svg>
+  <img src="img/rolos_ia_alpha.png" class="abs" style="left:4460px;top:120px;width:2127px;height:1418px"><svg id="rolls" class="abs" style="left:0;top:0;overflow:visible" width="7560" height="1350"></svg>
 
   <!-- etiquetas dos rolos -->
   <svg class="abs" style="left:0;top:0;overflow:visible" width="7560" height="1350">
-    <polyline points="4905,262 4690,145 4930,145" fill="none" stroke="#c99a5b" stroke-width="2.5"/>
-    <polyline points="5690,290 5540,140 5770,140" fill="none" stroke="#c99a5b" stroke-width="2.5"/>
+    <polyline points="5120,250 4990,140 4760,140" fill="none" stroke="#c99a5b" stroke-width="2.5"/>
+    <polyline points="5640,370 5760,140 5990,140" fill="none" stroke="#c99a5b" stroke-width="2.5"/>
   </svg>
-  <div class="abs" style="left:5025px;top:128px">
+  <div class="abs" style="left:4440px;top:190px;width:520px;text-align:left">
     <div class="lbl-eyebrow">ETHERNA MADEIRA</div>
     <div class="lbl-name">Carvalho<br>Caramelo</div>
     <div class="lbl-sub">NICHOS E DETALHES</div>
   </div>
-  <div class="abs" style="left:5865px;top:123px">
+  <div class="abs" style="left:6040px;top:123px">
     <div class="lbl-eyebrow">ALTAK</div>
     <div class="lbl-name">Verde<br>Oliva</div>
     <div class="lbl-sub">PORTAS</div>
@@ -185,7 +185,7 @@ function roll({cx,cy,R,ang,tex,texS,flow,sheetW=760}){
   </g>`;
   return g;
 }
-svg.insertAdjacentHTML('beforeend',
+/* rolos agora são foto */ void(
   roll({cx:4840,cy:350,R:172,ang:25,tex:'pCarv',texS:'pCarvS',flow:[660,430],sheetW:820}) +
   roll({cx:5625,cy:372,R:172,ang:25,tex:'pOliv',texS:'pOlivS',flow:[600,400],sheetW:700})
 );
