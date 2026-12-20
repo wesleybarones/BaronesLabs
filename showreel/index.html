@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barones Labs — Showreel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#06070b; --ink:#f2f4f8; --mute:#8b93a7;
+    --cyan:#19e3ff; --pink:#ff2fd6; --yellow:#ffe600;
+    --accent:var(--cyan);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#000;overflow:hidden}
+  body{font-family:"Space Grotesk",Inter,system-ui,sans-serif;color:var(--ink);display:grid;place-items:center}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+  /* 1920x1080 stage, scaled to fit */
+  #stage{position:relative;width:1920px;height:1080px;background:var(--bg);overflow:hidden;transform-origin:center center;flex:none}
+  .bg-grid{position:absolute;inset:-2px;background-image:
+      linear-gradient(rgba(25,227,255,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(25,227,255,.05) 1px,transparent 1px);
+    background-size:80px 80px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%)}
+  .glow{position:absolute;border-radius:50%;filter:blur(120px);opacity:.35;pointer-events:none}
+  .glow.a{width:900px;height:900px;left:-300px;top:-300px;background:var(--pink)}
+  .glow.b{width:1000px;height:1000px;right:-350px;bottom:-400px;background:var(--cyan)}
+  .noise{position:absolute;inset:0;opacity:.06;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+  .scene{position:absolute;inset:0;opacity:0;visibility:hidden}
+
+  /* persistent chrome */
+  .brand{position:absolute;left:72px;top:54px;display:flex;align-items:center;gap:16px;z-index:20}
+  .brand img{height:44px}
+  .brand span{font-size:15px;letter-spacing:.32em;color:var(--mute)}
+  .counter{position:absolute;right:72px;top:62px;font-size:15px;letter-spacing:.2em;color:var(--mute);z-index:20}
+  .counter b{color:var(--ink);font-weight:600}
+  .bar{position:absolute;left:72px;right:72px;bottom:48px;height:2px;background:rgba(255,255,255,.1);z-index:20}
+  .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--pink),var(--cyan));box-shadow:0 0 12px var(--cyan)}
+
+  /* intro */
+  #intro .icon{position:absolute;left:50%;top:330px;width:240px;margin-left:-120px;filter:drop-shadow(0 0 30px rgba(25,227,255,.5))}
+  #intro h1{position:absolute;left:0;right:0;top:610px;text-align:center;font-size:150px;font-weight:700;letter-spacing:.12em;line-height:1}
+  #intro h1 .ch{display:inline-block}
+  #intro p{position:absolute;left:0;right:0;top:800px;text-align:center;font-size:30px;color:var(--mute);letter-spacing:.04em}
+  #intro p b{color:var(--ink);font-weight:500}
+  .stroke{color:transparent;-webkit-text-stroke:2px var(--cyan);text-shadow:0 0 24px rgba(25,227,255,.55),3px 0 0 rgba(255,47,214,.6)}
+
+  /* site scenes */
+  .site .left{position:absolute;left:130px;top:250px;width:560px}
+  .site .idx{font-size:18px;letter-spacing:.3em;color:var(--accent)}
+  .site .idx em{font-style:normal;color:var(--mute)}
+  .site .clip{overflow:hidden;padding-bottom:8px}
+  .site h2{font-size:88px;line-height:.98;font-weight:700;letter-spacing:-.02em;margin-top:26px}
+  .site .cat{display:inline-block;margin-top:30px;font-size:16px;letter-spacing:.18em;text-transform:uppercase;padding:10px 18px;border:1px solid var(--accent);color:var(--accent);border-radius:999px;box-shadow:0 0 18px color-mix(in srgb,var(--accent) 35%,transparent) inset}
+  .site .desc{margin-top:28px;font-size:26px;line-height:1.45;color:#c5cad6}
+  .site .url{margin-top:30px;display:flex;align-items:center;gap:12px;font-size:21px;color:var(--ink)}
+  .site .url .dot{width:10px;height:10px;border-radius:50%;background:#3dff8a;box-shadow:0 0 12px #3dff8a}
+  .site .tags{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
+  .site .tags span{font-size:17px;padding:9px 16px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#dfe3ec}
+
+  .laptop{position:absolute;left:730px;top:190px;width:1000px}
+  .laptop .lid{position:relative;border-radius:18px;padding:14px;background:linear-gradient(160deg,#2a2e38,#11131a);border:1px solid rgba(255,255,255,.12);box-shadow:0 60px 120px rgba(0,0,0,.6),0 0 60px color-mix(in srgb,var(--accent) 25%,transparent)}
+  .browser{border-radius:8px;overflow:hidden;background:#fff}
+  .chrome{height:38px;background:#1b1e26;display:flex;align-items:center;gap:8px;padding:0 14px}
+  .chrome i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+  .chrome i:nth-child(2){background:#febc2e}.chrome i:nth-child(3){background:#28c840}
+  .chrome .addr{margin-left:18px;flex:1;height:24px;border-radius:6px;background:#0f1117;color:#aab1c2;font-size:13px;display:flex;align-items:center;padding:0 12px;gap:8px}
+  .chrome .addr::before{content:"";width:9px;height:11px;border:2px solid #6c7486;border-radius:2px 2px 3px 3px}
+  .screen{position:relative;height:560px;overflow:hidden;background:#0b0c10}
+  .screen img,.pscreen img{display:block;width:100%;will-change:transform}
+  .laptop .base{height:20px;margin:0 -60px;background:linear-gradient(#3a3f4b,#1a1d24);border-radius:0 0 22px 22px;position:relative}
+  .laptop .base::before{content:"";position:absolute;left:50%;top:0;width:160px;margin-left:-80px;height:8px;background:#11131a;border-radius:0 0 10px 10px}
+
+  .phone{position:absolute;left:1570px;top:420px;width:270px;height:560px;border-radius:44px;padding:11px;background:#0d0f14;border:2px solid #353a46;box-shadow:0 50px 100px rgba(0,0,0,.7),0 0 40px color-mix(in srgb,var(--accent) 30%,transparent)}
+  .pscreen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#000}
+  .notch{position:absolute;left:50%;top:10px;width:84px;height:24px;margin-left:-42px;border-radius:20px;background:#000;z-index:3}
+
+  .wipe{position:absolute;top:0;bottom:0;width:6px;left:0;background:var(--accent);box-shadow:0 0 40px 8px var(--accent);z-index:30;opacity:0}
+
+  /* montage */
+  #montage h3{position:absolute;left:0;right:0;top:120px;text-align:center;font-size:64px;font-weight:700;letter-spacing:-.01em}
+  #montage h3 span{color:var(--cyan)}
+  .tiles{position:absolute;left:160px;right:160px;top:260px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+  .tile{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#111;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+  .tile .im{height:280px;overflow:hidden}
+  .tile img{width:100%;display:block}
+  .tile p{padding:14px 18px;font-size:19px;display:flex;justify-content:space-between;color:#dfe3ec}
+  .tile p em{font-style:normal;color:var(--mute);font-size:15px}
+
+  /* CTA */
+  #cta .kicker{position:absolute;left:0;right:0;top:200px;text-align:center;font-size:22px;letter-spacing:.4em;color:var(--yellow)}
+  #cta h2{position:absolute;left:0;right:0;top:265px;text-align:center;font-size:136px;line-height:1.02;font-weight:700;letter-spacing:-.025em}
+  #cta h2 .w{display:inline-block;margin:0 .12em}
+  #cta h2 .neon{color:var(--cyan);text-shadow:0 0 30px rgba(25,227,255,.8),4px 0 0 rgba(255,47,214,.7)}
+  #cta .sub{position:absolute;left:0;right:0;top:585px;text-align:center;font-size:30px;color:#c5cad6}
+  #cta .btns{position:absolute;left:0;right:0;top:675px;display:flex;justify-content:center;gap:24px}
+  .btn{pointer-events:auto;font:600 26px "Space Grotesk",Inter,sans-serif;padding:24px 44px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:14px}
+  .btn.primary{background:linear-gradient(90deg,var(--pink),var(--cyan));color:#06070b;box-shadow:0 0 50px rgba(25,227,255,.45)}
+  .btn.ghost{background:transparent;color:var(--ink);border:2px solid rgba(255,255,255,.25)}
+  #cta .logo{position:absolute;left:50%;bottom:80px;width:260px;margin-left:-130px;opacity:.9}
+
+  /* controls (live mode only) */
+  .controls{position:fixed;right:18px;bottom:16px;display:flex;gap:8px;z-index:100;opacity:.35;transition:opacity .2s}
+  .controls:hover{opacity:1}
+  .controls button{font:500 13px Inter,system-ui,sans-serif;color:#fff;background:rgba(20,22,30,.85);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:8px 12px;cursor:pointer}
+  body.record .controls{display:none}
+  @media (prefers-reduced-motion:reduce){.controls{opacity:1}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bg-grid"></div>
+  <div class="glow a"></div><div class="glow b"></div>
+
+  <section class="scene" id="intro">
+    <img class="icon" src="img/icone.png" alt="">
+    <h1 class="stroke" aria-label="SHOWREEL"></h1>
+    <p>Sites criados pela <b>Barones Labs</b> · 2026</p>
+  </section>
+
+  <div id="sites"></div>
+
+  <section class="scene" id="montage">
+    <h3>Cada projeto, <span>uma identidade.</span></h3>
+    <div class="tiles"></div>
+  </section>
+
+  <section class="scene" id="cta">
+    <div class="kicker mono">E O PRÓXIMO PODE SER O SEU</div>
+    <h2><span class="w">Quer</span><span class="w">um</span><span class="w">site</span><br><span class="w neon">igual</span><span class="w">a</span><span class="w">esses?</span></h2>
+    <p class="sub">Site profissional sob medida, no ar a partir de 48h. Chama no WhatsApp.</p>
+    <div class="btns">
+      <a class="btn primary" id="ctaBtn" href="https://wa.me/5521990296352?text=Ol%C3%A1!%20Vi%20o%20showreel%20da%20BaronesLabs%20e%20quero%20um%20site%20igual." target="_blank" rel="noopener">Quero o meu site →</a>
+      <button class="btn ghost" id="replay" type="button">↺ Ver de novo</button>
+    </div>
+    <img class="logo" src="img/logo.png" alt="Barones Labs">
+  </section>
+
+  <div class="brand"><img src="img/icone.png" alt=""><span class="mono">BARONES LABS</span></div>
+  <div class="counter mono"></div>
+  <div class="bar"><i></i></div>
+  <div class="wipe"></div>
+  <div class="noise"></div>
+</div>
+
+<div class="controls">
+  <button id="pp" type="button">❚❚ Pausar</button>
+  <button id="rs" type="button">↺ Reiniciar</button>
+</div>
+
+<script>
+const SITES = [
+  {key:'laryssa', name:'Dra. Laryssa<br>Vargas', short:'Dra. Laryssa Vargas', cat:'Saúde & Estética', url:'dralaryssavargas.com.br',
+   desc:'Harmonização facial em São Gonçalo. Elegância que passa confiança e leva o paciente direto para o agendamento.',
+   tags:['Agendamento WhatsApp','Antes e depois','SEO local'], accent:'#e3b86a'},
+  {key:'lizano', name:'Lizano<br>Semijoias', short:'Lizano Semijoias', cat:'Moda & Joias', url:'lizano.com.br',
+   desc:'Semijoias em ouro 18k para Maricá e Niterói. Vitrine sofisticada que transforma visita em pedido.',
+   tags:['Catálogo de peças','Seja revendedora','Pedido no WhatsApp'], accent:'#d9b36c'},
+  {key:'hidrovia', name:'Hidrovia<br>Segura', short:'Hidrovia Segura', cat:'Portal de Conteúdo', url:'hidroviasegura.com.br',
+   desc:'Portal de notícias sobre segurança nas hidrovias do Rio de Janeiro, pronto para anunciantes.',
+   tags:['Blog & notícias','Espaços de anúncio','Newsletter'], accent:'#19e3ff'},
+  {key:'papel', name:'Papel de<br>Parede RJ', short:'Papel de Parede RJ', cat:'Decoração', url:'papeldeparederj.com.br',
+   desc:'Papel de parede personalizado no Rio. Transformações reais que vendem por si só.',
+   tags:['Antes e depois','Orçamento grátis','Galeria de ambientes'], accent:'#d4a64f'},
+  {key:'suelen', name:'Suelen<br>Romão', short:'Suelen Romão', cat:'Beleza & Cabelo', url:'suelen-romao-barra.vercel.app',
+   desc:'Salão intimista na Barra da Tijuca. Mega hair, mechas e colorimetria com agenda cheia pelo WhatsApp.',
+   tags:['Agenda no WhatsApp','Transformações','Academy'], accent:'#e7a27c'},
+  {key:'barones', name:'Barones<br>Labs', short:'Barones Labs', cat:'Nosso estúdio', url:'baroneslabs.com.br',
+   desc:'A casa por trás de todos esses projetos. Sites sob medida em Niterói-RJ, no ar a partir de 48h.',
+   tags:['Sites sob medida','No ar em 48h','Garantia de 7 dias'], accent:'#19e3ff'},
+];
+
+const INTRO = 4.5, SITE = 7, MONT = 4.5, CTA = 6;
+const siteStart = i => INTRO + i*SITE;
+const MONT_START = INTRO + SITES.length*SITE;
+const CTA_START = MONT_START + MONT;
+const TOTAL = CTA_START + CTA;
+
+const $ = (s,r=document) => r.querySelector(s);
+const clamp = v => Math.max(0, Math.min(1, v));
+const prog = (t,a,b) => clamp((t-a)/(b-a));
+const eOut = p => 1 - Math.pow(1-p, 3);
+const eInOut = p => p<.5 ? 4*p*p*p : 1 - Math.pow(-2*p+2, 3)/2;
+const lerp = (a,b,p) => a + (b-a)*p;
+
+/* build DOM */
+const intro = $('#intro h1');
+'SHOWREEL'.split('').forEach(c => { const s = document.createElement('span'); s.className='ch'; s.textContent=c; intro.appendChild(s); });
+
+const host = $('#sites');
+SITES.forEach((s,i) => {
+  const el = document.createElement('section');
+  el.className = 'scene site'; el.id = 'site-'+s.key;
+  el.style.setProperty('--accent', s.accent);
+  el.innerHTML = `
+    <div class="left">
+      <div class="idx mono">${String(i+1).padStart(2,'0')} <em>/ ${String(SITES.length).padStart(2,'0')}</em></div>
+      <div class="clip"><h2>${s.name}</h2></div>
+      <div class="cat mono">${s.cat}</div>
+      <p class="desc">${s.desc}</p>
+      <div class="url mono"><span class="dot"></span>${s.url}</div>
+      <div class="tags">${s.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+    </div>
+    <div class="laptop">
+      <div class="lid"><div class="browser">
+        <div class="chrome"><i></i><i></i><i></i><div class="addr mono">${s.url}</div></div>
+        <div class="screen"><img src="img/${s.key}-desk.jpg" alt="Site ${s.short} no computador"></div>
+      </div></div>
+      <div class="base"></div>
+    </div>
+    <div class="phone"><div class="pscreen"><div class="notch"></div><img src="img/${s.key}-mob.jpg" alt="Site ${s.short} no celular"></div></div>`;
+  host.appendChild(el);
+  s.el = el;
+  s.parts = {
+    idx: $('.idx',el), h2: $('h2',el), cat: $('.cat',el), desc: $('.desc',el), url: $('.url',el),
+    tags: [...el.querySelectorAll('.tags span')], laptop: $('.laptop',el), phone: $('.phone',el),
+    dimg: $('.screen img',el), mimg: $('.pscreen img',el), screen: $('.screen',el), pscreen: $('.pscreen',el)
+  };
+});
+
+const tiles = $('.tiles');
+SITES.forEach(s => {
+  const d = document.createElement('div'); d.className='tile';
+  d.innerHTML = `<div class="im"><img src="img/${s.key}-desk.jpg" alt=""></div><p>${s.short}<em class="mono">${s.url.replace('.vercel.app','')}</em></p>`;
+  tiles.appendChild(d);
+});
+const tileEls = [...tiles.children];
+
+/* render(t): every frame is a pure function of t, so video export is deterministic */
+const show = (el, op, tf='') => { el.style.opacity = op; el.style.visibility = op>0.001 ? 'visible':'hidden'; el.style.transform = tf; };
+const set = (el, op, tf) => { el.style.opacity = op; el.style.transform = tf; };
+const sceneOp = (t, a, dur, fin=.5, fout=.45) => Math.min(prog(t,a,a+fin), 1 - prog(t,a+dur-fout,a+dur));
+
+function render(t){
+  // intro
+  const io = sceneOp(t, 0, INTRO, .01, .5);
+  show($('#intro'), io);
+  if (io > 0){
+    const ic = eOut(prog(t,.2,1.2));
+    set($('#intro .icon'), ic, `scale(${lerp(.6,1,ic)}) rotate(${lerp(-30,0,ic)}deg)`);
+    [...intro.children].forEach((c,k) => {
+      const p = eOut(prog(t, .9+k*.08, 1.5+k*.08));
+      const flick = (t>1.6 && t<2.2 && (Math.floor(t*30)+k)%5===0) ? .3 : 1;
+      set(c, p*flick, `translateY(${lerp(80,0,p)}px)`);
+    });
+    const pp = eOut(prog(t,2,2.7));
+    set($('#intro p'), pp, `translateY(${lerp(20,0,pp)}px)`);
+  }
+
+  // sites
+  SITES.forEach((s,i) => {
+    const a = siteStart(i), lt = t - a;
+    const op = sceneOp(t, a, SITE, .35, .4);
+    show(s.el, op, `scale(${lerp(1,.97,prog(lt,SITE-.4,SITE))})`);
+    if (op <= 0) return;
+    const P = s.parts;
+    let p = eOut(prog(lt,.1,.6)); set(P.idx, p, `translateX(${lerp(-30,0,p)}px)`);
+    p = eOut(prog(lt,.2,.9)); P.h2.style.transform = `translateY(${lerp(105,0,p)}%)`;
+    p = eOut(prog(lt,.45,.95)); set(P.cat, p, `translateY(${lerp(16,0,p)}px)`);
+    p = eOut(prog(lt,.6,1.1)); set(P.desc, p, `translateY(${lerp(16,0,p)}px)`);
+    p = eOut(prog(lt,.75,1.25)); set(P.url, p, `translateY(${lerp(16,0,p)}px)`);
+    P.tags.forEach((g,k) => { const q = eOut(prog(lt,.9+k*.12,1.35+k*.12)); set(g, q, `translateY(${lerp(14,0,q)}px)`); });
+
+    p = eOut(prog(lt,0,1));
+    set(P.laptop, p, `perspective(2200px) translateX(${lerp(260,0,p)}px) rotateY(${lerp(-14,-4,p)}deg)`);
+    p = eOut(prog(lt,.45,1.3));
+    set(P.phone, p, `translateY(${lerp(220,0,p)}px) rotate(${lerp(8,3,p)}deg)`);
+
+    const sd = eInOut(prog(lt,1.1,6.5));
+    const dMax = Math.max(0, P.dimg.offsetHeight - P.screen.clientHeight);
+    P.dimg.style.transform = `translateY(${-sd*dMax}px)`;
+    const sm = eInOut(prog(lt,1.4,6.5));
+    const mMax = Math.max(0, P.mimg.offsetHeight - P.pscreen.clientHeight);
+    P.mimg.style.transform = `translateY(${-sm*mMax}px)`;
+  });
+
+  // montage
+  const mo = sceneOp(t, MONT_START, MONT, .4, .45);
+  show($('#montage'), mo);
+  if (mo > 0){
+    const lt = t - MONT_START;
+    const hp = eOut(prog(lt,.1,.7)); set($('#montage h3'), hp, `translateY(${lerp(30,0,hp)}px)`);
+    tileEls.forEach((el,k) => {
+      const q = eOut(prog(lt,.2+k*.1,.9+k*.1));
+      set(el, q, `translateY(${lerp(60,0,q)}px) scale(${lerp(.92,1,q)})`);
+      const img = el.querySelector('img');
+      img.style.transform = `translateY(${-eInOut(prog(lt,.8,MONT))*Math.max(0,img.offsetHeight*.03)}px)`;
+    });
+  }
+
+  // CTA
+  const co = prog(t, CTA_START, CTA_START+.4);
+  show($('#cta'), co);
+  if (co > 0){
+    const lt = t - CTA_START;
+    let p = eOut(prog(lt,.2,.7)); set($('#cta .kicker'), p, `translateY(${lerp(14,0,p)}px)`);
+    [...document.querySelectorAll('#cta h2 .w')].forEach((w,k) => {
+      const q = eOut(prog(lt,.4+k*.12,1+k*.12));
+      const flick = (w.classList.contains('neon') && lt>1.4 && lt<2 && Math.floor(lt*24)%3===0) ? .35 : 1;
+      set(w, q*flick, `translateY(${lerp(70,0,q)}px)`);
+    });
+    p = eOut(prog(lt,1.6,2.2)); set($('#cta .sub'), p, `translateY(${lerp(16,0,p)}px)`);
+    p = eOut(prog(lt,2,2.6)); set($('#cta .btns'), p, `translateY(${lerp(20,0,p)}px)`);
+    $('#cta .btns').style.pointerEvents = p > .5 ? 'auto' : 'none';
+    p = eOut(prog(lt,2.4,3.2)); set($('#cta .logo'), p*.9, `scale(${lerp(.9,1,p)})`);
+  }
+
+  // wipe line at each cut
+  const cuts = [INTRO, ...SITES.map((_,i)=>siteStart(i)+SITE), CTA_START];
+  const wipe = $('.wipe'); let wv = 0, wx = 0, wc = '#19e3ff';
+  cuts.forEach((c,k) => { const p = prog(t, c-.35, c+.35); if (p>0 && p<1){ wv = 1; wx = eInOut(p); wc = (SITES[k]||SITES[0]).accent; } });
+  wipe.style.opacity = wv; wipe.style.transform = `translateX(${wx*1940 - 20}px)`; wipe.style.setProperty('--accent', wc);
+
+  // chrome
+  const cur = SITES.findIndex((_,i) => t >= siteStart(i) && t < siteStart(i)+SITE);
+  $('.counter').innerHTML = cur >= 0 ? `PROJETO <b>${String(cur+1).padStart(2,'0')}</b> / ${String(SITES.length).padStart(2,'0')}` : (t < INTRO ? 'SHOWREEL 2026' : 'BARONES LABS');
+  $('.bar i').style.width = (clamp(t/TOTAL)*100) + '%';
+  const chromeOp = t < CTA_START ? 1 : 1 - prog(t, CTA_START, CTA_START+.4);
+  $('.counter').style.opacity = chromeOp; $('.bar').style.opacity = chromeOp;
+  $('.brand').style.opacity = chromeOp * (t < INTRO ? prog(t,3,INTRO) : 1);
+}
+
+/* fit stage to window */
+function fit(){
+  const s = Math.min(innerWidth/1920, innerHeight/1080);
+  $('#stage').style.transform = `scale(${s})`;
+}
+addEventListener('resize', fit); fit();
+
+/* playback */
+const params = new URLSearchParams(location.search);
+window.__render = render; window.__TOTAL = TOTAL;
+let t0 = performance.now(), offset = 0, playing = true;
+const pp = $('#pp');
+function now(){ return playing ? offset + (performance.now()-t0)/1000 : offset; }
+function loop(){ const t = Math.min(now(), TOTAL); render(t); if (t >= TOTAL && playing){ offset = TOTAL; playing = false; pp.textContent='▶ Play'; } requestAnimationFrame(loop); }
+function toggle(){ if (playing){ offset = now(); playing = false; pp.textContent='▶ Play'; } else { if (offset >= TOTAL) offset = 0; t0 = performance.now(); playing = true; pp.textContent='❚❚ Pausar'; } }
+function restart(){ offset = 0; t0 = performance.now(); playing = true; pp.textContent='❚❚ Pausar'; }
+pp.onclick = toggle; $('#rs').onclick = restart; $('#replay').onclick = restart;
+addEventListener('keydown', e => { if (e.code==='Space'){ e.preventDefault(); toggle(); } if (e.key==='r') restart(); });
+
+if (params.has('record')){ document.body.classList.add('record'); playing = false; render(0); }
+else {
+  const imgs = [...document.images];
+  Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })))
+    .then(() => (document.fonts ? document.fonts.ready : 0))
+    .then(() => { restart(); loop(); });
+}
+</script>
+</body>
+</html>
