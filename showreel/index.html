@@ -119,6 +119,40 @@
   #start small{display:block;margin-top:14px;text-align:center;color:#c5cad6;font:400 15px Inter,system-ui,sans-serif}
   body.record #start{display:none}
 
+  /* vertical reel layout (?reel), 1080x1920, keeps clear of Instagram's top and bottom overlays */
+  body.reel #stage{width:1080px;height:1920px}
+  body.reel #rotate{display:none}
+  body.reel .brand{left:70px;top:150px}
+  body.reel .counter{right:70px;top:158px}
+  body.reel .bar{left:70px;right:70px;bottom:330px}
+  body.reel .glow.a{width:800px;height:800px;left:-300px;top:-200px}
+  body.reel .glow.b{width:900px;height:900px;right:-350px;bottom:-200px}
+  body.reel #intro .icon{top:560px}
+  body.reel #intro h1{top:860px;font-size:130px;letter-spacing:.06em}
+  body.reel #intro p{top:1040px;font-size:34px}
+  body.reel .site .left{left:80px;top:270px;width:920px}
+  body.reel .site h2{font-size:104px;margin-top:20px}
+  body.reel .site .cat{margin-top:24px}
+  body.reel .site .desc{font-size:30px;margin-top:22px}
+  body.reel .site .url{font-size:24px;margin-top:22px}
+  body.reel .site .tags{margin-top:24px}
+  body.reel .site .tags span{font-size:20px}
+  body.reel .laptop{left:70px;top:1030px;width:770px}
+  body.reel .screen{height:420px}
+  body.reel .laptop .base{margin:0 -40px}
+  body.reel .phone{left:740px;top:1000px;width:280px;height:580px}
+  body.reel #montage h3{top:250px;font-size:68px;padding:0 80px;line-height:1.1}
+  body.reel .tiles{left:70px;right:70px;top:460px;grid-template-columns:repeat(2,1fr);gap:26px}
+  body.reel .tile .im{height:240px}
+  body.reel .tile p{font-size:20px}
+  body.reel .tile p em{display:none}
+  body.reel #cta .kicker{top:420px;font-size:24px;letter-spacing:.3em}
+  body.reel #cta h2{top:490px;font-size:118px}
+  body.reel #cta .sub{top:780px;font-size:34px;padding:0 110px;line-height:1.4}
+  body.reel #cta .btns{top:920px;flex-direction:column;align-items:center;gap:22px}
+  body.reel #cta .btn{font-size:30px;padding:26px 56px}
+  body.reel #cta .logo{bottom:400px;width:300px;margin-left:-150px}
+
   /* controls (live mode only) */
   .controls{position:fixed;right:18px;bottom:16px;display:flex;gap:8px;z-index:100;opacity:.35;transition:opacity .2s}
   .controls:hover{opacity:1}
@@ -201,7 +235,11 @@ const SITES = [
    tags:['Sites sob medida','No ar em 48h','Garantia de 7 dias'], accent:'#19e3ff'},
 ];
 
-const ROT = 3, INTRO = 4.5, SITE = 7, MONT = 4.5, CTA = 6;
+const params = new URLSearchParams(location.search);
+const REEL = params.has('reel'), W = REEL ? 1080 : 1920, H = REEL ? 1920 : 1080;
+if (REEL) document.body.classList.add('reel');
+if (REEL) addEventListener('DOMContentLoaded', () => { const b = document.getElementById('replay'); if (b) b.textContent = '↗ Link na bio'; });
+const ROT = REEL ? 0 : 3, INTRO = 4.5, SITE = 7, MONT = 4.5, CTA = 6;
 const siteStart = i => INTRO + i*SITE;
 const MONT_START = INTRO + SITES.length*SITE;
 const CTA_START = MONT_START + MONT;
@@ -357,7 +395,7 @@ function renderMain(t){
   const cuts = [INTRO, ...SITES.map((_,i)=>siteStart(i)+SITE), CTA_START];
   const wipe = $('.wipe'); let wv = 0, wx = 0, wc = '#19e3ff';
   cuts.forEach((c,k) => { const p = prog(t, c-.35, c+.35); if (p>0 && p<1){ wv = 1; wx = eInOut(p); wc = (SITES[k]||SITES[0]).accent; } });
-  wipe.style.opacity = wv; wipe.style.transform = `translateX(${wx*1940 - 20}px)`; wipe.style.setProperty('--accent', wc);
+  wipe.style.opacity = wv; wipe.style.transform = `translateX(${wx*(W+20) - 20}px)`; wipe.style.setProperty('--accent', wc);
 
   // chrome
   const cur = SITES.findIndex((_,i) => t >= siteStart(i) && t < siteStart(i)+SITE);
@@ -370,13 +408,12 @@ function renderMain(t){
 
 /* fit stage to window */
 function fit(){
-  const s = Math.min(innerWidth/1920, innerHeight/1080);
+  const s = Math.min(innerWidth/W, innerHeight/H);
   $('#stage').style.transform = `scale(${s})`;
 }
 addEventListener('resize', fit); fit();
 
 /* playback */
-const params = new URLSearchParams(location.search);
 window.__render = render; window.__TOTAL = TOTAL;
 let t0 = performance.now(), offset = 0, playing = true;
 const pp = $('#pp');
