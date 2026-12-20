@@ -1,6 +1,18 @@
 (function () {
   'use strict';
   var SR = window.SR;
+
+  // Ao atualizar a página ela volta para o topo. O navegador tentava voltar ao ponto onde a pessoa
+  // estava, mas a página muda de altura enquanto carrega (menu, vídeos, vidro) e caía em outro lugar.
+  try {
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (nav && nav.type === 'reload') {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      window.scrollTo(0, 0);
+      window.addEventListener('load', function () { window.scrollTo(0, 0); });
+    }
+  } catch (e) {}
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function esc(s) {
