@@ -103,6 +103,22 @@
   .btn.ghost{background:transparent;color:var(--ink);border:2px solid rgba(255,255,255,.25)}
   #cta .logo{position:absolute;left:50%;bottom:80px;width:260px;margin-left:-130px;opacity:.9}
 
+  /* rotate notice */
+  #rotate .ph{position:absolute;left:50%;top:300px;width:150px;height:270px;margin-left:-75px;border:8px solid var(--ink);border-radius:30px;box-shadow:0 0 40px rgba(25,227,255,.45)}
+  #rotate .ph::before{content:"";position:absolute;left:50%;top:10px;width:46px;height:10px;margin-left:-23px;border-radius:8px;background:var(--ink)}
+  #rotate .ph::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;font-size:54px;color:var(--cyan);transform:rotate(calc(var(--turn,0)*90deg))}
+  #rotate .arc{position:absolute;left:50%;top:250px;width:380px;height:380px;margin-left:-190px;border-radius:50%;border:4px dashed rgba(255,47,214,.7);border-color:rgba(255,47,214,.8) transparent transparent rgba(255,47,214,.8)}
+  #rotate h2{position:absolute;left:0;right:0;top:700px;text-align:center;font-size:96px;font-weight:700;letter-spacing:-.02em}
+  #rotate p{position:absolute;left:0;right:0;top:830px;text-align:center;font-size:32px;color:#c5cad6}
+  #rotate p b{color:var(--yellow);font-weight:600}
+
+  /* start overlay (live page) */
+  #start{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:rgba(6,7,11,.72);backdrop-filter:blur(6px)}
+  #start button{font:700 22px "Space Grotesk",Inter,sans-serif;color:#06070b;background:linear-gradient(90deg,var(--pink),var(--cyan));border:0;border-radius:999px;padding:20px 38px;cursor:pointer;box-shadow:0 0 40px rgba(25,227,255,.5)}
+  #start button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+  #start small{display:block;margin-top:14px;text-align:center;color:#c5cad6;font:400 15px Inter,system-ui,sans-serif}
+  body.record #start{display:none}
+
   /* controls (live mode only) */
   .controls{position:fixed;right:18px;bottom:16px;display:flex;gap:8px;z-index:100;opacity:.35;transition:opacity .2s}
   .controls:hover{opacity:1}
@@ -115,6 +131,13 @@
 <div id="stage">
   <div class="bg-grid"></div>
   <div class="glow a"></div><div class="glow b"></div>
+
+  <section class="scene" id="rotate">
+    <div class="arc"></div>
+    <div class="ph"></div>
+    <h2>Vire o celular</h2>
+    <p>Assista na horizontal para ver <b>em tela cheia</b></p>
+  </section>
 
   <section class="scene" id="intro">
     <img class="icon" src="img/icone.png" alt="">
@@ -147,8 +170,12 @@
   <div class="noise"></div>
 </div>
 
+<div id="start"><div><button id="go" type="button">▶ Assistir com som</button><small>Dica: no celular, vire a tela</small></div></div>
+<audio id="sfx" src="sfx.mp3" preload="auto"></audio>
+
 <div class="controls">
   <button id="pp" type="button">❚❚ Pausar</button>
+  <button id="mute" type="button">🔊 Som</button>
   <button id="rs" type="button">↺ Reiniciar</button>
 </div>
 
@@ -174,11 +201,11 @@ const SITES = [
    tags:['Sites sob medida','No ar em 48h','Garantia de 7 dias'], accent:'#19e3ff'},
 ];
 
-const INTRO = 4.5, SITE = 7, MONT = 4.5, CTA = 6;
+const ROT = 3, INTRO = 4.5, SITE = 7, MONT = 4.5, CTA = 6;
 const siteStart = i => INTRO + i*SITE;
 const MONT_START = INTRO + SITES.length*SITE;
 const CTA_START = MONT_START + MONT;
-const TOTAL = CTA_START + CTA;
+const MAIN = CTA_START + CTA, TOTAL = ROT + MAIN;
 
 const $ = (s,r=document) => r.querySelector(s);
 const clamp = v => Math.max(0, Math.min(1, v));
@@ -235,7 +262,24 @@ const show = (el, op, tf='') => { el.style.opacity = op; el.style.visibility = o
 const set = (el, op, tf) => { el.style.opacity = op; el.style.transform = tf; };
 const sceneOp = (t, a, dur, fin=.5, fout=.45) => Math.min(prog(t,a,a+fin), 1 - prog(t,a+dur-fout,a+dur));
 
-function render(t){
+function render(T){
+  // rotate-your-phone card, then the reel itself (its clock starts at ROT)
+  const ro = sceneOp(T, 0, ROT, .3, .45);
+  show($('#rotate'), ro);
+  if (ro > 0){
+    const turn = eInOut(prog(T,.7,1.5));
+    $('#rotate .ph').style.transform = `rotate(${-90*turn}deg)`;
+    $('#rotate .ph').style.setProperty('--turn', turn);
+    $('#rotate .arc').style.transform = `rotate(${lerp(-60,30,turn)}deg)`;
+    $('#rotate .arc').style.opacity = 1 - prog(T,1.5,2);
+    const tp = eOut(prog(T,.2,.8)); set($('#rotate h2'), tp, `translateY(${lerp(30,0,tp)}px)`);
+    const pp2 = eOut(prog(T,.5,1.1)); set($('#rotate p'), pp2, `translateY(${lerp(20,0,pp2)}px)`);
+  }
+  renderMain(T - ROT);
+  if (T < ROT){ for (const s of ['.brand','.counter','.bar']) $(s).style.opacity = 0; }
+}
+
+function renderMain(t){
   // intro
   const io = sceneOp(t, 0, INTRO, .01, .5);
   show($('#intro'), io);
@@ -318,7 +362,7 @@ function render(t){
   // chrome
   const cur = SITES.findIndex((_,i) => t >= siteStart(i) && t < siteStart(i)+SITE);
   $('.counter').innerHTML = cur >= 0 ? `PROJETO <b>${String(cur+1).padStart(2,'0')}</b> / ${String(SITES.length).padStart(2,'0')}` : (t < INTRO ? 'SHOWREEL 2026' : 'BARONES LABS');
-  $('.bar i').style.width = (clamp(t/TOTAL)*100) + '%';
+  $('.bar i').style.width = (clamp(t/MAIN)*100) + '%';
   const chromeOp = t < CTA_START ? 1 : 1 - prog(t, CTA_START, CTA_START+.4);
   $('.counter').style.opacity = chromeOp; $('.bar').style.opacity = chromeOp;
   $('.brand').style.opacity = chromeOp * (t < INTRO ? prog(t,3,INTRO) : 1);
@@ -338,9 +382,12 @@ let t0 = performance.now(), offset = 0, playing = true;
 const pp = $('#pp');
 function now(){ return playing ? offset + (performance.now()-t0)/1000 : offset; }
 function loop(){ const t = Math.min(now(), TOTAL); render(t); if (t >= TOTAL && playing){ offset = TOTAL; playing = false; pp.textContent='▶ Play'; } requestAnimationFrame(loop); }
-function toggle(){ if (playing){ offset = now(); playing = false; pp.textContent='▶ Play'; } else { if (offset >= TOTAL) offset = 0; t0 = performance.now(); playing = true; pp.textContent='❚❚ Pausar'; } }
-function restart(){ offset = 0; t0 = performance.now(); playing = true; pp.textContent='❚❚ Pausar'; }
+const sfx = $('#sfx'), muteBtn = $('#mute');
+function syncAudio(){ try { if (playing && now() < TOTAL){ sfx.currentTime = now(); const p = sfx.play(); if (p) p.catch(()=>{}); } else sfx.pause(); } catch(e){} }
+function toggle(){ if (playing){ offset = now(); playing = false; pp.textContent='▶ Play'; } else { if (offset >= TOTAL) offset = 0; t0 = performance.now(); playing = true; pp.textContent='❚❚ Pausar'; } syncAudio(); }
+function restart(){ offset = 0; t0 = performance.now(); playing = true; pp.textContent='❚❚ Pausar'; syncAudio(); }
 pp.onclick = toggle; $('#rs').onclick = restart; $('#replay').onclick = restart;
+muteBtn.onclick = () => { sfx.muted = !sfx.muted; muteBtn.textContent = sfx.muted ? '🔇 Sem som' : '🔊 Som'; };
 addEventListener('keydown', e => { if (e.code==='Space'){ e.preventDefault(); toggle(); } if (e.key==='r') restart(); });
 
 if (params.has('record')){ document.body.classList.add('record'); playing = false; render(0); }
@@ -348,7 +395,8 @@ else {
   const imgs = [...document.images];
   Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })))
     .then(() => (document.fonts ? document.fonts.ready : 0))
-    .then(() => { restart(); loop(); });
+    .then(() => { playing = false; render(0); loop();
+      $('#go').onclick = () => { $('#start').remove(); restart(); }; });
 }
 </script>
 </body>
