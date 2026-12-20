@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrossel — Revestimento Verde Oliva</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold1:#f3d9a4; --gold2:#c99a5b; --gold3:#8a6233;
+    --olive:#55654a; --olive-d:#353f2e; --olive-l:#8a9a78;
+    --ink:#0b0a09;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#222;display:flex;flex-direction:column;align-items:center;gap:40px;padding:40px;font-family:Montserrat,sans-serif}
+  .slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--ink);color:#f4efe6}
+  .bg-tex{position:absolute;inset:0;background:
+      radial-gradient(ellipse 70% 50% at 20% 0%, rgba(201,154,91,.10), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 100% 100%, rgba(201,154,91,.08), transparent 60%),
+      linear-gradient(160deg,#121110,#070606)}
+  .gold{background:linear-gradient(100deg,var(--gold3) 0%,var(--gold1) 35%,var(--gold2) 60%,var(--gold1) 80%,var(--gold3) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .serif{font-family:Cinzel,serif;letter-spacing:.04em}
+  .eyebrow{font-family:Montserrat;font-weight:600;font-size:22px;letter-spacing:.32em;text-transform:uppercase}
+  .rule{display:flex;align-items:center;gap:14px}
+  .rule i{height:1.5px;flex:1;background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
+  .rule b{width:9px;height:9px;border-radius:50%;background:var(--gold2)}
+  .photo{position:absolute;background-size:cover;background-position:center}
+  .logo{mix-blend-mode:screen}
+  .frame{position:absolute;inset:28px;border:1.5px solid rgba(201,154,91,.35);pointer-events:none}
+  .pager{position:absolute;bottom:46px;right:64px;font-size:20px;letter-spacing:.25em;color:rgba(243,217,164,.7);font-weight:600}
+  .leaves{position:absolute;pointer-events:none}
+  .roll{position:absolute}
+  .chip{display:inline-flex;align-items:center;gap:12px;border:1.5px solid rgba(201,154,91,.6);border-radius:999px;padding:12px 26px;font-size:22px;letter-spacing:.2em;font-weight:600;text-transform:uppercase;color:var(--gold1);background:rgba(10,9,8,.55);backdrop-filter:blur(4px)}
+  .icon{width:128px;height:128px;border-radius:50%;border:2px solid var(--gold2);display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(201,154,91,.18) inset}
+  .icon svg{width:62px;height:62px;stroke:var(--gold1);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+
+<!-- ============ 1. CAPA ============ -->
+<section class="slide" id="s1">
+  <div class="photo" style="inset:0 0 330px 0;background-image:url(img/frente3.jpg);background-position:center 40%"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,6,.85) 0%,rgba(8,7,6,0) 18%,rgba(8,7,6,0) 52%,rgba(8,7,6,.9) 72%,#080706 76%)"></div>
+  <div style="position:absolute;top:56px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:18px">
+    <img class="logox" src="img/logo_mark.png" style="height:78px">
+    <div class="serif gold" style="font-size:30px;font-weight:600;line-height:1.05">PAPEL DE PAREDE RJ<br><span style="font-family:Montserrat;font-size:15px;letter-spacing:.42em;font-weight:500">DECORAÇÕES</span></div>
+  </div>
+  <div style="position:absolute;left:72px;bottom:150px;width:700px">
+    <div class="eyebrow gold" style="margin-bottom:22px">Linha Altak</div>
+    <div class="serif" style="font-size:84px;font-weight:600;line-height:1;color:#f6f1e7">Revestimento</div>
+    <div class="serif gold" style="font-size:112px;font-weight:700;line-height:1.02;margin-top:6px">Verde Oliva <span style="font-size:72px;-webkit-text-fill-color:initial">✨</span></div>
+    <div class="rule" style="width:420px;margin-top:30px"><i></i><b></b><i></i></div>
+  </div>
+  <div class="roll" data-roll="cover" style="right:-60px;bottom:40px;width:470px;height:360px"></div>
+  <div class="pager">ARRASTE ⟶</div>
+  <div class="frame"></div>
+</section>
+
+<!-- ============ 2. MATERIAL ============ -->
+<section class="slide" id="s2">
+  <div class="bg-tex"></div>
+  <svg class="leaves" data-leaves="right" style="right:-40px;top:-30px;width:520px;height:900px"></svg>
+  <div style="position:absolute;top:120px;left:80px;right:80px">
+    <div class="eyebrow gold">O material</div>
+    <div class="serif" style="font-size:72px;font-weight:600;line-height:1.05;margin-top:24px">Verde Oliva<br><span class="gold" style="font-weight:700">+ Carvalho</span></div>
+    <div class="rule" style="width:360px;margin-top:30px"><i></i><b></b><i></i></div>
+    <p style="font-size:30px;line-height:1.5;color:#d9d2c5;margin-top:34px;max-width:600px">Revestimento adesivo aplicado direto sobre os seus móveis: <b style="color:var(--gold1)">Altak Verde Oliva</b> fosco nas portas e <b style="color:var(--gold1)">Etherna Carvalho Caramelo</b> nos nichos.</p>
+  </div>
+  <!-- amostras de cor -->
+  <div style="position:absolute;left:80px;bottom:120px;display:flex;flex-direction:column;gap:30px">
+    <div style="display:flex;align-items:center;gap:24px">
+      <div style="width:120px;height:120px;border-radius:14px;background:linear-gradient(135deg,#617257,#55654a 45%,#47553d);border:2px solid var(--gold2);box-shadow:0 20px 40px rgba(0,0,0,.5)"></div>
+      <div><div style="font-size:18px;letter-spacing:.3em;color:var(--gold2);font-weight:600">PORTAS</div>
+        <div class="serif" style="font-size:36px;font-weight:600;margin-top:4px">Verde Oliva</div>
+        <div style="font-size:20px;color:#a9a294;margin-top:4px;letter-spacing:.08em">Altak · Fosco</div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:24px">
+      <div style="width:120px;height:120px;border-radius:14px;background:repeating-linear-gradient(176deg,rgba(107,68,38,.0) 0 7px,rgba(107,68,38,.28) 8px 9px,rgba(107,68,38,0) 10px 16px),linear-gradient(135deg,#d7a97f,#c08c62 50%,#a8774f);border:2px solid var(--gold2);box-shadow:0 20px 40px rgba(0,0,0,.5)"></div>
+      <div><div style="font-size:18px;letter-spacing:.3em;color:var(--gold2);font-weight:600">NICHOS E DETALHES</div>
+        <div class="serif" style="font-size:36px;font-weight:600;margin-top:4px">Carvalho Caramelo</div>
+        <div style="font-size:20px;color:#a9a294;margin-top:4px;letter-spacing:.08em">Etherna · Madeira</div></div>
+    </div>
+  </div>
+  <div class="roll" data-roll="big" style="right:-60px;bottom:300px;width:600px;height:520px"></div>
+  <div class="pager">02 / 06</div>
+  <div class="frame"></div>
+</section>
+
+<!-- ============ 3. DETALHE TORRE ============ -->
+<section class="slide" id="s3">
+  <div class="photo" style="inset:0;background-image:url(img/torre.jpg);background-size:auto 100%;background-position:58% center"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,6,0) 55%,rgba(8,7,6,.92) 82%,#080706)"></div>
+  <div style="position:absolute;left:72px;right:72px;bottom:120px">
+    <div class="chip">✦ Altak Verde Oliva</div>
+    <div class="serif" style="font-size:66px;font-weight:600;line-height:1.08;margin-top:28px">Cada porta,<br><span class="gold" style="font-weight:700">o mesmo acabamento</span></div>
+  </div>
+  <div class="pager">03 / 06</div>
+  <div class="frame"></div>
+</section>
+
+<!-- ============ 4. BENEFÍCIOS ============ -->
+<section class="slide" id="s4">
+  <div class="photo" style="left:0;right:0;top:0;height:640px;background-image:url(img/pia2.jpg);background-position:center 62%"></div>
+  <div style="position:absolute;left:0;right:0;top:420px;height:240px;background:linear-gradient(180deg,rgba(8,7,6,0),#080706)"></div>
+  <div style="position:absolute;left:0;right:0;top:640px;bottom:0;background:#080706"></div>
+  <svg class="leaves" data-leaves="left" style="left:-90px;bottom:-60px;width:420px;height:700px"></svg>
+  <div style="position:absolute;top:610px;left:0;right:0;text-align:center">
+    <div class="eyebrow gold">Por que revestir</div>
+    <div class="serif" style="font-size:60px;font-weight:600;margin-top:16px">Cozinha nova, <span class="gold">sem obra</span></div>
+  </div>
+  <div style="position:absolute;top:840px;left:70px;right:70px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:22px">
+      <div class="icon"><svg viewBox="0 0 24 24"><circle cx="13" cy="13" r="8"/><path d="M13 9v4l3 2"/><path d="M2 8h4M1 12h4M2 16h4"/></svg></div>
+      <div style="font-size:21px;font-weight:600;letter-spacing:.08em;line-height:1.35">INSTALAÇÃO<br>RÁPIDA</div></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:22px">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></div>
+      <div style="font-size:21px;font-weight:600;letter-spacing:.08em;line-height:1.35">SEM<br>QUEBRA-QUEBRA</div></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:22px">
+      <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M12 6l1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 8.3l2-.3z"/><path d="M8.5 14L7 22l5-2.5L17 22l-1.5-8"/></svg></div>
+      <div style="font-size:21px;font-weight:600;letter-spacing:.08em;line-height:1.35">QUALIDADE QUE<br>VOCÊ VÊ E SENTE</div></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:22px">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+      <div style="font-size:21px;font-weight:600;letter-spacing:.08em;line-height:1.35">ACABAMENTO<br>PREMIUM</div></div>
+  </div>
+  <div class="pager">04 / 06</div>
+  <div class="frame"></div>
+</section>
+
+<!-- ============ 5. DURABILIDADE ============ -->
+<section class="slide" id="s5">
+  <div class="photo" style="inset:0;background-image:url(img/frente1.jpg);background-position:center"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,6,.5),rgba(8,7,6,.9) 50%,#080706 88%)"></div>
+  <div style="position:absolute;left:0;right:0;top:560px;text-align:center">
+    <div class="eyebrow gold">Durabilidade</div>
+    <div class="serif gold" style="font-size:250px;font-weight:700;line-height:1;margin-top:20px">8–10</div>
+    <div class="serif" style="font-size:72px;font-weight:600;letter-spacing:.2em;margin-top:-6px">ANOS</div>
+    <div class="rule" style="width:420px;margin:34px auto 0"><i></i><b></b><i></i></div>
+    <p style="font-size:30px;line-height:1.5;color:#d9d2c5;margin:30px auto 0;max-width:720px">de beleza no dia a dia da sua cozinha com o <b style="color:var(--gold1)">Altak Verde Oliva</b>.</p>
+  </div>
+  <div class="pager">05 / 06</div>
+  <div class="frame"></div>
+</section>
+
+<!-- ============ 6. CONTATO ============ -->
+<section class="slide" id="s6">
+  <div class="bg-tex"></div>
+  <svg class="leaves" data-leaves="right" style="right:-60px;top:120px;width:520px;height:900px"></svg>
+  <div style="position:absolute;top:110px;left:0;right:0;text-align:center">
+    <img class="logox" src="img/logo_mark.png" style="height:200px">
+    <div class="serif gold" style="font-size:66px;font-weight:600;margin-top:20px">PAPEL DE PAREDE RJ</div>
+    <div style="font-size:22px;letter-spacing:.5em;color:var(--gold2);font-weight:500;margin-top:6px">DECORAÇÕES</div>
+    <div style="margin-top:46px;font-size:24px;letter-spacing:.14em;font-weight:500;color:#e8e1d3">TRANSFORMAMOS AMBIENTES.</div>
+    <div class="gold" style="font-size:38px;letter-spacing:.1em;font-weight:700;margin-top:8px">ELEVAMOS PADRÕES.</div>
+  </div>
+  <div style="position:absolute;top:720px;left:80px;width:560px">
+    <div class="eyebrow gold" style="font-size:22px">Fale com a gente!</div>
+    <div style="display:flex;align-items:center;gap:20px;margin-top:22px">
+      <svg viewBox="0 0 32 32" width="62" height="62"><circle cx="16" cy="16" r="15" fill="#25d366"/><path fill="#fff" d="M22.6 19.2c-.4-.2-2.1-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.4-.9 1.1-1.1 1.3-.2.2-.4.3-.8.1-.4-.2-1.5-.6-2.9-1.8-1.1-1-1.8-2.1-2-2.5-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.3 0-.5 0-.7l-1.1-2.6c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.9c.2.2 2.6 4 6.3 5.6 2.2.9 3 1 4.1.8.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.6.2-1.7-.1-.2-.4-.3-.8-.5z"/></svg>
+      <div style="font-size:54px;font-weight:700;color:#f4efe6;letter-spacing:.02em">(21) 98938-2413</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:20px;margin-top:26px">
+      <svg viewBox="0 0 32 32" width="62" height="62"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="url(#ig)"/><rect x="8" y="8" width="16" height="16" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16" cy="16" r="3.8" fill="none" stroke="#fff" stroke-width="2"/><circle cx="21" cy="11" r="1.2" fill="#fff"/></svg>
+      <div style="font-size:40px;font-weight:600;color:#f4efe6">@papeldeparede.rj</div>
+    </div>
+  </div>
+  <div class="roll" data-roll="pair" style="right:-30px;bottom:150px;width:560px;height:430px"></div>
+  <div style="position:absolute;left:0;right:0;bottom:70px;text-align:center;font-size:20px;letter-spacing:.16em;color:#a9a294">ATENDIMENTO RÁPIDO E PERSONALIZADO <span style="color:var(--gold2)">|</span> ATENDIMENTO EM TODO O RJ</div>
+  <div class="frame"></div>
+</section>
+
+<script>
+/* ---------- Rolo de papel de parede na cor do armário ---------- */
+let uid=0;
+const PAL={
+  oliva:{b:['#2b3325','#55654a','#8a9a78','#5e6f52','#3a4632','#1f251b'],c:['#6d7d5f','#46543c'],f:['#4a5840','#6b7b5d','#55654a'],ring:'#2f3929',hl:'#b6c3a2',edge:'#202719',grain:false},
+  carvalho:{b:['#5a3c24','#a8774f','#dcb08a','#c08c62','#8a5f3e','#4a301c'],c:['#d2a479','#a57449'],f:['#b9875c','#d7a97f','#c4946a'],ring:'#7a5233',hl:'#f3d3b1',edge:'#6b4529',grain:true}
+};
+function roll({x,y,len,r,angle,pal='oliva',flap=0,core='#e6d6b8'}){
+  const id='r'+(uid++), rx=r*0.36, P=PAL[pal];
+  // tons derivados da cor do armário
+  const g=`<defs>
+    <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${P.b[0]}"/><stop offset=".18" stop-color="${P.b[1]}"/>
+      <stop offset=".34" stop-color="${P.b[2]}"/><stop offset=".5" stop-color="${P.b[3]}"/>
+      <stop offset=".82" stop-color="${P.b[4]}"/><stop offset="1" stop-color="${P.b[5]}"/></linearGradient>
+    <radialGradient id="${id}c" cx=".45" cy=".4" r=".7">
+      <stop offset="0" stop-color="${P.c[0]}"/><stop offset="1" stop-color="${P.c[1]}"/></radialGradient>
+    <linearGradient id="${id}f" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="${P.f[0]}"/><stop offset=".5" stop-color="${P.f[1]}"/><stop offset="1" stop-color="${P.f[2]}"/></linearGradient>
+    <filter id="${id}n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="t"/>
+      <feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .10"/></feComponentTransfer>
+      <feComposite in2="SourceGraphic" operator="in"/></filter>
+    <filter id="${id}s" x="-30%" y="-30%" width="160%" height="200%"><feGaussianBlur stdDeviation="${r*0.35}"/></filter>
+  </defs>`;
+  const body=`M0,${-r} L${len},${-r} A${rx},${r} 0 0 1 ${len},${r} L0,${r} Z`;
+  let rings='';
+  for(let k=1;k<=7;k++){const f=1-k*0.085;rings+=`<ellipse cx="0" cy="0" rx="${rx*f}" ry="${r*f}" fill="none" stroke="${P.ring}" stroke-opacity="${.35+k*.03}" stroke-width="${Math.max(1,r*0.012)}"/>`;}
+  const flapP = flap? `<path d="M${len*0.15},${r} L${len*0.98},${r} L${len*0.98+flap*0.25},${r+flap} L${len*0.15+flap*0.25},${r+flap} Z" fill="url(#${id}f)"/>
+     <path d="M${len*0.15},${r} L${len*0.98},${r}" stroke="${P.edge}" stroke-width="3" opacity=".6"/>`:'';
+  return `${g}<g transform="translate(${x},${y}) rotate(${angle})">
+    <ellipse cx="${len*0.5}" cy="${r*1.05+flap}" rx="${len*0.58}" ry="${r*0.28}" fill="#000" opacity=".55" filter="url(#${id}s)"/>
+    ${flapP}
+    <path d="${body}" fill="url(#${id}b)"/>
+    <path d="${body}" fill="#fff" filter="url(#${id}n)"/>
+    ${P.grain?grain(len,r,id):''}
+    <path d="M${len*0.02},${-r*0.42} L${len*0.97},${-r*0.42}" stroke="${P.hl}" stroke-opacity=".25" stroke-width="${r*0.06}" stroke-linecap="round"/>
+    <ellipse cx="0" cy="0" rx="${rx}" ry="${r}" fill="url(#${id}c)" stroke="${P.edge}" stroke-width="2"/>
+    ${rings}
+    <ellipse cx="0" cy="0" rx="${rx*0.32}" ry="${r*0.32}" fill="${core}"/>
+    <ellipse cx="${rx*0.02}" cy="0" rx="${rx*0.21}" ry="${r*0.21}" fill="#1a1410"/>
+  </g>`;
+}
+function grain(len,r,id){
+  let g=`<clipPath id="${id}g"><path d="M0,${-r} L${len},${-r} A${r*0.36},${r} 0 0 1 ${len},${r} L0,${r} Z"/></clipPath><g clip-path="url(#${id}g)" fill="none" stroke="#6b4426" stroke-linecap="round">`;
+  let seed=7; const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+  for(let i=0;i<16;i++){const yy=-r+ (i+0.5)*(2*r/16)+ (rnd()-.5)*6; const a=(rnd()-.5)*r*0.12;
+    g+=`<path d="M0,${yy} C${len*0.3},${yy+a} ${len*0.6},${yy-a} ${len*1.1},${yy+a*0.5}" stroke-width="${0.8+rnd()*1.6}" stroke-opacity="${0.18+rnd()*0.25}"/>`;}
+  return g+'</g>';
+}
+const presets={
+  cover:(w,h)=>roll({x:130,y:150,len:420,r:66,angle:-16,pal:'carvalho'})+roll({x:70,y:280,len:440,r:76,angle:-16,flap:60}),
+  big:(w,h)=>roll({x:170,y:210,len:540,r:96,angle:-18,pal:'carvalho',flap:80})+roll({x:70,y:420,len:560,r:108,angle:-18,flap:90}),
+  pair:(w,h)=>roll({x:130,y:170,len:480,r:80,angle:-18,pal:'carvalho'})+roll({x:60,y:330,len:500,r:88,angle:-18,flap:70}),
+};
+document.querySelectorAll('[data-roll]').forEach(el=>{
+  const w=el.offsetWidth,h=el.offsetHeight;
+  el.innerHTML=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="overflow:visible">${presets[el.dataset.roll](w,h)}</svg>`;
+});
+
+/* ---------- Folhagem em traço dourado (id visual da marca) ---------- */
+function leaf(cx,cy,len,ang){
+  const w=len*0.32;
+  let veins='';
+  for(let i=1;i<7;i++){const t=i/7*len;veins+=`<path d="M0,${-t} q${w*0.5},${-len*0.05} ${w*0.8*(1-Math.abs(t/len-.45))},${-len*0.12}"/><path d="M0,${-t} q${-w*0.5},${-len*0.05} ${-w*0.8*(1-Math.abs(t/len-.45))},${-len*0.12}"/>`;}
+  return `<g transform="translate(${cx},${cy}) rotate(${ang})">
+    <path d="M0,0 C${w},${-len*0.25} ${w},${-len*0.7} 0,${-len} C${-w},${-len*0.7} ${-w},${-len*0.25} 0,0Z"/>
+    <path d="M0,0 L0,${-len}"/>${veins}</g>`;
+}
+document.querySelectorAll('[data-leaves]').forEach(el=>{
+  const flip=el.dataset.leaves==='left';
+  let s=`<g fill="none" stroke="#c99a5b" stroke-width="1.6" opacity=".38" ${flip?'transform="translate(420,0) scale(-1,1)"':''}>
+    <path d="M430,900 C380,700 300,450 330,40"/>`;
+  [[330,60,180,-25],[355,200,200,35],[318,330,210,-40],[350,470,220,40],[318,600,210,-45],[372,720,190,50]].forEach(a=>s+=leaf(...a));
+  s+=`</g>`;
+  el.setAttribute('viewBox','0 0 520 900'); el.setAttribute('preserveAspectRatio','xMidYMin slice');
+  el.innerHTML=s;
+});
+</script>
+</body>
+</html>
