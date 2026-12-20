@@ -54,6 +54,8 @@
     }).join('');
 
     container.addEventListener('click', function (e) {
+      // Com o vidro carregado, quem abre e fecha as categorias é o acordeão de vidro.
+      if (container.classList.contains('menu__list--glass')) return;
       var btn = e.target.closest('button.cat');
       if (!btn) return;
       var open = btn.getAttribute('aria-expanded') === 'true';
@@ -124,8 +126,10 @@
     dlg.addEventListener('click', function (e) {
       if (e.target === dlg || e.target.closest('[data-close]')) close();
     });
-    document.querySelectorAll('.reel, .reel-open').forEach(function (b) {
-      b.addEventListener('click', function () { open(b.dataset.src, b.dataset.poster, b.dataset.title); });
+    // Delegado: o botão "Assistir à história" é trocado pelo de vidro depois que a página abre.
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.reel, .reel-open');
+      if (b) open(b.dataset.src, b.dataset.poster, b.dataset.title);
     });
   }
 
@@ -248,4 +252,35 @@
   initOffline();
   initAmbientVideos();
   initPlayer();
+
+  // O vidro é desenhado pela placa de vídeo. Sem uma de verdade (WebGL feito no processador, como
+  // em aparelhos fracos e nos robôs de teste de velocidade), ele travaria a página: fica o visual normal.
+  function hasRealGpu() {
+    try {
+      if (!('WebGL2RenderingContext' in window)) return false;
+      if (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4) return false;
+      var gl = document.createElement('canvas').getContext('webgl2');
+      if (!gl) return false;
+      var info = gl.getExtension('WEBGL_debug_renderer_info');
+      var name = String(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+      var lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext();
+      return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+    } catch (e) { return false; }
+  }
+
+  // Vidro líquido (botões, menu de serviços e menu do topo): carrega só depois que a página abriu,
+  // em um momento livre, e só em aparelhos com WebGL2. Sem ele o site fica com o visual normal.
+  function initGlass() {
+    // ?vidro=1 força o vidro (para conferir em qualquer aparelho).
+    if (!/[?&]vidro=1/.test(location.search) && !hasRealGpu()) return;
+    var load = function () {
+      var s = document.createElement('script');
+      s.type = 'module'; s.src = '/vidro/glass.js';
+      document.head.appendChild(s);
+    };
+    var idle = window.requestIdleCallback || function (fn) { setTimeout(fn, 200); };
+    var start = function () { idle(load, { timeout: 2500 }); };
+    if (document.readyState === 'complete') start(); else addEventListener('load', start);
+  }
+  initGlass();
 })();

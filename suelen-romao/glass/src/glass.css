@@ -1,0 +1,9 @@
+/* Só o que os componentes de vidro usam: tema e utilitários do Tailwind, sem o reset (preflight),
+   para não mexer no visual do site. Tudo fica em camadas, então o styles.css do site sempre vence. */
+@layer theme, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@source './';
+
+/* No site, "dark" são as seções escuras (classe .dark), não a preferência do aparelho. */
+@custom-variant dark (&:where(.dark, .dark *));

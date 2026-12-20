@@ -282,3 +282,20 @@ html.opening-on .opening { display: flex; position: fixed; inset: 0; z-index: 10
 .opening__bar span { display: block; height: 100%; width: 0; background: var(--copper-light); }
 .opening__meta { width: 100%; display: flex; justify-content: space-between; margin-top: 14px; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: rgba(244, 236, 227, .55); font-variant-numeric: tabular-nums; }
 @keyframes opening-in { from { opacity: 0; filter: blur(12px); transform: translateY(6px); } to { opacity: 1; filter: blur(0); transform: none; } }
+
+/* Vidro líquido (vidro/glass.js, gerado a partir de glass/). Só vale depois que a ilha carrega. */
+.nav__menu-slot { display: none; }
+.nav__links--glass { position: relative; align-items: center; padding: 11px 26px; border-radius: 999px; border: 1px solid rgba(244, 236, 227, .18); background: rgba(244, 236, 227, .06); }
+.nav__links--glass a { position: relative; color: var(--cream); }
+.nav__menu { color: var(--cream) !important; width: 40px; height: 40px !important; padding: 0 !important; border-color: rgba(244, 236, 227, .3) !important; background: rgba(244, 236, 227, .08) !important; }
+.nav__menu-list { min-width: 200px; font-family: var(--sans); font-size: 12px !important; letter-spacing: .18em; text-transform: uppercase; }
+@media (max-width: 420px) { .has-glass .nav__name { font-size: 12px; letter-spacing: .14em; } }
+@media (max-width: 860px) { .has-glass .nav__menu-slot { display: contents; } .has-glass .nav { gap: 10px; } .has-glass .nav__brand { margin-right: auto; } }
+.menu__list--glass { border-top: 0; display: block; }
+.menu__list--glass .glass-menu { gap: 10px; }
+.menu__list--glass .cat-wrap { border-bottom: 0; border-radius: 22px; padding: 0 22px; color: var(--cream); }
+.menu__list--glass .cat { grid-template-columns: 56px 1fr auto; padding: 18px 0; font-weight: 400; text-decoration: none !important; }
+.menu__list--glass .cat__title { font-weight: 400; }
+.menu__list--glass .cat > svg { display: none; }
+.menu__list--glass .cat__panel { animation: none; color: var(--cream); }
+@media (max-width: 600px) { .menu__list--glass .cat-wrap { padding: 0 16px; } .menu__list--glass .cat { grid-template-columns: 34px 1fr; padding: 16px 0; } }
