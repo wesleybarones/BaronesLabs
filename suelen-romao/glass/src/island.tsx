@@ -182,6 +182,9 @@ function mount() {
   style.textContent = css
   document.head.appendChild(style)
   setGlassTempo('quick')
+  // O vidro reflete a página atrás dele. O botão do WhatsApp fica parado na tela enquanto o resto
+  // rola, e o reflexo dele nos blocos do menu ficava para trás como um borrão laranja: fica de fora.
+  document.querySelectorAll('.wa-float').forEach((el) => el.setAttribute('data-glass-skip', ''))
 
   const portals: ReactNode[] = []
   const done: (() => void)[] = []
