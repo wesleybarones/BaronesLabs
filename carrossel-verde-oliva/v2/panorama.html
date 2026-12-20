@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrossel panorâmico — Revestimento Verde Oliva</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#c99a5b;--gold1:#f0d3a0;--gold3:#8a6233}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#333}
+  #pano{position:relative;width:7560px;height:1350px;overflow:hidden;background:#0e0d0c url(img/tex_tecido.png);font-family:Montserrat,sans-serif;color:#f4efe6}
+  .abs{position:absolute}
+  .gold{background:linear-gradient(100deg,var(--gold3) 0%,var(--gold1) 35%,var(--gold) 60%,var(--gold1) 82%,var(--gold3) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .photo{position:absolute;background-repeat:no-repeat}
+  .tex{background:#0e0d0c url(img/tex_tecido.png)}
+  .lbl-eyebrow{font-size:25px;font-weight:600;letter-spacing:.3em;color:var(--gold)}
+  .lbl-name{font-size:64px;font-weight:400;line-height:1.08;color:#f6f1e7;margin-top:22px}
+  .lbl-sub{font-size:25px;font-weight:600;letter-spacing:.22em;color:var(--gold);margin-top:34px}
+  .callout{font-size:27px;line-height:1.15;color:#fff;font-weight:500;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  /* logo */
+  .logo{display:flex;flex-direction:column;align-items:center}
+  .logo img{display:block}
+  .logo .l1{font-weight:400;letter-spacing:.2em}
+  .logo .l2{font-weight:600;letter-spacing:.12em;line-height:1}
+</style>
+</head>
+<body>
+<div id="pano">
+
+  <!-- ===== FOTO A (slides 1–2): cozinha de frente ===== -->
+  <div class="photo" style="left:210px;top:0;width:1990px;height:1350px;background-image:url(img/frente3.jpg);background-size:1950px 1950px;background-position:0 -150px"></div>
+  <!-- painel diagonal preto (slide 1) -->
+  <div class="abs tex" style="left:0;top:0;width:600px;height:1350px;clip-path:polygon(0 0,560px 0,210px 1350px,0 1350px)"></div>
+  <svg class="abs" style="left:0;top:0" width="600" height="1350"><line x1="560" y1="0" x2="210" y2="1350" stroke="#c99a5b" stroke-width="3"/></svg>
+
+  <!-- ===== FOTO B (slides 3–4): torre com nicho ===== -->
+  <div class="photo" style="left:1802px;top:0;width:1700px;height:1350px;background-image:url(img/torre.jpg);background-size:1600px 1600px;background-position:0 -130px;clip-path:polygon(548px 0,1618px 0,1268px 1350px,198px 1350px)"></div>
+  <svg class="abs" style="left:0;top:0;overflow:visible" width="7560" height="1350">
+    <line x1="2350" y1="0" x2="2000" y2="1350" stroke="#c99a5b" stroke-width="3"/>
+    <line x1="3420" y1="0" x2="3070" y2="1350" stroke="#c99a5b" stroke-width="3"/>
+  </svg>
+
+  <!-- ===== Slide 1: título ===== -->
+  <div class="abs" style="left:150px;top:560px;width:800px;text-align:center;font-size:36px;font-weight:300;letter-spacing:.52em;color:#fff;text-shadow:0 0 18px rgba(0,0,0,.95),0 2px 4px rgba(0,0,0,.9);font-weight:400">REVESTIMENTO</div>
+  <div class="abs tex" style="left:150px;top:625px;width:810px;height:180px;clip-path:polygon(40px 0,810px 0,770px 180px,0 180px)"></div>
+  <div class="abs serif gold" style="left:150px;top:650px;width:810px;text-align:center;font-family:Cinzel,serif;font-size:104px;font-weight:600;line-height:130px;letter-spacing:.02em">VERDE OLIVA</div>
+  <div class="abs" style="left:930px;top:585px;font-size:64px">✨</div>
+  <div class="abs" style="left:554px;top:828px;width:2px;height:120px;background:#fff"></div>
+  <div class="abs logo" data-logo="white" style="left:355px;top:975px;width:400px"></div>
+
+  <!-- ===== Slide 2: amostras na foto ===== -->
+  <!-- Carvalho Caramelo -> nicho -->
+  <div class="abs callout" style="left:1190px;top:200px">Carvalho<br>Caramelo</div>
+  <div class="abs" style="left:1180px;top:290px;width:250px;height:150px;background:url(img/tex_carvalho.jpg) 0 0/600px;clip-path:polygon(60px 0,250px 0,190px 150px,0 150px);box-shadow:0 0 0 1px #fff"></div>
+  <svg class="abs" style="left:0;top:0;overflow:visible" width="7560" height="1350">
+    <polygon points="1258,302 1452,302 1392,455 1198,455" fill="none" stroke="#fff" stroke-width="2.5"/>
+    <line x1="1305" y1="455" x2="1305" y2="540" stroke="#fff" stroke-width="2.5"/>
+    <rect x="1299" y="534" width="12" height="12" fill="#fff" transform="rotate(20 1305 540)"/>
+    <!-- Verde Oliva -> porta da torre -->
+    <polygon points="1690,695 1885,695 1825,848 1630,848" fill="none" stroke="#fff" stroke-width="2.5"/>
+    <line x1="1825" y1="695" x2="1825" y2="410" stroke="#fff" stroke-width="2.5"/>
+    <rect x="1819" y="404" width="12" height="12" fill="#fff" transform="rotate(20 1825 410)"/>
+  </svg>
+  <div class="abs" style="left:1620px;top:683px;width:250px;height:150px;background:url(img/tex_oliva.jpg) 0 0/600px;clip-path:polygon(60px 0,250px 0,190px 150px,0 150px)"></div>
+  <div class="abs callout" style="left:1680px;top:330px;text-align:right;width:130px">Verde<br>Oliva</div>
+
+  <!-- ===== Slide 4: texto ===== -->
+  <div class="abs" style="left:3430px;top:250px;width:760px;text-align:center">
+    <div style="font-size:50px;font-weight:600;line-height:1.22;letter-spacing:.01em;color:#d8a66a">VERDE OLIVA E CARVALHO:<br>UMA COMPOSIÇÃO<br>FEITA PARA DURAR.</div>
+    <p style="font-size:31px;line-height:1.6;margin-top:34px;color:#f1ece3">Acabamento fosco <b style="font-weight:600">Altak Verde Oliva</b> nas portas e <b style="font-weight:600">Etherna Madeira Carvalho Caramelo</b> nos nichos. Instalação rápida, sem quebra-quebra e <b style="font-weight:600;color:#d8a66a;white-space:nowrap">8 a 10 anos</b> de durabilidade.</p>
+  </div>
+  <div class="abs logo" data-logo="gold" style="left:3610px;top:1000px;width:400px"></div>
+
+  <!-- moldura dourada (slides 4–6) + linhas do slide 7 -->
+  <svg class="abs" style="left:0;top:0;overflow:visible" width="7560" height="1350">
+    <g fill="none" stroke="#c99a5b" stroke-width="2.5">
+      <polyline points="3470,55 6400,55 6079,1295 3149,1295 3470,55"/>
+      <polyline points="7560,560 7377,1295 7560,1295"/>
+    </g>
+  </svg>
+
+  <!-- ===== Slides 5–6: rolos ===== -->
+  <svg id="rolls" class="abs" style="left:0;top:0;overflow:visible" width="7560" height="1350"></svg>
+
+  <!-- etiquetas dos rolos -->
+  <svg class="abs" style="left:0;top:0;overflow:visible" width="7560" height="1350">
+    <polyline points="4905,262 4690,145 4930,145" fill="none" stroke="#c99a5b" stroke-width="2.5"/>
+    <polyline points="5690,290 5540,140 5770,140" fill="none" stroke="#c99a5b" stroke-width="2.5"/>
+  </svg>
+  <div class="abs" style="left:5025px;top:128px">
+    <div class="lbl-eyebrow">ETHERNA MADEIRA</div>
+    <div class="lbl-name">Carvalho<br>Caramelo</div>
+    <div class="lbl-sub">NICHOS E DETALHES</div>
+  </div>
+  <div class="abs" style="left:5865px;top:123px">
+    <div class="lbl-eyebrow">ALTAK</div>
+    <div class="lbl-name">Verde<br>Oliva</div>
+    <div class="lbl-sub">PORTAS</div>
+  </div>
+
+  <!-- ===== Slide 7: contato ===== -->
+  <div class="abs" style="left:6560px;top:215px;width:920px;text-align:center">
+    <div style="font-size:40px;font-weight:400;color:#f4efe6">Fale com a gente:</div>
+    <div style="font-size:64px;font-weight:600;line-height:1.15;margin-top:22px;color:#d8a66a">TRANSFORME<br>SEU AMBIENTE!</div>
+  </div>
+  <div class="abs logo" data-logo="gold" style="left:6820px;top:560px;width:400px"></div>
+  <div class="abs" style="left:6560px;top:930px;width:920px;display:flex;flex-direction:column;align-items:center;gap:26px">
+    <div style="display:flex;align-items:center;gap:18px">
+      <svg viewBox="0 0 32 32" width="54" height="54"><circle cx="16" cy="16" r="15" fill="#25d366"/><path fill="#fff" d="M22.6 19.2c-.4-.2-2.1-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.4-.9 1.1-1.1 1.3-.2.2-.4.3-.8.1-.4-.2-1.5-.6-2.9-1.8-1.1-1-1.8-2.1-2-2.5-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.3 0-.5 0-.7l-1.1-2.6c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.9c.2.2 2.6 4 6.3 5.6 2.2.9 3 1 4.1.8.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.6.2-1.7-.1-.2-.4-.3-.8-.5z"/></svg>
+      <span style="font-size:48px;font-weight:600">(21) 98938-2413</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:18px">
+      <svg viewBox="0 0 32 32" width="50" height="50"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="url(#ig)"/><rect x="8" y="8" width="16" height="16" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16" cy="16" r="3.8" fill="none" stroke="#fff" stroke-width="2"/><circle cx="21" cy="11" r="1.2" fill="#fff"/></svg>
+      <span style="font-size:38px;font-weight:500">@papeldeparede.rj</span>
+    </div>
+  </div>
+  <div class="abs" style="left:6560px;top:1190px;width:920px;text-align:center;font-size:30px;font-weight:600;letter-spacing:.14em"><span style="color:#f4efe6">ATENDIMENTO EM </span><span style="color:#d8a66a">TODO O RJ</span></div>
+
+</div>
+
+<script>
+/* ---------- logo Papel de Parede RJ ---------- */
+document.querySelectorAll('[data-logo]').forEach(el=>{
+  const white=el.dataset.logo==='white';
+  const cls=white?'':'gold';
+  const col=white?'color:#fff':'';
+  el.innerHTML=`<img src="img/logo_mark.png" style="height:118px;${white?'filter:brightness(0) invert(1)':''}">
+    <div class="l1 ${cls}" style="font-size:34px;margin-top:14px;${col}">PAPEL DE</div>
+    <div class="l2 ${cls}" style="font-size:52px;margin-top:4px;${col}">PAREDE<span style="font-size:28px;letter-spacing:.08em">.RJ</span></div>`;
+});
+
+/* ---------- rolos ---------- */
+const NS='http://www.w3.org/2000/svg';
+const svg=document.getElementById('rolls');
+let defs=`<defs>
+  <pattern id="pCarv" patternUnits="userSpaceOnUse" width="2000" height="2000" patternTransform="translate(-1000,-250)"><image href="img/tex_carvalho.jpg" width="2000" height="2000"/></pattern>
+  <pattern id="pCarvS" patternUnits="userSpaceOnUse" width="2000" height="2000" patternTransform="translate(5450,950) rotate(52) translate(-1000,-1000)"><image href="img/tex_carvalho.jpg" width="2000" height="2000"/></pattern>
+  <pattern id="pOliv" patternUnits="userSpaceOnUse" width="2000" height="2000" patternTransform="translate(-1000,-1000)"><image href="img/tex_oliva.jpg" width="2000" height="2000"/></pattern>
+  <pattern id="pOlivS" patternUnits="userSpaceOnUse" width="2000" height="2000" patternTransform="translate(5300,0)"><image href="img/tex_oliva.jpg" width="2000" height="2000"/></pattern>
+  <linearGradient id="cyl" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".14" stop-color="#000" stop-opacity=".18"/>
+    <stop offset=".32" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#000" stop-opacity="0"/>
+    <stop offset=".8" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
+  <linearGradient id="rimG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f3ec"/><stop offset="1" stop-color="#bdb6aa"/></linearGradient>
+  <radialGradient id="holeG" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#2b2117"/><stop offset="1" stop-color="#5a4128"/></radialGradient>
+  <filter id="blur30"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="blur10"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>`;
+svg.innerHTML=defs;
+
+function roll({cx,cy,R,ang,tex,texS,flow,sheetW=760}){
+  const a=ang*Math.PI/180,c=Math.cos(a),s=Math.sin(a), ry=R*0.5;
+  const P=(u,v)=>[cx+u*c-v*s, cy+u*s+v*c];
+  const T=P(R,R*0.12);
+  const vB=(1500-cy-R*s)/c; const B=P(R,vB);
+  // folha desenrolando
+  const [tx,ty]=T;
+  const sheet=`M${tx},${ty} C${tx+240},${ty-30} ${tx+500},${ty+90} ${tx+flow[0]},${ty+flow[1]}
+     L${tx+sheetW},1500 L${B[0]},${B[1]} Z`;
+  // sombreamento da folha: faixa clara junto à borda superior
+  let g=`<g>
+   <path d="${sheet}" fill="url(#${texS})"/>
+   <clipPath id="cl${cx}"><path d="${sheet}"/></clipPath>
+   <g clip-path="url(#cl${cx})">
+     <path d="M${tx},${ty} C${tx+240},${ty-30} ${tx+500},${ty+90} ${tx+flow[0]},${ty+flow[1]}" stroke="#fff" stroke-opacity=".22" stroke-width="70" fill="none" filter="url(#blur30)"/>
+     <path d="M${tx+flow[0]},${ty+flow[1]} L${tx+sheetW},1500" stroke="#000" stroke-opacity=".35" stroke-width="160" fill="none" filter="url(#blur30)"/>
+     <line x1="${T[0]}" y1="${T[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#000" stroke-opacity=".55" stroke-width="90" filter="url(#blur30)"/>
+   </g>
+   <path d="M${tx},${ty} C${tx+240},${ty-30} ${tx+500},${ty+90} ${tx+flow[0]},${ty+flow[1]} L${tx+sheetW},1500" stroke="#000" stroke-opacity=".25" stroke-width="2" fill="none"/>
+  </g>`;
+  // corpo + topo (no referencial do rolo)
+  g+=`<g transform="translate(${cx},${cy}) rotate(${ang})">
+    <ellipse cx="-${R*0.6}" cy="900" rx="${R*1.4}" ry="900" fill="#000" opacity=".45" filter="url(#blur30)"/>
+    <rect x="${-R}" y="0" width="${2*R}" height="1700" fill="url(#${tex})"/>
+    <rect x="${-R}" y="0" width="${2*R}" height="1700" fill="url(#cyl)"/>
+    <ellipse cx="0" cy="0" rx="${R}" ry="${ry}" fill="url(#rimG)"/>
+    <ellipse cx="0" cy="0" rx="${R}" ry="${ry}" fill="none" stroke="url(#${tex})" stroke-width="7"/>
+    ${[0.93,0.86,0.8].map(k=>`<ellipse cx="0" cy="0" rx="${R*k}" ry="${ry*k}" fill="none" stroke="#a9a196" stroke-opacity=".35" stroke-width="1.2"/>`).join('')}
+    <ellipse cx="0" cy="0" rx="${R*0.72}" ry="${ry*0.72}" fill="#c8a06c"/>
+    <path id="tp${cx}" d="M${-R*0.66},0 A${R*0.66},${ry*0.66} 0 1 1 ${R*0.66},0 A${R*0.66},${ry*0.66} 0 1 1 ${-R*0.66},0" fill="none"/>
+    <ellipse cx="0" cy="0" rx="${R*0.6}" ry="${ry*0.6}" fill="url(#holeG)"/>
+    <ellipse cx="0" cy="${ry*0.12}" rx="${R*0.52}" ry="${ry*0.46}" fill="#e2c48f" opacity=".9"/>
+    <ellipse cx="0" cy="${ry*0.04}" rx="${R*0.5}" ry="${ry*0.4}" fill="#1c150f"/>
+    <text font-family="Montserrat" font-weight="700" font-size="${R*0.085}" fill="#6b4a26" letter-spacing="2"><textPath href="#tp${cx}">PAPEL DE PAREDE RJ • PAPEL DE PAREDE RJ • PAPEL DE PAREDE RJ •</textPath></text>
+  </g>`;
+  return g;
+}
+svg.insertAdjacentHTML('beforeend',
+  roll({cx:4840,cy:350,R:172,ang:25,tex:'pCarv',texS:'pCarvS',flow:[660,430],sheetW:820}) +
+  roll({cx:5625,cy:372,R:172,ang:25,tex:'pOliv',texS:'pOlivS',flow:[600,400],sheetW:700})
+);
+</script>
+</body>
+</html>
