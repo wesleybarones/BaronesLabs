@@ -1,7 +1,8 @@
 // Ilha de vidro líquido do Studio Suelen Romão.
 // O site continua sendo HTML, CSS e JS puros. Este arquivo só troca, depois que a página abriu,
 // três peças pelo vidro da Liquid Glass UI (docs/bibliotecas/liquid-glass.md):
-//   1. os botões (.btn e o botão flutuante do WhatsApp) → GlassButton
+//   1. os botões (.btn) → GlassButton. O botão flutuante do WhatsApp fica de fora: é fixo na tela,
+//      e o vidro, feito para o que rola com a página, deixava rastros e piscava nele
 //   2. o menu de serviços (#menu-list) → GlassAccordion em blocos (tiles)
 //   3. o menu do topo → pílula de vidro no computador e menu suspenso de vidro no celular
 // Sem WebGL2 os componentes ficam com a aparência normal do site.
@@ -186,7 +187,7 @@ function mount() {
   const done: (() => void)[] = []
 
   // 1. Botões
-  const buttons = Array.from(document.querySelectorAll<HTMLElement>('.btn, .wa-float')).map((el) => ({ el, slot: slotFor(el) }))
+  const buttons = Array.from(document.querySelectorAll<HTMLElement>('.btn')).map((el) => ({ el, slot: slotFor(el) }))
   portals.push(<Buttons key="buttons" targets={buttons} />)
   done.push(() => buttons.forEach(({ el }) => el.remove()))
 
