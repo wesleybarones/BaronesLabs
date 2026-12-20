@@ -6,57 +6,50 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  #story{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0e0d0c url(img/tex_tecido.png);font-family:Montserrat,sans-serif;color:#f4efe6}
+  #story{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0b0a09;font-family:Montserrat,sans-serif;color:#f4efe6}
   .abs{position:absolute}
-  .gold{background:linear-gradient(100deg,#8a6233 0%,#f0d3a0 35%,#c99a5b 60%,#f0d3a0 82%,#8a6233 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .tag{font-size:24px;font-weight:600;letter-spacing:.22em;color:#c99a5b}
-  .tag b{display:block;font-size:34px;font-weight:500;letter-spacing:.02em;color:#f6f1e7;margin-top:8px;text-transform:none}
+  .gold{background:linear-gradient(100deg,#9a6f3a 0%,#f3d9a8 35%,#c99a5b 62%,#f3d9a8 85%,#9a6f3a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sw{width:92px;height:92px;border-radius:50%;border:3px solid #c99a5b;box-shadow:0 8px 24px rgba(0,0,0,.6)}
 </style>
 </head>
 <body>
 <div id="story">
-  <!-- moldura dourada diagonal (mesmo grafismo do post) -->
-  <svg class="abs" style="left:0;top:0" width="1080" height="1920">
-    <g fill="none" stroke="#c99a5b" stroke-width="2.5">
-      <polyline points="1080,140 300,140"/>
-      <polyline points="0,1660 780,1660"/>
-    </g>
-  </svg>
+  <!-- foto em tela cheia -->
+  <div class="abs" style="inset:0 0 auto 0;height:1380px;background:url(img/torre_hd.jpg) 56% 0/auto 1380px no-repeat"></div>
+  <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(11,10,9,.92) 0px,rgba(11,10,9,.7) 200px,rgba(11,10,9,0) 400px,rgba(11,10,9,0) 760px,rgba(11,10,9,.85) 1150px,#0b0a09 1380px)"></div>
 
   <!-- logo -->
-  <div class="abs" style="left:0;right:0;top:175px;display:flex;align-items:center;justify-content:center;gap:18px">
-    <img src="img/logo_mark.png" style="height:84px">
+  <div class="abs" style="left:0;right:0;top:120px;display:flex;align-items:center;justify-content:center;gap:16px">
+    <img src="img/logo_mark.png" style="height:74px">
     <div class="gold" style="line-height:1">
-      <div style="font-size:24px;letter-spacing:.22em">PAPEL DE</div>
-      <div style="font-size:38px;font-weight:600;letter-spacing:.12em;margin-top:4px">PAREDE<span style="font-size:20px">.RJ</span></div>
+      <div style="font-size:21px;letter-spacing:.22em">PAPEL DE</div>
+      <div style="font-size:34px;font-weight:600;letter-spacing:.12em;margin-top:4px">PAREDE<span style="font-size:18px">.RJ</span></div>
     </div>
   </div>
 
   <!-- título -->
-  <div class="abs" style="left:0;right:0;top:330px;text-align:center">
-    <div style="display:inline-block;border:2px solid #c99a5b;padding:12px 30px;font-size:24px;font-weight:600;letter-spacing:.3em;color:#f0d3a0">NOVO POST NO FEED</div>
-    <div style="font-size:40px;font-weight:300;letter-spacing:.5em;margin-top:44px;padding-left:.5em">REVESTIMENTO</div>
+  <div class="abs" style="left:0;right:0;top:1050px;text-align:center">
+    <div style="font-size:24px;font-weight:600;letter-spacing:.42em;color:#e2bf86;padding-left:.42em">NOVO POST ✨</div>
+    <div style="font-size:42px;font-weight:300;letter-spacing:.55em;margin-top:34px;padding-left:.55em;text-shadow:0 2px 14px #000">REVESTIMENTO</div>
+    <div class="gold" style="font-family:Cinzel,serif;font-size:132px;font-weight:600;line-height:1.05;margin-top:6px;filter:drop-shadow(0 4px 18px rgba(0,0,0,.8))">VERDE OLIVA</div>
+    <div style="width:120px;height:2px;background:#c99a5b;margin:34px auto 0"></div>
   </div>
-  <div class="abs" style="left:70px;top:500px;width:940px;height:170px;background:#070606;clip-path:polygon(40px 0,940px 0,900px 170px,0 170px)"></div>
-  <div class="abs gold" style="left:70px;top:520px;width:940px;text-align:center;font-family:Cinzel,serif;font-size:110px;font-weight:600;line-height:130px">VERDE OLIVA</div>
-  <div class="abs" style="left:960px;top:455px;font-size:64px">✨</div>
 
-  <!-- foto da cozinha em paralelogramo -->
-  <div class="abs" style="left:60px;top:735px;width:960px;height:640px;background:url(img/frente3.jpg) center 38%/1000px auto no-repeat;clip-path:polygon(150px 0,960px 0,810px 640px,0 640px)"></div>
-  <svg class="abs" style="left:0;top:0" width="1080" height="1920">
-    <polygon points="240,710 1050,710 900,1350 90,1350" fill="none" stroke="#c99a5b" stroke-width="2.5"/>
-  </svg>
-
-  <!-- rolos -->
-  <img class="abs" src="img/rolos_ia_alpha.png" style="left:440px;top:1110px;width:820px">
-
-  <!-- materiais -->
-  <div class="abs tag" style="left:70px;top:1400px">PORTAS<b>Verde Oliva · Altak</b></div>
-  <div class="abs tag" style="left:70px;top:1515px">NICHOS<b>Madeira Carvalho<br>Caramelo · Etherna</b></div>
+  <!-- amostras -->
+  <div class="abs" style="left:0;right:0;top:1385px;display:flex;justify-content:center;gap:70px">
+    <div style="display:flex;align-items:center;gap:22px">
+      <div class="sw" style="background:url(img/tex_oliva.jpg) center/400px"></div>
+      <div style="line-height:1.25"><div style="font-size:20px;font-weight:600;letter-spacing:.2em;color:#c99a5b">ALTAK</div><div style="font-size:29px;font-weight:500">Verde Oliva</div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:22px">
+      <div class="sw" style="background:url(img/tex_carvalho.jpg) center/700px"></div>
+      <div style="line-height:1.25"><div style="font-size:20px;font-weight:600;letter-spacing:.2em;color:#c99a5b">ETHERNA</div><div style="font-size:29px;font-weight:500">Madeira Carvalho<br>Caramelo</div></div>
+    </div>
+  </div>
 
   <!-- chamada -->
-  <div class="abs" style="left:0;right:0;top:1700px;text-align:center;font-size:30px;font-weight:600;letter-spacing:.12em">
-    TOQUE NO PERFIL E <span style="color:#d8a66a">ARRASTA PRO LADO ⟶</span>
+  <div class="abs" style="left:0;right:0;top:1590px;text-align:center">
+    <div style="display:inline-block;border:2px solid #c99a5b;border-radius:60px;padding:22px 46px;font-size:27px;font-weight:600;letter-spacing:.16em;color:#f3d9a8">VEJA O POST COMPLETO&nbsp;&nbsp;⟶</div>
   </div>
 </div>
 </body>
