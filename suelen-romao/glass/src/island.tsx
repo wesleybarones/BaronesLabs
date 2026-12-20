@@ -71,7 +71,7 @@ function Buttons({ targets }: { targets: { el: HTMLElement; slot: HTMLElement }[
         const tag = el.localName as 'a' | 'button'
         const child = createElement(tag, propsOf(el), ...childrenOf(el))
         return createPortal(
-          <GlassButton asChild material={ghost ? 'clear' : 'tinted'} tint={ghost ? 0.1 : undefined}>
+          <GlassButton asChild material={ghost ? 'clear' : 'tinted'} tint={ghost ? 0.1 : undefined} pull={!touch}>
             {child}
           </GlassButton>,
           slot,
@@ -173,7 +173,48 @@ function MobileNav({ links }: { links: Link[] }) {
   )
 }
 
+// No celular o vidro não estica atrás do dedo: no iPhone esse puxão podia ficar preso.
+const touch = matchMedia('(pointer: coarse)').matches
+
 // ── Montagem ────────────────────────────────────────────────────────────────
+
+// No iPhone, tocar num link que leva para outra parte da página (ou segurar o dedo nele) às vezes
+// não entrega o "soltou" ao vidro: o botão ficava esticado, com a imagem de antes. Quando o toque
+// acaba, a página rola ou o clique acontece, avisamos ao vidro que o dedo saiu.
+function releaseStuckPresses() {
+  const held = new Map<number, Element>()
+  const SEL = '[data-glass-host]'
+  addEventListener(
+    'pointerdown',
+    (e) => {
+      const host = e.target instanceof Element ? e.target.closest(SEL) : null
+      if (host && e.pointerType !== 'mouse') held.set(e.pointerId, host)
+    },
+    { capture: true, passive: true },
+  )
+  const forget = (e: Event) => {
+    if (e instanceof PointerEvent && e.isTrusted) held.delete(e.pointerId)
+  }
+  addEventListener('pointerup', forget, { capture: true, passive: true })
+  addEventListener('pointercancel', forget, { capture: true, passive: true })
+  const release = () => {
+    if (!held.size) return
+    const list = Array.from(held)
+    held.clear()
+    // Espera o navegador terminar o que estava fazendo com o toque.
+    setTimeout(() => {
+      for (const [pointerId, host] of list) {
+        const init = { pointerId, pointerType: 'touch', isPrimary: true }
+        host.dispatchEvent(new PointerEvent('pointerleave', init))
+        dispatchEvent(new PointerEvent('pointercancel', init))
+      }
+    }, 60)
+  }
+  for (const type of ['touchend', 'touchcancel', 'click', 'contextmenu', 'scroll', 'pagehide', 'blur']) {
+    addEventListener(type, release, { capture: true, passive: true })
+  }
+  document.addEventListener('visibilitychange', release)
+}
 
 function mount() {
   const style = document.createElement('style')
@@ -184,6 +225,7 @@ function mount() {
   // O vidro reflete a página atrás dele. O botão do WhatsApp fica parado na tela enquanto o resto
   // rola, e o reflexo dele nos blocos do menu ficava para trás como um borrão laranja: fica de fora.
   document.querySelectorAll('.wa-float').forEach((el) => el.setAttribute('data-glass-skip', ''))
+  releaseStuckPresses()
 
   const portals: ReactNode[] = []
   const done: (() => void)[] = []
