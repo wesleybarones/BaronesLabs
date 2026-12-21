@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrossel — Papel de Parede Personalizado</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#c99a5b;--gold1:#f0d3a0;--gold3:#8a6233}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#333}
+  #pano{position:relative;width:7560px;height:1350px;overflow:hidden;background:#0e0d0c url(img/tex_tecido.png);font-family:Montserrat,sans-serif;color:#f4efe6}
+  .abs{position:absolute}
+  .gold{background:linear-gradient(100deg,var(--gold3) 0%,var(--gold1) 35%,var(--gold) 60%,var(--gold1) 82%,var(--gold3) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .photo{position:absolute;top:0;height:1350px;background-repeat:no-repeat}
+  .tex{background:#0e0d0c url(img/tex_tecido.png)}
+  .eyebrow{font-size:25px;font-weight:600;letter-spacing:.32em;color:var(--gold)}
+  .h2{font-size:64px;font-weight:400;line-height:1.1;color:#f6f1e7;margin-top:26px}
+  .step{display:flex;gap:26px;align-items:flex-start;margin-top:52px}
+  .step .n{font-family:Cinzel,serif;font-size:50px;font-weight:600;line-height:1;min-width:78px}
+  .step .t{font-size:32px;line-height:1.3;font-weight:400;padding-top:4px}
+  .step .t b{font-weight:600;color:#fff}
+  .feat{display:flex;gap:22px;align-items:center;font-size:33px;font-weight:400;margin-top:34px}
+  .feat i{width:14px;height:14px;background:var(--gold);transform:rotate(45deg);flex:none}
+  .tag{font-size:22px;font-weight:600;letter-spacing:.34em;color:#fff;padding:14px 26px 14px 32px;background:rgba(10,9,8,.82);border-left:3px solid var(--gold)}
+  .logo{display:flex;flex-direction:column;align-items:center}
+  .logo .l1{font-weight:400;letter-spacing:.2em}
+  .logo .l2{font-weight:600;letter-spacing:.12em;line-height:1}
+</style>
+</head>
+<body>
+<div id="pano">
+
+  <!-- ===== FOTO 1 (slides 1–2): listrado ===== -->
+  <div class="photo" style="left:300px;width:1950px;background-image:url(img/listrado.jpg);background-size:2050px auto;background-position:0 -190px;clip-path:polygon(0 0,1950px 0,1750px 1350px,0 1350px)"></div>
+  <div class="abs" style="left:300px;top:0;width:900px;height:1350px;background:linear-gradient(90deg,rgba(10,9,8,.75),rgba(10,9,8,0))"></div>
+  <div class="abs tex" style="left:0;top:0;width:640px;height:1350px;clip-path:polygon(0 0,620px 0,320px 1350px,0 1350px)"></div>
+
+  <!-- ===== FOTO 2 (slides 3–4): infantil ===== -->
+  <div class="photo" style="left:2800px;width:1620px;background-image:url(img/infantil.jpg);background-size:1620px auto;background-position:0 -300px;clip-path:polygon(220px 0,1620px 0,1400px 1350px,0 1350px)"></div>
+
+  <!-- ===== FOTO 3 (slides 5–6): tijolinho ===== -->
+  <div class="photo" style="left:5080px;width:1480px;background-image:url(img/tijolinho.jpg);background-size:auto 1350px;background-position:-60px 0;clip-path:polygon(220px 0,1480px 0,1260px 1350px,0 1350px)"></div>
+
+  <!-- linhas douradas que atravessam as telas -->
+  <svg class="abs" style="left:0;top:0" width="7560" height="1350">
+    <g stroke="#c99a5b" stroke-width="3" fill="none">
+      <line x1="620" y1="0" x2="320" y2="1350"/>
+      <line x1="2250" y1="0" x2="2050" y2="1350"/>
+      <line x1="3020" y1="0" x2="2800" y2="1350"/>
+      <line x1="4420" y1="0" x2="4200" y2="1350"/>
+      <line x1="5300" y1="0" x2="5080" y2="1350"/>
+      <line x1="6560" y1="0" x2="6340" y2="1350"/>
+    </g>
+  </svg>
+
+  <!-- ===== Slide 1: capa ===== -->
+  <div class="abs" style="left:100px;top:505px;width:880px;text-align:center;font-size:36px;font-weight:400;letter-spacing:.42em;padding-left:.42em;color:#fff;text-shadow:0 0 18px rgba(0,0,0,.95),0 2px 4px rgba(0,0,0,.9)">PAPEL DE PAREDE</div>
+  <div class="abs tex" style="left:100px;top:575px;width:880px;height:170px;clip-path:polygon(40px 0,880px 0,840px 170px,0 170px)"></div>
+  <div class="abs gold" style="left:100px;top:595px;width:880px;text-align:center;font-family:Cinzel,serif;font-size:84px;font-weight:600;line-height:130px">PERSONALIZADO</div>
+  <div class="abs" style="left:950px;top:520px;font-size:60px">✨</div>
+  <div class="abs" style="left:100px;top:790px;width:880px;text-align:center;font-size:34px;font-weight:400;color:#fff;text-shadow:0 0 14px rgba(0,0,0,.95),0 2px 4px rgba(0,0,0,.9)">Sua arte, do seu jeito, na sua parede.</div>
+  <div class="abs logo" data-logo="white" style="left:340px;top:960px;width:400px"></div>
+
+  <!-- Slide 2: etiqueta -->
+  <div class="abs tag" style="left:1660px;top:1190px">LISTRADO</div>
+
+  <!-- ===== Slide 3: como funciona ===== -->
+  <div class="abs" style="left:2275px;top:200px;width:540px">
+    <div class="eyebrow">COMO FUNCIONA</div>
+    <div class="h2">Você imagina.<br><span class="gold" style="font-weight:500">A gente cria.</span></div>
+    <div class="step" style="margin-top:70px"><div class="n gold">01</div><div class="t">Você <b>cria a arte no chat</b>, do seu jeito.</div></div>
+    <div class="step"><div class="n gold">02</div><div class="t">Nossa <b>designer profissional</b> recria em alta qualidade.</div></div>
+    <div class="step"><div class="n gold">03</div><div class="t">A gente <b>produz e instala</b> na sua parede.</div></div>
+  </div>
+
+  <!-- Slide 4: etiqueta -->
+  <div class="abs tag" style="left:3620px;top:1190px">INFANTIL</div>
+
+  <!-- ===== Slide 5: material ===== -->
+  <div class="abs" style="left:4500px;top:250px;width:600px">
+    <div class="eyebrow">O MATERIAL</div>
+    <div class="h2">Feito para<br><span class="gold" style="font-weight:500">durar.</span></div>
+    <div style="margin-top:50px">
+      <div class="feat"><i></i>Vinil com película<br>de laminado</div>
+      <div class="feat"><i></i>À prova d'água</div>
+      <div class="feat"><i></i>Fácil de limpar</div>
+      <div class="feat"><i></i>Instalação sem<br>quebra-quebra</div>
+      <div class="feat"><i></i>Alta durabilidade</div>
+    </div>
+  </div>
+
+  <!-- Slide 6: estilos -->
+  <div class="abs tex" style="left:5420px;top:1070px;width:930px;height:170px;clip-path:polygon(40px 0,930px 0,890px 170px,0 170px)"></div>
+  <div class="abs" style="left:5420px;top:1104px;width:930px;text-align:center;font-size:29px;line-height:1.4">Listrado, infantil, tijolinho, cimento queimado:<br><span class="gold" style="font-weight:600;font-size:33px">a arte que você quiser.</span></div>
+
+  <!-- ===== Slide 7: contato ===== -->
+  <div class="abs" style="left:6480px;top:120px;width:1080px;text-align:center">
+    <div class="gold" style="font-family:Cinzel,serif;font-size:66px;font-weight:600">CRIE A SUA ARTE</div>
+    <div style="font-size:32px;margin-top:14px;color:#f4efe6">Chama a gente no chat ✨</div>
+  </div>
+  <div class="abs" style="left:6480px;top:315px;width:1080px;height:608px;background:url(img/contato.jpg) center/cover;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 70px,#000 540px,transparent 608px),linear-gradient(90deg,transparent 0,#000 60px);-webkit-mask-composite:source-in;mask-composite:intersect"></div>
+  <div class="abs" style="left:6480px;top:965px;width:1080px;display:flex;flex-direction:column;align-items:center;gap:24px">
+    <div style="display:flex;align-items:center;gap:18px">
+      <svg viewBox="0 0 32 32" width="54" height="54"><circle cx="16" cy="16" r="15" fill="#25d366"/><path fill="#fff" d="M22.6 19.2c-.4-.2-2.1-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.4-.9 1.1-1.1 1.3-.2.2-.4.3-.8.1-.4-.2-1.5-.6-2.9-1.800-1.1-1-1.8-2.1-2-2.5-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.3 0-.5 0-.7l-1.1-2.6c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.9c.2.2 2.6 4 6.3 5.6 2.2.9 3 1 4.1.8.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.6.2-1.7-.1-.2-.4-.3-.8-.5z"/></svg>
+      <span style="font-size:46px;font-weight:600">(21) 98938-2413</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:18px">
+      <svg viewBox="0 0 32 32" width="48" height="48"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="url(#ig)"/><rect x="8" y="8" width="16" height="16" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16" cy="16" r="3.8" fill="none" stroke="#fff" stroke-width="2"/><circle cx="21" cy="11" r="1.2" fill="#fff"/></svg>
+      <span style="font-size:38px;font-weight:500">@papeldeparede.rj</span>
+    </div>
+  </div>
+  <div class="abs" style="left:6480px;top:1200px;width:1080px;text-align:center;font-size:28px;font-weight:600;letter-spacing:.14em"><span>ATENDIMENTO EM </span><span style="color:#d8a66a">TODO O RJ</span></div>
+
+</div>
+<script>
+document.querySelectorAll('[data-logo]').forEach(el=>{
+  const white=el.dataset.logo==='white';
+  const cls=white?'':'gold', col=white?'color:#fff':'';
+  el.innerHTML=`<img src="img/logo_mark.png" style="height:110px;${white?'filter:brightness(0) invert(1)':''}">
+    <div class="l1 ${cls}" style="font-size:32px;margin-top:14px;${col}">PAPEL DE</div>
+    <div class="l2 ${cls}" style="font-size:50px;margin-top:4px;${col}">PAREDE<span style="font-size:26px;letter-spacing:.08em">.RJ</span></div>`;
+});
+</script>
+</body>
+</html>
