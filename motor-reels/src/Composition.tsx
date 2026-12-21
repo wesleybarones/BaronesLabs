@@ -28,7 +28,7 @@ export const C = {
 };
 
 // ---------- Dados do case (troque aqui para cada novo site) ----------
-export type Recurso = { titulo: string; inicio: number }; // inicio = segundo da gravação
+export type Recurso = { titulo: string; inicio: number; duracao?: number }; // inicio/duracao em segundos da gravação
 export type ReelProps = {
   video: string;
   cliente: string;
@@ -40,6 +40,9 @@ export type ReelProps = {
   pergunta: string;
   cta: string;
   arroba: string;
+  narracao?: Record<string, Fala | undefined>; // sem narração: deixe vazio
+  corteTopo?: number; // px da gravação a esconder no topo (barra de status do iPhone = 82)
+  larguraFonte?: number; // largura em px da gravação
 };
 
 export const lizano: ReelProps = {
@@ -59,6 +62,29 @@ export const lizano: ReelProps = {
   pergunta: "Quer um assim pro\nseu negócio?",
   cta: "Comenta SITE",
   arroba: "@wesleybarones",
+  narracao: narracao as Record<string, Fala | undefined>,
+};
+
+export const laryssa: ReelProps = {
+  video: "laryssa.mp4",
+  cliente: "Dra. Laryssa Vargas",
+  cidade: "São Gonçalo",
+  gancho: ["Site de harmonização", "que passa", "confiança."],
+  aberturaInicio: 0.3,
+  recursos: [
+    { titulo: "Vídeos do\natendimento", inicio: 4.5, duracao: 3.0 },
+    { titulo: "Procedimentos\nexplicados", inicio: 7.8, duracao: 3.2 },
+    { titulo: "Antes e depois\nque você arrasta", inicio: 11.4, duracao: 7.6 },
+    { titulo: "Depoimentos\nreais", inicio: 19.7, duracao: 2.9 },
+    { titulo: "Quiz que leva\npro WhatsApp", inicio: 22.9, duracao: 4.1 },
+    { titulo: "Dúvidas respondidas\nantes do DM", inicio: 27.3, duracao: 3.3 },
+  ],
+  checklist: ["Feito do zero, sem template", "Pensado pro celular", "Paciente direto no WhatsApp"],
+  pergunta: "Quer um assim pro\nseu negócio?",
+  cta: "Comenta SITE",
+  arroba: "@wesleybarones",
+  corteTopo: 0,
+  larguraFonte: 780,
 };
 
 // ---------- Tempos (30fps) ----------
@@ -70,17 +96,20 @@ const CHECK = 96;
 const OUTRO = 120;
 
 // Narração: gerada por scripts/gerar_narracao.py (arquivo + duração em frames por cena)
-type Fala = { arquivo: string; frames: number };
-const falas = narracao as Record<string, Fala | undefined>;
+export type Fala = { arquivo: string; frames: number };
 const cenas = (p: ReelProps) => [
   { id: "gancho", base: HOOK },
   { id: "abertura", base: ABERTURA },
-  ...p.recursos.map((_, i) => ({ id: `r${i}`, base: RECURSO })),
+  ...p.recursos.map((r, i) => ({ id: `r${i}`, base: r.duracao ? Math.round(r.duracao * FPS) : RECURSO })),
   { id: "check", base: CHECK },
   { id: "final", base: OUTRO },
-].map((c) => ({ ...c, dur: Math.max(c.base, (falas[c.id]?.frames ?? 0) + 12) }));
+].map((c) => ({ ...c, dur: Math.max(c.base, (p.narracao?.[c.id]?.frames ?? 0) + 12) }));
 
 const total = (p: ReelProps) => cenas(p).reduce((a, c) => a + c.dur, 0);
+
+export const ReelLaryssa = () => (
+  <Composition id="ReelLaryssa" component={ReelSite} durationInFrames={total(laryssa)} fps={FPS} width={1080} height={1920} defaultProps={laryssa} />
+);
 
 export const MyComposition = () => (
   <Composition
@@ -199,8 +228,8 @@ const Linha: React.FC<{ texto: string; delay: number; destaque?: boolean }> = ({
 // ---------- Celular ----------
 const TELA_W = 600;
 const TELA_H = 1224; // proporção da gravação sem a barra de status
-const Celular: React.FC<{ video: string; inicio: number; rotY: number; rotX: number; escala: number; y: number }> = ({
-  video, inicio, rotY, rotX, escala, y,
+const Celular: React.FC<{ video: string; inicio: number; rotY: number; rotX: number; escala: number; y: number; corte?: number; fonteW?: number }> = ({
+  video, inicio, rotY, rotX, escala, y, corte = 82, fonteW = 588,
 }) => {
   return (
     <div
@@ -217,7 +246,7 @@ const Celular: React.FC<{ video: string; inicio: number; rotY: number; rotX: num
           src={staticFile(video)}
           muted
           trimBefore={Math.round(inicio * FPS)}
-          style={{ position: "absolute", width: TELA_W, top: -82 * (TELA_W / 588), left: 0 }}
+          style={{ position: "absolute", width: TELA_W, top: -corte * (TELA_W / fonteW), left: 0 }}
         />
         {/* reflexo */}
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(120deg, #ffffff14 0%, transparent 35%)" }} />
@@ -235,6 +264,8 @@ const Abertura: React.FC<{ p: ReelProps }> = ({ p }) => {
     <AbsoluteFill>
       <Titulo texto={"Tudo começa\npela primeira impressão"} />
       <Celular
+        corte={p.corteTopo}
+        fonteW={p.larguraFonte}
         video={p.video}
         inicio={p.aberturaInicio}
         rotY={interpolate(s, [0, 1], [-35, -8]) + deriva * 4}
@@ -275,6 +306,8 @@ const RecursoCena: React.FC<{ p: ReelProps; r: Recurso; i: number }> = ({ p, r, 
     <AbsoluteFill>
       <Titulo numero={`0${i + 1}`} texto={r.titulo} />
       <Celular
+        corte={p.corteTopo}
+        fonteW={p.larguraFonte}
         video={p.video}
         inicio={r.inicio}
         rotY={lado * (6 - punch * 2) + Math.sin(frame / 25) * 1.5}
@@ -359,8 +392,8 @@ const Sfx: React.FC<{ nome: string; em?: number; volume?: number }> = ({ nome, e
   </Sequence>
 );
 
-const Voz: React.FC<{ id: string; em?: number }> = ({ id, em = 4 }) => {
-  const f = falas[id];
+const Voz: React.FC<{ n?: Record<string, Fala | undefined>; id: string; em?: number }> = ({ n, id, em = 4 }) => {
+  const f = n?.[id];
   if (!f) return null;
   return (
     <Sequence from={em} layout="none">
@@ -387,32 +420,32 @@ export const ReelSite: React.FC<ReelProps> = (p) => {
         <Gancho p={p} />
         <Sfx nome="impact" volume={0.7} />
         {[6, 15, 24].map((f) => <Sfx key={f} nome="pop" em={f} volume={0.35} />)}
-        <Voz id="gancho" em={2} />
+        <Voz n={p.narracao} id="gancho" em={2} />
       </Sequence>
       <Sequence {...at(1)}>
         <Abertura p={p} />
         <Sfx nome="whoosh" volume={0.6} />
-        <Voz id="abertura" em={10} />
+        <Voz n={p.narracao} id="abertura" em={10} />
       </Sequence>
       {p.recursos.map((r, i) => (
         <Sequence key={i} {...at(2 + i)}>
           <RecursoCena p={p} r={r} i={i} />
           <Sfx nome="whoosh" volume={0.3} />
           <Sfx nome="ding" em={3} volume={0.18} />
-          <Voz id={`r${i}`} em={6} />
+          <Voz n={p.narracao} id={`r${i}`} em={6} />
         </Sequence>
       ))}
       <Sequence {...at(2 + nR)}>
         <Checklist p={p} />
         {[8, 20, 32].map((f) => <Sfx key={f} nome="check" em={f} volume={0.35} />)}
-        <Voz id="check" em={6} />
+        <Voz n={p.narracao} id="check" em={6} />
         <Sfx nome="riser" em={c[2 + nR].dur - 36} volume={0.4} />
       </Sequence>
       <Sequence {...at(3 + nR)}>
         <Final p={p} />
         <Sfx nome="impact" volume={0.6} />
         <Sfx nome="pop" em={28} volume={0.5} />
-        <Voz id="final" em={8} />
+        <Voz n={p.narracao} id="final" em={8} />
       </Sequence>
     </AbsoluteFill>
   );
