@@ -17,7 +17,7 @@ import { useFonts } from "./Composition";
 
 // Reel "Presença": empresa boa na vida real, pequena no celular.
 // Identidade: fundo #0B0C11, cards #131418, ciano #00F0FF, lima #D4FF24 só pontual.
-const K = {
+export const K = {
   bg: "#0B0C11",
   card: "#131418",
   card2: "#1A1C22",
@@ -57,15 +57,15 @@ export const inicioCena = (id: string) => {
 };
 
 // ---------- Utilidades ----------
-const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const ease = (f: number, s: number, d: number) =>
+export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+export const ease = (f: number, s: number, d: number) =>
   interpolate(f, [s, s + d], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
 const useSp = (delay = 0, damping = 15) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   return spring({ frame: f - delay, fps, config: { damping } });
 };
-const Som: React.FC<{ s: string; em?: number; v?: number }> = ({ s, em = 0, v = 0.5 }) => (
+export const Som: React.FC<{ s: string; em?: number; v?: number }> = ({ s, em = 0, v = 0.5 }) => (
   <Sequence from={em} layout="none">
     <Audio src={staticFile(`sfx/${s}.wav`)} volume={v} />
   </Sequence>
@@ -85,7 +85,7 @@ export const tempos = (fala: string, de: number, ate: number) => {
 };
 
 // ---------- Fundo com circuitos quase invisíveis ----------
-const Circuitos: React.FC = () => {
+export const Circuitos: React.FC = () => {
   const f = useCurrentFrame();
   const linhas: string[] = [];
   const nos: [number, number][] = [];
@@ -124,7 +124,7 @@ const Circuitos: React.FC = () => {
 };
 
 // ---------- Logo real como assinatura ----------
-const Assinatura: React.FC<{ larg?: number; top?: number; op?: number }> = ({ larg = 190, top = 150, op = 0.8 }) => (
+export const Assinatura: React.FC<{ larg?: number; top?: number; op?: number }> = ({ larg = 190, top = 150, op = 0.8 }) => (
   <Img
     src={staticFile("barones-labs-logo-transparente.png")}
     style={{ position: "absolute", top, left: (W - larg) / 2, width: larg, opacity: op }}
@@ -249,13 +249,13 @@ const Titulo: React.FC<{ n?: string; texto: string; atraso?: number }> = ({ n, t
   );
 };
 
-const Check: React.FC<{ size?: number; cor?: string }> = ({ size = 34, cor = K.cyan }) => (
+export const Check: React.FC<{ size?: number; cor?: string }> = ({ size = 34, cor = K.cyan }) => (
   <svg width={size} height={size} viewBox="0 0 24 24">
     <circle cx={12} cy={12} r={11} fill={cor} />
     <path d="M7 12.5l3.2 3.2L17 9" stroke={K.bg} strokeWidth={2.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
-const IconeZap: React.FC<{ size?: number; cor?: string; fundo?: string }> = ({ size = 40, cor = K.bg, fundo = "transparent" }) => (
+export const IconeZap: React.FC<{ size?: number; cor?: string; fundo?: string }> = ({ size = 40, cor = K.bg, fundo = "transparent" }) => (
   <svg width={size} height={size} viewBox="0 0 24 24">
     <path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.6 21.4l4.7-1.2A9.5 9.5 0 1 0 12 2.5z" fill={fundo} stroke={cor} strokeWidth={1.8} />
     <path
@@ -264,13 +264,13 @@ const IconeZap: React.FC<{ size?: number; cor?: string; fundo?: string }> = ({ s
     />
   </svg>
 );
-const Lupa: React.FC<{ size?: number; cor?: string }> = ({ size = 40, cor = K.muted }) => (
+export const Lupa: React.FC<{ size?: number; cor?: string }> = ({ size = 40, cor = K.muted }) => (
   <svg width={size} height={size} viewBox="0 0 24 24">
     <circle cx={10.5} cy={10.5} r={6.5} stroke={cor} strokeWidth={2.4} fill="none" />
     <path d="M15.5 15.5L21 21" stroke={cor} strokeWidth={2.6} strokeLinecap="round" />
   </svg>
 );
-const Estrela: React.FC<{ size: number; prog: number; fill: number }> = ({ size, prog, fill }) => {
+export const Estrela: React.FC<{ size: number; prog: number; fill: number }> = ({ size, prog, fill }) => {
   const d = "M12 2.2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.2l-6 3.3 1.3-6.7-5-4.6 6.8-.8z";
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" style={{ overflow: "visible" }}>
