@@ -276,7 +276,7 @@ const CenaBoa: React.FC<{ f: number }> = ({ f }) => {
       <group position={[0, 3.6, 0]} scale={t1} rotation={[0, (1 - t1) * -0.8, 0]}>
         <Texto txt="Sua empresa é" size={0.7} depth={0.2} tipo="branco" max={6.4} />
       </group>
-      <group position={[0, 1.6, 0]} scale={0.2 + 0.8 * t2} rotation={[(1 - t2) * 1.2, -0.12 + Math.sin(f / 30) * 0.08, 0]}>
+      <group position={[0, 1.6, 0]} scale={0.2 + 0.8 * t2} rotation={[(1 - t2) * 1.2, 0, 0]}>
         <Texto txt="boa." size={2.2} depth={0.7} max={6.6} />
       </group>
       {[0, 1, 2, 3, 4].map((i) => {
@@ -285,7 +285,7 @@ const CenaBoa: React.FC<{ f: number }> = ({ f }) => {
           <Estrela key={i} acesa={e} position={[(i - 2) * 1.25, -0.55 - Math.abs(i - 2) * 0.12, 0.3]} rotation={[0, (1 - e) * Math.PI * 2 + Math.sin(f / 12 + i) * 0.25, 0]} scale={0.5 * e} />
         );
       })}
-      <Loja position={[0, -3.5, -0.4]} rotation={[0.22, -0.55 + f * 0.006, 0]} scale={0.95 * mola(f, 34, 14)} />
+      <Loja position={[0, -3.5, -0.4]} rotation={[0.12, -0.3 + ez(f, 34, 50) * 0.3, 0]} scale={0.95 * mola(f, 34, 14)} />
     </group>
   );
 };
@@ -299,7 +299,7 @@ const CenaPequena: React.FC<{ f: number }> = ({ f }) => {
       <group position={[0, 4.6, 0.6]} scale={mola(f, 4, 14)}>
         <Texto txt="Mas no celular," size={0.6} depth={0.16} tipo="branco" max={6} />
       </group>
-      <Celular position={[0, 0.2, 0]} scale={0.88} rotation={[0.06, -0.28 + f * 0.0025, 0.02]} brilhoTela={tela}>
+      <Celular position={[0, 0.2, 0]} scale={0.88} rotation={[0, 0, 0]} brilhoTela={tela}>
         <CardTela position={[0, 1.7, 0.02]} apagado={enc > 0.6 ? 1 : 0} sub={enc > 0.6 ? "parece fechada" : ""} />
         <Loja position={[mix(0, -0.96, enc), mix(-0.6, 1.7, enc), 0.4]} scale={mix(1.0, 0.15, enc)} apagada={ez(f, 38, 14)} rotation={[0, mix(0.5, 0, enc), 0]} />
         {[0, 1, 2, 3, 4].map((i) => {
@@ -326,8 +326,8 @@ const CenaMesma: React.FC<{ f: number }> = ({ f }) => {
         <Texto txt="A mesma empresa" size={0.6} depth={0.18} tipo="branco" max={6.4} />
       </group>
       {/* vida real (em cima) */}
-      <group position={[-0.6, 1.4, 0]} scale={L * 0.78} rotation={[0.05, 0.4, 0]}>
-        <Loja position={[0, 0.5, 0]} rotation={[0.1, Math.sin(f / 25) * 0.15, 0]} />
+      <group position={[0, 2.0, 0]} scale={L * 0.7} rotation={[0.1, 0, 0]}>
+        <Loja position={[0, 0.5, 0]} />
         <mesh position={[0, -1.85, 0]}>
           <cylinderGeometry args={[1.9, 2.1, 0.35, 64]} />
           <MetalEscuro emis={0.15} />
@@ -337,17 +337,17 @@ const CenaMesma: React.FC<{ f: number }> = ({ f }) => {
           <Neon i={3} />
         </mesh>
       </group>
-      <group position={[2.35, 2.2, 0.5]} scale={L}>
+      <group position={[0, -0.75, 0.5]} scale={L}>
         <Texto txt="Na vida real" size={0.34} depth={0.08} max={2.6} />
       </group>
       {/* no celular (embaixo) */}
-      <group position={[0.9, -2.6, 0.4]} scale={R} rotation={[0.05, -0.35 + (1 - R) * -1.2, 0]}>
-        <Celular scale={0.42} brilhoTela={0.25}>
+      <group position={[0, -3.0, 0.4]} scale={R} rotation={[0, (1 - R) * -1.2, 0]}>
+        <Celular scale={0.36} brilhoTela={0.25}>
           <Loja position={[0, 0.6, 0.3]} scale={0.55} apagada={1} />
           <CardTela position={[0, -1.6, 0.02]} apagado={1} sub="Último post: 3 meses" />
         </Celular>
       </group>
-      <group position={[-1.95, -2.4, 0.6]} scale={R}>
+      <group position={[0, -4.6, 0.6]} scale={R}>
         <Texto txt="No celular" size={0.34} depth={0.08} tipo="branco" max={2.6} />
       </group>
     </group>
@@ -362,7 +362,7 @@ const CenaPior: React.FC<{ f: number }> = ({ f }) => {
       <group position={[0, 2.0, 0]} scale={a}>
         <Texto txt="E o" size={1.0} depth={0.3} tipo="branco" />
       </group>
-      <group position={[0, -0.4, 0]} scale={0.3 + 0.7 * b} rotation={[0, (1 - b) * 2.5 + Math.sin(f / 14) * 0.1, (1 - b) * 0.4]}>
+      <group position={[0, -0.4, 0]} scale={0.3 + 0.7 * b} rotation={[0, (1 - b) * 2.5, 0]}>
         <Texto txt="pior?" size={2.2} depth={0.8} max={6.6} />
       </group>
     </group>
@@ -408,14 +408,14 @@ const Mundo: React.FC = () => {
   const z = (id: string) => EST[id][2];
   const B = cena("boa").de, P = cena("pequena").de, M = cena("mesma").de, R = cena("pior").de;
   const chaves: Chave[] = [
-    { f: B, pos: [1.2, -0.8, 19], alvo: [0, 0.4, z("boa")], fov: 46 },
-    { f: B + 72, pos: [-0.8, 0.3, 16.5], alvo: [0, 0.3, z("boa")], fov: 46 },
-    { f: P + 4, pos: [0.8, 0.5, z("pequena") + 17], alvo: [0, 0.1, z("pequena")], fov: 46 },
-    { f: P + 78, pos: [-0.8, 0.2, z("pequena") + 15.5], alvo: [0, 0.1, z("pequena")], fov: 46 },
-    { f: M + 4, pos: [-2.5, 1.0, z("mesma") + 16.5], alvo: [0, 0.6, z("mesma")], fov: 46 },
-    { f: M + 96, pos: [2.2, 0.6, z("mesma") + 15.5], alvo: [0, 0.4, z("mesma")], fov: 46 },
-    { f: R + 4, pos: [0, 0, z("pior") + 13], alvo: [0, 0.6, z("pior")], fov: 46 },
-    { f: R + 60, pos: [0, 0.3, z("pior") + 14.5], alvo: [0, 0.6, z("pior")], fov: 46 },
+    { f: B, pos: [0, 0.4, 19], alvo: [0, 0.4, z("boa")], fov: 46 },
+    { f: B + 72, pos: [0, 0.3, 16.5], alvo: [0, 0.3, z("boa")], fov: 46 },
+    { f: P + 4, pos: [0, 0.1, z("pequena") + 17], alvo: [0, 0.1, z("pequena")], fov: 46 },
+    { f: P + 78, pos: [0, 0.1, z("pequena") + 15.5], alvo: [0, 0.1, z("pequena")], fov: 46 },
+    { f: M + 4, pos: [0, 0.5, z("mesma") + 16.5], alvo: [0, 0.5, z("mesma")], fov: 46 },
+    { f: M + 96, pos: [0, 0.5, z("mesma") + 15.5], alvo: [0, 0.5, z("mesma")], fov: 46 },
+    { f: R + 4, pos: [0, 0.6, z("pior") + 13], alvo: [0, 0.6, z("pior")], fov: 46 },
+    { f: R + 60, pos: [0, 0.6, z("pior") + 14.5], alvo: [0, 0.6, z("pior")], fov: 46 },
   ];
   const tremor = (fr: number) => (fr >= R + 8 && fr < R + 20 ? 0.18 * (1 - (fr - R - 8) / 12) : 0);
   return (
