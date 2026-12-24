@@ -1,5 +1,6 @@
 import { MyComposition, ReelLaryssa, ReelPapelRj } from "./Composition";
 import { CarrosselNatal } from "./Carrossel";
+import { PresencaComp } from "./Presenca";
 import { CapaShowreelComp, ShowreelComp, ShowreelOriginalComp } from "./Showreel";
 
 export const RemotionRoot: React.FC = () => {
@@ -12,6 +13,7 @@ export const RemotionRoot: React.FC = () => {
       <ShowreelComp />
       <ShowreelOriginalComp />
       <CapaShowreelComp />
+      <PresencaComp />
     </>
   );
 };
