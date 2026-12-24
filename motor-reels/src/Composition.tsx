@@ -87,6 +87,28 @@ export const laryssa: ReelProps = {
   larguraFonte: 780,
 };
 
+export const papelRj: ReelProps = {
+  video: "papelderj.mp4",
+  cliente: "Papel de Parede RJ",
+  cidade: "Rio de Janeiro",
+  gancho: ["Papel de parede", "do antes", "ao \u201camei\u201d."],
+  aberturaInicio: 2.6,
+  recursos: [
+    { titulo: "Antes e depois\nque você arrasta", inicio: 7.9, duracao: 3.9 },
+    { titulo: "Ambientes com\ntrabalhos reais", inicio: 12.6, duracao: 4.0 },
+    { titulo: "Tecnologia explicada\ncamada por camada", inicio: 17.2, duracao: 3.7 },
+    { titulo: "Teste da limpeza\nna tela", inicio: 21.6, duracao: 5.4 },
+    { titulo: "Comparativo\nhonesto", inicio: 27.9, duracao: 4.8 },
+    { titulo: "Dúvidas respondidas\nantes do DM", inicio: 40.6, duracao: 3.6 },
+  ],
+  checklist: ["Feito do zero, sem template", "Pensado pro celular", "Orçamento direto no WhatsApp"],
+  pergunta: "Quer um assim pro\nseu negócio?",
+  cta: "Comenta SITE",
+  arroba: "@wesleybarones",
+  corteTopo: 0,
+  larguraFonte: 780,
+};
+
 // ---------- Tempos (30fps) ----------
 const FPS = 30;
 const HOOK = 75;
@@ -109,6 +131,10 @@ const total = (p: ReelProps) => cenas(p).reduce((a, c) => a + c.dur, 0);
 
 export const ReelLaryssa = () => (
   <Composition id="ReelLaryssa" component={ReelSite} durationInFrames={total(laryssa)} fps={FPS} width={1080} height={1920} defaultProps={laryssa} />
+);
+
+export const ReelPapelRj = () => (
+  <Composition id="ReelPapelRj" component={ReelSite} durationInFrames={total(papelRj)} fps={FPS} width={1080} height={1920} defaultProps={papelRj} />
 );
 
 export const MyComposition = () => (

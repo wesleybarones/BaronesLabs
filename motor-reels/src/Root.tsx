@@ -1,4 +1,4 @@
-import { MyComposition, ReelLaryssa } from "./Composition";
+import { MyComposition, ReelLaryssa, ReelPapelRj } from "./Composition";
 import { CarrosselNatal } from "./Carrossel";
 import { CapaShowreelComp, ShowreelComp, ShowreelOriginalComp } from "./Showreel";
 
@@ -7,6 +7,7 @@ export const RemotionRoot: React.FC = () => {
     <>
       <MyComposition />
       <ReelLaryssa />
+      <ReelPapelRj />
       <CarrosselNatal />
       <ShowreelComp />
       <ShowreelOriginalComp />
