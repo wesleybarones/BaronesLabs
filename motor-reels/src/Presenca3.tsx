@@ -9,6 +9,7 @@ const W = 1080;
 const FONTE = "Inter, sans-serif";
 
 export const CENAS3 = [
+  { id: "isca", dur: 75 },
   { id: "gancho", dur: 84 },
   { id: "pequena", dur: 96 },
   { id: "tres", dur: 60 },
@@ -188,6 +189,48 @@ const Sinal: React.FC<{ f: number; n: string; txt: string }> = ({ f, n, txt }) =
 );
 
 // ================= CENAS =================
+// gancho: já começa com tudo na tela no quadro 0
+const Isca: React.FC = () => (
+  <Cena dur={75}>
+    {(f) => {
+      const n = Math.round(lin(f, 4, 40, 14, 2));
+      const queda = 14 - n;
+      const bate = (k: number) => (f >= k && f < k + 3 ? 1.06 : 1);
+      return (
+        <>
+          <Frase f={f} at={-6} stagger={2} top={225} linhas={[L("Você está", 100), L("perdendo", 150, ["perdendo"]), L("cliente.", 150)]} />
+          <Pop f={f} at={-4} style={{ position: "absolute", top: 700, left: 150 }}>
+            <div style={{ width: 780, padding: "40px 46px", borderRadius: 44, background: K.card, border: "2px solid #22252D", boxSizing: "border-box" }}>
+              <Txt s={34} c={K.muted} w={700}>Clientes novos esta semana</Txt>
+              <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginTop: 10 }}>
+                <div style={{ fontFamily: FONTE, fontWeight: 900, fontSize: 230, lineHeight: 1, letterSpacing: -10, color: K.white, transform: `scale(${bate(4 + Math.round(((14 - n) / 12) * 36))})`, transformOrigin: "left bottom" }}>{n}</div>
+                <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "14px 26px", borderRadius: 999, background: "#22252D", marginBottom: 30, opacity: queda > 0 ? 1 : 0 }}>
+                  <svg width={34} height={34} viewBox="0 0 24 24">
+                    <path d="M12 4v15M5 13l7 7 7-7" stroke={K.muted} strokeWidth={3} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  <Txt s={40} w={900} c={K.muted}>-{queda}</Txt>
+                </div>
+              </div>
+              <div style={{ display: "flex", gap: 10, alignItems: "flex-end", height: 120, marginTop: 20 }}>
+                {[14, 13, 11, 9, 7, 4, n].map((v, i) => (
+                  <div key={i} style={{ flex: 1, height: `${(v / 14) * 100}%`, borderRadius: 14, background: i === 6 ? K.cyan : "#2A2D35" }} />
+                ))}
+              </div>
+            </div>
+          </Pop>
+          <Frase f={f} at={42} stagger={2} top={1210} linhas={[L("e o problema não é", 74), L("o seu serviço.", 74, ["serviço."])]} />
+          <Som s="impact" em={0} v={0.6} />
+          {Array.from({ length: 12 }).map((_, i) => (
+            <Som key={i} s="tick" em={4 + i * 3} v={0.28} />
+          ))}
+          <Som s="erro" em={40} v={0.35} />
+          <Som s="whoosh" em={42} v={0.3} />
+        </>
+      );
+    }}
+  </Cena>
+);
+
 const Gancho: React.FC = () => (
   <Cena dur={84}>
     {(f) => {
@@ -598,7 +641,7 @@ const Cta: React.FC = () => (
   </Cena>
 );
 
-const COMP: Record<string, React.FC> = { gancho: Gancho, pequena: Pequena, tres: Tres, busca: Busca, posts: Posts, menu: Menu, virada: Virada, sincero: Sincero, cta: Cta };
+const COMP: Record<string, React.FC> = { isca: Isca, gancho: Gancho, pequena: Pequena, tres: Tres, busca: Busca, posts: Posts, menu: Menu, virada: Virada, sincero: Sincero, cta: Cta };
 
 export const ReelPresenca3Video: React.FC = () => {
   useFonts();
