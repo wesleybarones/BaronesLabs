@@ -13,10 +13,10 @@ const SHADOW = 'drop-shadow(0 30px 40px rgba(0,0,0,0.55)) drop-shadow(0 6px 12px
 
 // cenas em segundos
 export const SCENES = [
-  { id: 'gancho', from: 0, to: 3.2 },
-  { id: 'dor', from: 3.2, to: 12.2 },
-  { id: 'virada', from: 12.2, to: 22.2 },
-  { id: 'fecho', from: 22.2, to: 30 },
+  { id: 'gancho', from: 0, to: 4.9 },
+  { id: 'dor', from: 4.9, to: 12.3 },
+  { id: 'virada', from: 12.3, to: 22.6 },
+  { id: 'fecho', from: 22.6, to: 30 },
 ] as const;
 export const DURATION = 30 * FPS;
 
@@ -81,12 +81,12 @@ const Tag: React.FC<{ n: string; t: string; f: number; at: number }> = ({ n, t, 
 };
 
 // ───────── celular na mão (tela atrás do recorte, que tem a tela vazada)
-// tela no PNG: x 32–447, y 20–891 de 755x1140
+// tela no PNG: x 49–683, y 30–1358 de 1153x1738
 const HandPhone: React.FC<{ w: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ w, children, style }) => {
-  const k = w / 755;
+  const k = w / 1153;
   return (
-    <div style={{ position: 'absolute', width: w, height: 1140 * k, ...style }}>
-      <div style={{ position: 'absolute', left: 32 * k, top: 20 * k, width: 416 * k, height: 872 * k, borderRadius: 52 * k, overflow: 'hidden', background: '#fff' }}>
+    <div style={{ position: 'absolute', width: w, height: 1738 * k, ...style }}>
+      <div style={{ position: 'absolute', left: 49 * k, top: 30 * k, width: 635 * k, height: 1329 * k, borderRadius: 80 * k, overflow: 'hidden', background: '#fff' }}>
         {children}
       </div>
       <Img src={staticFile('vox/mao-celular.png')} style={{ position: 'absolute', inset: 0, width: '100%', filter: SHADOW }} />
@@ -132,8 +132,8 @@ const Gancho: React.FC<{ f: number; p: number }> = ({ f, p }) => (
 
 // ───────── cena 2 · dor (Google → mapa → manchete)
 const Mapa: React.FC<{ f: number }> = ({ f }) => {
-  const comp = easeOutCubic(prog(f, 5.2 * FPS, 5.2 * FPS + 14));
-  const sua = easeOutCubic(prog(f, 3.2 * FPS, 3.2 * FPS + 14));
+  const comp = easeOutCubic(prog(f, 3.7 * FPS, 3.7 * FPS + 14));
+  const sua = easeOutCubic(prog(f, 2.5 * FPS, 2.5 * FPS + 14));
   return (
     <div style={{ position: 'absolute', left: 90, top: 660, width: 900, height: 700, borderRadius: 36, overflow: 'hidden', background: '#121520', boxShadow: '0 40px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.06)' }}>
       {/* ruas */}
@@ -185,7 +185,7 @@ const Manchete: React.FC<{ f: number; at: number }> = ({ f, at }) => {
 };
 
 const Dor: React.FC<{ f: number; p: number }> = ({ f, p }) => {
-  const swap = easeInCubic(prog(f, 3.0 * FPS, 3.4 * FPS));
+  const swap = easeInCubic(prog(f, 3.6 * FPS, 4.0 * FPS));
   return (
     <>
       <Layer p={p} depth={0.15}>
@@ -194,7 +194,7 @@ const Dor: React.FC<{ f: number; p: number }> = ({ f, p }) => {
           <Giant text="GOOGLE" top={300} size={230} f={f} at={4} />
         </div>
         <div style={{ opacity: swap }}>
-          <Giant text="CONCORRENTE" top={330} size={118} f={f} at={3.1 * FPS} letter={-3} />
+          <Giant text="CONCORRENTE" top={330} size={118} f={f} at={3.7 * FPS} letter={-3} />
         </div>
       </Layer>
       <Layer p={p} depth={0.45}>
@@ -205,7 +205,7 @@ const Dor: React.FC<{ f: number; p: number }> = ({ f, p }) => {
         <Cut src="vox/cliente-duvida.png" f={f} at={6} from="left" style={{ left: -230, top: 1000, width: 960 }} />
       </Layer>
       <Layer p={p} depth={1}>
-        <Manchete f={f} at={6.4 * FPS} />
+        <Manchete f={f} at={5.5 * FPS} />
       </Layer>
     </>
   );
@@ -213,8 +213,8 @@ const Dor: React.FC<{ f: number; p: number }> = ({ f, p }) => {
 
 // ───────── cena 3 · virada
 const Virada: React.FC<{ f: number; p: number }> = ({ f, p }) => {
-  const notif = easeOutCubic(prog(f, 5.4 * FPS, 5.4 * FPS + 12));
-  const num = easeOutCubic(prog(f, 6.2 * FPS, 6.2 * FPS + 16));
+  const notif = easeOutCubic(prog(f, 2.9 * FPS, 2.9 * FPS + 12));
+  const num = easeOutCubic(prog(f, 5.2 * FPS, 5.2 * FPS + 16));
   return (
     <>
       <Layer p={p} depth={0.15}>
@@ -224,7 +224,6 @@ const Virada: React.FC<{ f: number; p: number }> = ({ f, p }) => {
         </div>
         <div style={{ position: 'absolute', top: 820, left: 0, right: 0, textAlign: 'center', fontFamily: MONO, fontSize: 30, letterSpacing: 6, color: BRAND.white, opacity: num }}>
           ESTRELAS · 100% NO GOOGLE
-          <div style={{ marginTop: 10, fontSize: 22, opacity: 0.75 }}>16 AVALIAÇÕES</div>
         </div>
       </Layer>
       <Layer p={p} depth={0.6}>
@@ -248,7 +247,7 @@ const Virada: React.FC<{ f: number; p: number }> = ({ f, p }) => {
 // ───────── cena 4 · fechamento
 const Fecho: React.FC<{ f: number; p: number }> = ({ f, p }) => {
   const word = 'SITE';
-  const n = Math.floor(clamp01((f - 0.6 * FPS) / (0.6 * FPS)) * word.length);
+  const n = Math.floor(clamp01((f - 1.1 * FPS) / (0.6 * FPS)) * word.length);
   const box = easeOutCubic(prog(f, 8, 22));
   const sig = easeOutCubic(prog(f, 3.2 * FPS, 3.2 * FPS + 16));
   return (
@@ -269,7 +268,7 @@ const Fecho: React.FC<{ f: number; p: number }> = ({ f, p }) => {
           </div>
           <div style={{ marginLeft: 'auto', fontSize: 30, fontWeight: 700, color: BRAND.cyan }}>Publicar</div>
         </div>
-        <div style={{ position: 'absolute', top: 1220, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: box }}>
+        <div style={{ position: 'absolute', top: 1220, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: easeOutCubic(prog(f, 4.7 * FPS, 4.7 * FPS + 12)) }}>
           <div style={{ fontFamily: MONO, fontSize: 24, letterSpacing: 5, color: BRAND.white, padding: '10px 20px', border: '1px solid rgba(244,251,255,0.35)', borderRadius: 10, background: 'rgba(11,12,17,0.92)' }}>GARANTIA DE 7 DIAS</div>
         </div>
       </Layer>

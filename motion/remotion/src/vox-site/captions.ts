@@ -1,27 +1,6 @@
-// Legendas palavra por palavra. Tempos provisórios (distribuídos por frase);
-// depois da narração final, são substituídos pelos tempos reais da ElevenLabs.
+// Legendas palavra por palavra, com os tempos reais da narração (ElevenLabs, voz Chris).
+// A voz fala "sáite"; na tela aparece "site".
 export type Word = { w: string; t: number; k?: boolean };
 export type Line = { from: number; to: number; words: Word[] };
 
-const KEY = new Set(['amador.', 'Google,', 'Google', 'concorrente.', 'site', 'WhatsApp', 'confia', 'SITE', '7', 'dias.']);
-
-const line = (from: number, to: number, text: string): Line => {
-  const ws = text.split(' ');
-  const step = (to - from - 0.25) / ws.length;
-  return { from, to, words: ws.map((w, i) => ({ w, t: from + i * step, k: KEY.has(w) })) };
-};
-
-export const CAPTIONS: Line[] = [
-  line(0.1, 1.3, 'Seu negócio é bom.'),
-  line(1.3, 3.2, 'Mas no celular, ele parece amador.'),
-  line(3.3, 5.6, 'O cliente pesquisa no Google,'),
-  line(5.6, 7.6, 'não acha a sua empresa,'),
-  line(7.6, 9.6, 'acha o concorrente.'),
-  line(9.6, 12.1, 'E fecha com ele.'),
-  line(12.3, 15.0, 'Com site próprio, WhatsApp a um toque'),
-  line(15.0, 17.6, 'e presença no Google,'),
-  line(17.6, 22.1, 'o cliente encontra, confia e te chama.'),
-  line(22.3, 25.6, 'Comenta SITE que eu te mostro'),
-  line(25.6, 27.4, 'como ficaria o seu.'),
-  line(27.4, 30.0, 'Com garantia de 7 dias.'),
-];
+export const CAPTIONS: Line[] = [{"from": -0.05, "to": 1.49, "words": [{"w": "Seu", "t": 0.0}, {"w": "negócio", "t": 0.23}, {"w": "é", "t": 0.65}, {"w": "bom.", "t": 0.73}]}, {"from": 1.49, "to": 5.14, "words": [{"w": "Mas", "t": 1.54}, {"w": "no", "t": 1.9}, {"w": "celular...", "t": 2.07}, {"w": "ele", "t": 3.04}, {"w": "parece", "t": 3.27}, {"w": "amador.", "t": 3.63, "k": true}]}, {"from": 5.14, "to": 6.83, "words": [{"w": "O", "t": 5.19}, {"w": "cliente", "t": 5.33}, {"w": "pesquisa", "t": 5.57}, {"w": "no", "t": 6.03}, {"w": "Google,", "t": 6.14, "k": true}]}, {"from": 6.83, "to": 8.59, "words": [{"w": "não", "t": 6.88}, {"w": "acha", "t": 7.12}, {"w": "a", "t": 7.42}, {"w": "sua", "t": 7.5}, {"w": "empresa,", "t": 7.65}]}, {"from": 8.59, "to": 10.2, "words": [{"w": "acha", "t": 8.64}, {"w": "o", "t": 8.9}, {"w": "concorrente.", "t": 8.97, "k": true}]}, {"from": 10.2, "to": 12.48, "words": [{"w": "E", "t": 10.25}, {"w": "fecha", "t": 10.56}, {"w": "com", "t": 11.08}, {"w": "ele!", "t": 11.29}]}, {"from": 12.73, "to": 15.12, "words": [{"w": "Agora,", "t": 12.78}, {"w": "com", "t": 13.55}, {"w": "site", "t": 13.79, "k": true}, {"w": "próprio,", "t": 14.23}]}, {"from": 15.12, "to": 18.28, "words": [{"w": "WhatsApp", "t": 15.17, "k": true}, {"w": "a", "t": 15.87}, {"w": "um", "t": 15.94}, {"w": "toque", "t": 16.09}, {"w": "e", "t": 16.56}, {"w": "presença", "t": 16.7}, {"w": "no", "t": 17.32}, {"w": "Google,", "t": 17.44, "k": true}]}, {"from": 18.28, "to": 21.31, "words": [{"w": "o", "t": 18.33}, {"w": "cliente", "t": 18.45}, {"w": "encontra,", "t": 18.76}, {"w": "confia,", "t": 19.84, "k": true}]}, {"from": 21.31, "to": 22.91, "words": [{"w": "e", "t": 21.36}, {"w": "te", "t": 21.36}, {"w": "chama.", "t": 21.52}]}, {"from": 23.13, "to": 25.79, "words": [{"w": "Comenta", "t": 23.18}, {"w": "SITE,", "t": 23.74, "k": true}, {"w": "que", "t": 24.96}, {"w": "eu", "t": 25.08}, {"w": "te", "t": 25.17}, {"w": "mostro", "t": 25.33}]}, {"from": 25.79, "to": 27.36, "words": [{"w": "como", "t": 25.84}, {"w": "ficaria", "t": 26.06}, {"w": "o", "t": 26.45}, {"w": "seu.", "t": 26.54}]}, {"from": 27.36, "to": 30.0, "words": [{"w": "Com", "t": 27.41}, {"w": "garantia", "t": 27.62}, {"w": "de", "t": 28.04}, {"w": "7", "t": 28.25, "k": true}, {"w": "dias.", "t": 28.72, "k": true}]}];
