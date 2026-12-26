@@ -219,6 +219,10 @@ const Virada: React.FC<{ f: number; p: number }> = ({ f, p }) => {
     <>
       <Layer p={p} depth={0.15}>
         <Tag n="03" t="A VIRADA" f={f} at={2} />
+        <div style={{ opacity: 1 - easeInCubic(prog(f, 4.8 * FPS, 5.2 * FPS)) }}>
+          <Giant text="SITE" top={330} size={330} f={f} at={1.4 * FPS} letter={-8} />
+          <Giant text="PRÓPRIO" top={620} size={150} f={f} at={1.8 * FPS} letter={-3} />
+        </div>
         <div style={{ position: 'absolute', top: 300, left: 0, right: 0, textAlign: 'center', fontFamily: BRAND.font, fontWeight: 900, color: BRAND.cyan, fontSize: 560, lineHeight: 0.9, textShadow: '0 0 40px rgba(0,240,255,0.45), 0 0 120px rgba(0,240,255,0.25)', opacity: num, transform: `scale(${0.85 + 0.15 * num})` }}>
           5<span style={{ fontSize: 300, verticalAlign: 'top', marginLeft: 10 }}>★</span>
         </div>
