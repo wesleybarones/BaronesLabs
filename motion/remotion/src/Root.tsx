@@ -7,6 +7,7 @@ import { ReelsLinkBio } from './reels-link-bio/ReelsLinkBio';
 import { ReelsLinkBioCover } from './reels-link-bio/Cover';
 import { VoxSite, DURATION as VOX_DUR } from './vox-site/VoxSite';
 import { VoxCover } from './vox-site/VoxCover';
+import { VoxSiteV2, DURATION_V2 } from './vox-site/VoxSiteV2';
 import { GooglePost } from './google-post/GooglePost';
 import { GooglePostTrio, GooglePostReview, GooglePostAntesDepois } from './google-post/GooglePostOptions';
 import { StoryAbertura, StoryProjeto1, StoryProjeto2, StoryProjeto3, StoryPergunta, StoryFechamento } from './stories-projetos/Stories';
@@ -28,6 +29,7 @@ export const Root: React.FC = () => (
     <Still id="GooglePostReview" component={GooglePostReview} width={1200} height={900} />
     <Still id="GooglePostAntesDepois" component={GooglePostAntesDepois} width={1200} height={900} />
     <Composition id="VoxSite" component={VoxSite} durationInFrames={VOX_DUR} {...VIDEO} defaultProps={{ withAudio: false }} />
+    <Composition id="VoxSiteV2" component={VoxSiteV2} durationInFrames={DURATION_V2} {...VIDEO} defaultProps={{ withAudio: false }} />
     <Still id="VoxCover" component={VoxCover} width={1080} height={1920} />
   </>
 );

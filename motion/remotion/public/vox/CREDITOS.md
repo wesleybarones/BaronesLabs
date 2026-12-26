@@ -6,3 +6,7 @@
 - mao-celular.png — pexels.com/photo/32619791 (tela verde vazada)
 - concorrente.jpg — pexels.com/photo/2679323
 Recortes feitos com rembg (isnet-general-use).
+- sacola.png — pexels.com/photo/5556283
+- lupa.png — pexels.com/photo/35269761 (recorte da lupa)
+- dona-open.png — pexels.com/photo/4473398
+- dono.png — pexels.com/photo/36753978
