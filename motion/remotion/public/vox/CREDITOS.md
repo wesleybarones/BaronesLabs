@@ -6,7 +6,11 @@
 - mao-celular.png — pexels.com/photo/32619791 (tela verde vazada)
 - concorrente.jpg — pexels.com/photo/2679323
 Recortes feitos com rembg (isnet-general-use).
-- sacola.png — pexels.com/photo/5556283
-- lupa.png — pexels.com/photo/35269761 (recorte da lupa)
-- dona-open.png — pexels.com/photo/4473398
-- dono.png — pexels.com/photo/36753978
+
+## V2 (retratos de estúdio)
+- dono-loja.png — pexels.com/photo/16323430
+- cliente-busca.png — pexels.com/photo/8147406
+- rival.png — pexels.com/photo/10220956
+- cliente-acha.png — pexels.com/photo/3775168
+- cliente-final.png — pexels.com/photo/6612222 (tela do celular vazada para mostrar o site)
+Sacola e lupa da V2 são vetores desenhados no código.

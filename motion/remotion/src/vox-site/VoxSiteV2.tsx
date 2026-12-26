@@ -91,16 +91,38 @@ const Stars: React.FC<{ f: number; at: number; x: number; y: number; size: numbe
   </div>
 );
 
-// celular na mão (foto com a tela vazada)
+// celular desenhado com a página amadora (sem foto de mão)
 const HandPhone: React.FC<{ w: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ w, children, style }) => {
-  const k = w / 1153;
+  const pw = w * 0.66;
   return (
-    <div style={{ position: 'absolute', width: w, height: 1738 * k, ...style }}>
-      <div style={{ position: 'absolute', left: 49 * k, top: 30 * k, width: 635 * k, height: 1329 * k, borderRadius: 80 * k, overflow: 'hidden', background: '#fff' }}>{children}</div>
-      <Img src={staticFile('vox/mao-celular.png')} style={{ position: 'absolute', inset: 0, width: '100%', filter: SHADOW }} />
+    <div style={{ position: 'absolute', width: pw, height: pw * 2.05, borderRadius: pw * 0.14, background: 'linear-gradient(145deg,#2a2e38,#0d0f14 40%)', padding: pw * 0.035, boxSizing: 'border-box', boxShadow: '0 50px 90px rgba(0,0,0,0.7), 0 0 0 2px rgba(255,255,255,0.1), inset 0 0 0 2px rgba(255,255,255,0.06)', ...style }}>
+      <div style={{ width: '100%', height: '100%', borderRadius: pw * 0.11, overflow: 'hidden', position: 'relative', background: '#fff' }}>
+        {children}
+        <div style={{ position: 'absolute', top: pw * 0.03, left: '50%', width: pw * 0.3, height: pw * 0.085, marginLeft: -pw * 0.15, borderRadius: 99, background: '#0d0f14' }} />
+      </div>
     </div>
   );
 };
+
+// objetos vetoriais (nítidos em qualquer tamanho)
+const Sacola: React.FC<{ w: number; style?: React.CSSProperties }> = ({ w, style }) => (
+  <svg viewBox="0 0 200 230" width={w} style={{ position: 'absolute', overflow: 'visible', filter: SHADOW, ...style }}>
+    <path d="M62 70 C62 20, 138 20, 138 70" fill="none" stroke={BRAND.cyan} strokeWidth={12} strokeLinecap="round" />
+    <path d="M28 62 H172 L186 222 H14 Z" fill="#F4FBFF" />
+    <path d="M28 62 H172 L176 100 H24 Z" fill="#DCE7EE" />
+    <circle cx={62} cy={78} r={7} fill="#141821" /><circle cx={138} cy={78} r={7} fill="#141821" />
+    <text x={100} y={168} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={34} fill="#141821">LOJA</text>
+  </svg>
+);
+
+const Lupa: React.FC<{ w: number; style?: React.CSSProperties }> = ({ w, style }) => (
+  <svg viewBox="0 0 220 220" width={w} style={{ position: 'absolute', overflow: 'visible', filter: SHADOW, ...style }}>
+    <defs><radialGradient id="lg" cx="35%" cy="30%"><stop offset="0" stopColor="#ffffff" stopOpacity={0.55} /><stop offset="1" stopColor="#00F0FF" stopOpacity={0.12} /></radialGradient></defs>
+    <rect x={128} y={132} width={30} height={92} rx={14} transform="rotate(-45 143 178)" fill="#141821" stroke="#2a3040" strokeWidth={4} />
+    <circle cx={88} cy={88} r={70} fill="url(#lg)" stroke={BRAND.cyan} strokeWidth={16} />
+    <path d="M50 70 A44 44 0 0 1 82 42" fill="none" stroke="#fff" strokeWidth={8} strokeLinecap="round" opacity={0.8} />
+  </svg>
+);
 
 // celular desenhado (cartões dos sites)
 const Phone: React.FC<{ w: number; src: string; scroll?: number; style?: React.CSSProperties; glow?: boolean }> = ({ w, src, scroll = 0, style, glow }) => (
@@ -111,6 +133,20 @@ const Phone: React.FC<{ w: number; src: string; scroll?: number; style?: React.C
   </div>
 );
 
+// pessoa mostrando o celular com um site real na tela
+const PhonePerson: React.FC<{ f: number; at: number; x: number; y: number; w: number }> = ({ f, at, x, y, w }) => {
+  const e = pop(f, at);
+  const k = w / 1245;
+  return (
+    <div style={{ position: 'absolute', left: x, top: y + (1 - e) * 500 + Math.sin(f / 14) * 3, width: w, height: 2000 * k, opacity: clamp01(e * 2), transform: `scale(${0.6 + 0.4 * e})`, filter: SHADOW, WebkitMaskImage: 'linear-gradient(180deg, #000 58%, transparent 72%)' }}>
+      <div style={{ position: 'absolute', left: 50 * k, top: 628 * k, width: 194 * k, height: 404 * k, borderRadius: 30 * k, overflow: 'hidden', background: '#111' }}>
+        <Img src={staticFile('stories/lizano-mobile.webp')} style={{ width: '100%', position: 'absolute', top: -Math.max(0, f - at) * 1.2 }} />
+      </div>
+      <Img src={staticFile('vox/cliente-final.png')} style={{ position: 'absolute', inset: 0, width: '100%' }} />
+    </div>
+  );
+};
+
 const SITES = ['stories/lizano-mobile.webp', 'stories/papeldeparederj-mobile.webp', 'stories/dralaryssavargas-mobile.webp'];
 
 const Amadora: React.FC<{ f?: number; boom?: number }> = ({ boom = 0 }) => {
@@ -118,7 +154,7 @@ const Amadora: React.FC<{ f?: number; boom?: number }> = ({ boom = 0 }) => {
   return (
     <div style={{ width: '100%', height: '100%', background: '#e9e6df', fontFamily: 'Times New Roman, serif', color: '#333', padding: '90px 22px 0', boxSizing: 'border-box' }}>
       <div style={{ fontSize: 30, fontWeight: 700, textAlign: 'center', ...fly(0) }}>minha loja oficial!!!</div>
-      <div style={{ marginTop: 16, height: 200, backgroundImage: `url(${staticFile('vox/concorrente.jpg')})`, backgroundSize: 'cover', filter: 'blur(4px) saturate(0.4) opacity(0.55)', ...fly(1) }} />
+      <div style={{ marginTop: 16, height: 200, background: 'repeating-linear-gradient(45deg,#cfcac0 0 14px,#d9d5cc 14px 28px)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 64, color: '#9a958c', ...fly(1) }}>🖼️</div>
       <div style={{ marginTop: 14, fontSize: 20, lineHeight: 1.3, ...fly(2) }}>Pagina em construção... chama no zap pra saber horarios</div>
       <div style={{ marginTop: 16, border: '2px dashed #999', padding: 12, fontSize: 18, textAlign: 'center', color: '#888', ...fly(3) }}>imagem não encontrada</div>
       <div style={{ marginTop: 14, fontSize: 20, color: '#00e', textDecoration: 'underline', ...fly(4) }}>clique aqui</div>
@@ -169,8 +205,8 @@ const BEATS: Beat[] = [
   { from: 0, to: 1.5, dir: 'zoom', el: ({ f, t }) => (
     <>
       <Big text="BOM" f={f} at={S(0.73)} size={420} top={330} />
-      <Prop src="vox/dona.png" f={f} at={0} x={150} y={560} w={800} from={[0, 400]} bob={4} rot={0} />
-      <Prop src="vox/sacola.png" f={f} at={8} x={-30} y={1080} w={300} rot={-14} from={[-300, 0]} />
+      <Prop src="vox/dono-loja.png" f={f} at={0} x={200} y={600} w={720} from={[0, 400]} bob={4} rot={0} style={{ WebkitMaskImage: 'linear-gradient(180deg, #000 78%, transparent 96%)' }} />
+      <div style={{ position: 'absolute', left: 40 - (1 - pop(f, 8)) * 300, top: 1120, transform: `rotate(${-14 + (1 - pop(f, 8)) * 25}deg) scale(${0.6 + 0.4 * pop(f, 8)})`, opacity: clamp01(pop(f, 8) * 2) }}><Sacola w={260} /></div>
       <Stars f={f} at={S(0.73)} x={600} y={1180} size={90} />
       <Small t={t} words={[['Seu', 0], ['negócio', 0.23], ['é', 0.65]]} />
     </>
@@ -178,7 +214,7 @@ const BEATS: Beat[] = [
   { from: 1.5, to: 3.0, dir: 'left', el: ({ f, t }) => (
     <>
       <Big text="CELULAR" f={f} at={S(2.07 - 1.5)} size={235} top={340} />
-      <HandPhone w={620} style={{ left: 260, top: 560 + (1 - brake(f, 0, 14)) * 500, transform: `rotate(${-6 + (1 - brake(f, 0, 14)) * 25}deg)` }}><Amadora /></HandPhone>
+      <HandPhone w={620} style={{ left: 335, top: 600 + (1 - brake(f, 0, 14)) * 500, transform: `rotate(${-6 + (1 - brake(f, 0, 14)) * 25}deg)` }}><Amadora /></HandPhone>
       <Chip f={f} at={10} x={40} y={860} rot={-6}>⏳ carregando...</Chip>
       <Chip f={f} at={16} x={70} y={1150} rot={4} dark>⚠ página em construção</Chip>
       <Small t={t} words={[['Mas', 1.54], ['no', 1.9]]} />
@@ -190,7 +226,7 @@ const BEATS: Beat[] = [
     const boom = easeOutCubic(prog(f, hit, hit + 16));
     return (
       <div style={{ position: 'absolute', inset: 0, transform: `translate(${sh.x}px, ${sh.y}px)` }}>
-        <HandPhone w={760} style={{ left: 170, top: 520, transform: `rotate(-4deg) scale(${1 + boom * 0.04})` }}><Amadora boom={boom} /></HandPhone>
+        <HandPhone w={760} style={{ left: 289, top: 540, transform: `rotate(-4deg) scale(${1 + boom * 0.04})` }}><Amadora boom={boom} /></HandPhone>
         {/* rachadura */}
         <svg width="1080" height="1920" style={{ position: 'absolute', inset: 0, opacity: boom }}>
           <path d="M520 900 L470 980 L560 1050 L500 1150 M520 900 L610 960 L590 1040 M520 900 L430 880 L380 950" stroke="#fff" strokeWidth={4} fill="none" opacity={0.8} />
@@ -209,12 +245,12 @@ const BEATS: Beat[] = [
     return (
       <>
         <Big text="GOOGLE" f={f} at={S(6.14 - 5.1)} size={285} top={350} />
-        <Prop src="vox/cliente-duvida.png" f={f} at={0} x={-150} y={820} w={1050} from={[-500, 0]} bob={3} />
+        <Prop src="vox/cliente-busca.png" f={f} at={0} x={-60} y={830} w={900} from={[-500, 0]} bob={3} style={{ WebkitMaskImage: 'linear-gradient(180deg, #000 70%, transparent 92%), linear-gradient(90deg, transparent 0%, #000 12%)', WebkitMaskComposite: 'source-in' }} />
         <div style={{ position: 'absolute', left: 90, top: 680, width: 900, height: 104, borderRadius: 52, background: '#F4FBFF', display: 'flex', alignItems: 'center', padding: '0 36px', boxShadow: '0 30px 60px rgba(0,0,0,0.55)', opacity: e, transform: `translateY(${(1 - e) * -120}px)`, fontFamily: 'Inter, sans-serif', fontSize: 42, color: '#1b1f2a' }}>
           <span style={{ fontSize: 38, marginRight: 22, color: '#6b7385' }}>⌕</span>{q.slice(0, n)}
           <span style={{ width: 3, height: 44, background: '#1b1f2a', marginLeft: 4, opacity: f % 16 < 8 ? 1 : 0 }} />
         </div>
-        <Prop src="vox/lupa.png" f={f} at={10} x={600} y={830} w={460} rot={-28} from={[400, -100]} />
+        <div style={{ position: 'absolute', left: 640 + (1 - pop(f, 10)) * 400, top: 860 + (1 - pop(f, 10)) * -100, transform: `rotate(${-12 + (1 - pop(f, 10)) * 25 + Math.sin(f / 9) * 6}deg) scale(${0.6 + 0.4 * pop(f, 10)})`, opacity: clamp01(pop(f, 10) * 2) }}><Lupa w={360} /></div>
         <Small t={t} words={[['O', 5.19], ['cliente', 5.33], ['pesquisa', 5.57], ['no', 6.03]]} />
       </>
     );
@@ -248,11 +284,13 @@ const BEATS: Beat[] = [
         <Pin f={f} at={4} x={140} y={360} size={70} />
         <div style={{ position: 'absolute', left: 90, top: 460, fontFamily: MONO, fontSize: 22, color: '#8A93A6', opacity: pop(f, 8) }}>SUA EMPRESA</div>
       </MapCard>
-      <div style={{ position: 'absolute', left: 520, top: 640, opacity: pop(f, 10), transform: `rotate(4deg) scale(${pop(f, 10)})` }}>
-        <Img src={staticFile('vox/concorrente.jpg')} style={{ width: 440, height: 290, objectFit: 'cover', borderRadius: 22, boxShadow: '0 24px 48px rgba(0,0,0,0.6), 0 0 0 4px rgba(0,240,255,0.8)' }} />
+      <div style={{ position: 'absolute', left: 500, top: 650, opacity: pop(f, 10), transform: `rotate(4deg) scale(${pop(f, 10)})`, width: 470, padding: '26px 30px', borderRadius: 26, background: '#F4FBFF', boxShadow: '0 24px 48px rgba(0,0,0,0.6), 0 0 0 4px rgba(0,240,255,0.8)', fontFamily: 'Inter, sans-serif', color: '#141821' }}>
+        <div style={{ fontSize: 40, fontWeight: 900 }}>Concorrente</div>
+        <div style={{ marginTop: 8, fontSize: 30, color: '#00a8b5', fontWeight: 700 }}>★★★★★ · Aberto</div>
+        <div style={{ marginTop: 14, display: 'flex', gap: 12 }}>{['Site', 'Rota', 'Ligar'].map((b) => <span key={b} style={{ padding: '8px 18px', borderRadius: 99, background: '#141821', color: '#fff', fontSize: 24, fontWeight: 700 }}>{b}</span>)}</div>
       </div>
       <Pin f={f} at={14} x={700} y={960} on size={100} />
-      <Prop src="vox/dono.png" f={f} at={6} x={-60} y={900} w={560} from={[-400, 0]} bob={3} />
+      <Prop src="vox/rival.png" f={f} at={6} x={-10} y={880} w={470} from={[-400, 0]} bob={3} style={{ WebkitMaskImage: 'linear-gradient(180deg, #000 80%, transparent 97%)' }} />
       <Small t={t} words={[['acha', 8.64], ['o', 8.9]]} />
     </>
   ) },
@@ -268,7 +306,7 @@ const BEATS: Beat[] = [
           <div style={{ fontFamily: MONO, fontSize: 20, letterSpacing: 4, color: '#6b6a66', borderBottom: '3px solid #1b1d24', paddingBottom: 12 }}>EDIÇÃO DE HOJE · NEGÓCIOS</div>
           <div style={{ marginTop: 16, fontSize: 70, fontWeight: 700, lineHeight: 1.02 }}>Cliente não acha a empresa e fecha com o concorrente</div>
         </div>
-        <Img src={staticFile('vox/sacola.png')} style={{ position: 'absolute', left: -300 + bag * 1100, top: 1120 - Math.sin(bag * Math.PI) * 260, width: 220, transform: `rotate(${bag * 30 - 15}deg)`, filter: SHADOW, opacity: bag > 0.98 ? 0 : 1 }} />
+        <Sacola w={200} style={{ left: -300 + bag * 1100, top: 1120 - Math.sin(bag * Math.PI) * 260, transform: `rotate(${bag * 30 - 15}deg)`, opacity: bag > 0.98 ? 0 : 1 }} />
         <Small t={t} words={[['E', 10.25]]} />
         <div style={{ position: 'absolute', left: 0, right: 0, top: 1260, textAlign: 'center', fontFamily: BRAND.font, fontWeight: 900, fontSize: 110, letterSpacing: -3, color: BRAND.white, opacity: clamp01((t - 11.05) / 0.12), transform: `scale(${1.3 - 0.3 * clamp01((t - 11.05) / 0.12)})` }}>com ele.</div>
       </div>
@@ -318,7 +356,7 @@ const BEATS: Beat[] = [
   { from: 18.25, to: 19.75, dir: 'right', el: ({ f, t }) => (
     <>
       <Big text="ENCONTRA" f={f} at={S(18.76 - 18.25)} size={200} top={360} />
-      <Prop src="vox/cliente-feliz.png" f={f} at={0} x={-60} y={640} w={900} from={[500, 0]} bob={3} />
+      <Prop src="vox/cliente-acha.png" f={f} at={0} x={60} y={640} w={980} from={[500, 0]} bob={3} style={{ WebkitMaskImage: 'linear-gradient(180deg, #000 82%, transparent 99%)' }} />
       <Chip f={f} at={12} x={470} y={1180} rot={-3} size={34}>📍 Sua empresa · <span style={{ color: '#00a8b5' }}>★★★★★</span></Chip>
       <Small t={t} words={[['o', 18.33], ['cliente', 18.45]]} />
     </>
@@ -393,7 +431,7 @@ const BEATS: Beat[] = [
           </div>
         </div>
         <div style={{ position: 'absolute', left: 470, top: 420, fontFamily: BRAND.font, fontWeight: 900, fontSize: 120, lineHeight: 0.95, letterSpacing: -4, color: BRAND.white, opacity: brake(f, at + 4, 10), transform: `translateX(${(1 - brake(f, at + 4, 10)) * 200}px)` }}>DIAS<br /><span style={{ fontSize: 76, letterSpacing: -2 }}>DE GARANTIA</span></div>
-        <Prop src="vox/dona-open.png" f={f} at={4} x={290} y={860} w={500} from={[0, 500]} bob={3} style={{ WebkitMaskImage: 'linear-gradient(180deg, #000 62%, transparent 74%)' }} />
+        <PhonePerson f={f} at={4} x={420} y={720} w={640} />
         <div style={{ position: 'absolute', left: 0, right: 0, top: 1440, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 16, opacity: sig, transform: `translateY(${(1 - sig) * 30}px)` }}>
           <Img src={staticFile('logo-neon.png')} style={{ width: 64 }} />
           <span style={{ fontFamily: MONO, fontSize: 26, letterSpacing: 8, color: BRAND.white }}>BARONESLABS</span>
