@@ -2,7 +2,7 @@
 // transição em chicote com borrão de movimento, texto gigante entrando letra a letra,
 // muitos objetos recortados entrando rápido e freando, número rolando e palavra em cascata.
 import React from 'react';
-import { AbsoluteFill, Audio, Img, random, spring, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Audio, Img, OffthreadVideo, random, Sequence, spring, staticFile, useCurrentFrame } from 'remotion';
 import { BRAND, clamp01, easeInCubic, easeOutCubic, prog } from '../brand';
 
 const FPS = 30;
@@ -10,7 +10,9 @@ const LIME = '#D4FF24';
 const MONO = "'JetBrains Mono', monospace";
 const SHADOW = 'drop-shadow(0 30px 40px rgba(0,0,0,0.6)) drop-shadow(0 6px 12px rgba(0,0,0,0.4))';
 const GLOW = '0 0 28px rgba(0,240,255,0.55), 0 0 90px rgba(0,240,255,0.3)';
-export const DURATION_V2 = 30 * FPS;
+export const MAIN_V2 = 30 * FPS;
+export const OUTRO_V2 = 2 * FPS; // encerramento-baroneslabs.mp4 (2 s)
+export const DURATION_V2 = MAIN_V2 + OUTRO_V2;
 
 // ───────── movimento
 // entra rápido e freia (sem quicar)
@@ -420,7 +422,6 @@ const BEATS: Beat[] = [
     const at = S(28.25 - 27.35);
     const roll = brake(f, at - 10, 22); // rola de 0 a 7
     const digitY = -roll * 9 * 560;
-    const sig = brake(f, S(29.0 - 27.35), 12);
     return (
       <>
         <div style={{ position: 'absolute', left: 60, top: 330, height: 560, overflow: 'hidden', width: 420 }}>
@@ -432,10 +433,7 @@ const BEATS: Beat[] = [
         </div>
         <div style={{ position: 'absolute', left: 470, top: 420, fontFamily: BRAND.font, fontWeight: 900, fontSize: 120, lineHeight: 0.95, letterSpacing: -4, color: BRAND.white, opacity: brake(f, at + 4, 10), transform: `translateX(${(1 - brake(f, at + 4, 10)) * 200}px)` }}>DIAS<br /><span style={{ fontSize: 76, letterSpacing: -2 }}>DE GARANTIA</span></div>
         <PhonePerson f={f} at={4} x={420} y={720} w={640} />
-        <div style={{ position: 'absolute', left: 0, right: 0, top: 1440, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 16, opacity: sig, transform: `translateY(${(1 - sig) * 30}px)` }}>
-          <Img src={staticFile('logo-neon.png')} style={{ width: 64 }} />
-          <span style={{ fontFamily: MONO, fontSize: 26, letterSpacing: 8, color: BRAND.white }}>BARONESLABS</span>
-        </div>
+        
         <Small t={t} words={[['Com', 27.41], ['garantia', 27.62], ['de', 28.04]]} />
       </>
     );
@@ -513,6 +511,11 @@ export const VoxSiteV2: React.FC<{ withAudio?: boolean }> = ({ withAudio = true 
       <AbsoluteFill style={{ background: BRAND.cyan, opacity: fl * 0.55, mixBlendMode: 'screen' }} />
       <AbsoluteFill style={{ background: 'radial-gradient(ellipse 90% 70% at 50% 45%, transparent 60%, rgba(0,0,0,0.45))', pointerEvents: 'none' }} />
       <Grain f={f} />
+      {/* fade curto para o fundo e entra o encerramento oficial */}
+      <AbsoluteFill style={{ background: BRAND.bg, opacity: clamp01((f - (MAIN_V2 - 6)) / 6) }} />
+      <Sequence from={MAIN_V2} durationInFrames={OUTRO_V2}>
+        <OffthreadVideo src={staticFile('vox/encerramento.mp4')} muted={!withAudio} volume={0.85} />
+      </Sequence>
       {withAudio ? (
         <>
           <Audio src={staticFile('vox/narracao.mp3')} />

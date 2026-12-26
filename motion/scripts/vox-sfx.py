@@ -87,8 +87,6 @@ ts=[]; t=27.92
 for k in range(9): ts.append(t); t+=0.03+k*0.01
 for i,t in enumerate(ts): click(t,0.22,0.55,0.0)
 lock=ts[-1]+0.06; thud(lock,70,0.5,0.35); chime(lock,880,0.28,0.6); chime(lock+0.06,1318.5,0.2,0.6)
-n=int(1.0*SR); sh=bp_noise(1.0,4000,9000,0.5)*np.sin(np.linspace(0,np.pi,n))**2; place(sh,29.0,0.10)
-chime(29.05,2093,0.08,0.5)
 
 m=np.stack([L,R],1); m/=max(1e-9,np.abs(m).max()/0.89)
 with wave.open('/home/user/BaronesLabs/motion/remotion/public/vox/sfx.wav','wb') as w:
