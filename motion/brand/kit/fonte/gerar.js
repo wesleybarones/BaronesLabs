@@ -17,7 +17,7 @@ const A={
 'capa-reels':[1080,1920,fundo(1080,1920,540,1400,300)+logo(540,1400,130)+txt('BARONESLABS',540,1580,56)],
 'capa-reels-foto':[1080,1920,`<img src="${FOTO}" style="position:absolute;height:1920px;left:-233px;top:-60px"><div style="position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(11,12,17,.94) 66%,#0B0C11 95%)"></div>`+logo(540,1490,95)+txt('BARONESLABS',540,1625,42)],
 'capa-post-carrossel':[1080,1350,fundo(1080,1350,540,1130,250)+logo(540,1100,105)+txt('BARONESLABS',540,1248,46)],
-'story-encerramento':[1080,1920,full(1080,1920,540,760,320,{d:1})+txt('Me chama no direct',540,1460,68,{c:C})],
+'story-encerramento':[1080,1920,full(1080,1920,540,760,320,{d:1})+txt('Comenta “SITE”',540,1460,68,{c:C})],
 'capa-youtube':[2560,1440,full(2560,1440,1280,672,130,{d:1})],
 'capa-facebook':[1640,624,full(1640,624,820,235,150,{d:1,u:1})],
 'capa-linkedin':[1584,396,full(1584,396,1150,145,105)+txt(U,1150,343,30,{w:500,c:C})],

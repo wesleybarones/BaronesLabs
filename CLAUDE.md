@@ -11,4 +11,8 @@
 
 ## Vídeos
 - Vertical 1080x1920, 30 fps, H.264 High@4.1, yuv420p, AAC-LC, faststart.
-- Fundo #0B0C11, ciano #00F0FF, texto legível no celular, sem preços, CTA "Me chama no direct".
+- Fundo #0B0C11, ciano #00F0FF, texto legível no celular, sem preços.
+
+## CTA (obrigatório)
+- O CTA padrão de vídeos, posts, stories e legendas é: Comenta "SITE".
+- Não usar mais "Me chama no direct" (trocado a pedido do Wesley em 28/12/2026).
