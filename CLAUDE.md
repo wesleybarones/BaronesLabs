@@ -9,6 +9,10 @@
 - O nome vai em texto abaixo do símbolo: "BARONESLABS".
 - Na dúvida sobre a versão, perguntar antes de renderizar.
 
+## Posicionamento (obrigatório)
+- A BaronesLabs NÃO é só sites: faz sites, sistemas e apps, e quer expandir em sistemas e apps em 2027.
+- Em vídeos, posts e textos sobre os serviços, dar o mesmo peso aos três. Nunca mostrar só sites.
+
 ## Vídeos
 - Vertical 1080x1920, 30 fps, H.264 High@4.1, yuv420p, AAC-LC, faststart.
 - Fundo #0B0C11, ciano #00F0FF, texto legível no celular, sem preços.

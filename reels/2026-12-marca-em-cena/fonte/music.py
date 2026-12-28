@@ -17,7 +17,7 @@ def click(t,g,p=0,f=2600):
 def riser(a,b,g):
     x=T(b-a);n=sosfilt(butter(2,[500,5000],'band',fs=sr,output='sos'),rng.normal(0,1,len(x)));add(n*(x/(b-a))**2.6,a,g,0,.3);add(np.sin(2*np.pi*np.cumsum(82+82*(x/(b-a))**2)/sr)*(x/(b-a))**2,a,g*.9,0,.2)
 boom(0,.95);boom(3.32,1);boom(6.3,1.05)
-for i,t in enumerate([.6,.84,1.08,1.32,1.56,1.8,2.6,2.84,3.08,5.5,5.76,6]):
+for i,t in enumerate([.6,.82,1.04,1.26,1.66,2.06,2.46,2.96,3.14,5.5,5.76,6]):
     click(t,.34,(-.4,.4)[i%2],1500);x=T(.16);add(np.sin(2*np.pi*(120*np.exp(-x*20)+60)*x)*np.exp(-x*24),t,.4)
 for i in range(16):click(1.8+i*.095,.05+.007*i,(-.6,.6)[i%2],3400)
 for i in range(22):click(3.68+i*.06,.05,(-.5,.5)[i%2],[4200,3800,4600][i%3])
