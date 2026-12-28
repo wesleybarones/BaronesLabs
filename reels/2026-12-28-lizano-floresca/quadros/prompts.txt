@@ -1,0 +1,145 @@
+CENA 1 - Uma luz no escuro (4 s)
+Modo: Só quadro inicial
+Arquivos: cena-01-inicio.jpg
+Narração: Toda floresta começa no escuro.
+
+PROMPT
+A single glowing golden seed of light floats in a dark misty rainforest at night. It drifts slowly downward, trailing fine golden dust, touches the ground and sinks in. A soft golden pulse spreads under the soil and fades. The camera tilts down gently, following it. Vertical 9:16. Photorealistic luxury jewelry film, macro lens, shallow depth of field, dark Amazon rainforest at night, deep navy and emerald tones, soft mist, warm golden rim light. Slow, elegant motion. Clean frame, natural ambient sound only.
+
+----------
+
+CENA 2 - Colar da árvore (4 s)
+Modo: Quadro inicial e final
+Arquivos: cena-02-inicio.jpg e cena-02-fim.jpg
+Narração: Primeiro, a raiz.
+
+PROMPT
+From darkness, thin threads of liquid gold rise like roots and weave together in midair, drawing a trunk, branches and a circular frame, until they become a golden tree of life pendant hanging from a fine chain. Tiny clear stones light up one by one. Static camera with a very slow push in. The jewelry settles into exactly the design, proportions, stones and metal color shown in the end frame, rigid and perfectly still. Vertical 9:16. Photorealistic luxury jewelry film, macro lens, shallow depth of field, dark Amazon rainforest at night, deep navy and emerald tones, soft mist, warm golden rim light. Slow, elegant motion. Clean frame, natural ambient sound only.
+
+----------
+
+CENA 3 - Brinco de folhas vazadas (2.5 s)
+Modo: Quadro inicial e final
+Arquivos: cena-03-inicio.jpg e cena-03-fim.jpg
+Narração: Depois, as folhas.
+
+PROMPT
+Golden outlines of small leaves sprout one after another from top to bottom, each growing from the last, like a vine in time lapse, forming a pair of long openwork leaf drop earrings. Soft light glides down the textured gold. Static camera. The jewelry settles into exactly the design, proportions, stones and metal color shown in the end frame, rigid and perfectly still. Vertical 9:16. Photorealistic luxury jewelry film, macro lens, shallow depth of field, dark Amazon rainforest at night, deep navy and emerald tones, soft mist, warm golden rim light. Slow, elegant motion. Clean frame, natural ambient sound only.
+
+----------
+
+CENA 4 - Colar de folhinhas (2.5 s)
+Modo: Quadro inicial e final
+Arquivos: cena-04-inicio.jpg e cena-04-fim.jpg
+Narração: Uma.
+
+PROMPT
+Tiny polished golden leaves fall slowly through the mist, spinning and catching the light, and land one by one along a delicate gold chain that forms a circle. The leaves swing slightly and come to rest as a necklace. Static camera. The jewelry settles into exactly the design, proportions, stones and metal color shown in the end frame, rigid and perfectly still. Vertical 9:16. Photorealistic luxury jewelry film, macro lens, shallow depth of field, dark Amazon rainforest at night, deep navy and emerald tones, soft mist, warm golden rim light. Slow, elegant motion. Clean frame, natural ambient sound only.
+
+----------
+
+CENA 5 - Colar de ramos (2.5 s)
+Modo: Quadro inicial e final
+Arquivos: cena-05-inicio.jpg e cena-05-fim.jpg
+Narração: Outra.
+
+PROMPT
+A golden laurel branch grows in a smooth circular path, engraved leaf after engraved leaf unfolding along the curve, until the circle closes at the clasp and becomes a leaf link necklace. A band of warm light runs once around it. Static camera. The jewelry settles into exactly the design, proportions, stones and metal color shown in the end frame, rigid and perfectly still. Vertical 9:16. Photorealistic luxury jewelry film, macro lens, shallow depth of field, dark Amazon rainforest at night, deep navy and emerald tones, soft mist, warm golden rim light. Slow, elegant motion. Clean frame, natural ambient sound only.
+
+----------
+
+CENA 6 - Brinco de quatro folhas (2.5 s)
+Modo: Quadro inicial e final
+Arquivos: cena-06-inicio.jpg e cena-06-fim.jpg
+Narração: E mais outra.
+
+PROMPT
+Two closed golden buds open in mirror symmetry, their textured leaves unfolding outward like wings until they become a pair of sculptural leaf earrings. The woven gold texture catches a warm side light. Static camera, very slow push in. The jewelry settles into exactly the design, proportions, stones and metal color shown in the end frame, rigid and perfectly still. Vertical 9:16. Photorealistic luxury jewelry film, macro lens, shallow depth of field, dark Amazon rainforest at night, deep navy and emerald tones, soft mist, warm golden rim light. Slow, elegant motion. Clean frame, natural ambient sound only.
+
+----------
+
+CENA 7 - Colar de cristais (3 s)
+Modo: Quadro inicial e final
+Arquivos: cena-07-inicio.jpg e cena-07-fim.jpg
+Narração: A noite chove, e a chuva vira cristal.
+
+PROMPT
+Slow motion rain falls through the dark forest. The droplets stop in midair, turn into faceted clear crystals, and thin gold wire connects them one to the next into a zigzag vine necklace. Small sparkles travel along the crystals. Static camera. The jewelry settles into exactly the design, proportions, stones and metal color shown in the end frame, rigid and perfectly still. Vertical 9:16. Photorealistic luxury jewelry film, macro lens, shallow depth of field, dark Amazon rainforest at night, deep navy and emerald tones, soft mist, warm golden rim light. Slow, elegant motion. Clean frame, natural ambient sound only.
+
+----------
+
+CENA 8 - Argola de cristais (2.5 s)
+Modo: Quadro inicial e final
+Arquivos: cena-08-inicio.jpg e cena-08-fim.jpg
+Narração: -
+
+PROMPT
+Two polished golden rings hang in the mist. Glittering water droplets pour gently into them and settle in the lower half, hardening into small round brilliant stones, becoming a pair of circular earrings with round gold tops. Moonlight glints across the stones. Static camera. The jewelry settles into exactly the design, proportions, stones and metal color shown in the end frame, rigid and perfectly still. Vertical 9:16. Photorealistic luxury jewelry film, macro lens, shallow depth of field, dark Amazon rainforest at night, deep navy and emerald tones, soft mist, warm golden rim light. Slow, elegant motion. Clean frame, natural ambient sound only.
+
+----------
+
+CENA 9 - Brinco de folhas cravejado (2.5 s)
+Modo: Quadro inicial e final
+Arquivos: cena-09-inicio.jpg e cena-09-fim.jpg
+Narração: A lua encosta em cada folha.
+
+PROMPT
+A thin beam of moonlight sweeps slowly from left to right through the mist, revealing a pair of golden leaf earrings out of the darkness. Wherever the beam touches, tiny clear stones light up along the edges of the leaves. Static camera. The jewelry settles into exactly the design, proportions, stones and metal color shown in the end frame, rigid and perfectly still. Vertical 9:16. Photorealistic luxury jewelry film, macro lens, shallow depth of field, dark Amazon rainforest at night, deep navy and emerald tones, soft mist, warm golden rim light. Slow, elegant motion. Clean frame, natural ambient sound only.
+
+----------
+
+CENA 10 - Colar e pulseira de trevos (2.5 s)
+Modo: Quadro inicial e final
+Arquivos: cena-10-inicio.jpg e cena-10-fim.jpg
+Narração: A sorte acha o caminho.
+
+PROMPT
+A small firefly of golden light travels along a gold chain in a wide circle through the dark mist. Each time it pauses, a deep blue four petal stone with a beaded gold border lights up. The full necklace and its matching bracelet are revealed. Static camera. The jewelry settles into exactly the design, proportions, stones and metal color shown in the end frame, rigid and perfectly still. Vertical 9:16. Photorealistic luxury jewelry film, macro lens, shallow depth of field, dark Amazon rainforest at night, deep navy and emerald tones, soft mist, warm golden rim light. Slow, elegant motion. Clean frame, natural ambient sound only.
+
+----------
+
+CENA 11 - Brinco de flor (3 s)
+Modo: Quadro inicial e final
+Arquivos: cena-11-inicio.jpg e cena-11-fim.jpg
+Narração: E um dia, sem avisar, abre.
+
+PROMPT
+Two flowers bloom in time lapse, petal by petal. Each petal is a faceted gemstone of a different color, red, green, amber, violet and olive, opening around a round pink center stone and held by golden prongs, becoming a pair of flower earrings. Colored light refracts into the mist. Slow push in. The jewelry settles into exactly the design, proportions, stones and metal color shown in the end frame, rigid and perfectly still. Vertical 9:16. Photorealistic luxury jewelry film, macro lens, shallow depth of field, dark Amazon rainforest at night, deep navy and emerald tones, soft mist, warm golden rim light. Slow, elegant motion. Clean frame, natural ambient sound only.
+
+----------
+
+CENA 12 - Colar de borboletas (3 s)
+Modo: Quadro inicial e final
+Arquivos: cena-12-inicio.jpg e cena-12-fim.jpg
+Narração: Quem muda, voa.
+
+PROMPT
+Three golden butterflies with openwork wings fly in through the mist as the first warm light of dawn appears. They circle once and land gently on a fine gold chain, the largest in the center, becoming still metal and forming a necklace. Static camera. The jewelry settles into exactly the design, proportions, stones and metal color shown in the end frame, rigid and perfectly still. Vertical 9:16. Photorealistic luxury jewelry film, macro lens, shallow depth of field, Amazon rainforest at first light of dawn, deep navy and emerald tones, soft mist, warm golden rim light. Slow, elegant motion. Clean frame, natural ambient sound only.
+
+----------
+
+CENA 13 - Brinco esmeralda (3.5 s)
+Modo: Quadro inicial e final
+Arquivos: cena-13-inicio.jpg e cena-13-fim.jpg
+Narração: -
+
+PROMPT
+Green light from the whole forest gathers into two large drops hanging in midair. They harden into deep emerald green teardrop gemstones while golden leaves covered in tiny clear stones grow above them, forming a pair of statement earrings. A ray of sunrise passes through the green stones. Slow push in. The jewelry settles into exactly the design, proportions, stones and metal color shown in the end frame, rigid and perfectly still. Vertical 9:16. Photorealistic luxury jewelry film, macro lens, shallow depth of field, Amazon rainforest at first light of dawn, deep navy and emerald tones, soft mist, warm golden rim light. Slow, elegant motion. Clean frame, natural ambient sound only.
+
+----------
+
+CENA 14 - Ela (4 s)
+Modo: Ingredientes
+Arquivos: ingrediente-brinco-esmeralda.jpg
+Narração: E a floresta inteira cabe em você.
+
+PROMPT
+Close-up profile of an elegant Brazilian woman in her thirties at the edge of a rainforest at sunrise, dark hair tied back, bare neck, simple dark green dress. She wears the earring from the reference image, same design, same size and same green stone. She slowly opens her eyes and gives a faint smile as warm sunlight reaches her face. The earring sways slightly. Slow camera arc. Vertical 9:16. Photorealistic luxury jewelry film, macro lens, shallow depth of field, Amazon rainforest at first light of dawn, deep navy and emerald tones, soft mist, warm golden rim light. Slow, elegant motion. Clean frame, natural ambient sound only.
+
+----------
+
+CENA 15 - Floresça (3 s)
+Modo: Imagem pronta
+Arquivos: cena-15-cartela.png
+Narração: Floresça. A nova coleção Lizano.
+Cartela com o nome da coleção, a logo da Lizano e o convite. Entra na edição, sem passar pelo Flow, para nenhuma letra sair torta.

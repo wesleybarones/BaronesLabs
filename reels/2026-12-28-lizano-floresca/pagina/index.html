@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Storyboard Floresça Lizano</title>
+<meta name="claude:search" content="Storyboard de vídeo vertical de 45 segundos para o lançamento da coleção Floresça, da Lizano Semijoias. Mostra 15 cenas com imagem, ação, narração, som e um prompt em inglês com botão de copiar para o Google Flow. Visual de floresta à noite com dourado. Também chamado de roteiro visual, shot list ou guia de prompts.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600&family=Playfair+Display:ital@1&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07150f;--b2:#0d2219;--ink:#f1ead9;--mut:#b3bfb2;--ouro:#dcb96f;--li:#24402f}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Serif",Georgia,serif;overflow-x:clip}
+section,header{padding:clamp(32px,5vw,68px) max(5vw,16px)}section>*,header>*{max-width:1240px;margin-inline:auto}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(44px,8vw,84px);color:var(--ouro)}h2{font-size:clamp(32px,4.6vw,46px);margin-bottom:20px}h3{font-size:30px}
+p{margin:0 0 12px;max-width:66ch}header p{font-size:18px;margin-top:16px}img{display:block;width:100%;height:auto}
+#fita{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;max-width:none;padding:28px max(5vw,16px) 14px;margin-inline:calc(-1*max(5vw,16px))}
+#fita a{flex:none;width:clamp(116px,15vw,170px);scroll-snap-align:center;color:var(--mut);text-decoration:none;font-size:14px}#fita img{margin-bottom:8px;border-radius:3px}#fita b{display:block;color:var(--ink);font-weight:400;line-height:1.3}
+#tempo{display:flex;height:44px;gap:2px}#tempo a{background:#1c3a2a;color:var(--ink);display:grid;place-items:center;font-size:13px;text-decoration:none}
+.alt{background:var(--b2)}ol{padding-left:22px;max-width:66ch}li{margin-bottom:10px}li::marker{color:var(--ouro)}
+article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);padding-block:36px;border-top:1px solid var(--li);align-items:start}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:8px}.par.um{grid-template-columns:minmax(0,1fr);max-width:50%}figure{margin:0}figcaption{font-size:14px;color:var(--mut);margin-top:6px;overflow-wrap:anywhere}figure img{border-radius:3px}
+.meta{color:var(--ouro);font-size:15px;margin:6px 0 16px}.fala{font:italic 23px/1.35 "Playfair Display",Georgia,serif}
+.som,.leg{color:var(--mut);font-size:15px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#030b07;padding:16px;margin:0 0 10px;font:14px/1.6 ui-monospace,Menlo,monospace;border-radius:4px}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 20px;background:var(--ouro);color:#14210f;border:0;border-radius:4px;cursor:pointer}button:hover{background:#efd08c}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px)}a{color:var(--ouro)}
+@media(max-width:760px){article,.duo{grid-template-columns:minmax(0,1fr)}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><h1>Floresça</h1><p>Uma semente de luz cai na floresta escura. Durante uma noite, ela vira raiz, folha, chuva, flor e borboleta, e cada etapa se transforma em uma peça. Quando amanhece, quem floresceu foi ela.</p>
+<p class="leg">Vídeo vertical 9:16, 45 segundos, 15 cenas, as 12 peças da coleção.</p>
+<div id="fita" tabindex="0" aria-label="As 15 cenas em ordem"></div><div id="tempo" aria-label="Duração de cada cena"></div></header>
+<section class="alt"><div class="duo"><div><h2>Como gerar no Flow</h2><ol>
+<li>Abra o Flow no computador. O modo com quadros só funciona na versão web.</li>
+<li>No campo do prompt, clique no nome do modelo e escolha Vídeo, depois Quadros. Marque 9:16.</li>
+<li>Arraste o quadro inicial e o final da cena, cole o prompt e gere duas opções.</li>
+<li>Use a menor duração disponível, de 4 a 6 segundos, e corte no tempo indicado aqui.</li>
+<li>Na cena 14, troque Quadros por Ingredientes e envie a foto do brinco.</li></ol></div>
+<div><h2>Como manter a joia fiel</h2><p>O quadro final é a foto real da peça. A IA cria só o caminho até ela, então o vídeo termina na joia verdadeira.</p><p>Compare o último segundo com a foto: número de folhas, pedras e formato do fecho. Se algo mudou, gere de novo.</p><p>Se uma cena insistir em errar, use só o quadro final como quadro inicial e peça apenas um movimento lento de câmera.</p><p>Não peça texto ao Flow. Nome, logo e legendas entram na edição.</p></div></div></section>
+<section><h2>As cenas</h2><div id="cenas"></div></section>
+<section class="alt"><div class="duo"><div><h2>Narração completa</h2><div id="narra"></div><button type="button" id="cp-narra">Copiar narração</button></div>
+<div><h2>Som e edição</h2><p>Voz feminina, calma e próxima, quase um segredo. Grave a narração separada e silencie a fala dos clipes.</p><p>A música começa com uma nota só, ganha ritmo nas folhas, abre por completo na flor da cena 11 e respira na esmeralda.</p><p>Corte sempre no brilho: o fim de uma peça se apaga na floresta vazia que abre a próxima. Por isso todos os quadros iniciais têm o mesmo fundo.</p><p>Para uma versão de cerca de 30 segundos, tire as cenas 3, 5, 8, 9 e 10 e deixe a 2 e a 14 com 3 segundos cada.</p></div></div></section>
+<script src="cenas.js"></script><script>{
+const $=i=>document.getElementById(i),f=x=>String(x).replace('.',','),im=s=>'img/'+s;
+$('fita').innerHTML=CENAS.map(c=>`<a href="#cena-${c.n}"><img src="${im(c.fim||c.ini)}" alt="" width="480" height="853"><b>${c.n}. ${c.t}</b>${f(c.s)} s</a>`).join('');
+$('tempo').innerHTML=CENAS.map(c=>`<a href="#cena-${c.n}" style="flex:${c.s}" aria-label="Cena ${c.n}, ${f(c.s)} segundos">${c.n}</a>`).join('');
+$('cenas').innerHTML=CENAS.map(c=>`<article id="cena-${c.n}"><div class="par${c.fim?'':' um'}"><figure><img src="${im(c.ini)}" alt="${c.fim?'Floresta vazia, começo da cena':c.v}" loading="lazy" width="480" height="853"><figcaption>${c.n==14?'Esboço da cena. Envie ao Flow: '+c.arq:c.n==15?c.arq:'Início: '+c.ini}</figcaption></figure>${c.fim?`<figure><img src="${im(c.fim)}" alt="${c.peca}" loading="lazy" width="480" height="853"><figcaption>Fim: ${c.fim}</figcaption></figure>`:''}</div>
+<div><h3>${c.n}. ${c.t}</h3><p class="meta">${c.ato}, de ${f(c.de)} a ${f(c.ate)} s. ${c.modo}.</p><p>${c.v}</p>${c.fala?`<p class="fala">“${c.fala}”</p>`:''}<p class="som">Som: ${c.som}.</p>${c.p?`<pre id="p${c.n}">${c.p}</pre><button type="button" data-c="p${c.n}">Copiar prompt</button>`:''}</div></article>`).join('');
+$('narra').innerHTML=CENAS.filter(c=>c.fala).map(c=>`<p class="fala">${c.fala}</p>`).join('');
+const cp=async(b,id)=>{const o=b.textContent,e=$(id);try{await navigator.clipboard.writeText(e.innerText);b.textContent='Copiado'}catch{getSelection().selectAllChildren(e);b.textContent='Texto selecionado, copie'}setTimeout(()=>b.textContent=o,1800)};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b)cp(b,b.dataset.c||'narra')});
+}</script></body></html>
