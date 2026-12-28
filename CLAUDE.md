@@ -20,3 +20,7 @@
 ## CTA (obrigatório)
 - O CTA padrão de vídeos, posts, stories e legendas é: Comenta "SITE".
 - Não usar mais "Me chama no direct" (trocado a pedido do Wesley em 28/12/2026).
+
+## Voz das narrações (obrigatório)
+- Voz oficial: Witty Skateboard, do catálogo do Muse (Meta). O Wesley gera o áudio no Muse e manda o arquivo. Não clonar nem trocar por outra parecida.
+- Entregar o texto pronto para colar no Muse, uma fala por cena, com "sáite" no lugar de "site".
