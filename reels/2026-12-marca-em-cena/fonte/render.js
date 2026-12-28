@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),{spawn}=require('child_process');
 (async()=>{const s=http.createServer((q,r)=>{const f=__dirname+'/'+q.url.slice(1);fs.existsSync(f)?(r.setHeader('content-type',f.endsWith('html')?'text/html':f.endsWith('jpg')?'image/jpeg':f.endsWith('png')?'image/png':'font/woff2'),r.end(fs.readFileSync(f))):(r.statusCode=404,r.end())}).listen(8125);
-const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('http://localhost:8125/index.html');await p.evaluate(()=>ready.then(()=>1));
+const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>console.log('ERR:',e.message));await p.goto('http://localhost:8125/index.html');await p.evaluate(()=>ready.then(()=>1));
 const shot=async t=>Buffer.from((await p.evaluate(t=>{draw(t);return c.toDataURL('image/jpeg',.96)},t)).split(',')[1],'base64');
 const a=process.argv.slice(2);
 if(a[0]=='still'){for(const [i,t] of a.slice(1).entries())fs.writeFileSync(`s_${String(i).padStart(2,'0')}.jpg`,await shot(+t))}
