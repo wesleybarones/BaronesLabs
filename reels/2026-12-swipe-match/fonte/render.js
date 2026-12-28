@@ -5,5 +5,5 @@ const shot=async t=>Buffer.from((await p.evaluate(t=>{draw(t);return c.toDataURL
 const a=process.argv.slice(2);
 if(a[0]=='still'){for(const [i,t] of a.slice(1).entries())fs.writeFileSync(`s_${String(i).padStart(2,'0')}.jpg`,await shot(+t))}
 else{const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-c:v','mjpeg','-r','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-crf','16','-preset','medium','-profile:v','high','-level','4.1','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',process.argv[4]?`p${process.argv[4]}.mp4`:'silent.mp4'],{stdio:['pipe','inherit','inherit']});
-const [A,B,K]=a.length?a.map(Number):[0,990,''];for(let i=A;i<B;i++){const d=await shot(i/30);if(!ff.stdin.write(d))await new Promise(r=>ff.stdin.once('drain',r))}ff.stdin.end();await new Promise(r=>ff.on('close',r))}
+const [A,B,K]=a.length?a.map(Number):[0,1049,''];for(let i=A;i<B;i++){const d=await shot(i/30);if(!ff.stdin.write(d))await new Promise(r=>ff.stdin.once('drain',r))}ff.stdin.end();await new Promise(r=>ff.on('close',r))}
 await b.close();s.close()})()

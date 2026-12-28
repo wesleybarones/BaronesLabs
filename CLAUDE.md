@@ -16,6 +16,8 @@
 ## Vídeos
 - Vertical 1080x1920, 30 fps, H.264 High@4.1, yuv420p, AAC-LC, faststart.
 - Fundo #0B0C11, ciano #00F0FF, texto legível no celular, sem preços.
+- NÃO usar a foto/vídeo do Wesley de óculos (visor) em nenhum material novo, nem na capa. Pedido do Wesley em 28/12/2026.
+- Gancho: o primeiro quadro já traz a frase forte e movimento. Sem abertura explicativa.
 
 ## CTA (obrigatório)
 - O CTA padrão de vídeos, posts, stories e legendas é: Comenta "SITE".

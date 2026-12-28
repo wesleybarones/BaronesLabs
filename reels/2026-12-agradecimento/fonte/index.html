@@ -2,7 +2,7 @@
 const c=document.getElementById('c'),x=c.getContext('2d'),W=1080,H=1920,C='#00F0FF',M='#E33BE0',Y='#FFE600',BG='#0B0C11',WH='#F4F7FA';
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),pr=(t,a,b)=>cl((t-a)/(b-a)),out=p=>p>=1?1:1-Math.pow(2,-10*p),io=p=>p<.5?8*p**4:1-(-2*p+2)**4/2,inn=p=>p**3,mix=(a,b,p)=>a+(b-a)*p;
 const I={};const load=(k,u)=>new Promise((r,j)=>{const i=new Image;i.onload=()=>{I[k]=i;r()};i.onerror=j;i.src=u});
-window.ready=Promise.all([load('logo','logo-neon-icone.png'),...Array.from({length:44},(_,i)=>load('v'+i,`vf/${i}.jpg`)),document.fonts.load('700 50px Ox','ãçí“”')]);
+window.ready=Promise.all([load('logo','logo-neon-icone.png'),document.fonts.load('700 50px Ox','ãçí“”')]);
 const font=(s,w=700)=>x.font=`${w} ${s}px Ox`;
 // text: words rise through a mask; [word,color]
 function line(words,y,s,t,t0,t1=99,o={}){if(t<t0||t>t1+.35)return;font(s,o.w||700);x.textBaseline='alphabetic';x.textAlign='left';const sp=s*.26;
@@ -40,13 +40,12 @@ function clarao(t){const a=out(pr(t,6.95,8.9))*(1-.55*io(pr(t,12.2,13.4)))*(1-io
  DU.forEach(d=>{const Yy=(d.y+t*d.v)%1500;x.fillStyle=`rgba(255,240,210,${a*.55*(1-Yy/1500)*(.6+.4*Math.sin(t*1.5+d.p))})`;x.beginPath();x.arc(d.x+Math.sin(t*.5+d.p)*18,Yy,d.r,0,7);x.fill()});x.restore()}
 // os desafios: pecas soltas que se encaixam e viram o contorno da logo
 const FR=[];{const h=hexP(CX,CY,300);for(let k=0;k<6;k++)for(let j=0;j<4;j++){const p=n=>[mix(h[k][0],h[k+1][0],n),mix(h[k][1],h[k+1][1],n)],a=p(j/4),b=p((j+1)/4),an=rnd()*6.3;FR.push({cx:(a[0]+b[0])/2,cy:(a[1]+b[1])/2,an:Math.atan2(b[1]-a[1],b[0]-a[0]),l:Math.hypot(b[0]-a[0],b[1]-a[1])/2+1,sx:70+((k*4+j)*397%940),sy:180+rnd()*1500,sa:an,dr:rnd()*6.3,d:(k*4+j)/24*.7,m:(k+j)%3==0})}}
-function pecas(t){const al=pr(t,2.5,3.1)*(1-pr(t,5.4,5.8));if(al<=0)return;x.save();x.lineCap='round';FR.forEach(f=>{const e=io(pr(t,3.5+f.d,4.6+f.d)),X=mix(f.sx+Math.sin(t*.9+f.dr)*26,f.cx,e),Yy=mix(f.sy+Math.cos(t*.8+f.dr)*26,f.cy,e),an=mix(f.sa+t*.35,f.an,e),dx=Math.cos(an)*f.l,dy=Math.sin(an)*f.l;x.globalAlpha=al*mix(.5,1,e);x.shadowBlur=18;x.shadowColor=C;x.strokeStyle=f.m&&e<1?'#FF2BD6':C;x.lineWidth=mix(9,7,e);x.beginPath();x.moveTo(X-dx,Yy-dy);x.lineTo(X+dx,Yy+dy);x.stroke()});x.restore()}
-function abre(t){const f=cl(Math.floor(t*14+.01),0,43),z=1.03+t*.02,i=I['v'+f];x.save();x.globalAlpha=1-io(pr(t,2.6,3.3));x.drawImage(i,540-540*z,700-700*z,W*z,H*z);x.fillStyle='rgba(11,12,17,.15)';x.fillRect(0,0,W,H);shade(980,1420,.95);x.fillStyle='rgba(11,12,17,.95)';x.fillRect(0,1420,W,500);x.restore();
- line([['2026'],['foi'],['um'],['ano']],1370,118,t,-1,2.75,{hold:1});line([['de'],['muitos'],['desafios.',C]],1505,98,t,.2,2.75)}
+function pecas(t){const al=(1-pr(t,5.4,5.8));if(al<=0)return;x.save();x.lineCap='round';FR.forEach(f=>{const e=io(pr(t,3.5+f.d,4.6+f.d)),X=mix(f.sx+Math.sin(t*.9+f.dr)*26,f.cx,e),Yy=mix(f.sy+Math.cos(t*.8+f.dr)*26,f.cy,e),an=mix(f.sa+t*.35,f.an,e),dx=Math.cos(an)*f.l,dy=Math.sin(an)*f.l;x.globalAlpha=al*mix(.5,1,e);x.shadowBlur=18;x.shadowColor=C;x.strokeStyle=f.m&&e<1?'#FF2BD6':C;x.lineWidth=mix(9,7,e);x.beginPath();x.moveTo(X-dx,Yy-dy);x.lineTo(X+dx,Yy+dy);x.stroke()});x.restore()}
+function abre(t){line([['2026'],['foi'],['um'],['ano']],900,116,t,-1,3.1,{hold:1,center:1});line([['de'],['muitos'],['desafios.',C]],1036,98,t,.2,3.1,{center:1})}
 function rede(t){const m=io(pr(t,16.3,17.6)),fo=1-pr(t,17.6,18.1);
  LK.forEach(([a,b])=>{const s=Math.max(a.on,b.on),p=out(pr(t,s+.3,s+.9))*(m<1);if(p<=0)return;const f=a.on<b.on?a:b,g=f==a?b:a;x.strokeStyle='#B9D4DC';x.globalAlpha=.4*(1-pr(t,16.3,16.8));x.lineWidth=2.5;x.beginPath();x.moveTo(f.x,f.y);x.lineTo(mix(f.x,g.x,p),mix(f.y,g.y,p));x.stroke();x.globalAlpha=1});
  P.forEach(p=>{const e=out(pr(t,p.on,p.on+.9));if(e<=0)return;const Yy=mix(-40,p.y,e);luz(mix(p.x,p.hx,m),mix(Yy,p.hy,m),13*(1+.12*Math.sin(t*4+p.ph)),p.a?C:Y,fo)})}
-window.draw=t=>{x.globalAlpha=1;x.shadowBlur=0;bg();const c={center:1};if(t<3.35)abre(t);clarao(t);pecas(t);
+window.draw=t=>{x.globalAlpha=1;x.shadowBlur=0;bg();const c={center:1};clarao(t);pecas(t);if(t<3.4)abre(t);
  if(t>5.1&&t<7.6)logo(CX,CY,300*(1+.05*(1-out(pr(t,5.2,5.9)))),pr(t,5.15,5.65)*(1-pr(t,7.05,7.45)));
  line([['Mas'],['foi'],['assim']],440,128,t,3.5,7.1,c);line([['que'],['surgiu'],['a']],580,128,t,3.8,7.1,c);line([['BARONESLABS',C]],1450,112,t,5.4,7.1,c);
  line([['Em'],['primeiro'],['lugar,']],800,88,t,7.8,10,c);line([['obrigado,']],955,150,t,8.1,10,c);line([['Deus.',Y]],1150,220,t,8.4,10,c);
