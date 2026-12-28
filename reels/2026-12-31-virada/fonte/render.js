@@ -4,6 +4,6 @@ const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>console.
 const shot=async t=>Buffer.from((await p.evaluate(t=>{draw(t);return c.toDataURL('image/jpeg',.96)},t)).split(',')[1],'base64');
 const a=process.argv.slice(2);
 if(a[0]=='still'){for(const [i,t] of a.slice(1).entries())fs.writeFileSync(`s_${String(i).padStart(2,'0')}.jpg`,await shot(+t))}
-else{const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-c:v','mjpeg','-r','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-crf','16','-preset','medium','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','silent.mp4'],{stdio:['pipe','inherit','inherit']});
-for(let i=0;i<675;i++){const d=await shot(i/30);if(!ff.stdin.write(d))await new Promise(r=>ff.stdin.once('drain',r))}ff.stdin.end();await new Promise(r=>ff.on('close',r))}
+else{const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-c:v','mjpeg','-r','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-crf','16','-preset','medium','-profile:v','high','-level','4.1','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','silent.mp4'],{stdio:['pipe','inherit','inherit']});
+for(let i=0;i<705;i++){const d=await shot(i/30);if(!ff.stdin.write(d))await new Promise(r=>ff.stdin.once('drain',r))}ff.stdin.end();await new Promise(r=>ff.on('close',r))}
 await b.close();s.close()})()

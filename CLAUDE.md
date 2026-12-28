@@ -1,0 +1,14 @@
+# BaronesLabs: regras de marca
+
+## Logo (obrigatório)
+- A logo da BaronesLabs SEMPRE leva o pontilhado: hexágono interno tracejado, ponto amarelo e luz na borda.
+- Em vídeo e imagem, usar o arquivo `motion/brand/logo-neon-icone.png` (versão mais justa: `motion/brand/logo-neon.png`).
+- No site, usar o componente com `HexShine` (`src/components/Logo.jsx`).
+- NUNCA usar a logo sem o pontilhado. Os PNGs antigos (`barones-labs-logo*.png` e `barones-labs-icone*.png`) foram apagados a pedido do Wesley; não recuperar do histórico nem de outras branches.
+- Não redesenhar, recolorir nem distorcer: só escala, posição e opacidade.
+- O nome vai em texto abaixo do símbolo: "BARONESLABS".
+- Na dúvida sobre a versão, perguntar antes de renderizar.
+
+## Vídeos
+- Vertical 1080x1920, 30 fps, H.264 High@4.1, yuv420p, AAC-LC, faststart.
+- Fundo #0B0C11, ciano #00F0FF, texto legível no celular, sem preços, CTA "Me chama no direct".

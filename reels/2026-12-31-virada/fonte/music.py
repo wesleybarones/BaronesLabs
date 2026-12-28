@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.signal import butter,sosfilt,fftconvolve
 from scipy.io import wavfile
-sr=48000;D=22.5;N=int(sr*D);rng=np.random.default_rng(7)
+sr=48000;D=23.5;N=int(sr*D);rng=np.random.default_rng(7)
 L=np.zeros((N,2));V=np.zeros((N,2));duck=np.ones(N)
 f=lambda m:440*2**((m-69)/12)
 flt=lambda s,c,k='low':sosfilt(butter(2,c,k,fs=sr,output='sos'),s)
@@ -31,7 +31,7 @@ def bass(m,t,d=.24,g=.34):x=T(d);s=flt(saw(f(m),d),420)+.7*np.sin(2*np.pi*f(m)*x
 # harmony: Am -> F -> C/G lift
 Am=[57,60,64,69];F=[53,57,60,65];Cc=[55,60,64,67];G=[55,59,62,67];C2=[60,64,67,72]
 S=[(0,2,Am,45,700,.10),(2,4.5,Am,45,900,.09),(4.5,7,F,41,1500,.10),(7,9,Cc,36,2300,.11),(9,10.5,G,43,800,.09),(10.5,12,F,41,2600,.10),
-(12,13.5,F,41,4200,.13),(13.5,15,G,43,4200,.13),(15,16.5,Am,45,4600,.13),(16.5,18.5,F,41,1600,.11),(18.5,20,G,43,3800,.12),(20,22.1,C2,36,3400,.12)]
+(12,13.5,F,41,4200,.13),(13.5,15,G,43,4200,.13),(15,16.5,Am,45,4600,.13),(16.5,18.5,F,41,1600,.11),(18.5,20,G,43,3800,.12),(20,23.1,C2,36,3400,.12)]
 for a,b,ch,r,cut,g in S:
     chord(ch,a,b,cut,g)
     t=a
@@ -52,7 +52,7 @@ tick(.1,81);tick(3,84);tick(3.25,88)
 for i in range(8):tick(4.75+i*.25,76+[0,3,5,8,12,15,17,20][i],.07)
 for i in range(6):tick(7.25+i*.25,[84,88,91,96,91,96][i],.1)
 noise(1.3,2,.16);noise(8.5,9,.14);noise(9.2,10.5,.42);noise(11.6,12,.2);noise(13.2,13.5,.1);noise(14.7,15,.1);noise(16.1,16.5,.18);noise(17.6,18.5,.28)
-boom(0,.5);boom(2,.45);boom(9,.45);boom(10.5,1);boom(12,.6);boom(16.5,.5);boom(18.5,.7);boom(20,.7);tick(19.5,96,.2);tick(20.5,91,.14)
+boom(0,.5);boom(2,.45);boom(9,.45);boom(10.5,1);boom(12,.6);boom(16.5,.5);boom(18.5,.7);boom(20,.7);tick(19.5,96,.2);tick(20.5,91,.14);tick(21,96,.12)
 x=T(2.0);ir=rng.normal(0,1,(len(x),2))*np.exp(-x*3)[:,None];ir/=np.sqrt((ir**2).sum(0))
 W=np.stack([fftconvolve(V[:,c],ir[:,c])[:N] for c in(0,1)],1);W=np.stack([flt(W[:,c],250,'high') for c in(0,1)],1)
 o=L+M*duck[:,None]+W*.55
