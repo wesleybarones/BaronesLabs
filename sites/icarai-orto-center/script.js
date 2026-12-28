@@ -3,6 +3,19 @@
   for (const a of document.querySelectorAll('a[data-msg]'))
     a.href = 'https://wa.me/5521977006446?text=' + encodeURIComponent(a.dataset.msg);
 
+  // Abertura: mede onde o painel escuro deve parar; qualquer toque, tecla ou rolagem pula
+  const root = document.documentElement;
+  if (root.classList.contains('intro')) {
+    const r = document.querySelector('.hero-text').getBoundingClientRect(), h = document.querySelector('.hero').getBoundingClientRect();
+    const right = r.width < h.width ? h.left + h.width / 2 : h.right, bottom = r.width < h.width ? h.bottom : r.bottom;
+    root.style.setProperty('--cut-r', Math.max(0, root.clientWidth - right) + 'px');
+    root.style.setProperty('--cut-b', Math.max(0, innerHeight - bottom) + 'px');
+    const evs = ['pointerdown', 'keydown', 'wheel', 'touchmove', 'scroll'];
+    const done = () => { root.classList.remove('intro'); evs.forEach(e => removeEventListener(e, done)); };
+    evs.forEach(e => addEventListener(e, done, { passive: true }));
+    setTimeout(done, 3600);
+  }
+
   // Arcada: 14 dentes sobre meia elipse, do desalinhado ao alinhado
   const NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('arch'), range = document.getElementById('etapa');
   const A = 158, B = 262, CX = 230, CY = 318;
@@ -60,6 +73,14 @@
       requestAnimationFrame(step);
     }, { threshold: .6 });
     seen.observe(svg);
+  }
+
+  // Retrato em vídeo: carrega ao se aproximar, toca uma vez sem som e para no último quadro
+  const face = document.getElementById('retrato');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const near = new IntersectionObserver(es => { if (es[0].isIntersecting) { near.disconnect(); face.preload = 'auto'; } }, { rootMargin: '600px' });
+    const show = new IntersectionObserver(es => { if (es[0].isIntersecting) { show.disconnect(); face.play().catch(() => {}); } }, { threshold: .5 });
+    near.observe(face); show.observe(face);
   }
 
   // Barra do celular: aparece depois do hero e some no contato, para nunca duplicar o botão
