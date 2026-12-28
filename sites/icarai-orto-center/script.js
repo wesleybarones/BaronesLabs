@@ -15,7 +15,6 @@
   const kinds = [[41, 25, 9], [33, 23, 9], [35, 31, 14], [33, 41, 13], [33, 42, 13], [47, 47, 15], [47, 47, 15]];
   const off = [[[5, -9, 13], [-4, 7, -15]], [[-7, 13, -20], [6, -12, 17]], [[5, -15, 12], [-3, -13, -14]], [[-3, 9, -10], [4, 7, 12]], [[3, -6, 8], [-2, 6, -8]], [[0, 4, -4], [0, -3, 4]], [[0, 0, 2], [0, 0, -2]]];
 
-  const line = el('path', { fill: 'none', 'stroke-linecap': 'round' });
   const teeth = [];
   let s = 0;
   const arc = [];
@@ -26,17 +25,15 @@
       const [x, y] = pt(th), nx = Math.sin(th) / A, ny = -Math.cos(th) / B;
       const ang = Math.atan2(ny, nx) * 180 / Math.PI + 90;
       const g = el('g', {});
-      el('rect', { x: -w / 2, y: -d / 2, width: w, height: d, rx: r, fill: '#fff' }, g);
-      if (i > 2) el('path', { d: `M${-w * .24} 0h${w * .48}`, stroke: '#9fc3da', 'stroke-width': 3, 'stroke-linecap': 'round' }, g);
+      el('rect', { x: -w / 2, y: -d / 2, width: w, height: d, rx: r, fill: '#fff', 'fill-opacity': .1, stroke: '#fff', 'stroke-width': 1.3 }, g);
+      if (i > 2) el('path', { d: `M${-w * .24} 0h${w * .48}`, stroke: '#fff', opacity: .55, 'stroke-width': 1, 'stroke-linecap': 'round' }, g);
       teeth.push({ g, x: side > 0 ? x : 2 * CX - x, y, a: ang * side, o: off[i][k] });
     });
   });
-  const end = at(s - 4)[1], pts = arc.map(i => pt(-end + 2 * end * i / 40).map(v => v.toFixed(1)).join(' '));
-  const d = 'M' + pts.join('L');
-  line.setAttribute('d', d); line.setAttribute('stroke', '#064E89'); line.setAttribute('stroke-width', 78);
-  // placa transparente por cima dos dentes
-  const tray = el('g', { fill: 'none', 'stroke-linecap': 'round' });
-  el('path', { d, stroke: '#41D1F2', 'stroke-width': 62, opacity: .26 }, tray);
+  const end = at(s - 4)[1];
+  // contorno fino da placa transparente, por fora e por dentro da arcada
+  const side = o => arc.map(i => { const th = -end + 2 * end * i / 40, [x, y] = pt(th), n = [Math.sin(th) / A, -Math.cos(th) / B], m = Math.hypot(...n); return [x + n[0] / m * o, y + n[1] / m * o].map(v => v.toFixed(1)).join(' '); });
+  el('path', { d: 'M' + side(33).join('L') + 'A33 33 0 0 1 ' + side(-33).at(-1) + 'L' + side(-33).reverse().join('L') + 'A33 33 0 0 1 ' + side(33)[0] + 'Z', fill: '#41D1F2', 'fill-opacity': .07, stroke: '#41D1F2', 'stroke-width': 1.3 });
 
   const draw = v => {
     const k = 1 - v / 100;
