@@ -78,7 +78,7 @@
   // Retrato em vídeo: carrega ao se aproximar, toca uma vez sem som e para no último quadro
   const face = document.getElementById('retrato');
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const near = new IntersectionObserver(es => { if (es[0].isIntersecting) { near.disconnect(); face.preload = 'auto'; } }, { rootMargin: '600px' });
+    const near = new IntersectionObserver(es => { if (es[0].isIntersecting) { near.disconnect(); face.preload = 'auto'; } }, { rootMargin: '50px' });
     const show = new IntersectionObserver(es => { if (es[0].isIntersecting) { show.disconnect(); face.play().catch(() => {}); } }, { threshold: .5 });
     near.observe(face); show.observe(face);
   }

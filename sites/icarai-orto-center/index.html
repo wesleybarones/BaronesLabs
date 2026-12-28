@@ -20,11 +20,182 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Dr. Rogério Dal Bello na Icaraí Orto Center, com o texto: Alinhe e cuide do seu sorriso com discrição, em Icaraí">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" href="img/logo-branco.png" as="image">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="preload" href="fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/logo-branco.webp" as="image">
+<!-- O CSS fica aqui dentro para a página abrir sem esperar outro arquivo -->
+<style>
+@font-face{font-family:"Marcellus";font-weight:400;font-display:swap;src:url(fonts/marcellus.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Hanken Grotesk";font-weight:400 500;font-display:swap;src:url(fonts/hanken-grotesk.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Cores lidas no perfil @icaraiortocenter
+   #111526 uniforme do Dr. Rogério nas fotos | #0C3F74 faixa do post de alinhadores
+   #2C587E "Center" do logo | #41D1F2 "Orto" do logo, só em detalhes finos | #DDF0F8 azul claro dos posts */
+:root{color-scheme:light;--night:#111526;--deep:#0C3F74;--steel:#2C587E;--cyan:#41D1F2;--ice:#DDF0F8;--rule:#c9d8e4;
+--mist:color-mix(in srgb,var(--ice) 32%,#fff);
+--disp:Marcellus,"Times New Roman",serif;--body:"Hanken Grotesk",system-ui,sans-serif;
+--gut:clamp(22px,6vw,88px);--edge:max(var(--gut),calc((100vw - 1400px)/2 + var(--gut)));--sec:clamp(88px,11vw,176px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#3b4c60;font:400 1.0625rem/1.7 var(--body);overflow-x:clip}
+img,svg{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3,dt{font-family:var(--disp);font-weight:400;color:var(--night);text-wrap:balance}
+h1{font-size:clamp(2.375rem,1.45rem + 3.1vw,4.125rem);line-height:1.12}
+h2{font-size:clamp(2.125rem,1.6rem + 2vw,3.25rem);line-height:1.14}
+h3{font-size:1.625rem;line-height:1.25}
+p{text-wrap:pretty;max-width:58ch}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.wrap{width:100%;max-width:1400px;margin-inline:auto;padding-inline:var(--gut)}
+.lead{font-size:1.1875rem;line-height:1.65}
+.fine{font-size:.9375rem}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:12px 20px;z-index:30}.skip:focus{left:0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:14px 38px;font:500 1.0625rem/1.2 var(--body);text-align:center;text-decoration:none;transition:background-color .25s,color .25s}
+.btn.dark{background:var(--night);color:#fff}
+.btn.white{background:#fff;color:var(--night)}
+.btn.line{color:#fff;box-shadow:inset 0 0 0 1px rgb(255 255 255/.5)}
+.btn.small{min-height:48px;padding:10px 26px;font-size:1rem}
+@media(hover:hover){.btn.dark:hover{background:var(--deep)}.btn.white:hover{background:var(--ice)}.btn.line:hover{background:#fff;color:var(--night)}}
+
+.top{position:sticky;top:0;z-index:20;background:#fff}
+.top .wrap{display:flex;align-items:center;gap:36px;height:88px}
+.brand{flex:none;padding-block:4px}.brand img{width:150px}
+.top nav{display:flex;gap:34px;margin-left:auto}
+.top nav a{padding:12px 0;text-decoration:none;font-size:1rem;color:var(--night)}
+.top nav a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}
+.top .btn{flex:none}
+
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:min(820px,calc(100svh - 88px));background:var(--night);color:#d5dde8}
+.hero-text{align-self:center;padding:72px clamp(28px,5vw,88px) 72px var(--edge)}
+.hero h1{color:#fff;margin:20px 0 28px}
+.who{font-size:1.0625rem;color:#fff}
+.hero .lead{max-width:42ch}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin:44px 0 24px}
+.note{font-size:.9375rem}
+.hero-photo{position:relative;overflow:hidden}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0}
+
+.clinic{padding-block:var(--sec)}
+.clinic-grid{display:grid;grid-template-columns:5fr 6fr;grid-template-rows:auto 1fr;gap:56px clamp(40px,8vw,128px)}
+.doctor{grid-row:1/3}
+.doctor video{display:block;width:100%;height:100%;aspect-ratio:2/3;object-fit:cover;object-position:50% 0;background:#000}
+.room{align-self:end}
+.room img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:0 60%;filter:grayscale(1)}
+.clinic-text{display:grid;gap:22px;padding-top:8px}.clinic-text h2{margin-bottom:8px}
+
+.spec{background:var(--mist);padding-block:var(--sec)}
+.head{display:grid;grid-template-columns:7fr 5fr;gap:20px clamp(40px,8vw,128px);align-items:end;margin-bottom:64px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.cards a{display:flex;flex-direction:column;height:100%;padding:40px 32px;background:#fff;text-decoration:none;transition:background-color .25s,color .25s}
+.cards h3{margin-bottom:12px;transition:color .25s}
+.cards p{margin-bottom:36px}
+.cards span{margin-top:auto;font-weight:500;color:var(--deep);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px;transition:color .25s}
+.cards .big{grid-column:span 2}
+.big a{padding:56px 48px}.big h3{font-size:2.375rem;margin-bottom:16px}.big p{font-size:1.1875rem;line-height:1.6;max-width:36ch;margin-bottom:56px}
+@media(hover:hover){.cards a:hover{background:var(--night);color:#d5dde8}.cards a:hover :is(h3,span){color:#fff}}
+
+.inv{background:var(--night);color:#d5dde8;padding-block:var(--sec)}
+.inv h2{color:#fff;margin-bottom:24px}
+.inv-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(56px,8vw,128px);align-items:center}
+.inv dl{margin:48px 0}
+.inv dl div{padding:22px 0;border-top:1px solid rgb(255 255 255/.18)}
+.inv dl div:last-child{border-bottom:1px solid rgb(255 255 255/.18)}
+.inv dt{font-size:1.375rem;line-height:1.3;color:#fff;margin-bottom:4px}
+.arch svg{width:100%;max-width:520px;margin:0 auto 36px}
+.arch label{display:block;text-align:center;color:#fff}
+.arch .fine{text-align:center;margin:28px auto 0}
+.ends{display:flex;justify-content:space-between;font-size:.9375rem}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:52px;margin:0;background:none;cursor:grab;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(#fff,#fff) 0/var(--v,0%) 100% no-repeat,rgb(255 255 255/.28)}
+input[type=range]::-moz-range-track{height:2px;background:linear-gradient(#fff,#fff) 0/var(--v,0%) 100% no-repeat,rgb(255 255 255/.28)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-12px;border-radius:50%;background:#fff;border:0}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:0}
+
+.len{padding-block:var(--sec)}
+.len-grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,8vw,128px);align-items:center}
+.smile img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:42% 50%}
+.smile figcaption{font-size:.9375rem;margin-top:14px}
+.len h2{margin-bottom:26px}.len .lead{margin-bottom:20px}.len .btn{margin:44px 0 20px}
+
+.how{background:var(--mist);padding-block:var(--sec)}
+.how-grid{display:grid;grid-template-columns:6fr 5fr;gap:clamp(40px,8vw,128px);align-items:center}
+.how ol{counter-reset:n;margin:48px 0}
+.how li{counter-increment:n;position:relative;padding:28px 0 28px 96px;border-top:1px solid var(--rule)}
+.how li:last-child{border-bottom:1px solid var(--rule)}
+.how li::before{content:counter(n);position:absolute;left:0;top:18px;font:400 3.25rem/1 var(--disp);color:var(--steel)}
+.how h3{margin-bottom:6px}
+.how figure img{width:100%;aspect-ratio:9/10;object-fit:cover;filter:grayscale(1)}
+.how figcaption{margin-top:22px;font:400 1.3125rem/1.45 var(--disp);color:var(--night);max-width:32ch}
+.how figcaption a{display:block;padding-block:11px;font:400 .9375rem/1.5 var(--body);text-underline-offset:5px}
+
+.end{background:var(--night);color:#d5dde8;padding-top:var(--sec)}
+.end h2{color:#fff;font-size:clamp(2.375rem,1.45rem + 3.1vw,4.125rem);margin-bottom:26px}
+.end-grid{display:grid;grid-template-columns:6fr 5fr;gap:clamp(56px,8vw,128px);align-items:start}
+.end .btn{margin-top:44px;min-height:68px;padding-inline:52px;font-size:1.125rem}
+.info div{padding:26px 0;border-top:1px solid rgb(255 255 255/.18)}
+.info dt{font:400 .9375rem/1.5 var(--body);color:#d5dde8;margin-bottom:6px}
+.info dd{font:400 1.25rem/1.6 var(--body);color:#fff}
+.info a{display:inline-block;padding-block:9px;text-decoration-thickness:1px;text-underline-offset:7px}
+.tel a{display:block;font-size:1.75rem;text-decoration:none}
+.info .map{font:400 1.0625rem/1.6 var(--body)}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:16px 40px;padding-block:96px 40px;font-size:.9375rem}
+footer img{width:160px;margin-right:auto}
+footer a{padding-block:11px;text-underline-offset:5px}
+footer p{flex-basis:100%;max-width:none}
+
+.bar{display:none}
+
+/* Abertura: o logo se monta, a haste se alinha e a tela se abre sobre a foto.
+   O bloco escuro termina exatamente em cima do texto do hero (--cut-r e --cut-b vêm do script). */
+@property --sweep{syntax:"<angle>";inherits:false;initial-value:0deg}
+.opening{display:none}
+.intro .opening{display:grid;place-items:center;position:fixed;inset:0;z-index:18;background:var(--night);animation:open .8s 1.75s cubic-bezier(.7,0,.2,1) both,gone 0s 2.6s both}
+.mark{position:relative;width:min(265px,68vw);aspect-ratio:265/80;animation:fade .3s 1.45s both}
+.mark i{position:absolute;inset:0;background:url(img/logo-branco.webp) 0 0/100% 100%}
+.mark i:nth-child(1){clip-path:polygon(evenodd,0 0,30.5% 0,30.5% 100%,0 100%,0 0,13% 10%,16.3% 10%,16.3% 60%,13% 60%,13% 10%);-webkit-mask:conic-gradient(from 88deg at 14.6% 50%,#000 var(--sweep),transparent 0);mask:conic-gradient(from 88deg at 14.6% 50%,#000 var(--sweep),transparent 0);animation:sweep .85s .1s cubic-bezier(.6,0,.2,1) both}
+.mark i:nth-child(2){clip-path:inset(10% 83.7% 40% 13%);transform-origin:14.6% 50%;animation:align .75s .35s cubic-bezier(.5,0,.1,1) both}
+.mark i:nth-child(3){animation:word .6s .7s cubic-bezier(.3,0,.2,1) both}
+.intro .top{animation:drop .5s 1.65s cubic-bezier(.2,.7,.2,1) both}
+.intro .hero-photo img{animation:settle 1.5s 1.75s cubic-bezier(.2,.7,.2,1) both}
+.intro .hero-text>*{animation:rise .6s 2.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sweep{from{--sweep:0deg}to{--sweep:360deg}}
+@keyframes align{from{opacity:0;transform:rotate(-38deg)}35%{opacity:1}to{transform:none}}
+@keyframes word{from{clip-path:inset(0 69% 0 31%)}to{clip-path:inset(0 0 0 31%)}}
+@keyframes fade{to{opacity:0}}
+@keyframes open{from{clip-path:inset(0)}to{clip-path:inset(0 var(--cut-r,0px) var(--cut-b,0px) 0)}}
+@keyframes gone{to{visibility:hidden}}
+@keyframes drop{from{transform:translateY(-100%)}}
+@keyframes settle{from{transform:scale(1.07)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+
+@media(max-width:1180px){.top nav{display:none}.top .btn{margin-left:auto}.cards{grid-template-columns:repeat(2,1fr)}.cards .big{grid-column:span 1}.big a{padding:44px 32px}}
+@media(max-width:940px){
+ .hero,.clinic-grid,.head,.inv-grid,.len-grid,.how-grid,.end-grid{grid-template-columns:minmax(0,1fr)}
+ .hero{min-height:0}.hero-text{padding:60px var(--gut) 56px}
+ .hero-photo{height:min(100vw,720px)}
+ .clinic-grid{grid-template-rows:none;gap:40px}.clinic-text{order:-1}.doctor{grid-row:auto}
+ .head{margin-bottom:44px}
+ .smile img,.how figure img{aspect-ratio:1}
+ .bar{display:block;position:fixed;inset:auto 0 0;z-index:15;background:#fff;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--rule);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+ .has-bar .top .btn{visibility:hidden}
+ .bar.on{transform:none;visibility:visible}.bar .btn{width:100%;min-height:56px}
+}
+@media(min-width:601px) and (max-width:940px){
+ .clinic-grid{grid-template-columns:1fr 1fr;gap:40px 28px}.clinic-text{grid-column:1/-1}
+ .room{align-self:stretch}.room img{height:100%}
+}
+@media(max-width:600px){
+ .top .wrap{height:76px;gap:12px}.brand img{width:128px}.top .btn{padding-inline:16px}
+ main .btn{width:100%;padding-inline:16px}
+ .cards{grid-template-columns:minmax(0,1fr)}.cards a,.big a{padding:34px 26px}.cards p,.big p{margin-bottom:26px}
+ .big h3{font-size:2rem}
+ .how li{padding-left:68px}
+}
+@media(max-width:350px){.top .btn{padding-inline:12px;font-size:.9375rem}.brand img{width:116px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
 <script>if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro')</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Dentist","name":"Icaraí Orto Center","telephone":["+55 21 2710-0462","+55 21 97700-6446"],"address":{"@type":"PostalAddress","streetAddress":"Rua Gavião Peixoto, 182, Center IV, sala 611","addressLocality":"Niterói","addressRegion":"RJ","addressCountry":"BR"},"openingHours":"Mo-Fr 09:00-18:00","sameAs":["https://www.instagram.com/icaraiortocenter/"]}
@@ -37,7 +208,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#inicio"><img src="img/logo.png" width="390" height="140" alt="Icaraí Orto Center, Odontologia Multiespecializada"></a>
+    <a class="brand" href="#inicio"><img src="img/logo.webp" width="390" height="140" alt="Icaraí Orto Center, Odontologia Multiespecializada"></a>
     <nav aria-label="Seções da página">
       <a href="#especialidades">Especialidades</a>
       <a href="#invisalign">Invisalign</a>
@@ -63,19 +234,19 @@
     <p class="note">Pelo WhatsApp. Atendimento de segunda a sexta, das 9h às 18h.</p>
   </div>
   <div class="hero-photo">
-    <img src="img/hero.jpg" srcset="img/hero-900.jpg 900w, img/hero.jpg 1440w" sizes="(max-width: 940px) 100vw, 52vw" width="1440" height="1440" fetchpriority="high" alt="Dr. Rogério Dal Bello sorrindo na clínica, com a marca Icaraí Orto Center iluminada na parede">
+    <img src="img/hero-1440.webp" srcset="img/hero-720.webp 720w, img/hero-900.webp 900w, img/hero-1440.webp 1440w" sizes="(max-width: 940px) 100vw, 52vw" width="1440" height="1440" fetchpriority="high" alt="Dr. Rogério Dal Bello sorrindo na clínica, com a marca Icaraí Orto Center iluminada na parede">
   </div>
 </section>
 
 <section class="clinic">
   <div class="wrap clinic-grid">
-    <figure class="doctor"><video id="retrato" src="img/dr-rogerio.mp4" poster="img/dr-rogerio-video.jpg" width="1080" height="1920" muted playsinline preload="none" disablepictureinpicture role="img" aria-label="Retrato em preto e branco do Dr. Rogério Dal Bello, sorrindo, de óculos, paletó e braços cruzados"></video></figure>
+    <figure class="doctor"><video id="retrato" src="img/dr-rogerio.mp4" poster="img/dr-rogerio-video.webp" width="1080" height="1920" muted playsinline preload="none" disablepictureinpicture aria-label="Retrato em preto e branco do Dr. Rogério Dal Bello, sorrindo, de óculos, paletó e braços cruzados"></video></figure>
     <div class="clinic-text">
       <h2>Dr. Rogério Dal Bello</h2>
       <p>É ele quem recebe os pacientes no consultório do Center IV.</p>
       <p>As especialidades da clínica ficam reunidas no mesmo endereço, com café e fraldário.</p>
     </div>
-    <figure class="room"><img src="img/consultorio.jpg" width="1080" height="1080" loading="lazy" alt="Consultório da Icaraí Orto Center, com cadeira odontológica e painel do Invisalign na parede"></figure>
+    <figure class="room"><img src="img/consultorio.webp" srcset="img/consultorio-720.webp 720w, img/consultorio.webp 1080w" sizes="(max-width: 940px) 100vw, 45vw" width="1080" height="1080" loading="lazy" alt="Consultório da Icaraí Orto Center, com cadeira odontológica e painel do Invisalign na parede"></figure>
   </div>
 </section>
 
@@ -127,7 +298,7 @@
 <section class="len" id="lentes">
   <div class="wrap len-grid">
     <figure class="smile">
-      <img src="img/sorriso.jpg" width="880" height="880" loading="lazy" alt="Mulher sorrindo">
+      <img src="img/sorriso.webp" srcset="img/sorriso-640.webp 640w, img/sorriso.webp 880w" sizes="(max-width: 940px) 100vw, 45vw" width="880" height="880" loading="lazy" alt="Mulher sorrindo">
       <figcaption>Imagem ilustrativa, publicada no perfil da clínica.</figcaption>
     </figure>
     <div>
@@ -152,7 +323,7 @@
       <a class="btn dark" data-msg="Olá! Quero agendar uma avaliação." href="https://wa.me/5521977006446">Agendar avaliação</a>
     </div>
     <figure>
-      <img src="img/atendimento.jpg" width="622" height="686" loading="lazy" alt="Dr. Rogério Dal Bello atendendo um paciente no consultório">
+      <img src="img/atendimento.webp" width="622" height="686" loading="lazy" alt="Dr. Rogério Dal Bello atendendo um paciente no consultório">
       <figcaption>“O desenho do sorriso sendo arquitetado, pouco a pouco.” <a href="https://www.instagram.com/icaraiortocenter/">@icaraiortocenter</a></figcaption>
     </figure>
   </div>
@@ -172,7 +343,7 @@
     </dl>
   </div>
   <footer class="wrap">
-    <img src="img/logo-branco.png" width="265" height="80" loading="lazy" alt="Icaraí Orto Center">
+    <img src="img/logo-branco.webp" width="265" height="80" loading="lazy" alt="Icaraí Orto Center">
     <a href="https://www.instagram.com/icaraiortocenter/">Instagram @icaraiortocenter</a>
     <p>Proposta visual criada pela BaronesLabs. Ainda não é o site oficial da clínica.</p>
   </footer>
