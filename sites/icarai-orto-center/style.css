@@ -125,7 +125,7 @@ footer p{flex-basis:100%}
 @media(max-width:940px){
  .hero,.clinic-grid,.head,.inv-grid,.len-grid,.how-grid,.end-grid{grid-template-columns:minmax(0,1fr)}
  .hero{min-height:0}.hero-text{padding:44px var(--gut) 40px}
- .hero-photo{aspect-ratio:1;border-bottom-left-radius:34vw;max-height:720px}
+ .hero-photo{height:min(100vw,720px);border-bottom-left-radius:34vw}
  .hero-photo img{object-position:0 0}
  .room img{aspect-ratio:5/4;border-bottom-left-radius:110px}
  .how figure img{aspect-ratio:1;object-position:50% 20%}
