@@ -89,9 +89,11 @@ def raminho(tipo):
     return f'<svg class="raminho" viewBox="0 0 48 36" aria-hidden="true">{ramo([(50,-3),(38,3),(28,3),(14,13)], [.25,.5,.76], 13, .7, f, w, .25)}</svg>'
 
 # ---------- peças ----------
-ABAS = [("capa","Capa"),("ano","Ano"),("metas","Metas"),("janeiro","Janeiro"),("semana","Semana"),("gastos","Gastos"),("habitos","Hábitos"),("notas","Notas")]
+ABAS = [("capa","Capa"),("ano","Ano"),("metas","Metas"),("janeiro","Meses"),("semana","Semana"),("gastos","Gastos"),("habitos","Hábitos"),("notas","Notas")]
+IDS = [m.lower().replace("ç", "c") for m in MESES]
 def pagina(id, titulo, corpo, campo="", tipo="folha"):
-    abas = "".join(f'<a href="#{i}"{" class=ativa" if i == id else ""}><span>{n}</span></a>' for i, n in ABAS)
+    aba = "janeiro" if id in IDS else id
+    abas = "".join(f'<a href="#{i}"{" class=ativa" if i == aba else ""}><span>{n}</span></a>' for i, n in ABAS)
     return f'<section class="pg" id="{id}">{raminho(tipo)}<header><h1>{titulo}</h1>{campo}</header><div class="corpo {id}">{corpo}</div><nav aria-label="Seções">{abas}</nav></section>'
 def campo(rot, larg): return f'<span class="campo">{rot}<i style="width:{larg}mm"></i></span>'
 def linhas(n, cx=False): return f'<ul class="linhas{" cx" if cx else ""}">' + "<li></li>"*n + "</ul>"
@@ -109,7 +111,7 @@ def capa():
 def ano():
     o = '<div class="meses">'
     for m in range(1, 13):
-        o += f'<div class="mes"><h2>{"<a href=#janeiro>Janeiro</a>" if m == 1 else MESES[m-1]}</h2><table><tr>' + "".join(f"<th>{d}</th>" for d in "STQQSSD") + "</tr>"
+        o += f'<div class="mes"><h2><a href="#{IDS[m-1]}">{MESES[m-1]}</a></h2><table><tr>' + "".join(f"<th>{d}</th>" for d in "STQQSSD") + "</tr>"
         for sem in cal.monthdatescalendar(ANO, m):
             o += "<tr>"
             for d in sem:
@@ -137,17 +139,20 @@ def metas():
     for t in ("Março", "Junho", "Setembro", "Dezembro"): o += f"<div><h3>{t}</h3>{linhas(5, True)}</div>"
     return pagina("metas", "Mapa de metas do ano", o + "</div>", tipo="flor")
 
-def janeiro():
+def mes(m):
+    semanas = cal.monthdatescalendar(ANO, m); alt = 177.5/len(semanas)   # 4, 5 ou 6 semanas na mesma altura total
     o = '<table class="grade"><tr>' + "".join(f"<th>{d}</th>" for d in DIAS) + "</tr>"
-    for sem in cal.monthdatescalendar(ANO, 1):
-        o += "<tr>"
+    for sem in semanas:
+        o += f'<tr style="height:{alt:.2f}mm">'
         for d in sem:
-            c = ("fora " if d.month != 1 else "") + ("fds" if d.weekday() > 4 else "")
-            f = f"<small>{FERIADOS[d]}</small>" if d in FERIADOS else ""
-            o += f'<td class="{c}{" fer" if f else ""}"><b>{d.day}</b>{f}</td>'
+            nome = {**FERIADOS, **FACULT}.get(d) if d.month == m else None
+            c = [k for k, v in (("fora", d.month != m), ("fds", d.weekday() > 4), ("fer", nome and d in FERIADOS)) if v]
+            o += f'<td class="{" ".join(c)}"><b>{d.day}</b>{f"<small>{nome}</small>" if nome else ""}</td>'
         o += "</tr>"
-    o += f'</table><div class="tres"><div><h2>Prioridades do mês</h2>{linhas(7, True)}</div><div><h2>Datas para lembrar</h2>{linhas(7)}</div><div><h2>Para fevereiro</h2>{linhas(7)}</div></div>'
-    return pagina("janeiro", "Janeiro", o, tipo="fruto")
+    prox = MESES[m].lower() if m < 12 else f"janeiro de {ANO+1}"
+    o += f'</table><div class="tres"><div><h2>Prioridades do mês</h2>{linhas(7, True)}</div><div><h2>Datas para lembrar</h2>{linhas(7)}</div><div><h2>Para {prox}</h2>{linhas(7)}</div></div>'
+    atalhos = '<div class="atalhos">' + "".join(f'<a href="#{IDS[i]}"{" class=aqui" if i == m-1 else ""}>{n[:3]}</a>' for i, n in enumerate(MESES)) + "</div>"
+    return pagina(IDS[m-1], MESES[m-1], o, atalhos, ("fruto", "folha", "flor")[(m-1) % 3])
 
 def semana():
     o = f'<div class="foco"><h2>Três prioridades da semana</h2>' + "".join(f"<p><b>{i}</b><i></i></p>" for i in (1, 2, 3)) + '</div><div class="dias">'
@@ -218,9 +223,10 @@ table{{border-collapse:collapse;width:100%;table-layout:fixed}} th{{font-weight:
 .area{{position:relative;background:{PAPEL};border-radius:3mm;padding:3.5mm 4.5mm;display:flex;flex-direction:column;justify-content:space-between}} .area h2{{font-size:16pt;color:{TERRA}}}
 .area p{{display:flex;align-items:flex-end;gap:2mm;height:7.4mm;font-size:8pt}} .area p i{{flex:1}} .area i{{border-bottom:.2mm solid #CDBB8A;height:5mm}}
 .tri{{display:grid;grid-template-columns:repeat(4,1fr);gap:6mm;margin-top:3mm}} .tri h3{{color:{TERRA}}}
-.grade th{{text-align:center;padding-bottom:2mm}} .grade td{{height:35.5mm;border:.25mm solid #D3C294;vertical-align:top;padding:1.6mm 2mm;background:{PAPEL}}}
+.grade th{{text-align:center;padding-bottom:2mm}} .grade td{{border:.25mm solid #D3C294;vertical-align:top;padding:1.6mm 2mm;background:{PAPEL}}}
 .grade b{{font:600 17pt/1 Cormorant;font-variant-numeric:lining-nums;color:{MUSGO};display:block}} .grade .fds{{background:#F1E8D0}} .grade .fds b,.grade .fer b{{color:{TERRA}}}
 .grade td.fora{{background:none}} .grade td.fora b{{color:#A39C7C;font-weight:500}} .grade small{{font-size:7pt;line-height:1.2;display:block;margin-top:.8mm;color:#8E4229}}
+.atalhos{{position:absolute;left:78mm;width:98mm;bottom:1mm;display:flex}} .atalhos a{{flex:1;height:7mm;line-height:7mm;text-align:center;font-size:8pt;font-weight:500;border-radius:1.5mm;color:#6A7047}} .atalhos .aqui{{background:{MUSGO};color:{PAPEL}}}
 .tres{{position:absolute;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8mm}}
 .foco{{background:{MUSGO};border-radius:3mm;padding:4mm 6mm 6mm;display:grid;grid-template-columns:repeat(3,1fr);column-gap:7mm;height:27mm}} .foco h2{{grid-column:1/-1;color:{PAPEL}}}
 .foco p{{display:flex;gap:2mm;align-items:flex-end}} .foco b{{font:600 15pt/1 Cormorant;font-variant-numeric:lining-nums;color:#E2CB93}} .foco i{{flex:1;border-bottom:.25mm solid #E2CB93}}
@@ -238,5 +244,5 @@ table{{border-collapse:collapse;width:100%;table-layout:fixed}} th{{font-weight:
 .hab u{{display:inline-block;width:4.6mm;height:4.6mm;border:.28mm solid {SALVIA};border-radius:50%;vertical-align:middle}} .hab .tot td{{background:#E9E0C8!important;height:8mm;border-left:.2mm solid {CREME}}}
 .notas svg{{width:176mm;height:236mm}}
 """
-html = f'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Planner 2027</title><style>{CSS}</style></head><body>' + "".join(f() for f in (capa, ano, metas, janeiro, semana, gastos, habitos, notas)) + "</body></html>"
+html = f'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Planner 2027</title><style>{CSS}</style></head><body>' + "".join([capa(), ano(), metas(), *map(mes, range(1, 13)), semana(), gastos(), habitos(), notas()]) + "</body></html>"
 (AQUI/"planner-2027.html").write_text(html, encoding="utf-8")
