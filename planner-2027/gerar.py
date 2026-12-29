@@ -1,8 +1,12 @@
 """Gera planner-2027.html (depois: node exportar.js para o PDF). Medidas em mm."""
-import base64, calendar, datetime as dt, math, pathlib, random
+import base64, calendar, datetime as dt, math, pathlib, random, sys
 AQUI = pathlib.Path(__file__).parent
 ANO = 2027
+COM_SEMANAS = True                    # False: uma única página de semana, sem data
+NOTAS = 4                             # páginas pontilhadas no fim
+FUNDO_BRANCO = "--branco" in sys.argv # gasta menos tinta na impressora
 CREME, PAPEL, MUSGO, MUSGO2, SALVIA, TERRA, OURO = "#F6F0E1", "#FCF8EE", "#4A5530", "#343D21", "#7F8A58", "#AE5637", "#C6A560"
+if FUNDO_BRANCO: CREME = PAPEL = "#FFFFFF"
 MESES = "Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro".split()
 DIAS = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"]
 
@@ -15,11 +19,21 @@ def pascoa(a):
     m, r = divmod(d + e - 7*f + 114, 31)
     return dt.date(a, m, r+1)
 P = pascoa(ANO); D = lambda m, d: dt.date(ANO, m, d); mais = lambda n: P + dt.timedelta(n)
-FERIADOS = {D(1,1): "Confraternização Universal", mais(-2): "Sexta-feira Santa", D(4,21): "Tiradentes",
-  D(5,1): "Dia do Trabalho", D(9,7): "Independência", D(10,12): "N. Sra. Aparecida", D(11,2): "Finados",
-  D(11,15): "Proclamação da República", D(11,20): "Consciência Negra", D(12,25): "Natal"}
-FACULT = {mais(-48): "Carnaval (segunda)", mais(-47): "Carnaval (terça)", mais(60): "Corpus Christi"}
+domingo2 = lambda m: D(m, 1) + dt.timedelta((6 - D(m, 1).weekday()) % 7 + 7)
+FERIADOS = {D(1,1): "Ano-Novo", D(4,21): "Tiradentes", D(5,1): "Dia do Trabalho", D(9,7): "Independência",
+  D(10,12): "N. Sra. Aparecida", D(11,2): "Finados", D(11,15): "República", D(11,20): "Consciência Negra", D(12,25): "Natal"}
+RELIGIOSO = {mais(-2): "Sexta-feira Santa"}   # feriado por lei do município
+FACULT = {mais(-47): "Carnaval, facultativo", mais(60): "Corpus Christi, facultativo"}
+COMERCIO = {P: "Páscoa", domingo2(5): "Dia das Mães", D(6,12): "Dia dos Namorados", domingo2(8): "Dia dos Pais",
+  D(11,1) + dt.timedelta((3 - D(11,1).weekday()) % 7 + 22): "Black Friday"}   # não são feriado
+NOMES = {**FERIADOS, **RELIGIOSO, **FACULT, **COMERCIO}
+def tipo(d): return next((k for k, g in (("fer", FERIADOS), ("rel", RELIGIOSO), ("fac", FACULT), ("com", COMERCIO)) if d in g), "")
 cal = calendar.Calendar(firstweekday=0)
+# segundas-feiras de todas as semanas que tocam o ano; cada uma pertence ao mês da sua segunda
+_seg = D(1,1) - dt.timedelta(D(1,1).weekday())
+SEMANAS = [d for d in (_seg + dt.timedelta(7*i) for i in range(54)) if d.year <= ANO]
+mes_da = lambda seg: 1 if seg.year < ANO else seg.month
+id_sem = lambda d: f"semana-{(d - _seg).days//7 + 1}" if COM_SEMANAS else "semana"
 
 # ---------- botânica ----------
 R = random.Random(27)
@@ -92,14 +106,17 @@ def raminho(tipo):
 ABAS = [("capa","Capa"),("ano","Ano"),("metas","Metas"),("janeiro","Meses"),("semana","Semana"),("gastos","Gastos"),("habitos","Hábitos"),("notas","Notas")]
 IDS = [m.lower().replace("ç", "c") for m in MESES]
 TIPOS = ("fruto", "folha", "flor")
-def destino(aba, m):   # as abas mensais levam ao mesmo mês em que a pessoa está
+def destino(aba, m):
+    if aba == "semana": return id_sem(next(d for d in SEMANAS if mes_da(d) == m))
+    return _destino(aba, m)
+def _destino(aba, m):   # as abas mensais levam ao mesmo mês em que a pessoa está
     return IDS[m-1] if aba == "janeiro" else f"{aba}-{IDS[m-1]}" if aba in ("gastos", "habitos") else aba
 def atalhos(aba, m):
     return '<div class="atalhos">' + "".join(f'<a href="#{destino(aba, i)}"{" class=aqui" if i == m else ""}>{n[:3]}</a>' for i, n in enumerate(MESES, 1)) + "</div>"
 def pagina(id, titulo, corpo, campo="", tipo="folha", aba=None, m=1):
     aba = aba or id
     abas = "".join(f'<a href="#{destino(i, m)}"{" class=ativa" if i == aba else ""}><span>{n}</span></a>' for i, n in ABAS)
-    return f'<section class="pg{" mensal" if "-" in id else ""}" id="{id}">{raminho(tipo)}<header><h1>{titulo}</h1>{campo}</header><div class="corpo {id}">{corpo}</div><nav aria-label="Seções">{abas}</nav></section>'
+    return f'<section class="pg{" mensal" if "atalhos" in campo and aba != "janeiro" else ""}" id="{id}">{raminho(tipo)}<header><h1>{titulo}</h1>{campo}</header><div class="corpo {aba}">{corpo}</div><nav aria-label="Seções">{abas}</nav></section>'
 def campo(rot, larg): return f'<span class="campo">{rot}<i style="width:{larg}mm"></i></span>'
 def linhas(n, cx=False): return f'<ul class="linhas{" cx" if cx else ""}">' + "<li></li>"*n + "</ul>"
 
@@ -120,14 +137,13 @@ def ano():
         for sem in cal.monthdatescalendar(ANO, m):
             o += "<tr>"
             for d in sem:
-                c = "fer" if d in FERIADOS else "fac" if d in FACULT else "fds" if d.weekday() > 4 else ""
+                c = tipo(d) or ("fds" if d.weekday() > 4 else "")
                 o += f'<td class="{c}"><b>{d.day}</b></td>' if d.month == m else "<td></td>"
             o += "</tr>"
         o += "</table></div>"
-    o += '</div><div class="lista-fer"><h2>Feriados nacionais e pontos facultativos</h2><ol>'
-    for d, n in sorted({**FERIADOS, **FACULT}.items()):
-        o += f'<li class="{"fac" if d in FACULT else "fer"}"><b>{d.day:02}/{d.month:02}</b> {n}</li>'
-    return pagina("ano", "Visão do ano", o + "</ol></div>")
+    def grupo(t, g): return f"<div><h3>{t}</h3><ol>" + "".join(f'<li class="{tipo(d)}"><b>{d.day}/{d.month}</b> {n}</li>' for d, n in sorted(g.items())) + "</ol></div>"
+    o += '</div><div class="lista-fer">' + grupo("Feriados nacionais", FERIADOS) + "<div>" + grupo("Feriado por lei do município", RELIGIOSO) + grupo("Ponto facultativo", FACULT) + "</div>" + grupo("Datas do comércio", COMERCIO)
+    return pagina("ano", "Visão do ano", o + "</div>")
 
 def metas():
     areas = ["Saúde", "Trabalho", "Dinheiro", "Família e amigos", "Estudos", "Lazer e viagens"]
@@ -150,19 +166,30 @@ def mes(m):
     for sem in semanas:
         o += f'<tr style="height:{alt:.2f}mm">'
         for d in sem:
-            nome = {**FERIADOS, **FACULT}.get(d) if d.month == m else None
-            c = [k for k, v in (("fora", d.month != m), ("fds", d.weekday() > 4), ("fer", nome and d in FERIADOS)) if v]
-            o += f'<td class="{" ".join(c)}"><b>{d.day}</b>{f"<small>{nome}</small>" if nome else ""}</td>'
+            nome = NOMES.get(d) if d.month == m else None
+            c = [k for k, v in (("fora", d.month != m), ("fds", d.weekday() > 4), (tipo(d), nome)) if v]
+            o += f'<td class="{" ".join(c)}"><b><a href="#{id_sem(d)}">{d.day}</a></b>{f"<small>{nome}</small>" if nome else ""}</td>'
         o += "</tr>"
     prox = MESES[m].lower() if m < 12 else f"janeiro de {ANO+1}"
     o += f'</table><div class="tres"><div><h2>Prioridades do mês</h2>{linhas(7, True)}</div><div><h2>Datas para lembrar</h2>{linhas(7)}</div><div><h2>Para {prox}</h2>{linhas(7)}</div></div>'
     return pagina(IDS[m-1], MESES[m-1], o, atalhos("janeiro", m), TIPOS[(m-1) % 3], "janeiro", m)
 
-def semana():
+def semana(seg=None):
+    dias = [seg + dt.timedelta(i) for i in range(7)] if seg else [None]*7
     o = f'<div class="foco"><h2>Três prioridades da semana</h2>' + "".join(f"<p><b>{i}</b><i></i></p>" for i in (1, 2, 3)) + '</div><div class="dias">'
-    for d in DIAS: o += f'<div class="{"fds" if d in DIAS[5:] else ""}"><h2>{d}<i></i></h2>{linhas(6, True)}</div>'
+    for i, d in enumerate(dias):
+        nome = NOMES.get(d)
+        o += f'<div class="{"fds" if i > 4 or d in FERIADOS or d in RELIGIOSO else ""}{" com" if d in COMERCIO else ""}"><h2>{DIAS[i]}{f"<small>{nome}</small>" if nome else ""}<i>{d.day if d else ""}</i></h2>{linhas(6, True)}</div>'
     o += f'<div class="prox"><h2>Fica para a próxima</h2>{linhas(6)}</div></div>'
-    return pagina("semana", "Minha semana", o, campo("De", 20)+campo("a", 20))
+    if not seg: return pagina("semana", "Minha semana", o, campo("De", 20)+campo("a", 20))
+    fim, m, k = dias[6], mes_da(seg), SEMANAS.index(seg)
+    ab = lambda d: MESES[d.month-1][:3].lower()
+    t = f"{seg.day} a {fim.day} de {MESES[fim.month-1].lower()}" if seg.month == fim.month else f"{seg.day} de {ab(seg)}. a {fim.day} de {ab(fim)}."
+    nav = '<div class="atalhos sem">'
+    if k: nav += f'<a href="#{id_sem(SEMANAS[k-1])}" class="seta" aria-label="Semana anterior">‹</a>'
+    nav += "".join(f'<a href="#{id_sem(d)}"{" class=aqui" if d == seg else ""}>{d.day}/{d.month}</a>' for d in SEMANAS if mes_da(d) == m)
+    if k < len(SEMANAS)-1: nav += f'<a href="#{id_sem(SEMANAS[k+1])}" class="seta" aria-label="Próxima semana">›</a>'
+    return pagina(id_sem(seg), t, o, nav + "</div>", TIPOS[k % 3], "semana", m)
 
 def gastos(m):
     vazio = lambda n, k: ("<tr>" + "<td></td>"*k + "</tr>")*n
@@ -182,9 +209,9 @@ def habitos(m):
     o += '<tr class="tot"><td class="n">Total</td>' + "<td></td>"*H + '<td class="obs"></td></tr></table>'
     return pagina(f"habitos-{IDS[m-1]}", f"Hábitos de {MESES[m-1].lower()}", '<p class="dica">Escreva um hábito em cada coluna e pinte o círculo nos dias em que cumprir.</p>' + o, atalhos("habitos", m), TIPOS[m % 3], "habitos", m)
 
-def notas():
+def notas(i=1):
     c = "".join(f'<circle cx="{.5+5*i}" cy="{.5+5*j}" r=".26"/>' for j in range(48) for i in range(36))
-    return pagina("notas", "Anotações", f'<svg viewBox="0 0 176 236" fill="#A08C58" aria-hidden="true">{c}</svg>', campo("Data", 30))
+    return pagina("notas" if i == 1 else f"notas-{i}", "Anotações", f'<svg viewBox="0 0 176 236" fill="#A08C58" aria-hidden="true">{c}</svg>', campo("Data", 30), aba="notas")
 
 # ---------- estilo ----------
 def fonte(fam, arq, peso, est="normal"):
@@ -221,19 +248,21 @@ table{{border-collapse:collapse;width:100%;table-layout:fixed}} th{{font-weight:
 .mes h2{{font-size:16pt;border-bottom:.3mm solid {OURO};padding-bottom:.8mm;margin-bottom:.8mm}}
 .mes th,.mes td{{text-align:center;height:5.5mm;font-size:8pt;line-height:5mm}} .mes th{{color:#6A7047;font-size:7.5pt}}
 .mes b{{display:inline-block;width:5mm;height:5mm;border-radius:50%;font-weight:400}} .mes .fds b{{color:{TERRA}}}
-.mes .fer b{{background:{TERRA};color:#fff;font-weight:600}} .mes .fac b{{background:#E2CB93;color:{MUSGO2};font-weight:600}}
-.lista-fer{{position:absolute;bottom:0;left:0;right:0;background:{PAPEL};border-radius:3mm;padding:4mm 5mm}}
-.lista-fer ol{{list-style:none;columns:3;column-gap:5mm;margin-top:2mm}} .lista-fer li{{line-height:4.7mm;break-inside:avoid;font-size:8pt;white-space:nowrap}}
-.lista-fer li::before{{content:"";display:inline-block;width:2.2mm;height:2.2mm;border-radius:50%;background:{TERRA};margin-right:1.6mm}} .lista-fer .fac::before{{background:#E2CB93}} .lista-fer b{{font-weight:600}}
+.mes .fer b{{background:{TERRA};color:#fff;font-weight:600}} .mes .rel b{{box-shadow:inset 0 0 0 .4mm {TERRA};color:{TERRA};font-weight:600}} .mes .com b{{background:#D3D8B8;font-weight:600}} .mes .fac b{{background:#E2CB93;color:{MUSGO2};font-weight:600}}
+.lista-fer{{position:absolute;bottom:0;left:0;right:0;background:{PAPEL};border-radius:3mm;padding:3.5mm 4mm;display:grid;grid-template-columns:77mm 50mm 36mm;justify-content:space-between}}
+.lista-fer ol{{list-style:none;margin-top:1mm}} .lista-fer>div:first-child ol{{columns:2;column-gap:2mm}} .lista-fer>div>div+div{{margin-top:1.8mm}} .lista-fer li{{line-height:4.7mm;break-inside:avoid;font-size:8pt;white-space:nowrap}} .lista-fer b{{font-weight:600}}
+.lista-fer li::before{{content:"";display:inline-block;width:2.4mm;height:2.4mm;border-radius:50%;background:{TERRA};margin-right:1.6mm;vertical-align:-.2mm}} .lista-fer .rel::before{{background:none;box-shadow:inset 0 0 0 .4mm {TERRA}}} .lista-fer .fac::before{{background:#E2CB93}} .lista-fer .com::before{{background:#D3D8B8}}
 .palavra{{display:flex;align-items:flex-end;gap:4mm;margin-bottom:6mm}} .palavra i{{flex:1;border-bottom:.3mm solid {OURO}}}
 .mapa{{position:relative;height:174mm;display:grid;grid-template-columns:77mm 77mm;justify-content:space-between;row-gap:4mm;margin-bottom:6mm}} .mapa svg{{position:absolute;inset:0;width:176mm;height:174mm}}
 .area{{position:relative;background:{PAPEL};border-radius:3mm;padding:3.5mm 4.5mm;display:flex;flex-direction:column;justify-content:space-between}} .area h2{{font-size:16pt;color:{TERRA}}}
 .area p{{display:flex;align-items:flex-end;gap:2mm;height:7.4mm;font-size:8pt}} .area p i{{flex:1}} .area i{{border-bottom:.2mm solid #CDBB8A;height:5mm}}
 .tri{{display:grid;grid-template-columns:repeat(4,1fr);gap:6mm;margin-top:3mm}} .tri h3{{color:{TERRA}}}
 .grade th{{text-align:center;padding-bottom:2mm}} .grade td{{border:.25mm solid #D3C294;vertical-align:top;padding:1.6mm 2mm;background:{PAPEL}}}
-.grade b{{font:600 17pt/1 Cormorant;font-variant-numeric:lining-nums;color:{MUSGO};display:block}} .grade .fds{{background:#F1E8D0}} .grade .fds b,.grade .fer b{{color:{TERRA}}}
-.grade td.fora{{background:none}} .grade td.fora b{{color:#A39C7C;font-weight:500}} .grade small{{font-size:7pt;line-height:1.2;display:block;margin-top:.8mm;color:#8E4229}}
+.grade b{{font:600 17pt/1 Cormorant;font-variant-numeric:lining-nums;color:{MUSGO};display:block}} .grade .fds{{background:#F1E8D0}} .grade .fds b,.grade .fer b,.grade .rel b{{color:{TERRA}}}
+.grade td.fora{{background:none}} .grade td.fora b{{color:#A39C7C;font-weight:500}} .grade small{{font-size:7pt;line-height:1.2;display:block;margin-top:.8mm;color:#8E4229}} .grade .com small,.dias .com small{{color:{MUSGO}!important}}
 .atalhos{{position:absolute;left:78mm;width:98mm;bottom:1mm;display:flex}} .atalhos a{{flex:1;height:7mm;line-height:7mm;text-align:center;font-size:8pt;font-weight:500;border-radius:1.5mm;color:#6A7047}} .atalhos .aqui{{background:{MUSGO};color:{PAPEL}}}
+.atalhos.sem{{justify-content:flex-end}} .atalhos.sem a{{flex:0 0 11.5mm}} .atalhos.sem .seta{{flex-basis:8mm;font-size:13pt;line-height:6mm}}
+.dias h2 small{{font:400 7.5pt Figtree;color:#8E4229;flex:1;padding:0 2mm .4mm}} .dias h2 i{{text-align:center;font-size:13pt;line-height:4.4mm}}
 .mensal h1{{font-size:29pt}} .mensal .atalhos{{left:91mm;width:85mm}}
 .tres{{position:absolute;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8mm}}
 .foco{{background:{MUSGO};border-radius:3mm;padding:4mm 6mm 6mm;display:grid;grid-template-columns:repeat(3,1fr);column-gap:7mm;height:27mm}} .foco h2{{grid-column:1/-1;color:{PAPEL}}}
@@ -253,5 +282,7 @@ table{{border-collapse:collapse;width:100%;table-layout:fixed}} th{{font-weight:
 .hab u{{display:inline-block;width:4.6mm;height:4.6mm;border:.28mm solid {SALVIA};border-radius:50%;vertical-align:middle}} .hab .tot td{{background:#E9E0C8!important;height:8mm;border-left:.2mm solid {CREME}}}
 .notas svg{{width:176mm;height:236mm}}
 """
-html = f'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Planner 2027</title><style>{CSS}</style></head><body>' + "".join([capa(), ano(), metas(), *map(mes, range(1, 13)), semana(), *map(gastos, range(1, 13)), *map(habitos, range(1, 13)), notas()]) + "</body></html>"
-(AQUI/"planner-2027.html").write_text(html, encoding="utf-8")
+html = f'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Planner 2027</title><style>{CSS}</style></head><body>' + "".join([capa(), ano(), metas(), 
+    *(p for m in range(1, 13) for p in [mes(m), *(semana(d) for d in SEMANAS if COM_SEMANAS and mes_da(d) == m), gastos(m), habitos(m)]),
+    *([] if COM_SEMANAS else [semana()]), *(notas(i+1) for i in range(NOTAS))]) + "</body></html>"
+(AQUI/f"planner-2027{'-branco' if FUNDO_BRANCO else ''}.html").write_text(html, encoding="utf-8")

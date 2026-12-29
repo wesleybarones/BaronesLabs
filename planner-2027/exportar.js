@@ -1,7 +1,8 @@
 const { chromium } = require('playwright'), path = require('path');
+const nome = 'planner-2027' + (process.argv.includes('--branco') ? '-branco' : '');
 (async () => {
   const b = await chromium.launch(), p = await b.newPage();
-  await p.goto('file://' + path.join(__dirname, 'planner-2027.html'));
+  await p.goto('file://' + path.join(__dirname, nome + '.html'));
   await p.evaluate(() => document.fonts.ready);
   await p.emulateMedia({ media: 'print' });
   // nada pode sair da área da página nem invadir as abas
@@ -11,6 +12,6 @@ const { chromium } = require('playwright'), path = require('path');
       .map(e => c.className + ' ' + e.tagName + ' ' + e.textContent.slice(0, 20));
   })));
   console.log('título sobre atalhos:', await p.evaluate(() => [...document.querySelectorAll('.atalhos')].filter(a => { const g = document.createRange(); g.selectNodeContents(a.parentNode.querySelector('h1')); return g.getBoundingClientRect().right + 6 > a.getBoundingClientRect().left; }).map(a => a.closest('section').id)));
-  await p.pdf({ path: path.join(__dirname, 'planner-2027.pdf'), preferCSSPageSize: true, printBackground: true, outline: true, tagged: true });
+  await p.pdf({ path: path.join(__dirname, nome + '.pdf'), preferCSSPageSize: true, printBackground: true, outline: true, tagged: true });
   await b.close();
 })();
