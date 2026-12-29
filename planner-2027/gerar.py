@@ -91,10 +91,15 @@ def raminho(tipo):
 # ---------- peças ----------
 ABAS = [("capa","Capa"),("ano","Ano"),("metas","Metas"),("janeiro","Meses"),("semana","Semana"),("gastos","Gastos"),("habitos","Hábitos"),("notas","Notas")]
 IDS = [m.lower().replace("ç", "c") for m in MESES]
-def pagina(id, titulo, corpo, campo="", tipo="folha"):
-    aba = "janeiro" if id in IDS else id
-    abas = "".join(f'<a href="#{i}"{" class=ativa" if i == aba else ""}><span>{n}</span></a>' for i, n in ABAS)
-    return f'<section class="pg" id="{id}">{raminho(tipo)}<header><h1>{titulo}</h1>{campo}</header><div class="corpo {id}">{corpo}</div><nav aria-label="Seções">{abas}</nav></section>'
+TIPOS = ("fruto", "folha", "flor")
+def destino(aba, m):   # as abas mensais levam ao mesmo mês em que a pessoa está
+    return IDS[m-1] if aba == "janeiro" else f"{aba}-{IDS[m-1]}" if aba in ("gastos", "habitos") else aba
+def atalhos(aba, m):
+    return '<div class="atalhos">' + "".join(f'<a href="#{destino(aba, i)}"{" class=aqui" if i == m else ""}>{n[:3]}</a>' for i, n in enumerate(MESES, 1)) + "</div>"
+def pagina(id, titulo, corpo, campo="", tipo="folha", aba=None, m=1):
+    aba = aba or id
+    abas = "".join(f'<a href="#{destino(i, m)}"{" class=ativa" if i == aba else ""}><span>{n}</span></a>' for i, n in ABAS)
+    return f'<section class="pg{" mensal" if "-" in id else ""}" id="{id}">{raminho(tipo)}<header><h1>{titulo}</h1>{campo}</header><div class="corpo {id}">{corpo}</div><nav aria-label="Seções">{abas}</nav></section>'
 def campo(rot, larg): return f'<span class="campo">{rot}<i style="width:{larg}mm"></i></span>'
 def linhas(n, cx=False): return f'<ul class="linhas{" cx" if cx else ""}">' + "<li></li>"*n + "</ul>"
 
@@ -151,8 +156,7 @@ def mes(m):
         o += "</tr>"
     prox = MESES[m].lower() if m < 12 else f"janeiro de {ANO+1}"
     o += f'</table><div class="tres"><div><h2>Prioridades do mês</h2>{linhas(7, True)}</div><div><h2>Datas para lembrar</h2>{linhas(7)}</div><div><h2>Para {prox}</h2>{linhas(7)}</div></div>'
-    atalhos = '<div class="atalhos">' + "".join(f'<a href="#{IDS[i]}"{" class=aqui" if i == m-1 else ""}>{n[:3]}</a>' for i, n in enumerate(MESES)) + "</div>"
-    return pagina(IDS[m-1], MESES[m-1], o, atalhos, ("fruto", "folha", "flor")[(m-1) % 3])
+    return pagina(IDS[m-1], MESES[m-1], o, atalhos("janeiro", m), TIPOS[(m-1) % 3], "janeiro", m)
 
 def semana():
     o = f'<div class="foco"><h2>Três prioridades da semana</h2>' + "".join(f"<p><b>{i}</b><i></i></p>" for i in (1, 2, 3)) + '</div><div class="dias">'
@@ -160,20 +164,23 @@ def semana():
     o += f'<div class="prox"><h2>Fica para a próxima</h2>{linhas(6)}</div></div>'
     return pagina("semana", "Minha semana", o, campo("De", 20)+campo("a", 20))
 
-def gastos():
+def gastos(m):
     vazio = lambda n, k: ("<tr>" + "<td></td>"*k + "</tr>")*n
     o = '<div class="dois"><div><h2>Entrou</h2><table class="tab"><tr><th>De onde veio</th><th class="v">Valor (R$)</th></tr>' + vazio(4, 2) + '</table>'
     o += '<table class="resumo">' + "".join(f"<tr><td>{r}</td><td></td></tr>" for r in ("Total que entrou", "Contas fixas", "Gastos do dia a dia", "Sobrou")) + "</table></div>"
     o += '<div><h2>Contas fixas</h2><table class="tab"><tr><th>Conta</th><th class="d">Vence</th><th class="v">Valor (R$)</th><th class="p">Paga</th></tr>' + ('<tr><td></td><td></td><td></td><td class="p"><u></u></td></tr>')*9 + "</table></div></div>"
     o += '<h2>Gastos do dia a dia</h2><table class="tab dia"><tr><th class="d">Dia</th><th>O que foi</th><th class="c">Categoria</th><th class="c">Como paguei</th><th class="v">Valor (R$)</th></tr>' + vazio(24, 5)
-    return pagina("gastos", "Gastos do mês", o + '<tr class="tot"><td colspan="4">Total do dia a dia</td><td></td></tr></table>', campo("Mês", 38), "flor")
+    return pagina(f"gastos-{IDS[m-1]}", f"Gastos de {MESES[m-1].lower()}", o + '<tr class="tot"><td colspan="4">Total do dia a dia</td><td></td></tr></table>', atalhos("gastos", m), TIPOS[(m+1) % 3], "gastos", m)
 
-def habitos():
+def habitos(m):
     H = 7
     o = '<table class="hab"><tr><th class="n">Dia</th>' + "<th><i></i><i></i></th>"*H + '<th class="obs">Como foi o dia</th></tr>'
-    for d in range(1, 32): o += f'<tr><td class="n">{d}</td>' + "<td><u></u></td>"*H + '<td class="obs"></td></tr>'
+    n = calendar.monthrange(ANO, m)[1]
+    for d in range(1, n+1):
+        ds = dt.date(ANO, m, d).weekday(); c = " class=dom" if ds == 6 else ""
+        o += f'<tr{c} style="height:{204.6/n:.3f}mm"><td class="n{" fds" if ds > 4 else ""}"><b>{d}</b>{DIAS[ds][:3].lower()}</td>' + "<td><u></u></td>"*H + '<td class="obs"></td></tr>'
     o += '<tr class="tot"><td class="n">Total</td>' + "<td></td>"*H + '<td class="obs"></td></tr></table>'
-    return pagina("habitos", "Meus hábitos", '<p class="dica">Escreva um hábito em cada coluna e pinte o círculo nos dias em que cumprir.</p>' + o, campo("Mês", 38), "fruto")
+    return pagina(f"habitos-{IDS[m-1]}", f"Hábitos de {MESES[m-1].lower()}", '<p class="dica">Escreva um hábito em cada coluna e pinte o círculo nos dias em que cumprir.</p>' + o, atalhos("habitos", m), TIPOS[m % 3], "habitos", m)
 
 def notas():
     c = "".join(f'<circle cx="{.5+5*i}" cy="{.5+5*j}" r=".26"/>' for j in range(48) for i in range(36))
@@ -227,6 +234,7 @@ table{{border-collapse:collapse;width:100%;table-layout:fixed}} th{{font-weight:
 .grade b{{font:600 17pt/1 Cormorant;font-variant-numeric:lining-nums;color:{MUSGO};display:block}} .grade .fds{{background:#F1E8D0}} .grade .fds b,.grade .fer b{{color:{TERRA}}}
 .grade td.fora{{background:none}} .grade td.fora b{{color:#A39C7C;font-weight:500}} .grade small{{font-size:7pt;line-height:1.2;display:block;margin-top:.8mm;color:#8E4229}}
 .atalhos{{position:absolute;left:78mm;width:98mm;bottom:1mm;display:flex}} .atalhos a{{flex:1;height:7mm;line-height:7mm;text-align:center;font-size:8pt;font-weight:500;border-radius:1.5mm;color:#6A7047}} .atalhos .aqui{{background:{MUSGO};color:{PAPEL}}}
+.mensal h1{{font-size:29pt}} .mensal .atalhos{{left:91mm;width:85mm}}
 .tres{{position:absolute;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8mm}}
 .foco{{background:{MUSGO};border-radius:3mm;padding:4mm 6mm 6mm;display:grid;grid-template-columns:repeat(3,1fr);column-gap:7mm;height:27mm}} .foco h2{{grid-column:1/-1;color:{PAPEL}}}
 .foco p{{display:flex;gap:2mm;align-items:flex-end}} .foco b{{font:600 15pt/1 Cormorant;font-variant-numeric:lining-nums;color:#E2CB93}} .foco i{{flex:1;border-bottom:.25mm solid #E2CB93}}
@@ -238,11 +246,12 @@ table{{border-collapse:collapse;width:100%;table-layout:fixed}} th{{font-weight:
 .tab u{{display:inline-block;width:3.2mm;height:3.2mm;border:.28mm solid {SALVIA};border-radius:.7mm;background:{PAPEL};vertical-align:middle}}
 .resumo{{margin-top:4mm;background:{PAPEL};border-radius:3mm}} .resumo td{{height:6.4mm;padding:0 3mm;border-bottom:.2mm solid #E0D3AE}} .resumo tr:last-child td{{border-bottom:0;font-weight:600;color:#8E4229}} .resumo td:last-child{{border-left:.2mm solid #E0D3AE}}
 .tab.dia .tot td{{border-bottom:0;background:#E9E0C8;font-weight:600;padding:0 3mm;height:7mm}} .dia tr:nth-child(2n) td{{background:#FAF5E7}}
-.dica{{margin-bottom:3mm}} .hab .n{{width:11mm;text-align:center;font-weight:500}} .hab .obs{{width:46mm;text-align:left;padding-left:3mm}}
+.dica{{margin-bottom:3mm}} .hab .n{{width:15mm;text-align:left;padding-left:1.5mm;white-space:nowrap}} .hab td.n b{{display:inline-block;width:5mm;font-weight:600}} .hab .fds{{color:#9A4527}} .hab .dom td{{border-bottom:.35mm solid {OURO}}}
+.hab .obs{{width:42mm;text-align:left;padding-left:3mm}}
 .hab th{{height:17mm;vertical-align:bottom;padding-bottom:1.5mm;border-bottom:.35mm solid {OURO}}} .hab th i{{display:block;height:6.4mm;margin:0 1.2mm;border-bottom:.2mm solid #B59A58}}
-.hab td{{height:6.6mm;text-align:center;border-bottom:.2mm solid #DDCFA6;line-height:0}} .hab tr:nth-child(odd):not(:first-child) td{{background:{PAPEL}}} .hab td.n{{line-height:1}}
+.hab td{{text-align:center;border-bottom:.2mm solid #DDCFA6;line-height:0}} .hab tr:nth-child(odd):not(:first-child) td{{background:{PAPEL}}} .hab td.n{{line-height:1}}
 .hab u{{display:inline-block;width:4.6mm;height:4.6mm;border:.28mm solid {SALVIA};border-radius:50%;vertical-align:middle}} .hab .tot td{{background:#E9E0C8!important;height:8mm;border-left:.2mm solid {CREME}}}
 .notas svg{{width:176mm;height:236mm}}
 """
-html = f'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Planner 2027</title><style>{CSS}</style></head><body>' + "".join([capa(), ano(), metas(), *map(mes, range(1, 13)), semana(), gastos(), habitos(), notas()]) + "</body></html>"
+html = f'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Planner 2027</title><style>{CSS}</style></head><body>' + "".join([capa(), ano(), metas(), *map(mes, range(1, 13)), semana(), *map(gastos, range(1, 13)), *map(habitos, range(1, 13)), notas()]) + "</body></html>"
 (AQUI/"planner-2027.html").write_text(html, encoding="utf-8")

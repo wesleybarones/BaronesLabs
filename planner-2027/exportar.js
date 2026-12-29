@@ -10,6 +10,7 @@ const { chromium } = require('playwright'), path = require('path');
     return [...c.querySelectorAll('*')].filter(e => { const q = e.getBoundingClientRect(); return !e.closest('svg') && (q.bottom > r.bottom + 1 || q.right > r.right + 1 || e.scrollWidth > e.clientWidth + 1 && e.clientWidth); })
       .map(e => c.className + ' ' + e.tagName + ' ' + e.textContent.slice(0, 20));
   })));
+  console.log('título sobre atalhos:', await p.evaluate(() => [...document.querySelectorAll('.atalhos')].filter(a => { const g = document.createRange(); g.selectNodeContents(a.parentNode.querySelector('h1')); return g.getBoundingClientRect().right + 6 > a.getBoundingClientRect().left; }).map(a => a.closest('section').id)));
   await p.pdf({ path: path.join(__dirname, 'planner-2027.pdf'), preferCSSPageSize: true, printBackground: true, outline: true, tagged: true });
   await b.close();
 })();
