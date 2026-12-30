@@ -143,13 +143,13 @@ footer p{max-width:none}
 }
 
 /* Partículas: poeira de luz atrás do conteúdo */
-.hero,.sobre,.calma,.proc,.como{position:relative}
+.hero,.sobre,.calma,.proc,.como,.chegar{position:relative}
 .poeira{position:absolute;inset:0;z-index:0;pointer-events:none}
 .poeira canvas{position:sticky;top:0;display:block;width:100%;height:100vh;max-height:100%}
 .hero{overflow:clip}
 /* no hero, o rosto fica livre */
 .hero .poeira{-webkit-mask:radial-gradient(ellipse 62% 250px at 48% 215px,transparent 78%,#000);mask:radial-gradient(ellipse 62% 250px at 48% 215px,transparent 78%,#000)}
-.sobre>:not(.poeira),.calma>:not(.poeira),.proc>:not(.poeira),.como>:not(.poeira){position:relative;z-index:1}
+.sobre>:not(.poeira),.calma>:not(.poeira),.proc>:not(.poeira),.como>:not(.poeira),.chegar>:not(.poeira){position:relative;z-index:1}
 .hero-texto{z-index:1}
 @media (min-width:900px){.hero .poeira{-webkit-mask:linear-gradient(90deg,transparent 40%,#000 52%);mask:linear-gradient(90deg,transparent 40%,#000 52%)}}
 
@@ -176,4 +176,21 @@ footer p{max-width:none}
   .letra{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(.22em);
     transition:opacity .7s ease-out,filter .7s ease-out,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*26ms + var(--espera,0ms))}
   .formado .letra{opacity:1;filter:none;transform:none}
+}
+
+/* Como chegar */
+.chegar{background:var(--marfim);padding:72px var(--lado);display:grid;gap:36px}
+.chegar address{font:400 24px/1.4 Federo,serif;color:var(--bordo);margin-top:20px}
+.chegar p{margin-top:14px;max-width:44ch}
+.rotas{display:grid;gap:12px;margin-top:28px}
+.botao.escuro{background:var(--bordo);color:var(--marfim)}
+.botao.escuro:hover{background:#7a1430}
+.botao.linha{background:none;color:var(--bordo);box-shadow:inset 0 0 0 1.5px var(--bordo)}
+.botao.linha:hover{background:var(--greige)}
+.mapa{height:380px;background:var(--greige);overflow:hidden}
+.mapa iframe{display:block;width:100%;height:100%;border:0}
+@media (min-width:600px){.rotas{display:flex;flex-wrap:wrap}}
+@media (min-width:900px){
+  .chegar{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,96px);align-items:center;padding:112px var(--lado)}
+  .mapa{height:480px}
 }
