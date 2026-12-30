@@ -132,93 +132,119 @@
 </section>
 
 <section class="casos" id="antes-e-depois">
-  <h2>Antes e depois</h2>
-  <p class="abre">Casos que publiquei no meu Instagram.</p>
-  <h3>Lábios</h3>
-  <div class="trilho" tabindex="0" role="group" aria-label="Antes e depois: Lábios">
-    <figure>
-      <div><img src="img/labios-1-antes.jpg" width="810" height="540" loading="lazy" alt="Antes. Preenchimento labial"><span>Antes</span></div>
-      <div><img src="img/labios-1-depois.jpg" width="810" height="540" loading="lazy" alt="Depois. Preenchimento labial"><span>Depois</span></div>
-      <figcaption>Preenchimento labial</figcaption>
-    </figure>
-    <figure>
-      <div><img src="img/labios-2-antes.jpg" width="810" height="540" loading="lazy" alt="Antes. Preenchimento labial, foto logo após o procedimento"><span>Antes</span></div>
-      <div><img src="img/labios-2-depois.jpg" width="810" height="540" loading="lazy" alt="Depois. Preenchimento labial, foto logo após o procedimento"><span>Depois</span></div>
-      <figcaption>Preenchimento labial, foto logo após o procedimento</figcaption>
-    </figure>
-    <figure>
-      <div><img src="img/labios-3-antes.jpg" width="810" height="540" loading="lazy" alt="Antes. Primeira etapa, com correção de parte da assimetria"><span>Antes</span></div>
-      <div><img src="img/labios-3-depois.jpg" width="810" height="540" loading="lazy" alt="Depois. Primeira etapa, com correção de parte da assimetria"><span>Depois</span></div>
-      <figcaption>Primeira etapa, com correção de parte da assimetria</figcaption>
-    </figure>
+  <div class="casos-topo">
+    <h2>Antes e depois</h2>
+    <p>Arraste sobre a foto para comparar.</p>
   </div>
-  <h3>Botox</h3>
-  <div class="trilho" tabindex="0" role="group" aria-label="Antes e depois: Botox">
-    <figure>
-      <div><img src="img/botox-1-antes.jpg" width="810" height="540" loading="lazy" alt="Antes. Testa, 15 dias depois"><span>Antes</span></div>
-      <div><img src="img/botox-1-depois.jpg" width="810" height="540" loading="lazy" alt="Depois. Testa, 15 dias depois"><span>Depois</span></div>
-      <figcaption>Testa, 15 dias depois</figcaption>
-    </figure>
-    <figure>
-      <div><img src="img/botox-2-antes.jpg" width="810" height="540" loading="lazy" alt="Antes. Entre as sobrancelhas"><span>Antes</span></div>
-      <div><img src="img/botox-2-depois.jpg" width="810" height="540" loading="lazy" alt="Depois. Entre as sobrancelhas"><span>Depois</span></div>
-      <figcaption>Entre as sobrancelhas</figcaption>
-    </figure>
-    <figure>
-      <div><img src="img/botox-3-antes.jpg" width="810" height="540" loading="lazy" alt="Antes. Queixo"><span>Antes</span></div>
-      <div><img src="img/botox-3-depois.jpg" width="810" height="540" loading="lazy" alt="Depois. Queixo"><span>Depois</span></div>
-      <figcaption>Queixo</figcaption>
-    </figure>
+  <div class="grupo" data-grupo>
+    <div class="palco">
+      <figure class="caso ativo" id="caso-testa">
+        <div class="comparar">
+          <img src="img/casos/testa-depois.jpg" width="960" height="720" loading="lazy" alt="Testa, depois">
+          <img class="antes" src="img/casos/testa-antes.jpg" width="960" height="720" loading="lazy" alt="Testa, antes">
+          <span class="rotulo">Antes</span><span class="rotulo fim">Depois</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Testa: arraste para comparar antes e depois">
+          <span class="puxador" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+        </div>
+        <figcaption>Botox, 15 dias depois</figcaption>
+      </figure>
+      <figure class="caso" id="caso-sobrancelhas">
+        <div class="comparar">
+          <img src="img/casos/sobrancelhas-depois.jpg" width="960" height="720" loading="lazy" alt="Entre as sobrancelhas, depois">
+          <img class="antes" src="img/casos/sobrancelhas-antes.jpg" width="960" height="720" loading="lazy" alt="Entre as sobrancelhas, antes">
+          <span class="rotulo">Antes</span><span class="rotulo fim">Depois</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Entre as sobrancelhas: arraste para comparar antes e depois">
+          <span class="puxador" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+        </div>
+        <figcaption>Botox</figcaption>
+      </figure>
+      <figure class="caso" id="caso-queixo">
+        <div class="comparar">
+          <img src="img/casos/queixo-depois.jpg" width="960" height="720" loading="lazy" alt="Queixo, depois">
+          <img class="antes" src="img/casos/queixo-antes.jpg" width="960" height="720" loading="lazy" alt="Queixo, antes">
+          <span class="rotulo">Antes</span><span class="rotulo fim">Depois</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Queixo: arraste para comparar antes e depois">
+          <span class="puxador" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+        </div>
+        <figcaption>Botox</figcaption>
+      </figure>
+      <figure class="caso" id="caso-labios">
+        <div class="comparar">
+          <img src="img/casos/labios-depois.jpg" width="960" height="720" loading="lazy" alt="Lábios, depois">
+          <img class="antes" src="img/casos/labios-antes.jpg" width="960" height="720" loading="lazy" alt="Lábios, antes">
+          <span class="rotulo">Antes</span><span class="rotulo fim">Depois</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Lábios: arraste para comparar antes e depois">
+          <span class="puxador" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+        </div>
+        <figcaption>Preenchimento labial</figcaption>
+      </figure>
+      <figure class="caso" id="caso-labios-imediato">
+        <div class="comparar">
+          <img src="img/casos/labios-imediato-depois.jpg" width="960" height="720" loading="lazy" alt="Lábios, logo após, depois">
+          <img class="antes" src="img/casos/labios-imediato-antes.jpg" width="960" height="720" loading="lazy" alt="Lábios, logo após, antes">
+          <span class="rotulo">Antes</span><span class="rotulo fim">Depois</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Lábios, logo após: arraste para comparar antes e depois">
+          <span class="puxador" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+        </div>
+        <figcaption>Preenchimento labial, foto feita logo após o procedimento</figcaption>
+      </figure>
+      <figure class="caso" id="caso-nariz">
+        <div class="comparar">
+          <img src="img/casos/nariz-depois.jpg" width="960" height="720" loading="lazy" alt="Pele do nariz, depois">
+          <img class="antes" src="img/casos/nariz-antes.jpg" width="960" height="720" loading="lazy" alt="Pele do nariz, antes">
+          <span class="rotulo">Antes</span><span class="rotulo fim">Depois</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Pele do nariz: arraste para comparar antes e depois">
+          <span class="puxador" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+        </div>
+        <figcaption>Cuidado com a pele</figcaption>
+      </figure>
+    </div>
+    <div class="indice" role="group" aria-label="Escolha o caso">
+      <button type="button" aria-controls="caso-testa" aria-pressed="true">Testa</button>
+      <button type="button" aria-controls="caso-sobrancelhas" aria-pressed="false">Entre as sobrancelhas</button>
+      <button type="button" aria-controls="caso-queixo" aria-pressed="false">Queixo</button>
+      <button type="button" aria-controls="caso-labios" aria-pressed="false">Lábios</button>
+      <button type="button" aria-controls="caso-labios-imediato" aria-pressed="false">Lábios, logo após</button>
+      <button type="button" aria-controls="caso-nariz" aria-pressed="false">Pele do nariz</button>
+    </div>
   </div>
-  <h3>Pele</h3>
-  <div class="trilho" tabindex="0" role="group" aria-label="Antes e depois: Pele">
-    <figure>
-      <div><img src="img/pele-1-antes.jpg" width="810" height="540" loading="lazy" alt="Antes. Nariz"><span>Antes</span></div>
-      <div><img src="img/pele-1-depois.jpg" width="810" height="540" loading="lazy" alt="Depois. Nariz"><span>Depois</span></div>
-      <figcaption>Nariz</figcaption>
-    </figure>
-    <figure>
-      <div><img src="img/pele-2-antes.jpg" width="810" height="540" loading="lazy" alt="Antes. Nariz"><span>Antes</span></div>
-      <div><img src="img/pele-2-depois.jpg" width="810" height="540" loading="lazy" alt="Depois. Nariz"><span>Depois</span></div>
-      <figcaption>Nariz</figcaption>
-    </figure>
-  </div>
-  <p class="nota">Cada pele e cada boca respondem de um jeito. Estas fotos mostram casos individuais e não garantem o mesmo resultado para você.</p>
+  <p class="ressalva">Casos que publiquei no meu Instagram. Cada pele e cada boca respondem de um jeito: as fotos mostram casos individuais e não garantem o mesmo resultado para você.</p>
 </section>
 
 <section class="relatos" id="relatos">
   <h2>O que as pacientes contam</h2>
-  <div class="falas">
-    <figure>
-      <blockquote>Eu amei! Está bem suave e natural. Nada super paralisado como senti de outras experiências com a toxina.</blockquote>
-      <figcaption>Melissa, botox</figcaption>
-    </figure>
-    <figure>
-      <blockquote>Primeira vez que faço, zero dor, você como sempre muito caprichosa, sempre preocupada com nosso bem estar, super amei tudo</blockquote>
-      <figcaption>Caroline, botox</figcaption>
-    </figure>
-    <figure>
-      <blockquote>Obrigada por me deixar tranquila e me passar confiança. Gostei de tudo e com certeza voltarei e farei o tratamento.</blockquote>
-      <figcaption>Jacqueline, limpeza de pele</figcaption>
-    </figure>
-    <figure>
-      <blockquote>A massagem na maca, música ambiente e aromatizador fizeram toda diferença na minha experiência. Fora que sua mão é super leve e fez com que o procedimento não fosse doloroso.</blockquote>
-      <figcaption>Karen, limpeza de pele</figcaption>
-    </figure>
-    <figure>
-      <blockquote>Myllena, gostei muito do seu atendimento você é muito meiga e muito atenciosa. Também gostei dos seus cuidados nos procedimentos!</blockquote>
-      <figcaption>Tatiana, limpeza de pele</figcaption>
-    </figure>
-    <figure>
-      <blockquote>Vc se preocupa com cada tipo de pele e faz de acordo com a necessidade de cada cliente.</blockquote>
-      <figcaption>Suzana, limpeza de pele</figcaption>
-    </figure>
-    <figure>
-      <blockquote>Você tem mãos de fada! Eu literalmente dormi no meio da extração kkk</blockquote>
-      <figcaption>Barbara, limpeza de pele</figcaption>
-    </figure>
+  <div class="grupo" data-grupo data-desliza>
+    <div class="indice" role="group" aria-label="Escolha o relato">
+      <button type="button" aria-controls="relato-melissa" aria-pressed="true">Melissa</button>
+      <button type="button" aria-controls="relato-caroline" aria-pressed="false">Caroline</button>
+      <button type="button" aria-controls="relato-karen" aria-pressed="false">Karen</button>
+      <button type="button" aria-controls="relato-jacqueline" aria-pressed="false">Jacqueline</button>
+      <button type="button" aria-controls="relato-barbara" aria-pressed="false">Barbara</button>
+    </div>
+    <div class="palco" aria-live="polite">
+      <figure class="fala ativo" id="relato-melissa">
+        <blockquote>Eu amei! Está bem suave e natural. Nada super paralisado como senti de outras experiências com a toxina.</blockquote>
+        <figcaption>Melissa, botox</figcaption>
+      </figure>
+      <figure class="fala" id="relato-caroline">
+        <blockquote>Primeira vez que faço, zero dor, você como sempre muito caprichosa, sempre preocupada com nosso bem estar, super amei tudo</blockquote>
+        <figcaption>Caroline, botox</figcaption>
+      </figure>
+      <figure class="fala longo" id="relato-karen">
+        <blockquote>A massagem na maca, música ambiente e aromatizador fizeram toda diferença na minha experiência. Fora que sua mão é super leve e fez com que o procedimento não fosse doloroso.</blockquote>
+        <figcaption>Karen, limpeza de pele</figcaption>
+      </figure>
+      <figure class="fala" id="relato-jacqueline">
+        <blockquote>Obrigada por me deixar tranquila e me passar confiança. Gostei de tudo e com certeza voltarei e farei o tratamento.</blockquote>
+        <figcaption>Jacqueline, limpeza de pele</figcaption>
+      </figure>
+      <figure class="fala curto" id="relato-barbara">
+        <blockquote>Você tem mãos de fada! Eu literalmente dormi no meio da extração kkk</blockquote>
+        <figcaption>Barbara, limpeza de pele</figcaption>
+      </figure>
+    </div>
   </div>
-  <p class="nota">Trechos de mensagens recebidas no WhatsApp.</p>
+  <p class="ressalva">Trechos de mensagens recebidas no WhatsApp.</p>
 </section>
 
 <section class="como" id="como-funciona">

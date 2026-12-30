@@ -1,3 +1,86 @@
+// Casos e relatos: um de cada vez, com comparação arrastável. Funciona também com movimento reduzido.
+(() => {
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('.fala blockquote').forEach(b => {
+    const texto = b.textContent.trim();
+    const lido = document.createElement('span');
+    lido.className = 'lido';
+    lido.textContent = texto;
+    const arte = document.createElement('span');
+    arte.setAttribute('aria-hidden', 'true');
+    texto.split(/\s+/).forEach((p, i) => {
+      if (i) arte.append(' ');
+      const t = document.createElement('span');
+      t.className = 'termo';
+      t.style.setProperty('--i', i);
+      t.textContent = p;
+      arte.append(t);
+    });
+    b.replaceChildren(lido, arte);
+  });
+  const dizer = f => requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('dito')));
+
+  document.querySelectorAll('.comparar').forEach(area => {
+    const faixa = area.querySelector('input');
+    let vez = 0;
+    const por = v => {
+      v = Math.max(0, Math.min(100, v));
+      area.style.setProperty('--p', v + '%');
+      faixa.value = v;
+    };
+    const ir = x => { vez++; const r = area.getBoundingClientRect(); por((x - r.left) / r.width * 100); };
+    faixa.addEventListener('input', () => { vez++; por(+faixa.value); });
+    let pega = false;
+    area.addEventListener('pointerdown', e => { if (e.button) return; pega = true; area.setPointerCapture(e.pointerId); if (e.pointerType === 'mouse') ir(e.clientX); });
+    area.addEventListener('pointermove', e => { if (pega) ir(e.clientX); });
+    area.addEventListener('pointerup', e => { if (pega) ir(e.clientX); pega = false; });
+    area.addEventListener('pointercancel', () => { pega = false; });
+    // mostra o antes inteiro e abre até o meio
+    area.revelar = () => {
+      if (calmo) return por(50);
+      const minha = ++vez, t0 = performance.now();
+      por(100);
+      const passo = t => {
+        if (minha !== vez) return;
+        const k = Math.max(0, Math.min(1, (t - t0 - 650) / 1500));
+        por(100 - 58 * (k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2));
+        if (k < 1) requestAnimationFrame(passo);
+      };
+      requestAnimationFrame(passo);
+    };
+  });
+
+  document.querySelectorAll('[data-grupo]').forEach(grupo => {
+    const itens = [...grupo.querySelectorAll('.palco > figure')];
+    const botoes = [...grupo.querySelectorAll('.indice button')];
+    const entrar = f => { f.querySelector('.comparar')?.revelar(); if (f.matches('.fala')) dizer(f); };
+    const mostrar = n => {
+      n = (n + itens.length) % itens.length;
+      if (itens[n].classList.contains('ativo')) return;
+      itens.forEach((f, i) => { f.classList.toggle('ativo', i === n); f.classList.remove('dito'); });
+      botoes.forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+      entrar(itens[n]);
+    };
+    botoes.forEach((b, i) => b.addEventListener('click', () => mostrar(i)));
+    if ('desliza' in grupo.dataset) {
+      let x0 = null;
+      const palco = grupo.querySelector('.palco');
+      palco.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+      palco.addEventListener('touchend', e => {
+        const d = e.changedTouches[0].clientX - x0;
+        if (Math.abs(d) > 45) mostrar(itens.findIndex(f => f.classList.contains('ativo')) + (d < 0 ? 1 : -1));
+      });
+    }
+    const olho = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      olho.disconnect();
+      entrar(grupo.querySelector('.palco > .ativo'));
+    }, { threshold: .35 });
+    olho.observe(grupo.querySelector('.palco'));
+  });
+})();
+
 (() => {
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (calmo) return;
@@ -55,7 +138,7 @@
   }).observe(video);
 
   // 2. Partículas muito pequenas, só nas seções visíveis
-  const tons = { hero: ['240,214,172', .8], como: ['240,214,172', .75] };
+  const tons = { hero: ['240,214,172', .8], como: ['240,214,172', .75], casos: ['240,214,172', .6] };
   const campos = [];
   for (const nome of ['hero', 'sobre', 'calma', 'proc', 'casos', 'relatos', 'como', 'chegar']) {
     const secao = document.querySelector('.' + nome);
