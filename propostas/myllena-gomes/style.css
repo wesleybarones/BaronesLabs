@@ -161,10 +161,13 @@ footer p{max-width:none}
   .js .abertura{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:26px;background:var(--cafe);color:var(--marfim);
     animation:abre .9s 3s cubic-bezier(.6,0,.2,1) both}
   /* M e G escritos traço a traço: cada caminho revela a letra verdadeira do monograma */
-  .selo{width:min(52vw,220px)}
-  .selo svg{display:block;width:100%;height:auto}
-  .selo path{fill:none;stroke:#fff;stroke-dasharray:1 2;stroke-dashoffset:1;stroke-linecap:square;opacity:0;animation:traco var(--dura) var(--em) cubic-bezier(.4,.2,.6,.8) forwards}
+  .selo{width:176px}
+  .selo svg{display:block;width:100%;height:auto;overflow:visible}
+  .selo circle{fill:none;stroke:#e9d3b4;stroke-width:.8;stroke-dasharray:1.01;stroke-dashoffset:1.01;animation:gira 1.6s .1s cubic-bezier(.5,0,.2,1) forwards}
+  .selo .letra-mg{fill:currentColor;fill-rule:evenodd}
+  .selo mask path{fill:none;stroke:#fff;stroke-dasharray:1 2;stroke-dashoffset:1;stroke-linecap:square;opacity:0;animation:traco var(--dura) var(--em) cubic-bezier(.4,.2,.6,.8) forwards}
   .abertura p{font:400 27px/1.2 Federo,serif}
+  @keyframes gira{to{stroke-dashoffset:0}}
   @keyframes traco{1%{opacity:1}to{opacity:1;stroke-dashoffset:0}}
   @keyframes abre{to{opacity:0;visibility:hidden}}
 
