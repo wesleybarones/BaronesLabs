@@ -43,7 +43,7 @@ h1{font-size:clamp(40px,10.6vw,54px);line-height:1.04}
 
 /* Sobre */
 .sobre{display:grid;gap:36px;padding:0 0 72px}
-.sobre-foto{margin-right:var(--lado)}
+.sobre-foto{margin:0}
 .sobre-texto{padding:0 var(--lado)}
 .sobre-texto p{margin-top:18px}
 .ficha{margin-top:30px;border-top:1px solid var(--taupe)}
