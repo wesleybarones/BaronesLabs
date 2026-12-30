@@ -57,7 +57,7 @@
   // 2. Partículas muito pequenas, só nas seções visíveis
   const tons = { hero: ['240,214,172', .8], como: ['240,214,172', .75] };
   const campos = [];
-  for (const nome of ['hero', 'sobre', 'calma', 'proc', 'como', 'chegar']) {
+  for (const nome of ['hero', 'sobre', 'calma', 'proc', 'casos', 'relatos', 'como', 'chegar']) {
     const secao = document.querySelector('.' + nome);
     const camada = document.createElement('div');
     camada.className = 'poeira';

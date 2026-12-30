@@ -143,13 +143,13 @@ footer p{max-width:none}
 }
 
 /* Partículas: poeira de luz atrás do conteúdo */
-.hero,.sobre,.calma,.proc,.como,.chegar{position:relative}
+.hero,.sobre,.calma,.proc,.como,.chegar,.casos,.relatos{position:relative}
 .poeira{position:absolute;inset:0;z-index:0;pointer-events:none}
 .poeira canvas{position:sticky;top:0;display:block;width:100%;height:100vh;max-height:100%}
 .hero{overflow:clip}
 /* no hero, o rosto fica livre */
 .hero .poeira{-webkit-mask:radial-gradient(ellipse 62% 250px at 48% 215px,transparent 78%,#000);mask:radial-gradient(ellipse 62% 250px at 48% 215px,transparent 78%,#000)}
-.sobre>:not(.poeira),.calma>:not(.poeira),.proc>:not(.poeira),.como>:not(.poeira),.chegar>:not(.poeira){position:relative;z-index:1}
+.sobre>:not(.poeira),.calma>:not(.poeira),.proc>:not(.poeira),.como>:not(.poeira),.chegar>:not(.poeira),.casos>:not(.poeira),.relatos>:not(.poeira){position:relative;z-index:1}
 .hero-texto{z-index:1}
 @media (min-width:900px){.hero .poeira{-webkit-mask:linear-gradient(90deg,transparent 40%,#000 52%);mask:linear-gradient(90deg,transparent 40%,#000 52%)}}
 
@@ -193,4 +193,32 @@ footer p{max-width:none}
 @media (min-width:900px){
   .chegar{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,96px);align-items:center;padding:112px var(--lado)}
   .mapa{height:480px}
+}
+
+/* Antes e depois */
+.casos{background:var(--greige);padding:72px 0}
+.casos>:not(.trilho):not(.poeira){margin-left:var(--lado);margin-right:var(--lado)}
+.casos .abre{margin-top:14px}
+.casos h3{margin-top:44px}
+.trilho{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--lado);padding:18px var(--lado) 6px;scrollbar-width:none}
+.trilho::-webkit-scrollbar{display:none}
+.trilho figure{flex:0 0 min(80%,400px);margin:0;scroll-snap-align:start}
+.trilho div{position:relative}
+.trilho div+div{margin-top:4px}
+.trilho img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.trilho span{position:absolute;left:0;bottom:0;background:var(--marfim);color:var(--bordo);font-weight:600;font-size:14px;line-height:1;padding:8px 12px}
+.trilho figcaption{margin-top:12px;font-size:16px;line-height:1.45}
+/* Relatos */
+.relatos{background:var(--marfim);padding:72px var(--lado)}
+.falas{margin-top:36px;display:grid;gap:36px}
+.falas figure{margin:0;border-left:2px solid var(--bordo);padding-left:20px}
+.falas blockquote{margin:0;font:400 22px/1.42 Federo,serif;color:var(--bordo)}
+.falas figcaption{margin-top:12px;font-size:16px}
+@media (min-width:900px){
+  .casos{padding:112px 0}
+  .relatos{padding:112px var(--lado)}
+  .trilho{gap:clamp(20px,2.4vw,36px)}
+  .trilho figure{flex:0 0 calc((100% - 2*clamp(20px,2.4vw,36px))/3)}
+  .falas{display:block;columns:2;column-gap:clamp(40px,6vw,96px)}
+  .falas figure{break-inside:avoid;margin-bottom:44px}
 }
