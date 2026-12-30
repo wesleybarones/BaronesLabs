@@ -32,7 +32,10 @@ a{color:inherit}
 .links a{text-decoration:none;padding:8px 0}
 .links a:hover{text-decoration:underline;text-underline-offset:6px}
 .hero-foto{padding-top:52px}
-.hero-foto img{-webkit-mask:linear-gradient(transparent,#000 6%,#000 70%,transparent 99%);mask:linear-gradient(transparent,#000 6%,#000 70%,transparent 99%)}
+.retrato{-webkit-mask:linear-gradient(transparent,#000 6%,#000 70%,transparent 99%);mask:linear-gradient(transparent,#000 6%,#000 70%,transparent 99%)}
+.retrato{position:relative}
+.retrato video{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
+.retrato video.tocando{opacity:1}
 .hero-texto{position:relative;margin-top:-76px;padding:0 var(--lado) 44px}
 h1{font-size:clamp(40px,10.6vw,54px);line-height:1.04}
 .hero-texto p{margin:16px 0 24px}
@@ -99,7 +102,7 @@ footer p{max-width:none}
   .links{display:flex}
   .hero{min-height:min(100vh,860px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:end}
   .hero-foto{padding-top:0;align-self:end}
-  .hero-foto img{-webkit-mask:linear-gradient(transparent,#000 6%),linear-gradient(90deg,#000 86%,transparent);-webkit-mask-composite:source-in;
+  .retrato{-webkit-mask:linear-gradient(transparent,#000 6%),linear-gradient(90deg,#000 86%,transparent);-webkit-mask-composite:source-in;
     mask:linear-gradient(transparent,#000 6%),linear-gradient(90deg,#000 86%,transparent);mask-composite:intersect}
   .hero-texto{margin:0;padding:120px var(--lado) 96px 24px;align-self:center}
   h1{font-size:clamp(48px,5vw,76px)}
@@ -167,7 +170,7 @@ footer p{max-width:none}
   @keyframes surge{from{opacity:0;filter:blur(7px);transform:scale(.94)}}
   @keyframes abre{to{opacity:0;visibility:hidden}}
 
-  .js .hero-foto img{animation:luz 2.2s 2.6s cubic-bezier(.2,.6,.2,1) both}
+  .js .retrato{animation:luz 2.2s 2.6s cubic-bezier(.2,.6,.2,1) both}
   @keyframes luz{from{opacity:0;transform:scale(1.045)}}
 
   .js [data-letras]:not(.pronto){visibility:hidden}

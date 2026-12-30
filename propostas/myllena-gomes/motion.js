@@ -44,6 +44,16 @@
   }), { rootMargin: '0px 0px -12% 0px', threshold: .3 });
   document.querySelectorAll('h2, h3').forEach(h => olho.observe(h));
 
+  // Retrato em movimento: a foto de capa fica até o vídeo tocar de fato
+  const video = document.querySelector('.retrato video');
+  video.muted = true;
+  video.src = video.dataset.src;
+  video.addEventListener('playing', () => video.classList.add('tocando'), { once: true });
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) video.play().catch(() => {});
+    else video.pause();
+  }).observe(video);
+
   // 2. Partículas muito pequenas, só nas seções visíveis
   const tons = { hero: ['240,214,172', .8], como: ['240,214,172', .75] };
   const campos = [];
