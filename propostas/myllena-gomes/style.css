@@ -258,3 +258,7 @@ footer p{max-width:none}
 
 /* Hero ocupa a tela inteira no celular */
 @media (max-width:599px){.hero{min-height:100vh;min-height:100svh}}
+
+/* Moldura das fotos de procedimentos */
+.proc img{box-sizing:border-box;padding:10px;border:1px solid var(--taupe);background:var(--marfim)}
+@media (min-width:900px){.proc img{padding:14px}}
