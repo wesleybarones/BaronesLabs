@@ -39,8 +39,7 @@ a{color:inherit}
 .hero-texto{position:relative;margin-top:-76px;padding:0 var(--lado) 44px}
 h1{font-size:clamp(40px,10.6vw,54px);line-height:1.04}
 .hero-texto p{margin:16px 0 24px}
-.hero-texto .botao,.hero-texto .retorno{width:100%;max-width:calc(100% - 76px)}
-.hero-texto .retorno{margin:16px 0 0;color:#e6d8c8;font-size:16px}
+.hero-texto .botao{width:100%;max-width:calc(100% - 76px)}
 
 /* Sobre */
 .sobre{display:grid;gap:36px;padding:0 0 72px}
@@ -137,7 +136,7 @@ footer p{max-width:none}
 .zap svg{fill:currentColor;flex:none}
 .zap span{display:none}
 @media (min-width:900px){
-  .hero-texto .botao,.hero-texto .retorno,.como .botao{max-width:none}
+  .hero-texto .botao,.como .botao{max-width:none}
   .botao{padding:14px 28px}
   .zap{padding:0 22px 0 18px;right:28px;bottom:28px}
   .zap span{display:inline}
