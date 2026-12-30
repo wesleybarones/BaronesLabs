@@ -18,7 +18,7 @@ a{color:inherit}
 
 .mono{display:inline-block;width:46px;height:46px;background:currentColor;flex:none;
   -webkit-mask:url(img/monograma.png) center/contain no-repeat;mask:url(img/monograma.png) center/contain no-repeat}
-.botao{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 28px;border-radius:3px;
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 16px;border-radius:3px;
   background:var(--bordo);color:var(--marfim);font-weight:600;font-size:16px;line-height:1.3;text-decoration:none;text-align:center;transition:background-color .2s}
 .botao:hover{background:#7a1430}
 .botao.claro{background:var(--marfim);color:var(--bordo)}
@@ -36,12 +36,8 @@ a{color:inherit}
 .hero-texto{position:relative;margin-top:-76px;padding:0 var(--lado) 44px}
 h1{font-size:clamp(40px,10.6vw,54px);line-height:1.04}
 .hero-texto p{margin:16px 0 24px}
-.hero-texto .botao{width:100%}
+.hero-texto .botao,.hero-texto .retorno{width:100%;max-width:calc(100% - 76px)}
 .hero-texto .retorno{margin:16px 0 0;color:#e6d8c8;font-size:16px}
-@media (prefers-reduced-motion:no-preference){
-  .hero-foto img{animation:luz 1.4s ease-out both}
-  @keyframes luz{from{opacity:0;transform:scale(1.03)}}
-}
 
 /* Sobre */
 .sobre{display:grid;gap:36px;padding:0 0 72px}
@@ -86,11 +82,11 @@ h1{font-size:clamp(40px,10.6vw,54px);line-height:1.04}
 .como li:last-child{padding-bottom:0}
 .como li::before{content:counter(p);position:absolute;left:0;top:-6px;width:44px;height:44px;border:1px solid var(--taupe);border-radius:50%;display:grid;place-items:center;font:400 21px/1 Federo,serif}
 .como li:not(:last-child)::after{content:"";position:absolute;left:22px;top:38px;bottom:6px;width:1px;background:var(--taupe)}
-.como .botao{width:100%;margin-top:44px}
+.como .botao{width:100%;max-width:calc(100% - 76px);margin-top:44px}
 .como li h3{font-size:clamp(26px,2.4vw,32px)}
 .como li p{margin-top:8px;color:#f1e3dc}
 
-footer{background:var(--cafe);color:#e6d8c8;padding:32px var(--lado);font-size:15px;display:grid;gap:8px}
+footer{background:var(--cafe);color:#e6d8c8;padding:32px calc(var(--lado) + 76px) 32px var(--lado);font-size:15px;display:grid;gap:8px}
 footer p{max-width:none}
 
 @media (min-width:600px) and (max-width:899px){
@@ -127,4 +123,55 @@ footer p{max-width:none}
   .como-topo img{display:block;max-width:400px;margin-top:40px}
   .como ol{margin-top:8px}
   .como .botao{grid-column:2;justify-self:start;margin:0 0 0 66px}
+}
+
+/* WhatsApp fixo */
+.zap{position:fixed;z-index:20;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;justify-content:center;gap:10px;min-width:58px;height:58px;border-radius:29px;
+  background:var(--bordo);color:var(--marfim);border:2px solid var(--marfim);box-shadow:0 6px 20px rgba(40,10,10,.3);
+  text-decoration:none;font-weight:600;font-size:16px;transition:background-color .2s}
+.zap:hover{background:#7a1430}
+.zap svg{fill:currentColor;flex:none}
+.zap span{display:none}
+@media (min-width:900px){
+  .hero-texto .botao,.hero-texto .retorno,.como .botao{max-width:none}
+  .botao{padding:14px 28px}
+  .zap{padding:0 22px 0 18px;right:28px;bottom:28px}
+  .zap span{display:inline}
+}
+
+/* Partículas: poeira de luz atrás do conteúdo */
+.hero,.sobre,.calma,.proc,.como{position:relative}
+.poeira{position:absolute;inset:0;z-index:0;pointer-events:none}
+.poeira canvas{position:sticky;top:0;display:block;width:100%;height:100vh;max-height:100%}
+.hero{overflow:clip}
+/* no hero, o rosto fica livre */
+.hero .poeira{-webkit-mask:radial-gradient(ellipse 62% 250px at 48% 215px,transparent 78%,#000);mask:radial-gradient(ellipse 62% 250px at 48% 215px,transparent 78%,#000)}
+.sobre>:not(.poeira),.calma>:not(.poeira),.proc>:not(.poeira),.como>:not(.poeira){position:relative;z-index:1}
+.hero-texto{z-index:1}
+@media (min-width:900px){.hero .poeira{-webkit-mask:linear-gradient(90deg,transparent 40%,#000 52%);mask:linear-gradient(90deg,transparent 40%,#000 52%)}}
+
+/* Abertura e letras */
+.abertura{display:none}
+.lido{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.palavra{display:inline-block;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){
+  .js .abertura{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:26px;background:var(--cafe);color:var(--marfim);
+    animation:abre 1s 2.5s cubic-bezier(.6,0,.2,1) both}
+  .selo{position:relative;width:132px;height:132px}
+  .selo svg{position:absolute;inset:0;transform:rotate(-90deg);overflow:visible}
+  .selo circle{fill:none;stroke:#e9d3b4;stroke-width:.8;stroke-dasharray:1;stroke-dashoffset:1;animation:traco 1.5s .1s cubic-bezier(.5,0,.2,1) forwards}
+  .selo .mono{width:100%;height:100%;clip-path:circle(44%);animation:surge 1.2s .7s ease-out both}
+  .abertura p{font:400 27px/1.2 Federo,serif}
+  @keyframes traco{to{stroke-dashoffset:0}}
+  @keyframes surge{from{opacity:0;filter:blur(7px);transform:scale(.94)}}
+  @keyframes abre{to{opacity:0;visibility:hidden}}
+
+  .js .hero-foto img{animation:luz 2.2s 2.6s cubic-bezier(.2,.6,.2,1) both}
+  @keyframes luz{from{opacity:0;transform:scale(1.045)}}
+
+  .js [data-letras]:not(.pronto){visibility:hidden}
+  .letra{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(.22em);
+    transition:opacity .7s ease-out,filter .7s ease-out,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*26ms + var(--espera,0ms))}
+  .formado .letra{opacity:1;filter:none;transform:none}
 }
