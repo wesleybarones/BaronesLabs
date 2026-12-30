@@ -34,8 +34,8 @@
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('formado')));
   };
   const abertura = document.querySelector('.abertura');
-  formar(abertura.querySelector('p'), 900);
-  formar(document.querySelector('h1'), 3000);
+  formar(abertura.querySelector('p'), 1500);
+  formar(document.querySelector('h1'), 3400);
 
   const olho = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting && e.boundingClientRect.top > 0) return;

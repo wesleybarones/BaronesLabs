@@ -159,17 +159,16 @@ footer p{max-width:none}
 .palavra{display:inline-block;white-space:nowrap}
 @media (prefers-reduced-motion:no-preference){
   .js .abertura{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:26px;background:var(--cafe);color:var(--marfim);
-    animation:abre 1s 2.5s cubic-bezier(.6,0,.2,1) both}
-  .selo{position:relative;width:132px;height:132px}
-  .selo svg{position:absolute;inset:0;transform:rotate(-90deg);overflow:visible}
-  .selo circle{fill:none;stroke:#e9d3b4;stroke-width:.8;stroke-dasharray:1;stroke-dashoffset:1;animation:traco 1.5s .1s cubic-bezier(.5,0,.2,1) forwards}
-  .selo .mono{width:100%;height:100%;clip-path:circle(44%);animation:surge 1.2s .7s ease-out both}
+    animation:abre .9s 3s cubic-bezier(.6,0,.2,1) both}
+  /* M e G escritos traço a traço: cada caminho revela a letra verdadeira do monograma */
+  .selo{width:min(52vw,220px)}
+  .selo svg{display:block;width:100%;height:auto}
+  .selo path{fill:none;stroke:#fff;stroke-dasharray:1 2;stroke-dashoffset:1;stroke-linecap:square;opacity:0;animation:traco var(--dura) var(--em) cubic-bezier(.4,.2,.6,.8) forwards}
   .abertura p{font:400 27px/1.2 Federo,serif}
-  @keyframes traco{to{stroke-dashoffset:0}}
-  @keyframes surge{from{opacity:0;filter:blur(7px);transform:scale(.94)}}
+  @keyframes traco{1%{opacity:1}to{opacity:1;stroke-dashoffset:0}}
   @keyframes abre{to{opacity:0;visibility:hidden}}
 
-  .js .retrato{animation:luz 2.2s 2.6s cubic-bezier(.2,.6,.2,1) both}
+  .js .retrato{animation:luz 2.2s 3.1s cubic-bezier(.2,.6,.2,1) both}
   @keyframes luz{from{opacity:0;transform:scale(1.045)}}
 
   .js [data-letras]:not(.pronto){visibility:hidden}
