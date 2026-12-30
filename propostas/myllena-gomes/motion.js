@@ -1,25 +1,6 @@
-// Casos e relatos: um de cada vez, com comparação arrastável. Funciona também com movimento reduzido.
+// Casos: um de cada vez, com comparação arrastável. Funciona também com movimento reduzido.
 (() => {
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  document.querySelectorAll('.fala blockquote').forEach(b => {
-    const texto = b.textContent.trim();
-    const lido = document.createElement('span');
-    lido.className = 'lido';
-    lido.textContent = texto;
-    const arte = document.createElement('span');
-    arte.setAttribute('aria-hidden', 'true');
-    texto.split(/\s+/).forEach((p, i) => {
-      if (i) arte.append(' ');
-      const t = document.createElement('span');
-      t.className = 'termo';
-      t.style.setProperty('--i', i);
-      t.textContent = p;
-      arte.append(t);
-    });
-    b.replaceChildren(lido, arte);
-  });
-  const dizer = f => requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('dito')));
 
   document.querySelectorAll('.comparar').forEach(area => {
     const faixa = area.querySelector('input');
@@ -54,24 +35,15 @@
   document.querySelectorAll('[data-grupo]').forEach(grupo => {
     const itens = [...grupo.querySelectorAll('.palco > figure')];
     const botoes = [...grupo.querySelectorAll('.indice button')];
-    const entrar = f => { f.querySelector('.comparar')?.revelar(); if (f.matches('.fala')) dizer(f); };
+    const entrar = f => { f.querySelector('.comparar')?.revelar(); };
     const mostrar = n => {
       n = (n + itens.length) % itens.length;
       if (itens[n].classList.contains('ativo')) return;
-      itens.forEach((f, i) => { f.classList.toggle('ativo', i === n); f.classList.remove('dito'); });
+      itens.forEach((f, i) => { f.classList.toggle('ativo', i === n); });
       botoes.forEach((b, i) => b.setAttribute('aria-pressed', i === n));
       entrar(itens[n]);
     };
     botoes.forEach((b, i) => b.addEventListener('click', () => mostrar(i)));
-    if ('desliza' in grupo.dataset) {
-      let x0 = null;
-      const palco = grupo.querySelector('.palco');
-      palco.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-      palco.addEventListener('touchend', e => {
-        const d = e.changedTouches[0].clientX - x0;
-        if (Math.abs(d) > 45) mostrar(itens.findIndex(f => f.classList.contains('ativo')) + (d < 0 ? 1 : -1));
-      });
-    }
     const olho = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       olho.disconnect();
@@ -79,6 +51,26 @@
     }, { threshold: .35 });
     olho.observe(grupo.querySelector('.palco'));
   });
+
+  // Relatos: rolagem lateral nativa, com botões no computador e linha de andamento
+  const trilho = document.querySelector('.trilho');
+  const linha = document.querySelector('.andamento i');
+  const passar = document.querySelector('.passar');
+  const [volta, vai] = passar.children;
+  passar.hidden = false;
+  const medir = () => {
+    const fim = trilho.scrollWidth - trilho.clientWidth;
+    const k = fim > 0 ? Math.max(0, Math.min(1, trilho.scrollLeft / fim)) : 0;
+    linha.style.transform = `translateX(${k * (100 / 30 - 1) * 100}%)`;
+    volta.disabled = k < .01;
+    vai.disabled = k > .99;
+  };
+  const andar = d => trilho.scrollBy({ left: d * (trilho.children[1].offsetLeft - trilho.children[0].offsetLeft), behavior: calmo ? 'auto' : 'smooth' });
+  volta.addEventListener('click', () => andar(-1));
+  vai.addEventListener('click', () => andar(1));
+  trilho.addEventListener('scroll', medir, { passive: true });
+  addEventListener('resize', medir);
+  medir();
 })();
 
 (() => {

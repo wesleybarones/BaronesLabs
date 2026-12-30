@@ -197,7 +197,7 @@ footer p{max-width:none}
   .mapa{height:480px}
 }
 
-/* Escolha um item, veja um de cada vez (casos e relatos) */
+/* Escolha um item, veja um de cada vez (casos) */
 .palco{display:grid}
 .js .palco>*{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .5s ease-out,visibility 0s .5s}
 .js .palco>.ativo{visibility:visible;opacity:1;transition:opacity .7s ease-out}
@@ -227,32 +227,12 @@ footer p{max-width:none}
 .puxador i{position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px;border-radius:50%;background:var(--marfim) url(img/monograma-letras.svg) center/25px no-repeat}
 .comparar input:focus-visible+.puxador i{position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px;border-radius:50%;background:var(--marfim) url(img/monograma-letras.svg) center/25px no-repeat}
 
-/* Relatos */
-.relatos{background:var(--marfim);padding:76px var(--lado) 68px}
-.relatos .grupo{margin-top:22px;color:var(--bordo)}
-.relatos .palco{margin-top:30px;touch-action:pan-y}
-.fala blockquote{margin:0;font:400 clamp(31px,8.6vw,40px)/1.22 Federo,serif;letter-spacing:-.01em;text-wrap:pretty}
-.fala.longo blockquote{font-size:clamp(25px,6.9vw,34px);line-height:1.27}
-.fala.curto blockquote{font-size:clamp(36px,10.4vw,48px);line-height:1.14}
-.fala figcaption{margin-top:20px;font-size:16px;color:var(--tinta)}
-.fala .termo{display:inline-block}
-.relatos .ressalva{margin-top:36px}
-@media (prefers-reduced-motion:no-preference){
-  .fala .termo{opacity:0;filter:blur(7px);transform:translateY(.25em)}
-  .fala.ativo.dito .termo{opacity:1;filter:none;transform:none;transition:opacity .7s ease-out,filter .7s ease-out,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*45ms)}
-}
 @media (min-width:900px){
   .casos{padding:112px var(--lado)}
   .casos-topo,.casos .indice,.casos .ressalva,.casos figcaption{margin-left:0;margin-right:0}
   .casos .grupo{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(40px,5vw,84px);align-items:start;margin-top:44px;max-width:1240px}
-  .js .casos .indice,.js .relatos .indice{flex-direction:column;align-items:flex-start;gap:8px}
+  .js .casos .indice{flex-direction:column;align-items:flex-start;gap:8px}
   .indice button{font-size:clamp(25px,2.1vw,31px);text-align:left}
-  .relatos{padding:112px var(--lado)}
-  .relatos .grupo{display:grid;grid-template-columns:minmax(170px,.32fr) minmax(0,1fr);gap:clamp(40px,6vw,104px);align-items:start;margin-top:52px}
-  .relatos .palco{margin-top:0}
-  .fala blockquote{font-size:clamp(42px,4vw,60px);line-height:1.16;max-width:21em}
-  .fala.longo blockquote{font-size:clamp(34px,3.1vw,46px);line-height:1.22}
-  .fala.curto blockquote{font-size:clamp(50px,5vw,74px);line-height:1.1}
 }
 
 /* Hero ocupa a tela inteira no celular */
@@ -261,3 +241,33 @@ footer p{max-width:none}
 /* Moldura das fotos de procedimentos */
 .proc img{box-sizing:border-box;padding:10px;border:1px solid var(--taupe);background:var(--marfim)}
 @media (min-width:900px){.proc img{padding:14px}}
+
+/* Relatos: cartões que correm para o lado */
+.relatos{background:var(--marfim);padding:76px 0 68px}
+.relatos-topo,.andamento,.relatos .ressalva{margin-left:var(--lado);margin-right:var(--lado)}
+.relatos-topo{display:flex;justify-content:space-between;align-items:end;gap:32px}
+.trilho{list-style:none;margin:30px 0 0;padding:0 var(--lado);display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 var(--lado);scrollbar-width:none}
+.trilho::-webkit-scrollbar{display:none}
+.relato{flex:0 0 min(84%,390px);scroll-snap-align:start;background:var(--bordo);color:var(--marfim);border-radius:4px}
+.relato figure{margin:0;height:100%;min-height:310px;padding:26px 22px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.relato blockquote{margin:0;font:400 25px/1.3 Federo,serif;text-wrap:pretty}
+.relato.longo blockquote{font-size:21px}
+.relato figcaption{padding-top:16px;border-top:1px solid rgba(190,173,155,.5);font-size:15px;line-height:1.5;color:#ead9cf}
+.relato b{display:block;font-weight:600;font-size:17px;color:var(--marfim)}
+.andamento{height:2px;margin-top:26px;background:var(--greige)}
+.andamento i{display:block;width:30%;height:100%;background:var(--bordo)}
+.relatos .ressalva{margin-top:22px}
+.passar{display:none}
+@media (min-width:900px){
+  .relatos{padding:112px 0}
+  .trilho{margin-top:48px;gap:22px}
+  .relato{flex-basis:400px}
+  .relato figure{min-height:350px;padding:36px 34px 30px}
+  .relato blockquote{font-size:28px}
+  .relato.longo blockquote{font-size:24px}
+  .passar:not([hidden]){display:flex;gap:12px}
+  .passar button{width:54px;height:54px;border-radius:50%;border:1.5px solid var(--bordo);background:none;color:var(--bordo);cursor:pointer;transition:background-color .2s,color .2s,opacity .2s}
+  .passar button:hover:not(:disabled){background:var(--bordo);color:var(--marfim)}
+  .passar button:disabled{opacity:.35;cursor:default}
+  .passar svg{display:block;width:24px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+}
