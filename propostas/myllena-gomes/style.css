@@ -222,3 +222,6 @@ footer p{max-width:none}
   .falas{display:block;columns:2;column-gap:clamp(40px,6vw,96px)}
   .falas figure{break-inside:avoid;margin-bottom:44px}
 }
+
+/* Hero ocupa a tela inteira no celular */
+@media (max-width:599px){.hero{min-height:100vh;min-height:100svh}}
