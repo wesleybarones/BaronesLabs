@@ -56,6 +56,7 @@ Curtos, leves e feitos ali mesmo, como "fale cantando até a próxima rodada". S
 ## Aparência e comportamento
 - Celular em pé, botões grandes, texto legível a um braço de distância.
 - Visual moderno e leve (pedido do Wesley): fundo claro, bastante respiro, poucos elementos por tela, letras grandes e animações curtas e suaves. Nada de tela poluída, neon ou fundo pesado.
+- Exceção: a capa é cheia de cor (pedido do Wesley), com raios no fundo, letras coloridas, botões que afundam e personagens que respondem ao toque.
 - Uma cor viva para cada minijogo, para reconhecer a rodada de longe (decisão do construtor).
 - Separado da marca BaronesLabs, sem logo.
 - Sirene de 3 segundos quando o tempo acaba (pedido do Wesley), em Impostor, Mímica e depois da explosão da Bomba. Um toque na tela cala.

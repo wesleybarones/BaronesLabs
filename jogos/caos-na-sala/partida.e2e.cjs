@@ -118,6 +118,12 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
     await p.clock.runFor(300); await p.locator('#app button').last().click(); await p.context().close();
   }
   console.log('ok: relógio, explosão e sirene');
+  { // capa: os personagens respondem ao toque e o botão afunda
+    const p = await abrir(390, 844); await toca(p, '[data-v=bomba]'); assert.match(await p.locator('.fala b').textContent(), /\S/);
+    await p.clock.runFor(2500); assert.equal(await p.locator('.fala').count(), 0);
+    const b = await p.locator('.pop.um').boundingBox(); await p.mouse.move(b.x + 50, b.y + 30); await p.mouse.down(); await new Promise(r => setTimeout(r, 200));
+    assert.ok((await p.locator('.pop.um').boundingBox()).y > b.y + 3); await p.mouse.up(); console.log('ok: capa interativa'); await p.context().close();
+  }
   { // escolher temas do impostor
     const p = await abrir(360, 640); await preencher(p, 4); await toca(p, '[data-a=vai]');
     await p.evaluate(() => { const s = JSON.parse(localStorage['caos-na-sala']); s.jogo.ordem[0] = 'impostor'; s.familia.impostor = [{ p: 'Tia <b>Lu</b>', c: 'Lendas' }]; delete s.temas; localStorage['caos-na-sala'] = JSON.stringify(s); });
