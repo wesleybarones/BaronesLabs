@@ -47,7 +47,7 @@ dialog footer{position:static;padding:0}
 h1:focus-visible,h2:focus-visible{outline:0}
 .boneco{display:block;width:min(56vw,240px,32vh);height:auto}
 .boneco.p{width:min(36vw,150px,20vh)}
-.turma{flex:1;min-height:220px;position:relative;margin:0 -20px -32px}
+.turma{flex:1;min-height:220px;position:relative;margin:8px -12px 0}
 .turma svg{position:absolute;inset:0;width:100%;height:100%}
 .nomes{display:grid;gap:10px}
 .linha{display:flex;gap:8px;align-items:center}
@@ -695,7 +695,7 @@ function inicio() {
     corpo: `<h1>Caos na<br>sala</h1><p>De 4 a 10 pessoas, um celular e nenhuma dignidade a perder.</p>
       <div>${j ? `<div style="display:grid;gap:10px">${b('continuar', j.rodada < j.ordem.length ? `Continuar na rodada ${j.rodada + 1}` : 'Ver o pódio')}${b('jogar', 'Nova partida', 'claro')}</div>` : `<div style="display:grid">${b('jogar', 'Jogar')}</div>`}
       <div style="display:grid">${b('familia', 'Cartas da família', 'leve')}${podeInstalar() ? b('instala', 'Instalar no celular', 'leve') : ''}<claude-share></claude-share></div></div>
-      <div class="turma" aria-hidden="true"><svg viewBox="0 0 400 345" preserveAspectRatio="xMidYMax meet">${[['impostor', 8, 5], ['mimica', 198, 0], ['bomba', 0, 165], ['provavel', 200, 160]].map(([t, x, y]) => `<use href="#${t}" x="${x}" y="${y}" width="200" height="200"/>`).join('')}</svg></div>`,
+      <div class="turma" aria-hidden="true"><svg viewBox="0 0 400 364" preserveAspectRatio="xMidYMin meet">${[['impostor', 8, 5], ['mimica', 198, 0], ['bomba', 0, 165], ['provavel', 200, 160]].map(([t, x, y]) => `<use href="#${t}" x="${x}" y="${y}" width="200" height="200"/>`).join('')}</svg></div>`,
     faz: { jogar: jogadores, familia: () => familia('mimica'), continuar: rodada, instala: instalar }
   });
 }
