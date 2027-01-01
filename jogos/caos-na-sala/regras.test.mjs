@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 const html = readFileSync(new URL('./index.html', import.meta.url), 'utf8');
 const script = id => html.match(new RegExp(`<script id="${id}">([\\s\\S]*?)</script>`))[1];
-const { CARTAS, R } = new Function(`${script('cartas')}\n${script('regras')}\nreturn { CARTAS, R };`)();
+const { CARTAS, R, FAIXAS, ENFEITES } = new Function(`${script('cartas')}\n${script('regras')}\nreturn { CARTAS, R, FAIXAS, ENFEITES };`)();
 const semente = (s = 1) => () => (s = (s * 16807) % 2147483647) / 2147483647;
 
 test('nomes: de 4 a 10, sem vazio nem repetido', () => {
@@ -104,4 +104,16 @@ test('cartas: quantidade mínima, sem repetidas, sem travessão', () => {
     assert.ok(t.every(x => !/[—–]/.test(x)), k);
   }
   assert.ok(CARTAS.impostor.every(c => c.p && c.c));
+});
+
+test('títulos do pódio: um por pessoa, sem repetir, com a contagem certa', () => {
+  for (let n = 4; n <= 10; n++) for (let s = 1; s < 60; s++) {
+    const rng = semente(s * 31 + n), feitos = Object.fromEntries(FAIXAS.map(f => [f[0], Array.from({ length: n }, () => Math.floor(rng() * 3))]));
+    for (const f of [feitos, {}, { explodiu: Array(n).fill(1) }]) {
+      const t = R.darTitulos(n, f, FAIXAS, ENFEITES, rng);
+      assert.equal(t.length, n); assert.equal(new Set(t.map(x => x.titulo)).size, n); assert.ok(t.every(x => x.titulo && x.fato && !/[—–]|undefined/.test(x.titulo + x.fato)));
+    }
+  }
+  const t = R.darTitulos(4, { explodiu: [0, 3, 0, 0], amarelou: [0, 0, 1, 0] }, FAIXAS, ENFEITES, semente());
+  assert.match(t[1].fato, /Explodiu 3 vezes/); assert.match(t[2].fato, /Fugiu de um mico/); assert.ok(ENFEITES.some(e => e[0] === t[0].titulo));
 });

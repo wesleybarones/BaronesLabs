@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Caos na sala</title>
-<meta name="claude:search" content="Jogo de festa em português para 4 a 10 pessoas na mesma sala, com um celular só. Sorteia quatro minijogos: bomba, impostor, mímica absurda e quem é mais provável, com micos, placar e pódio. Capa em degradê colorido, telas claras e leves com personagens coloridos e humor ácido. Party game no estilo de Impostor, batata quente e mímica.">
+<meta name="claude:search" content="Jogo de festa em português para 4 a 10 pessoas na mesma sala, com um celular só. Sorteia quatro minijogos: bomba, impostor, mímica absurda e quem é mais provável, com micos, placar e pódio. Capa em degradê colorido, cada minijogo com sua cor e personagens coloridos e humor ácido. Party game no estilo de Impostor, batata quente e mímica.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#ffdcae"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -11,11 +11,16 @@
 :root{--ink:#1c1a2b;--suave:#625f73;--linha:#e6e5ec;--bg:#fff;--cor:#1c1a2b;--tint:#f4f4f7}
 *{box-sizing:border-box;min-width:0;margin:0}
 html,body{height:100%}
-body{color-scheme:light;background:var(--bg);color:var(--ink);font:500 18px/1.45 Gabarito,system-ui,sans-serif;overflow-x:clip;transition:background .35s;-webkit-tap-highlight-color:transparent}
-body[data-t=bomba]{--cor:#ff5638;--bg:#ffede8}
-body[data-t=impostor]{--cor:#7a5cff;--bg:#efebff}
-body[data-t=mimica]{--cor:#1596f5;--bg:#e4f3ff}
-body[data-t=provavel]{--cor:#ffc01f;--bg:#fff6d9}
+body{color-scheme:light;color:var(--ink);font:500 18px/1.45 Gabarito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+/* cada tela: topo (--bg), quatro manchas, rodapé (--fim), título e botão */
+body{--bg:#fff0e0;--m1:#ffe2ad;--m2:#ffd0dc;--m3:#cfe8ff;--m4:#dccfff;--fim:#f4ecff;--suave:#504a62;--titulo:#1c1a2b;--b1:#e2361a;--b2:#f4552b;--bt:#fff;--som:#7a3c5c}
+body[data-t=bomba]{--bg:#ffd6c9;--m1:#ffc46b;--m2:#ff9c86;--m3:#ffb9cf;--m4:#ffab7d;--fim:#ffdccf;--suave:#56323a;--titulo:#b32408;--cor:#e2361a}
+body[data-t=impostor]{--bg:#dccfff;--m1:#c0adff;--m2:#ffb9e4;--m3:#b5d3ff;--m4:#b39cff;--fim:#e0d6ff;--suave:#42376a;--titulo:#4a25cf;--b1:#5532e6;--b2:#8455ff;--som:#3a22a0;--cor:#5f3df0}
+body[data-t=mimica]{--bg:#c6e6ff;--m1:#93d3ff;--m2:#c9c0ff;--m3:#a9efe0;--m4:#8ccaff;--fim:#d2ebff;--suave:#2a4562;--titulo:#07529c;--b1:#0a68bf;--b2:#1e88e5;--som:#0a4a86;--cor:#0f7ad8}
+body[data-t=provavel]{--bg:#ffe69c;--m1:#ffd046;--m2:#ffb896;--m3:#ffe98f;--m4:#ffbfd2;--fim:#ffedba;--suave:#54400f;--titulo:#9c3d00;--b1:#1c1a2b;--b2:#3b3455;--som:#8a5a00;--cor:#ff9d00}
+body[data-t=podio]{--bg:#ffdcae;--m1:#ffcf5e;--m2:#ff9db8;--m3:#a9d8ff;--m4:#c3b2ff;--fim:#e6dcff;--suave:#3f3350}
+body[data-t=capa]{--bg:#ffdcae;--m1:#ffd27a;--m2:#ff9db8;--m3:#a9d8ff;--m4:#c3b2ff;--fim:#c3b2ff00;--suave:#4b3a4f}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(var(--bg),transparent 110px),linear-gradient(transparent 52%,var(--fim) 80%),radial-gradient(circle at 8% 12%,var(--m1),transparent 42%),radial-gradient(circle at 98% 28%,var(--m2),transparent 50%),radial-gradient(circle at 4% 62%,var(--m3),transparent 52%),radial-gradient(circle at 94% 90%,var(--m4),transparent 56%),#ffe9e2}
 #app{min-height:100%;max-width:520px;margin:auto;padding:max(12px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-left,0px)) 0;display:flex;flex-direction:column}
 header{display:flex;align-items:center;gap:4px;height:48px;color:var(--suave);font-size:16px}
 header span{flex:1}
@@ -25,6 +30,7 @@ main{flex:1;display:flex;flex-direction:column;gap:14px;padding-block:12px 20px;
 main.meio{justify-content:center;text-align:center;align-items:center}
 @keyframes entra{from{opacity:0;transform:translateY(10px)}}
 h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;outline:0;overflow-wrap:anywhere}
+h2{color:var(--titulo);font-weight:900}h2 span{color:var(--c)}
 h1{font-size:clamp(56px,19vw,92px);letter-spacing:-.04em;line-height:.88}
 h2{font-size:clamp(34px,10vw,46px)}
 .carta{font-size:clamp(30px,8.6vw,42px);font-weight:700;line-height:1.12;letter-spacing:-.015em;text-wrap:balance;overflow-wrap:anywhere}
@@ -33,72 +39,86 @@ p{color:var(--suave);text-wrap:pretty}
 p b{color:var(--ink);font-weight:700}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
-footer{display:grid;gap:10px;position:sticky;bottom:0;padding-block:10px max(20px,env(safe-area-inset-bottom,0px));background:var(--bg);transition:background .35s}
+footer{display:grid;gap:10px;position:sticky;bottom:0;margin-inline:-20px;padding:10px 20px max(20px,env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--fim) 12px)}
 footer:empty{display:none}
-dialog footer{position:static;padding:0}
+dialog footer{position:static;margin-inline:0;padding:0;background:none}
+.par .b{padding-inline:6px;font-size:17px}
 .par{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.b{min-height:60px;padding:12px 20px;border:0;border-radius:20px;background:var(--ink);color:#fff;font-size:20px;font-weight:700;line-height:1.15;transition:transform .12s}
-.b.claro{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--linha)}
-[data-t] .b.claro{box-shadow:none}
-.b.leve{background:none;color:var(--suave);font-size:17px;font-weight:600;min-height:48px}
-.b:active{transform:scale(.97)}
-.b:disabled{opacity:.25;cursor:default}
+.b{min-height:60px;padding:12px 20px;border:0;border-radius:22px;background:linear-gradient(95deg,var(--b1),var(--b2));color:var(--bt);font-size:20px;font-weight:700;line-height:1.15;box-shadow:0 8px 20px color-mix(in srgb,var(--b1) 38%,transparent)}
+.b,.gente button,.segura,.opcoes button,.passo button{transition:transform .16s cubic-bezier(.3,1.7,.5,1),box-shadow .12s,background .15s}
+.b.claro{background:#fff;color:var(--ink);box-shadow:0 6px 16px color-mix(in srgb,var(--som) 20%,transparent)}
+.b.leve{background:none;color:var(--suave);font-size:17px;font-weight:700;min-height:48px;box-shadow:none}
+.b:active,.gente button:active,.passo button:active{transform:translateY(3px) scale(.96);transition-duration:.05s}
+.b:disabled{opacity:.35;cursor:default;box-shadow:none;transform:none}
 :focus-visible{outline:3px solid #1596f5;outline-offset:2px}
 h1:focus-visible,h2:focus-visible{outline:0}
 .boneco{display:block;width:min(56vw,240px,32vh);height:auto}
+.boneco use,#sorteio svg{transform-origin:50% 100%}
+.regra .boneco{animation:salta .55s cubic-bezier(.3,1.6,.5,1)}.regra .boneco use,.boneco.p use{transform-box:fill-box;animation:respira 2.2s ease-in-out infinite alternate}
+@keyframes salta{from{transform:translateY(46px) scale(.5) rotate(-12deg);opacity:0}}
+.bum h2{animation:treme .6s}@keyframes treme{0%{transform:scale(.2)}35%{transform:scale(1.04) rotate(-5deg)}50%{transform:rotate(5deg)}65%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
 .boneco.p{width:min(36vw,150px,20vh)}
 .nomes{display:grid;gap:10px}
 .linha{display:flex;gap:8px;align-items:center}
-input{width:100%;height:56px;padding:0 18px;border:0;border-radius:18px;background:#f1f1f5;font-size:19px;font-weight:600}
+input{width:100%;height:56px;padding:0 18px;border:0;border-radius:18px;background:#fff;font-size:19px;font-weight:600;box-shadow:0 4px 12px #7a3c5c1c}
 input::placeholder{color:#767387;font-weight:500}
 .tira{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--suave);font-size:26px;line-height:1}
-.opcoes{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:20px;background:#f1f1f5}
+.opcoes{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:5px;border-radius:22px;background:#ffffff8c}
 .opcoes button{min-height:52px;border:0;border-radius:16px;background:none;color:var(--suave);font-weight:600;line-height:1.15;padding:6px 4px}
-.opcoes [aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px #1c1a2b22}
+.opcoes [aria-pressed=true]{background:#5f3df0;color:#fff;box-shadow:0 4px 12px #5f3df050}
 .opcoes.quatro{grid-auto-flow:row;grid-template-columns:1fr 1fr}
 .erro{color:#c4260b;font-weight:600;min-height:1.45em}
 .gente{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
-.gente button{min-height:60px;padding:8px 10px;border:0;border-radius:18px;background:#fff;font-size:19px;font-weight:700;overflow-wrap:anywhere;line-height:1.1;transition:transform .12s}
-.gente button:active{transform:scale(.96)}
+.gente button{min-height:60px;padding:8px 10px;border:0;border-radius:18px;background:#fff;font-size:19px;font-weight:700;overflow-wrap:anywhere;line-height:1.1;box-shadow:0 5px 14px color-mix(in srgb,var(--som) 18%,transparent)}
 .gente [aria-pressed=true]{background:var(--ink);color:#fff}
-.papel{width:100%;flex:1;max-height:300px;min-height:190px;display:grid;place-content:center;justify-items:center;gap:8px;padding:20px;border-radius:32px;background:#fff}
-.papel:has(.gente){max-height:none;padding:0;background:none;place-content:start stretch;justify-items:stretch}
-.segura{width:100%;min-height:92px;border:0;border-radius:28px;background:var(--cor);color:#fff;font-size:22px;font-weight:700;touch-action:none}
+.papel{width:100%;flex:1;max-height:300px;min-height:190px;display:grid;place-content:center;justify-items:center;gap:8px;padding:20px;border-radius:32px;background:#fff;box-shadow:0 12px 30px color-mix(in srgb,var(--som) 20%,transparent)}
+.papel:has(.gente){max-height:none;padding:0;background:none;place-content:start stretch;justify-items:stretch;box-shadow:none}
+.segura{width:100%;min-height:92px;border:0;border-radius:28px;background:linear-gradient(95deg,var(--b1),var(--b2));color:#fff;font-size:22px;font-weight:700;touch-action:none;box-shadow:0 10px 24px color-mix(in srgb,var(--b1) 40%,transparent)}
+.segura:active{transform:scale(.97);box-shadow:none}
 body.jogo{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .tempo{width:100%;height:14px;border-radius:9px;background:#fff;overflow:hidden}
 .tempo i{display:block;height:100%;border-radius:9px;background:var(--cor);transform-origin:left}
-.num{font-size:clamp(100px,38vw,190px);font-weight:800;line-height:1;letter-spacing:-.05em}
+.num{font-size:clamp(100px,38vw,190px);font-weight:800;line-height:1;letter-spacing:-.05em;color:var(--titulo);animation:salta .3s cubic-bezier(.3,1.6,.5,1)}
 .seg{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
-.placar{list-style:none;padding:0;display:grid;gap:12px}
+.placar{list-style:none;padding:0;display:grid;gap:8px}
+.placar li{padding:9px 14px 12px;border-radius:18px;background:#ffffffd9;box-shadow:0 4px 12px #7a3c5c17}
 .placar div{display:flex;gap:10px;align-items:baseline;font-weight:700;font-size:20px}
 .placar div span{flex:1;overflow-wrap:anywhere}
 .placar em{font-style:normal;font-size:16px;font-weight:700;color:#0b6fbd}
 .placar i{display:block;height:12px;border-radius:9px;background:#1596f5;margin-top:4px;min-width:12px;transform-origin:left;animation:cresce .6s ease-out}
-.placar li.topo i{background:#ffc01f}
+.placar li.topo{background:#fff;box-shadow:0 0 0 3px #ffb800,0 8px 20px #ffb80045}
+.placar svg{flex:none;width:22px;height:22px;align-self:center}
 @keyframes cresce{from{transform:scaleX(0)}}
 .passo{display:flex;align-items:center;gap:6px;font-weight:700;font-size:20px}
 .passo span{flex:1;overflow-wrap:anywhere}.passo output{width:34px;text-align:center}
-.passo button{width:48px;height:48px;border:0;border-radius:16px;background:#f1f1f5;font-size:24px;font-weight:700}
-.podio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end;width:100%;height:230px}
-.podio div{display:flex;flex-direction:column;justify-content:end;height:100%;font-weight:700;line-height:1.1;gap:6px;text-align:center;overflow-wrap:anywhere}
-.podio b{display:grid;place-content:center;border-radius:20px 20px 0 0;font-size:40px;font-weight:800;color:var(--ink);transform-origin:bottom;animation:sobe .6s ease-out}
-@keyframes sobe{from{transform:scaleY(0)}}
+.passo button{width:48px;height:48px;border:0;border-radius:16px;background:#fff;font-size:24px;font-weight:700;box-shadow:0 4px 12px #7a3c5c20}
+.podio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end;width:100%;height:232px;margin-top:4px}
+.podio div{display:flex;flex-direction:column;justify-content:end;align-items:center;height:100%;font-weight:800;line-height:1.1;gap:6px;text-align:center;overflow-wrap:anywhere;animation:sobe .55s cubic-bezier(.3,1.35,.5,1) var(--d) backwards}
+.podio b{display:grid;place-content:center;width:100%;border-radius:22px 22px 0 0;font-size:44px;font-weight:900;color:var(--ink);box-shadow:inset 0 5px 0 #ffffff80}
+.podio svg{width:46px;height:36px;margin-bottom:-4px;animation:coroa 1.1s ease-in-out infinite alternate}
+@keyframes coroa{from{transform:rotate(-7deg)}to{transform:rotate(7deg) translateY(-3px)}}
+@keyframes sobe{from{transform:translateY(60px);opacity:0}}
+.venceu{animation:salta .6s cubic-bezier(.3,1.6,.5,1) var(--d) backwards}
+.lanterna{width:100%;display:flex;align-items:center;gap:14px;padding:16px;border-radius:24px;background:#1c1a2b;color:#fff;text-align:left;box-shadow:0 10px 24px #1c1a2b45}
+.lanterna svg{flex:none;width:48px;height:64px}.lanterna p{color:#fff;font-weight:600;line-height:1.3}.lanterna p b{display:block;color:#ffcf33;font-size:20px;overflow-wrap:anywhere}
+.lanterna .luz{animation:pisca 2.3s steps(1) infinite}@keyframes pisca{0%,100%{opacity:1}42%{opacity:.25}46%{opacity:1}60%{opacity:.4}64%{opacity:1}}
+.faixas{list-style:none;padding:0;width:100%;display:grid;gap:8px;text-align:left}
+.faixas li{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:20px;background:#ffffffe0;line-height:1.2;box-shadow:0 4px 12px #7a3c5c17}
+.faixas i{display:grid;place-content:center;width:44px;height:44px;border-radius:50%;color:#fff;font-style:normal;font-weight:800}
+.faixas b{display:block;font-size:19px;font-weight:800;overflow-wrap:anywhere}.faixas span{display:block;font-size:16px;color:#504a62;overflow-wrap:anywhere}.faixas em{font-style:normal;font-weight:800;font-size:20px}
+.sub{font-size:24px;font-weight:800;margin-top:8px}
 .confete{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.confete i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:cai 3s linear forwards}
-@keyframes cai{to{transform:translateY(110vh) rotate(700deg)}}
+.confete i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:cai 3.2s linear backwards;opacity:0}
+@keyframes cai{from{opacity:1}to{opacity:1;transform:translateY(110vh) rotate(700deg)}}
 .cartas{list-style:none;padding:0;display:grid}
-.cartas li{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:2px solid var(--linha)}
+.cartas li{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:2px solid #1c1a2b1a}
 .cartas span{flex:1;overflow-wrap:anywhere}
 @media(max-height:720px){h2{font-size:34px}.gente button,.b{min-height:52px}.gente{gap:8px}main{gap:10px;padding-block:6px 14px}}
-.resto{display:inline-block;margin:0 8px}
 dialog{margin:auto;border:0;border-radius:28px;padding:26px;width:min(360px,calc(100vw - 40px));color:var(--ink);background:#fff}
 dialog::backdrop{background:#1c1a2b88}
 dialog h2{font-size:30px;margin-bottom:8px}dialog footer{margin-top:20px}
 claude-share{--claude-height:44px;--claude-color:#625f73;--claude-background:transparent;justify-self:center}
 /* capa */
-body[data-t=capa]{--bg:#ffdcae;--suave:#4b3a4f;background:none;transition:none}
-html:has([data-t=capa]){background:#ffdcae}
-body[data-t=capa]::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#ffdcae,#ffdcae00 110px),radial-gradient(circle at 8% 12%,#ffd27a 0,#ffd27a00 42%),radial-gradient(circle at 98% 28%,#ff9db8 0,#ff9db800 50%),radial-gradient(circle at 4% 62%,#a9d8ff 0,#a9d8ff00 52%),radial-gradient(circle at 94% 90%,#c3b2ff 0,#c3b2ff00 56%),#ffe9e2}
 .capa{padding-block:14px 0}
 .capa p{color:#1c1a2b}
 .capa h1{font-weight:900;letter-spacing:-.035em;font-size:clamp(56px,21.5vw,100px);line-height:.86}
@@ -112,7 +132,8 @@ body[data-t=capa]::before{content:"";position:fixed;inset:0;z-index:-1;backgroun
 .pop.um{min-height:66px;font-size:23px;color:#fff;background:linear-gradient(95deg,#ee3d1c,#ff6b3d);box-shadow:0 10px 24px #ff563870}
 .pop.um::after{content:"";position:absolute;inset:-20% auto -20% 0;width:60px;background:linear-gradient(90deg,#fff0,#ffffff70,#fff0);transform:translateX(-110px) skewX(-20deg);animation:brilho 4s ease-in-out 1.2s infinite}
 @keyframes brilho{0%{transform:translateX(-110px) skewX(-20deg)}32%,100%{transform:translateX(560px) skewX(-20deg)}}
-.turma{flex:1;min-height:230px;position:relative;margin:6px -10px max(10px,env(safe-area-inset-bottom,0px))}
+.turma{flex:1;min-height:230px;position:relative;margin:6px -10px 0}
+.capa .credito{text-align:center;font-size:16px;font-weight:500;color:#3a2f52;padding-bottom:max(14px,env(safe-area-inset-bottom,0px))}
 .turma svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .turma g{cursor:pointer;outline:0}.turma g:focus-visible{outline:3px solid #1596f5;outline-offset:2px;border-radius:20px}
 .turma use{transform-box:fill-box;transform-origin:50% 100%;animation:respira 2.6s ease-in-out infinite alternate;animation-delay:var(--d)}
@@ -466,6 +487,23 @@ Responda a tudo com uma pergunta até a próxima rodada.
 Faça uma avaliação de uma estrela sobre esta família.
 `)
 };
+// Títulos do pódio: [feito, peso, três títulos, frase com a contagem]
+const vezes = v => v > 1 ? `${v} vezes` : 'uma vez';
+const FAIXAS = [
+  ['explodiu', 1.3, ['Pavio curto', 'Mão de manteiga', 'Perigo público'], v => `Explodiu ${vezes(v)} e culpou os outros.`],
+  ['escapou', 1.7, ['Mentira profissional', 'Cara de pau oficial', 'Ficha suja, sorriso limpo'], v => `Enganou a família ${vezes(v)}. Sem remorso.`],
+  ['pego', 1.4, ['Pior ator da casa', 'Mentira de perna curta', 'Cara que entrega tudo'], v => `Caiu no flagra ${vezes(v)}.`],
+  ['condenado', 1.5, ['Cara de suspeito', 'Bode expiatório', 'Culpa de nascença'], v => `Levou a culpa ${vezes(v)} sem dever nada.`],
+  ['cenas', .8, ['Drama sem cachê', 'Talento desperdiçado', 'Oscar de consolação'], v => v > 1 ? `Fez ${v} cenas que alguém entendeu.` : 'Fez uma cena que alguém entendeu.'],
+  ['vexame', 1.6, ['Enigma humano', 'Arte incompreendida', 'Mímica em aramaico'], v => `Passou ${vezes(v)} pela mímica sem ninguém entender.`],
+  ['adivinhou', .7, ['Radar de vergonha alheia', 'Tradução simultânea de careta', 'Vidente de sofá'], v => v > 1 ? `Decifrou ${v} cenas ridículas.` : 'Decifrou uma cena ridícula.'],
+  ['famoso', 1.4, ['Reputação arruinada', 'Assunto do grupo', 'Fama de graça'], v => `Levou todos os dedos ${vezes(v)}.`],
+  ['apontou', .7, ['Dedo nervoso', 'Juízo final', 'Língua afiada'], v => `Julgou os outros com precisão ${vezes(v)}.`],
+  ['amarelou', 1.8, ['Coragem em falta', 'Fuga em grande estilo', 'Amarelo oficial'], v => v > 1 ? `Fugiu de ${v} micos.` : 'Fugiu de um mico. Todo mundo viu.'],
+  ['pagou', .6, ['Vergonha zerada', 'Mico premium', 'Dignidade em promoção'], v => v > 1 ? `Pagou ${v} micos sem reclamar. Muito.` : 'Pagou um mico e sobreviveu.']
+];
+const ENFEITES = [['Enfeite de sala', 'Estava presente. Dizem.'], ['Planta da família', 'Só faltou regar.'], ['Modo avião', 'Jogou sem ninguém perceber.'], ['Figurante de luxo', 'Apareceu nos créditos.'], ['Wi-Fi fraco', 'Conectou e não fez nada.'], ['Visita educada', 'Não incomodou nem ajudou.'], ['Almofada do sofá', 'Confortável e calada.'], ['Testemunha ocular', 'Viu tudo, fez nada.'], ['Reserva eterna', 'Aqueceu e não entrou.'], ['Café com leite', 'Jogou, mas não valeu.']];
+const LANTERNAS = ['O importante é participar. Foi o que disseram para consolar.', 'Alguém precisava segurar a lanterna. Obrigado pelo serviço.', 'Nem jogando de olhos fechados daria tão errado.', 'Uma derrota de consistência admirável.', 'O fundo do poço mandou lembranças.', 'Muita luta até o fim. Não adiantou nada.'];
 </script>
 <script id="regras">
 // Funções puras: não tocam na tela. Jogadores são índices de 0 a n-1.
@@ -528,6 +566,18 @@ const R = {
     return p;
   },
   pontosProvavel: (n, acertaram) => Array.from({ length: n }, (_, i) => acertaram.includes(i) ? 1 : 0),
+  // Um título por pessoa, sem repetir: ganha o feito mais marcante de cada um.
+  darTitulos(n, feitos, faixas, enfeites, rng) {
+    const saida = Array(n).fill(null), sobra = faixas.map(f => R.embaralhar(f[2], rng)), lista = [];
+    faixas.forEach(([k, peso], f) => {
+      const v = feitos[k] || [], max = Math.max(0, ...v);
+      for (let i = 0; i < n; i++) if (v[i] > 0) lista.push({ i, f, v: v[i], nota: v[i] * peso + (v[i] === max ? .5 : 0) });
+    });
+    lista.sort((a, b) => b.nota - a.nota || a.i - b.i);
+    for (const { i, f, v } of lista) if (!saida[i] && sobra[f].length) saida[i] = { titulo: sobra[f].pop(), fato: faixas[f][3](v) };
+    const resto = R.embaralhar(enfeites, rng);
+    return saida.map(x => { if (x) return x; const [titulo, fato] = resto.pop(); return { titulo, fato }; });
+  },
   classificar: pontos => pontos.map((pts, i) => ({ i, pts, lugar: 1 + pontos.filter(x => x > pts).length }))
     .sort((a, b) => b.pts - a.pts || a.i - b.i)
 };
@@ -660,12 +710,17 @@ const ic = {
 const boneco = (t, c = '') => `<svg class="boneco ${c}" viewBox="0 0 200 200" aria-hidden="true"><use href="#${t}"/></svg>`;
 const topoJogo = () => `Rodada ${Math.min(S.jogo.rodada + 1, S.jogo.ordem.length)} de ${S.jogo.ordem.length}`;
 let acoes = {}, nasceu = 0;
+// a faixa do relógio do celular acompanha a cor de cada tela
+const pintarTopo = () => { const c = getComputedStyle(document.body).getPropertyValue('--bg').trim(); $('meta[name=theme-color]').content = c; document.documentElement.style.background = c; };
+const PALETA = ['#e2361a', '#6a45ff', '#0b7bdc', '#d6287a', '#c76a00', '#0d8a6a', '#a12bd0', '#3a4bd8', '#b8402a', '#4c7a10'];
+// pinta cada palavra de uma cor (recebe texto já protegido por esc)
+const colorir = t => t.split(' ').map((p, i) => `<span style="--c:${PALETA[i % 4]}">${p}</span>`).join(' ');
 // topo: texto, '' (só botões) ou null (sem topo, para não esbarrar durante o jogo)
 function tela({ tipo = '', topo = null, meio = true, corpo, pe = '', faz = {}, jogo = false }) {
   relogio?.parar(); relogio = null; espera.forEach(clearTimeout); espera = [];
   if (tipo) document.body.dataset.t = tipo; else delete document.body.dataset.t;
   document.body.classList.toggle('jogo', jogo);
-  $('meta[name=theme-color]').content = { bomba: '#ffede8', impostor: '#efebff', mimica: '#e4f3ff', provavel: '#fff6d9', capa: '#ffdcae' }[tipo] || '#ffffff';
+  pintarTopo();
   app.innerHTML = (topo === null ? '' : `<header><span>${topo}</span>
     <button data-a="_som" id="btn-som" aria-label="${S.mudo ? 'Ligar som' : 'Silenciar'}">${S.mudo ? ic.mudo : ic.som}</button>
     <button data-a="_sair" id="btn-sair" aria-label="Sair">${ic.sair}</button></header>`)
@@ -681,7 +736,7 @@ document.addEventListener('click', e => {
   const a = el.dataset.a;
   if (a === '_som') { S.mudo = !S.mudo; salvar(); el.innerHTML = S.mudo ? ic.mudo : ic.som; el.ariaLabel = S.mudo ? 'Ligar som' : 'Silenciar'; }
   else if (a === '_sair') S.jogo ? perguntarSaida() : inicio();
-  else { if (el.classList.contains('pop')) { bip(360, .09, .25, 'triangle', 720); vibrar(18); } acoes[a]?.(el.dataset.v, el); }
+  else { if (el.matches('.pop,.b,.gente button')) { bip(360, .09, .25, 'triangle', 720); vibrar(18); } acoes[a]?.(el.dataset.v, el); }
 });
 document.addEventListener('touchstart', () => {}, { passive: true }); // sem isto o iPhone não mostra o botão afundando
 document.addEventListener('contextmenu', e => { if (document.body.classList.contains('jogo')) e.preventDefault(); });
@@ -733,7 +788,7 @@ function inicio() {
     corpo: `<h1 aria-label="Caos na sala">${letreiro}</h1><p>De 4 a 10 pessoas, um celular e nenhuma dignidade a perder.</p>
       <div class="botoes">${j ? pop('continuar', j.rodada < j.ordem.length ? `Continuar na rodada ${j.rodada + 1}` : 'Ver o pódio', 'jogar', 'um') + pop('jogar', 'Nova partida', 'nova') : pop('jogar', 'Jogar', 'jogar', 'um')}
       ${pop('familia', 'Cartas da família', 'cartas')}${podeInstalar() ? pop('instala', 'Instalar no celular', 'baixar') : ''}</div><claude-share></claude-share>
-      <div class="turma"><b aria-live="polite"></b><svg viewBox="0 0 400 330" preserveAspectRatio="xMidYMin meet">${Object.entries(TURMA).map(([t, [n, x, y, w]], i) => `<g data-a="cutuca" data-v="${t}" role="button" tabindex="0" aria-label="Cutucar: ${n}"><use href="#${t}" x="${x}" y="${y}" width="${w}" height="${w}" style="--d:-${i * .7}s"/></g>`).join('')}</svg></div>`,
+      <div class="turma"><b aria-live="polite"></b><svg viewBox="0 0 400 330" preserveAspectRatio="xMidYMin meet">${Object.entries(TURMA).map(([t, [n, x, y, w]], i) => `<g data-a="cutuca" data-v="${t}" role="button" tabindex="0" aria-label="Cutucar: ${n}"><use href="#${t}" x="${x}" y="${y}" width="${w}" height="${w}" style="--d:-${i * .7}s"/></g>`).join('')}</svg></div><p class="credito">Desenvolvido por <b>BaronesLabs</b></p>`,
     faz: { jogar: jogadores, familia: () => familia('mimica'), continuar: rodada, instala: instalar, cutuca: cutucar }
   });
   $('main').classList.add('capa');
@@ -746,7 +801,7 @@ function jogadores() {
   const mais = () => { if (S.nomes.length < 10) { S.nomes.push(''); redesenhar(S.nomes.length - 1); } };
   tela({
     meio: false,
-    corpo: `<h2>Quem vai passar vergonha?</h2><p>Na ordem em que estão sentados. O celular roda nessa ordem.</p>
+    corpo: `<h2>${colorir('Quem vai passar vergonha?')}</h2><p>Na ordem em que estão sentados. O celular roda nessa ordem.</p>
       <div class="nomes">${campos()}</div>${b('mais', 'Adicionar pessoa', 'leve', `id="mais" ${S.nomes.length >= 10 ? 'hidden' : ''}`)}
       <div class="opcoes">${[[8, 'Curta', '8 rodadas'], [12, 'Normal', '12 rodadas']].map(([v, t, d]) => `<button data-a="tam" data-v="${v}" aria-pressed="${S.rodadas === v}">${t}<br>${d}</button>`).join('')}</div>`,
     pe: `<p class="erro" id="erro" role="alert"></p>${b('vai', 'Começar o caos')}${b('volta', 'Voltar', 'leve')}`,
@@ -768,7 +823,7 @@ function familia(tipo) {
   const dica = { bomba: 'Ex.: Desculpa que a tia sempre dá', impostor: 'Ex.: O carro do vô', mimica: 'Ex.: Nosso primo no karaokê', provavel: 'Ex.: queimar o arroz de novo' }[tipo];
   tela({
     meio: false,
-    corpo: `<h2>Cartas da família</h2><p>Piadas internas, apelidos e histórias que ninguém superou. Ficam só neste celular.</p>
+    corpo: `<h2>${colorir('Cartas da família')}</h2><p>Piadas internas, apelidos e histórias que ninguém superou. Ficam só neste celular.</p>
       <div class="opcoes quatro">${R.TIPOS.map(t => `<button data-a="aba" data-v="${t}" aria-pressed="${t === tipo}">${TITULOS[t]}</button>`).join('')}</div>
       <form class="nomes" id="nova">${tipo === 'provavel' ? '<p>Complete: “Quem é mais provável de…”</p>' : ''}
         <input id="carta-texto" maxlength="90" placeholder="${dica}" aria-label="Texto da carta" autocomplete="off">
@@ -790,7 +845,7 @@ function familia(tipo) {
 /* ---------- partida ---------- */
 function comecar(nomes) {
   S.nomes = [...nomes];
-  S.jogo = { nomes, ordem: R.montarOrdem(S.rodadas, rng), rodada: 0, pontos: nomes.map(() => 0), mimico: Math.floor(rng() * nomes.length), ultimo: null };
+  S.jogo = { nomes, ordem: R.montarOrdem(S.rodadas, rng), rodada: 0, pontos: nomes.map(() => 0), mimico: Math.floor(rng() * nomes.length), ultimo: null, feitos: {} };
   salvar(); rodada();
 }
 function rodada() {
@@ -802,7 +857,7 @@ function rodada() {
   let n = 0;
   const girar = () => {
     const t = R.TIPOS[n % 4];
-    document.body.dataset.t = t; $('#sorteio').innerHTML = boneco(t); bip(300 + n * 30, .05, .08);
+    document.body.dataset.t = t; pintarTopo(); $('#sorteio').innerHTML = boneco(t); bip(300 + n * 30, .05, .08);
     n++ < 11 ? daqui(60 + n * 14, girar) : regra(tipo);
   };
   tela({ tipo: 'bomba', topo: topoJogo(), corpo: '<div id="sorteio"></div><h2>E agora é…</h2>' });
@@ -820,7 +875,7 @@ function regra(tipo) {
   bip(520, .2, .2, 'triangle', 780);
   tela({
     tipo, topo: topoJogo(), jogo: true,
-    corpo: `${boneco(tipo)}<h2>${TITULOS[tipo]}</h2><p>${r[0]}</p><p>${r[1]}</p>`,
+    corpo: `<div class="regra">${boneco(tipo)}</div><h2>${TITULOS[tipo]}</h2><p>${r[0]}</p><p>${r[1]}</p>`,
     pe: (tipo === 'impostor' ? b('temas', `Temas: ${resumoTemas()}`, 'claro') : '') + b('vai', 'Bora'),
     faz: { temas: escolherTemas, vai: () => ({ bomba, impostor, mimica, provavel })[tipo](quem) }
   });
@@ -873,8 +928,8 @@ function bomba(quem) {
         estouro(); sirene(1.5);
         tela({
           tipo: 'bomba', jogo: true,
-          corpo: `<h2 style="font-size:clamp(80px,28vw,130px)">BUM!</h2><p>Na mão de quem? Sem recurso e sem VAR.</p>${gente(todos())}`,
-          faz: { quem: v => pontuar(R.pontosBomba(n, +v), +v, um(['Explodiu bonito', 'Que reflexo de lesma', 'Previsível', 'Faleceu sem resposta']), `<b>${nome(+v)}</b> travou. O resto ganhou 1 ponto só por não ser essa pessoa.`) }
+          corpo: `<div class="bum"><h2 style="font-size:clamp(80px,28vw,130px)">BUM!</h2></div><p>Na mão de quem? Sem recurso e sem VAR.</p>${gente(todos())}`,
+          faz: { quem: v => pontuar(R.pontosBomba(n, +v), +v, um(['Explodiu bonito', 'Que reflexo de lesma', 'Previsível', 'Faleceu sem resposta']), `<b>${nome(+v)}</b> travou. O resto ganhou 1 ponto só por não ser essa pessoa.`, { explodiu: [+v] }) }
         });
       }
     });
@@ -923,7 +978,7 @@ function impostor() {
   const revelar = v => {
     const pego = imp.includes(v), quem = juntar(imp.map(nome)), pl = imp.length > 1;
     const t = pego ? um(['Pegaram!', 'Que ator péssimo', 'Mentir não é para todos']) : v === null ? 'Ninguém decidiu nada' : um(['Condenaram um inocente', 'Erraram feio', 'Justiça de grupo de família']);
-    pontuar(R.pontosImpostor(n, imp, v), v, t, `${pl ? 'Os impostores eram' : 'O impostor era'} <b>${quem}</b>. A palavra era <b>${esc(c.p)}</b>.`);
+    pontuar(R.pontosImpostor(n, imp, v), v, t, `${pl ? 'Os impostores eram' : 'O impostor era'} <b>${quem}</b>. A palavra era <b>${esc(c.p)}</b>.`, pego ? { pego: [v], escapou: imp.filter(i => i !== v) } : { escapou: imp, condenado: v === null ? [] : [v] });
   };
   passar(0);
 }
@@ -933,7 +988,7 @@ function mimica() {
   let cena = sacar('mimica'), rel;
   const acabar = () => pontuar(R.pontosMimica(n, eu, acertos), acertos.length ? null : eu,
     acertos.length === 3 ? 'Nasceu para isso' : acertos.length ? um(['Deu para o gasto', 'O Oscar não vem']) : um(['Zero. Nada. Vazio.', 'Isso era para ser o quê?']),
-    acertos.length ? `<b>${nome(eu)}</b> fez ${acertos.length} ${acertos.length > 1 ? 'cenas' : 'cena'}. Quem adivinhou também pontua.` : `Ninguém entendeu <b>${nome(eu)}</b>. Uma tradição de família.`, 'mimico');
+    acertos.length ? `<b>${nome(eu)}</b> fez ${acertos.length} ${acertos.length > 1 ? 'cenas' : 'cena'}. Quem adivinhou também pontua.` : `Ninguém entendeu <b>${nome(eu)}</b>. Uma tradição de família.`, acertos.length ? { cenas: acertos.map(() => eu), adivinhou: acertos } : { vexame: [eu] }, true);
   tela({
     tipo: 'mimica', jogo: true,
     corpo: `<div class="seg" id="seg">1:00</div><div class="tempo"><i id="barra"></i></div><div class="papel" id="cena"></div><p id="conta"></p>`,
@@ -989,15 +1044,18 @@ function provavel() {
   const votados = () => marcar('Quem levou mais dedos?', 'Em caso de empate, marquem todos os empatados.', 1, tops =>
     marcar(`Quem apontou para ${juntar(tops.map(nome))}?`, 'Marquem todos que apontaram. Eles ganham 1 ponto.', tops.length, certos => {
       const v = um(tops);
-      pontuar(R.pontosProvavel(n, certos), v, um(['A família falou', 'Ninguém se surpreendeu', 'Unânime na alma']), `<b>${juntar(tops.map(nome))}</b>: mais provável de ${esc(q)}.`);
+      pontuar(R.pontosProvavel(n, certos), v, um(['A família falou', 'Ninguém se surpreendeu', 'Unânime na alma']), `<b>${juntar(tops.map(nome))}</b>: mais provável de ${esc(q)}.`, { famoso: tops, apontou: certos });
     }));
 }
 
 /* ---------- pontos, mico e placar ---------- */
-function pontuar(ganhos, vitima, titulo, texto, extra) {
+// guarda o que cada um aprontou, para os títulos do pódio
+const marcar1 = (feito, i) => { const j = S.jogo; j.feitos ??= {}; (j.feitos[feito] ??= j.nomes.map(() => 0))[i]++; };
+function pontuar(ganhos, vitima, titulo, texto, feitos, foiMimica) {
   const j = S.jogo, tipo = j.ordem[j.rodada];
   ganhos.forEach((g, i) => j.pontos[i] += g);
-  j.ultimo = ganhos; j.rodada++; if (extra) j.mimico++;
+  j.ultimo = ganhos; j.rodada++; if (foiMimica) j.mimico++;
+  for (const [f, v] of Object.entries(feitos)) v.forEach(i => marcar1(f, i));
   salvar(); acertou();
   const quem = ganhos.map((g, i) => g ? `${nome(i)} +${g}` : '').filter(Boolean);
   tela({
@@ -1009,15 +1067,15 @@ function pontuar(ganhos, vitima, titulo, texto, extra) {
 function mico(v, tipo) {
   tela({
     tipo, topo: '', corpo: `<p>O mico de <b>${nome(v)}</b></p><div class="carta">${esc(sacar('mico'))}</div>`,
-    pe: b('vai', 'Mico pago') + `<div class="par">${b('troca', 'Trocar mico', 'claro')}${b('vai', 'Amarelar', 'claro')}</div>`,
-    faz: { vai: placar, troca: () => mico(v, tipo) }
+    pe: b('vai', 'Mico pago') + `<div class="par">${b('troca', 'Trocar mico', 'claro')}${b('foge', 'Amarelar', 'claro')}</div>`,
+    faz: { vai: () => { marcar1('pagou', v); salvar(); placar(); }, foge: () => { marcar1('amarelou', v); salvar(); placar(); }, troca: () => mico(v, tipo) }
   });
 }
 function placar() {
   const j = S.jogo, fim = j.rodada >= j.ordem.length, max = Math.max(1, ...j.pontos), c = R.classificar(j.pontos);
   tela({
     topo: `${j.rodada} de ${j.ordem.length} rodadas`, meio: false,
-    corpo: `<h2>${fim ? 'Acabou o sofrimento' : 'Placar'}</h2><ul class="placar">${c.map(x => `<li class="${x.lugar === 1 && x.pts ? 'topo' : ''}"><div><span>${nome(x.i)}</span>${j.ultimo?.[x.i] ? `<em>+${j.ultimo[x.i]}</em>` : ''}${x.pts}</div><i style="width:${x.pts / max * 100}%"></i></li>`).join('')}</ul>`,
+    corpo: `<h2>${colorir(fim ? 'Acabou o sofrimento' : 'Placar')}</h2><ul class="placar">${c.map(x => `<li class="${x.lugar === 1 && x.pts ? 'topo' : ''}"><div>${x.lugar === 1 && x.pts ? COROA : ''}<span>${nome(x.i)}</span>${j.ultimo?.[x.i] ? `<em>+${j.ultimo[x.i]}</em>` : ''}${x.pts}</div><i style="width:${x.pts / max * 100}%;background:${PALETA[x.i]}"></i></li>`).join('')}</ul>`,
     pe: b('vai', fim ? 'Ver o pódio' : 'Próxima rodada') + b('corrige', 'Corrigir pontos', 'leve'),
     faz: { vai: rodada, corrige: corrigir }
   });
@@ -1033,22 +1091,69 @@ function corrigir() {
     faz: { menos: v => muda(+v, -1), mais: v => muda(+v, 1), volta: placar, ok: () => { g.forEach((x, i) => j.pontos[i] += x - j.ultimo[i]); j.ultimo = g; salvar(); placar(); } }
   });
 }
+const COROA = '<svg viewBox="0 0 46 36" aria-hidden="true"><path d="M4 31L1 8l12 9L23 2l10 15 12-9-3 23z" fill="#ffb800" stroke="#1c1a2b" stroke-width="2.500" stroke-linejoin="round"/><circle cx="23" cy="23" r="3.500" fill="#e2361a"/></svg>';
+const LANTERNA = '<svg viewBox="0 0 48 64" aria-hidden="true"><path d="M14 16a10 10 0 0120 0" fill="none" stroke="#a9a5bd" stroke-width="4"/><rect x="10" y="15" width="28" height="7" rx="3" fill="#a9a5bd"/><g class="luz"><rect x="12" y="22" width="24" height="28" fill="#ffcf33"/><path d="M24 27c6 7 6 9 6 12a6 6 0 01-12 0c0-3 3-5 6-12z" fill="#ff6b3d"/></g><path d="M12 22v28M36 22v28" stroke="#a9a5bd" stroke-width="3"/><rect x="8" y="50" width="32" height="8" rx="3" fill="#a9a5bd"/></svg>';
 function podio() {
-  const j = S.jogo, c = R.classificar(j.pontos), v = c.filter(x => x.lugar === 1), ult = c.filter(x => x.pts === c.at(-1).pts);
-  const cor = { 1: '#ffc01f', 2: '#8fd0ff', 3: '#ffb3a4' }, alt = { 1: 150, 2: 105, 3: 70 };
-  const empate = v.length === c.length;
+  const j = S.jogo, n = j.nomes.length, c = R.classificar(j.pontos), v = c.filter(x => x.lugar === 1), ult = c.filter(x => x.pts === c.at(-1).pts);
+  const cor = { 1: '#ffc01f', 2: '#8fd0ff', 3: '#ffa694' }, alt = { 1: 150, 2: 105, 3: 70 }, atraso = { 1: 1900, 2: 1050, 3: 300 };
+  const empate = v.length === n;
   const titulo = empate ? 'Empate geral' : v.length > 1 ? `${juntar(v.map(x => nome(x.i)))} dividem a vitória` : `${nome(v[0].i)} venceu`;
-  const fala = empate ? 'Todos igualmente medíocres. Que família unida.' : `${juntar(ult.map(x => nome(x.i)))} ${ult.length > 1 ? 'seguram' : 'segura'} a lanterna com a elegância de sempre.`;
-  const tres = [c[1], c[0], c[2]];
-  acertou();
+  // sorteados uma vez só, para a tela e a imagem contarem a mesma história
+  if (j.final?.titulos?.length !== n) { j.final = { titulos: R.darTitulos(n, j.feitos || {}, FAIXAS, ENFEITES, rng), lanterna: um(LANTERNAS) }; salvar(); }
+  const fx = j.final.titulos, lanternas = juntar(ult.map(x => nome(x.i)));
   tela({
-    topo: '', corpo: `<h2>${titulo}</h2><p>${fala}</p>
-      <div class="podio">${tres.map(x => `<div>${nome(x.i)}<b style="height:${alt[x.lugar]}px;background:${cor[x.lugar]}">${x.pts}</b></div>`).join('')}</div>
-      ${c.length > 3 ? `<p>${c.slice(3).map(x => `<span class="resto">${x.lugar}º <b>${nome(x.i)}</b> ${x.pts}</span>`).join(' ')}</p>` : ''}
-      <div class="confete" aria-hidden="true">${Array.from({ length: 36 }, (_, i) => `<i style="left:${rng() * 100}%;background:${['#ff5638', '#7a5cff', '#1596f5', '#ffc01f'][i % 4]};animation-delay:${rng() * 1.5}s"></i>`).join('')}</div>`,
-    pe: b('denovo', 'Jogar de novo') + b('troca', 'Trocar jogadores', 'leve'),
-    faz: { denovo: () => comecar(j.nomes), troca: () => { S.jogo = null; salvar(); jogadores(); } }
+    tipo: 'podio', topo: '', corpo: `<h2 class="venceu" style="--d:${atraso[1]}ms">${colorir(titulo)}</h2>
+      <div class="podio">${[c[1], c[0], c[2]].map(x => `<div style="--d:${atraso[x.lugar]}ms">${x.lugar === 1 ? COROA : ''}${nome(x.i)}<b style="height:${alt[x.lugar]}px;background:${cor[x.lugar]}">${x.pts}</b></div>`).join('')}</div>
+      <div class="lanterna">${LANTERNA}<p>${empate ? '<b>Todos na lanterna</b>Igualmente medíocres. Que família unida.' : `<b>${lanternas}</b>${j.final.lanterna}`}</p></div>
+      <h3 class="sub">Os títulos que ninguém pediu</h3>
+      <ul class="faixas">${c.map(x => `<li><i style="background:${PALETA[x.i]}">${x.lugar}º</i><div><span>${nome(x.i)}</span><b>${fx[x.i].titulo}</b><span>${fx[x.i].fato}</span></div><em>${x.pts}</em></li>`).join('')}</ul>
+      <div class="confete" aria-hidden="true">${Array.from({ length: 60 }, (_, i) => `<i style="left:${rng() * 100}%;background:${PALETA[i % 8]};animation-delay:${1.9 + rng() * 2}s"></i>`).join('')}</div>`,
+    pe: b('denovo', 'Jogar de novo') + `<div class="par">${b('manda', 'Mandar no grupo', 'claro')}${b('troca', 'Trocar jogadores', 'claro')}</div>`,
+    faz: { denovo: () => comecar(j.nomes), troca: () => { S.jogo = null; salvar(); jogadores(); }, manda: () => mandar(foto) }
   });
+  const foto = { arquivo: null };
+  desenharPodio(c, titulo, fx, empate ? 'Todos na lanterna' : lanternas, j.nomes).then(a => foto.arquivo = a).catch(() => {});
+  // rufar, um degrau de cada vez, música do vencedor e a musiquinha triste da lanterna
+  for (let t = 0; t < 1800; t += 75) daqui(t, () => bip(120, .05, .1 + t / 9000, 'triangle', 80));
+  daqui(atraso[3], () => bip(330, .2, .25, 'triangle')); daqui(atraso[2], () => bip(440, .2, .25, 'triangle'));
+  [[0, 523, .12], [140, 523, .12], [280, 523, .12], [420, 698, .32], [780, 587, .14], [940, 698, .14], [1100, 880, .7]].forEach(([t, f, d]) =>
+    daqui(atraso[1] + t, () => { bip(f, d, .22, 'square'); bip(f / 2, d, .25, 'triangle'); }));
+  daqui(atraso[1], () => vibrar([80, 60, 80, 60, 300]));
+  if (!empate) [[0, 311, .3], [380, 294, .3], [760, 277, .3], [1140, 262, 1]].forEach(([t, f, d]) => daqui(4300 + t, () => bip(f, d, .2, 'sawtooth', f * .94)));
+}
+
+/* Imagem do resultado: feita no próprio celular, só sai dele se alguém mandar */
+async function desenharPodio(c, titulo, fx, lanterna, nomes) {
+  const cru = h => { const t = document.createElement('textarea'); t.innerHTML = h; return t.value; };
+  await document.fonts.load('800 40px Gabarito');
+  const L = 1080, linha = 132, A = 860 + c.length * linha, k = document.createElement('canvas'); k.width = L; k.height = A;
+  const x = k.getContext('2d'), F = (p, t) => x.font = `${p} ${t}px Gabarito, system-ui, sans-serif`;
+  const caixa = (l, t, w, h, r, cor) => { x.fillStyle = cor; x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + h, r); x.arcTo(l + w, t + h, l, t + h, r); x.arcTo(l, t + h, l, t, r); x.arcTo(l, t, l + w, t, r); x.fill(); };
+  const texto = (t, l, y, max, peso, tam, cor, al = 'left') => { do F(peso, tam); while (x.measureText(t).width > max && (tam -= 2) > 20); x.fillStyle = cor; x.textAlign = al; x.fillText(t, l, y); };
+  x.fillStyle = '#ffe9e2'; x.fillRect(0, 0, L, A);
+  for (const [px, py, r, cor] of [[.05, .05, .9, '#ffd27a'], [1, .25, .95, '#ff9db8'], [0, .65, 1, '#a9d8ff'], [1, .95, 1, '#c3b2ff']]) {
+    const g = x.createRadialGradient(px * L, py * A, 0, px * L, py * A, r * L * .8); g.addColorStop(0, cor); g.addColorStop(1, cor + '00'); x.fillStyle = g; x.fillRect(0, 0, L, A);
+  }
+  texto('Caos na sala', L / 2, 104, 900, 800, 52, '#504a62', 'center');
+  texto(cru(titulo), L / 2, 208, 960, 900, 104, '#c22a0c', 'center');
+  [[c[1], 130], [c[0], 410], [c[2], 690]].forEach(([p, l]) => {
+    const h = { 1: 260, 2: 185, 3: 125 }[p.lugar], t = 620 - h;
+    caixa(l, t, 260, h + 40, 34, { 1: '#ffc01f', 2: '#8fd0ff', 3: '#ffa694' }[p.lugar]);
+    texto(nomes[p.i], l + 130, t - 20, 250, 800, 38, '#1c1a2b', 'center'); texto(String(p.pts), l + 130, t + 88, 200, 900, 80, '#1c1a2b', 'center');
+  });
+  caixa(60, 620, 960, 100, 34, '#1c1a2b'); texto(`Lanterna: ${cru(lanterna)}`, L / 2, 684, 880, 800, 44, '#ffcf33', 'center');
+  c.forEach((p, i) => {
+    const t = 750 + i * linha; caixa(60, t, 960, linha - 14, 32, '#ffffffe6');
+    x.fillStyle = PALETA[p.i]; x.beginPath(); x.arc(124, t + 59, 38, 0, 7); x.fill(); texto(`${p.lugar}º`, 124, t + 72, 60, 800, 36, '#fff', 'center');
+    texto(`${nomes[p.i]}: ${fx[p.i].titulo}`, 186, t + 52, 720, 800, 40, '#1c1a2b'); texto(fx[p.i].fato, 186, t + 94, 720, 500, 31, '#504a62'); texto(String(p.pts), 986, t + 74, 80, 900, 46, '#1c1a2b', 'right');
+  });
+  const bl = await new Promise(ok => k.toBlob(ok, 'image/png'));
+  return new File([bl], 'caos-na-sala.png', { type: 'image/png' });
+}
+async function mandar({ arquivo }) {
+  if (!arquivo) return;
+  if (navigator.canShare?.({ files: [arquivo] })) { try { await navigator.share({ files: [arquivo] }); } catch {} return; } // cancelar não é erro
+  const a = document.createElement('a'); a.href = URL.createObjectURL(arquivo); a.download = arquivo.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 
 /* ---------- aplicativo instalado ---------- */

@@ -88,7 +88,13 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
         await p.reload(); await confere(p, `${n}-volta`); await toca(p, '[data-a=continuar]'); assert.deepEqual(await jogo(p), x);
       } else await toca(p, '[data-a=vai]');
     }
-    assert.equal(await p.locator('.podio').count(), 1); await p.clock.runFor(800); await confere(p, `${n}-podio`);
+    assert.equal(await p.locator('.podio').count(), 1); await p.clock.runFor(8000);
+    { const t = await p.locator('.faixas b').allTextContents(), f = (await jogo(p)).feitos; assert.equal(new Set(t).size, n, 'um título diferente por pessoa');
+      const soma = k => (f[k] || []).reduce((a, x) => a + x, 0); assert.equal(soma('explodiu'), total / 4); assert.equal(soma('pagou'), total * .75); assert.ok(soma('famoso') && soma('cenas') && soma('pego')); }
+    await confere(p, `${n}-podio`);
+    await p.evaluate(() => { navigator.canShare = () => true; navigator.share = async d => { window.foto = d.files[0]; }; });
+    await p.waitForTimeout(600); await toca(p, '[data-a=manda]'); assert.ok(await p.evaluate(() => window.foto?.size > 20000 && foto.type === 'image/png'), 'imagem do resultado');
+    if (fotos) require('node:fs').writeFileSync(`${fotos}/${n}-imagem.png`, Buffer.from(await p.evaluate(async () => [...new Uint8Array(await foto.arrayBuffer())])));
     await toca(p, '[data-a=denovo]'); assert.equal((await jogo(p)).rodada, 0);
     console.log(`ok: partida com ${n}`); await p.context().close();
   }
@@ -122,6 +128,7 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
     const p = await abrir(390, 844); await p.clock.runFor(300); await p.locator('[data-v=bomba]').click({ force: true }); assert.match(await p.locator('b.fala').textContent(), /\S/);
     await p.clock.runFor(2500); assert.equal(await p.locator('.fala').count(), 0);
     await p.locator('.pop.um').hover(); // espera a tela parar de entrar
+    assert.equal(await p.locator('.credito').textContent(), 'Desenvolvido por BaronesLabs');
     const b = await p.locator('.pop.um').boundingBox(); await p.mouse.move(b.x + 50, b.y + 30); await p.mouse.down(); await new Promise(r => setTimeout(r, 200));
     assert.ok((await p.locator('.pop.um').boundingBox()).y > b.y + 1); await p.mouse.up(); console.log('ok: capa interativa'); await p.context().close();
   }
