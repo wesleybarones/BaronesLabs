@@ -135,8 +135,8 @@ claude-share{--claude-height:44px;--claude-color:#625f73;--claude-background:tra
 @keyframes brilho{0%{transform:translateX(-110px) skewX(-20deg)}32%,100%{transform:translateX(560px) skewX(-20deg)}}
 .turma{flex:1;min-height:230px;position:relative;margin:6px -10px 0}
 .capa .credito{text-align:center;font-size:16px;font-weight:500;color:#3a2f52;padding-bottom:max(14px,env(safe-area-inset-bottom,0px))}
-/* cores da marca: ciano e magenta sobre #0B0C11 */
-.capa .credito b{display:inline-block;margin-left:4px;padding:5px 13px 6px;border-radius:99px;background:#0b0c11;color:#00f0ff;font-weight:700;line-height:1.1;letter-spacing:.01em;text-shadow:-1px 0 #e33be0,0 0 9px #00f0ff80}
+/* ciano e magenta da marca, mais fechados para dar leitura no fundo claro */
+.capa .credito b{font-size:19px;font-weight:800;color:#00677d}.capa .credito b i{font-style:normal;color:#b0109f}
 .turma svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .turma g{cursor:pointer;outline:0}.turma g:focus-visible{outline:3px solid #1596f5;outline-offset:2px;border-radius:20px}
 .turma use{transform-box:fill-box;transform-origin:50% 100%;animation:respira 2.6s ease-in-out infinite alternate;animation-delay:var(--d)}
@@ -791,7 +791,7 @@ function inicio() {
     corpo: `<h1 aria-label="Caos na sala">${letreiro}</h1><p>De 4 a 10 pessoas, um celular e nenhuma dignidade a perder.</p>
       <div class="botoes">${j ? pop('continuar', j.rodada < j.ordem.length ? `Continuar na rodada ${j.rodada + 1}` : 'Ver o pódio', 'jogar', 'um') + pop('jogar', 'Nova partida', 'nova') : pop('jogar', 'Jogar', 'jogar', 'um')}
       ${pop('familia', 'Cartas da família', 'cartas')}${podeInstalar() ? pop('instala', 'Instalar no celular', 'baixar') : ''}</div><claude-share></claude-share>
-      <div class="turma"><b aria-live="polite"></b><svg viewBox="0 0 400 330" preserveAspectRatio="xMidYMin meet">${Object.entries(TURMA).map(([t, [n, x, y, w]], i) => `<g data-a="cutuca" data-v="${t}" role="button" tabindex="0" aria-label="Cutucar: ${n}"><use href="#${t}" x="${x}" y="${y}" width="${w}" height="${w}" style="--d:-${i * .7}s"/></g>`).join('')}</svg></div><p class="credito">Desenvolvido por <b>BaronesLabs</b></p>`,
+      <div class="turma"><b aria-live="polite"></b><svg viewBox="0 0 400 330" preserveAspectRatio="xMidYMin meet">${Object.entries(TURMA).map(([t, [n, x, y, w]], i) => `<g data-a="cutuca" data-v="${t}" role="button" tabindex="0" aria-label="Cutucar: ${n}"><use href="#${t}" x="${x}" y="${y}" width="${w}" height="${w}" style="--d:-${i * .7}s"/></g>`).join('')}</svg></div><p class="credito">Desenvolvido por <b>Barones<i>Labs</i></b></p>`,
     faz: { jogar: jogadores, familia: () => familia('mimica'), continuar: rodada, instala: instalar, cutuca: cutucar }
   });
   $('main').classList.add('capa');
