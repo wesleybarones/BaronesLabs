@@ -3,6 +3,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Caos na sala</title>
 <meta name="claude:search" content="Jogo de festa em português para 4 a 10 pessoas na mesma sala, com um celular só. Sorteia quatro minijogos: bomba, impostor, mímica absurda e quem é mais provável, com micos, placar e pódio. Visual claro e leve com personagens coloridos e humor ácido. Party game no estilo de Impostor, batata quente e mímica.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Caos na Sala"><meta name="description" content="Jogo de festa para 4 a 10 pessoas e um celular.">
 <style>
 :root{--ink:#1c1a2b;--suave:#625f73;--linha:#e6e5ec;--bg:#fff;--cor:#1c1a2b;--tint:#f4f4f7}
 *{box-sizing:border-box;min-width:0;margin:0}
@@ -141,6 +145,7 @@ claude-share{--claude-height:44px;--claude-color:#625f73;--claude-background:tra
 </symbol></svg>
 <div id="app"></div>
 <dialog id="sair"><h2>Já vai fugir?</h2><p>A partida fica salva. A rodada atual recomeça quando vocês voltarem.</p><footer><button class="b" id="sair-nao">Continuar jogando</button><button class="b leve" id="sair-sim">Sair</button></footer></dialog>
+<dialog id="instalar"><h2>Instalar o jogo</h2><p id="como"></p><footer><button class="b" id="instalar-ok">Entendi</button></footer></dialog>
 <script id="cartas">
 // Uma carta por linha. Para mudar o humor do jogo, é só editar aqui.
 const linhas = t => t.trim().split('\n').map(x => x.trim());
@@ -651,6 +656,7 @@ function tela({ tipo = '', topo = null, meio = true, corpo, pe = '', faz = {}, j
   relogio?.parar(); relogio = null; espera.forEach(clearTimeout); espera = [];
   if (tipo) document.body.dataset.t = tipo; else delete document.body.dataset.t;
   document.body.classList.toggle('jogo', jogo);
+  $('meta[name=theme-color]').content = { bomba: '#ffede8', impostor: '#efebff', mimica: '#e4f3ff', provavel: '#fff6d9' }[tipo] || '#ffffff';
   app.innerHTML = (topo === null ? '' : `<header><span>${topo}</span>
     <button data-a="_som" id="btn-som" aria-label="${S.mudo ? 'Ligar som' : 'Silenciar'}">${S.mudo ? ic.mudo : ic.som}</button>
     <button data-a="_sair" id="btn-sair" aria-label="Sair">${ic.sair}</button></header>`)
@@ -688,9 +694,9 @@ function inicio() {
     meio: false,
     corpo: `<h1>Caos na<br>sala</h1><p>De 4 a 10 pessoas, um celular e nenhuma dignidade a perder.</p>
       <div>${j ? `<div style="display:grid;gap:10px">${b('continuar', j.rodada < j.ordem.length ? `Continuar na rodada ${j.rodada + 1}` : 'Ver o pódio')}${b('jogar', 'Nova partida', 'claro')}</div>` : `<div style="display:grid">${b('jogar', 'Jogar')}</div>`}
-      <div style="display:grid">${b('familia', 'Cartas da família', 'leve')}<claude-share></claude-share></div></div>
+      <div style="display:grid">${b('familia', 'Cartas da família', 'leve')}${podeInstalar() ? b('instala', 'Instalar no celular', 'leve') : ''}<claude-share></claude-share></div></div>
       <div class="turma" aria-hidden="true"><svg viewBox="0 0 400 345" preserveAspectRatio="xMidYMax meet">${[['impostor', 8, 5], ['mimica', 198, 0], ['bomba', 0, 165], ['provavel', 200, 160]].map(([t, x, y]) => `<use href="#${t}" x="${x}" y="${y}" width="200" height="200"/>`).join('')}</svg></div>`,
-    faz: { jogar: jogadores, familia: () => familia('mimica'), continuar: rodada }
+    faz: { jogar: jogadores, familia: () => familia('mimica'), continuar: rodada, instala: instalar }
   });
 }
 
@@ -981,6 +987,21 @@ function podio() {
     faz: { denovo: () => comecar(j.nomes), troca: () => { S.jogo = null; salvar(); jogadores(); } }
   });
 }
+
+/* ---------- aplicativo instalado ---------- */
+let convite;
+const noApp = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const podeInstalar = () => location.protocol === 'https:' && self === top && !noApp();
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); convite = e; });
+addEventListener('appinstalled', () => { convite = null; $('[data-a=instala]')?.remove(); });
+async function instalar() {
+  if (convite) { const c = convite; convite = null; c.prompt(); return; }
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  $('#como').textContent = ios ? 'No Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.' : 'Abra o menu do navegador e toque em “Instalar app” ou “Adicionar à tela inicial”.';
+  $('#instalar').showModal();
+}
+$('#instalar-ok').onclick = () => $('#instalar').close();
+if (location.protocol === 'https:' && self === top) navigator.serviceWorker?.register('/sw.js').catch(() => {});
 
 /* ---------- abertura ---------- */
 const hot = window.claude?.hot;
