@@ -50,7 +50,7 @@ head('O que cabe no <em>seu app:</em>','Cada negócio pede o seu. Estes são tr�
 `<div class="top"><h2>Qual é o <em>seu caso?</em></h2></div>`+[['Ninguém me acha','Site'],['Vivo apagando incêndio','Sistema'],['Meu cliente volta sempre','App']].map((r,i)=>box(110,400+i*250,860,210,'',`<span style="position:absolute;left:0;top:18px;font:500 42px Inter;color:#C9D1DE">${r[0]}</span><b style="position:absolute;left:0;top:78px;font:700 104px/1 Ox;color:${C}">${r[1]}</b>`)).join('')+
  svg(`<path d="M110 625H970M110 875H970" stroke="#2C3346" stroke-width="3"/>`+neon(`M-6 ${J}H30Q60 ${J} 60 960V1100Q60 1160 120 1160H960Q1020 1160 1020 1100V960Q1020 ${J} 1050 ${J}H1086`)+dot(1020,1030)),
 // 9 CTA
-`<div class="top"><h2>Me chama no <em>direct.</em></h2><p>Conta em uma frase o que está travando no seu negócio. Eu te digo se é site, sistema ou app.</p></div>`+
+`<div class="top"><h2>Comenta <em>site, sistema</em> ou <em>app.</em></h2><p>Escreve aqui embaixo a palavra do seu caso e eu te respondo.</p></div>`+
  `<img src="../../../motion/brand/logo-neon-icone.png" style="position:absolute;left:315px;top:${J-245}px;width:490px">`+
  svg(neon(`M-6 ${J}H340`)+T(556,1222,58,'BARONESLABS',mid+' letter-spacing="6"'))
 ];
