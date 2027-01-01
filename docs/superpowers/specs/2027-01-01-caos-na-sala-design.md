@@ -31,7 +31,7 @@ Pontos: +1 para todos, menos para quem explodiu. Mico: quem explodiu.
 1 impostor com 4 a 6 pessoas; 2 com 7 a 10, que não sabem um do outro. O celular passa por cada um, que segura o dedo para ver o papel: a palavra ou "você é o impostor" com a categoria. Cada um dá uma dica de uma palavra, começando por alguém sorteado. Discussão de até 90 s, e todos apontam ao mesmo tempo. Registra-se o mais votado, ou empate.
 - Mais votado é impostor: +1 para cada inocente. Mico: o impostor pego.
 - Mais votado é inocente: +2 para cada impostor. Mico: o inocente acusado.
-- Empate: +2 para cada impostor. Ninguém paga mico.
+- Empate: +2 para cada impostor. Ninguém paga mico. Quem amarela perde 1 ponto, e pode ficar negativo (pedido do Wesley).
 
 Temas (pedido do Wesley): na tela de regras dá para escolher um ou mais dos 12 temas de palavras, ou só as da família. Sem escolha, valem todos. A escolha fica salva.
 

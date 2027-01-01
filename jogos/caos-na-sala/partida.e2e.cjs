@@ -132,6 +132,15 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
     const b = await p.locator('.pop.um').boundingBox(); await p.mouse.move(b.x + 50, b.y + 30); await p.mouse.down(); await new Promise(r => setTimeout(r, 200));
     assert.ok((await p.locator('.pop.um').boundingBox()).y > b.y + 1); await p.mouse.up(); console.log('ok: capa interativa'); await p.context().close();
   }
+  { // amarelar custa 1 ponto, mesmo para quem tem zero
+    const p = await abrir(360, 640); await preencher(p, 4); await toca(p, '[data-a=vai]');
+    await p.evaluate(() => { const s = JSON.parse(localStorage['caos-na-sala']); s.jogo.ordem[0] = 'bomba'; localStorage['caos-na-sala'] = JSON.stringify(s); });
+    await p.reload(); await toca(p, '[data-a=continuar]'); await p.clock.runFor(3000); await toca(p, '[data-a=vai]'); await toca(p, '[data-a=vai]'); await p.clock.runFor(70000);
+    await toca(p, '[data-a=quem]', 1); await toca(p, '[data-a=vai]'); await confere(p, 'amarelar'); await toca(p, '[data-a=foge]');
+    assert.deepEqual((await jogo(p)).pontos, [1, -1, 1, 1]); assert.equal(await p.locator('.menos').textContent(), '−1'); await confere(p, 'amarelou');
+    await toca(p, '[data-a=corrige]'); await toca(p, '[data-a=mais]', 1); await toca(p, '[data-a=ok]'); assert.deepEqual((await jogo(p)).pontos, [1, 0, 1, 1]);
+    console.log('ok: amarelar perde ponto'); await p.context().close();
+  }
   { // escolher temas do impostor
     const p = await abrir(360, 640); await preencher(p, 4); await toca(p, '[data-a=vai]');
     await p.evaluate(() => { const s = JSON.parse(localStorage['caos-na-sala']); s.jogo.ordem[0] = 'impostor'; s.familia.impostor = [{ p: 'Tia <b>Lu</b>', c: 'Lendas' }]; delete s.temas; localStorage['caos-na-sala'] = JSON.stringify(s); });

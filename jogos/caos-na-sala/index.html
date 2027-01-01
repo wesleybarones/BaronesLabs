@@ -85,6 +85,7 @@ body.jogo{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .placar div{display:flex;gap:10px;align-items:baseline;font-weight:700;font-size:20px}
 .placar div span{flex:1;overflow-wrap:anywhere}
 .placar em{font-style:normal;font-size:16px;font-weight:700;color:#0b6fbd}
+.placar em.menos{color:#c4260b}
 .placar i{display:block;height:12px;border-radius:9px;background:#1596f5;margin-top:4px;min-width:12px;transform-origin:left;animation:cresce .6s ease-out}
 .placar li.topo{background:#fff;box-shadow:0 0 0 3px #ffb800,0 8px 20px #ffb80045}
 .placar svg{flex:none;width:22px;height:22px;align-self:center}
@@ -1067,23 +1068,24 @@ function pontuar(ganhos, vitima, titulo, texto, feitos, foiMimica) {
 function mico(v, tipo) {
   tela({
     tipo, topo: '', corpo: `<p>O mico de <b>${nome(v)}</b></p><div class="carta">${esc(sacar('mico'))}</div>`,
-    pe: b('vai', 'Mico pago') + `<div class="par">${b('troca', 'Trocar mico', 'claro')}${b('foge', 'Amarelar', 'claro')}</div>`,
-    faz: { vai: () => { marcar1('pagou', v); salvar(); placar(); }, foge: () => { marcar1('amarelou', v); salvar(); placar(); }, troca: () => mico(v, tipo) }
+    pe: b('vai', 'Mico pago') + `<div class="par">${b('troca', 'Trocar mico', 'claro')}${b('foge', 'Amarelar (−1)', 'claro', 'aria-label="Amarelar e perder 1 ponto"')}</div>`,
+    faz: { vai: () => { marcar1('pagou', v); salvar(); placar(); }, foge: () => { const j = S.jogo; j.pontos[v]--; j.ultimo[v]--; marcar1('amarelou', v); salvar(); placar(); }, troca: () => mico(v, tipo) }
   });
 }
+const sinal = (v, mais = '') => v < 0 ? `−${-v}` : mais + v;
 function placar() {
   const j = S.jogo, fim = j.rodada >= j.ordem.length, max = Math.max(1, ...j.pontos), c = R.classificar(j.pontos);
   tela({
     topo: `${j.rodada} de ${j.ordem.length} rodadas`, meio: false,
-    corpo: `<h2>${colorir(fim ? 'Acabou o sofrimento' : 'Placar')}</h2><ul class="placar">${c.map(x => `<li class="${x.lugar === 1 && x.pts ? 'topo' : ''}"><div>${x.lugar === 1 && x.pts ? COROA : ''}<span>${nome(x.i)}</span>${j.ultimo?.[x.i] ? `<em>+${j.ultimo[x.i]}</em>` : ''}${x.pts}</div><i style="width:${x.pts / max * 100}%;background:${PALETA[x.i]}"></i></li>`).join('')}</ul>`,
+    corpo: `<h2>${colorir(fim ? 'Acabou o sofrimento' : 'Placar')}</h2><ul class="placar">${c.map(x => `<li class="${x.lugar === 1 && x.pts > 0 ? 'topo' : ''}"><div>${x.lugar === 1 && x.pts > 0 ? COROA : ''}<span>${nome(x.i)}</span>${j.ultimo?.[x.i] ? `<em class="${j.ultimo[x.i] < 0 ? 'menos' : ''}">${sinal(j.ultimo[x.i], '+')}</em>` : ''}${sinal(x.pts)}</div><i style="width:${Math.max(0, x.pts) / max * 100}%;background:${PALETA[x.i]}"></i></li>`).join('')}</ul>`,
     pe: b('vai', fim ? 'Ver o pódio' : 'Próxima rodada') + b('corrige', 'Corrigir pontos', 'leve'),
     faz: { vai: rodada, corrige: corrigir }
   });
 }
 function corrigir() {
   const j = S.jogo, g = [...j.ultimo];
-  const linhas = () => g.map((x, i) => `<div class="passo"><span>${nome(i)}</span><button data-a="menos" data-v="${i}" aria-label="Tirar ponto de ${nome(i)}">−</button><output>${x}</output><button data-a="mais" data-v="${i}" aria-label="Dar ponto a ${nome(i)}">+</button></div>`).join('');
-  const muda = (v, d) => { g[v] = Math.max(0, Math.min(9, g[v] + d)); app.querySelectorAll('output')[v].textContent = g[v]; };
+  const linhas = () => g.map((x, i) => `<div class="passo"><span>${nome(i)}</span><button data-a="menos" data-v="${i}" aria-label="Tirar ponto de ${nome(i)}">−</button><output>${sinal(x)}</output><button data-a="mais" data-v="${i}" aria-label="Dar ponto a ${nome(i)}">+</button></div>`).join('');
+  const muda = (v, d) => { g[v] = Math.max(-9, Math.min(9, g[v] + d)); app.querySelectorAll('output')[v].textContent = sinal(g[v]); };
   tela({
     topo: '', meio: false,
     corpo: `<h2>Corrigir a última rodada</h2><p>Pontos ganhos nela. Alguém chorou e vocês cederam.</p><div class="nomes">${linhas()}</div>`,
@@ -1103,10 +1105,10 @@ function podio() {
   const fx = j.final.titulos, lanternas = juntar(ult.map(x => nome(x.i)));
   tela({
     tipo: 'podio', topo: '', corpo: `<h2 class="venceu" style="--d:${atraso[1]}ms">${colorir(titulo)}</h2>
-      <div class="podio">${[c[1], c[0], c[2]].map(x => `<div style="--d:${atraso[x.lugar]}ms">${x.lugar === 1 ? COROA : ''}${nome(x.i)}<b style="height:${alt[x.lugar]}px;background:${cor[x.lugar]}">${x.pts}</b></div>`).join('')}</div>
+      <div class="podio">${[c[1], c[0], c[2]].map(x => `<div style="--d:${atraso[x.lugar]}ms">${x.lugar === 1 ? COROA : ''}${nome(x.i)}<b style="height:${alt[x.lugar]}px;background:${cor[x.lugar]}">${sinal(x.pts)}</b></div>`).join('')}</div>
       <div class="lanterna">${LANTERNA}<p>${empate ? '<b>Todos na lanterna</b>Igualmente medíocres. Que família unida.' : `<b>${lanternas}</b>${j.final.lanterna}`}</p></div>
       <h3 class="sub">Os títulos que ninguém pediu</h3>
-      <ul class="faixas">${c.map(x => `<li><i style="background:${PALETA[x.i]}">${x.lugar}º</i><div><span>${nome(x.i)}</span><b>${fx[x.i].titulo}</b><span>${fx[x.i].fato}</span></div><em>${x.pts}</em></li>`).join('')}</ul>
+      <ul class="faixas">${c.map(x => `<li><i style="background:${PALETA[x.i]}">${x.lugar}º</i><div><span>${nome(x.i)}</span><b>${fx[x.i].titulo}</b><span>${fx[x.i].fato}</span></div><em>${sinal(x.pts)}</em></li>`).join('')}</ul>
       <div class="confete" aria-hidden="true">${Array.from({ length: 60 }, (_, i) => `<i style="left:${rng() * 100}%;background:${PALETA[i % 8]};animation-delay:${1.9 + rng() * 2}s"></i>`).join('')}</div>`,
     pe: b('denovo', 'Jogar de novo') + `<div class="par">${b('manda', 'Mandar no grupo', 'claro')}${b('troca', 'Trocar jogadores', 'claro')}</div>`,
     faz: { denovo: () => comecar(j.nomes), troca: () => { S.jogo = null; salvar(); jogadores(); }, manda: () => mandar(foto) }
@@ -1139,13 +1141,13 @@ async function desenharPodio(c, titulo, fx, lanterna, nomes) {
   [[c[1], 130], [c[0], 410], [c[2], 690]].forEach(([p, l]) => {
     const h = { 1: 260, 2: 185, 3: 125 }[p.lugar], t = 620 - h;
     caixa(l, t, 260, h + 40, 34, { 1: '#ffc01f', 2: '#8fd0ff', 3: '#ffa694' }[p.lugar]);
-    texto(nomes[p.i], l + 130, t - 20, 250, 800, 38, '#1c1a2b', 'center'); texto(String(p.pts), l + 130, t + 88, 200, 900, 80, '#1c1a2b', 'center');
+    texto(nomes[p.i], l + 130, t - 20, 250, 800, 38, '#1c1a2b', 'center'); texto(sinal(p.pts), l + 130, t + 88, 200, 900, 80, '#1c1a2b', 'center');
   });
   caixa(60, 620, 960, 100, 34, '#1c1a2b'); texto(`Lanterna: ${cru(lanterna)}`, L / 2, 684, 880, 800, 44, '#ffcf33', 'center');
   c.forEach((p, i) => {
     const t = 750 + i * linha; caixa(60, t, 960, linha - 14, 32, '#ffffffe6');
     x.fillStyle = PALETA[p.i]; x.beginPath(); x.arc(124, t + 59, 38, 0, 7); x.fill(); texto(`${p.lugar}º`, 124, t + 72, 60, 800, 36, '#fff', 'center');
-    texto(`${nomes[p.i]}: ${fx[p.i].titulo}`, 186, t + 52, 720, 800, 40, '#1c1a2b'); texto(fx[p.i].fato, 186, t + 94, 720, 500, 31, '#504a62'); texto(String(p.pts), 986, t + 74, 80, 900, 46, '#1c1a2b', 'right');
+    texto(`${nomes[p.i]}: ${fx[p.i].titulo}`, 186, t + 52, 720, 800, 40, '#1c1a2b'); texto(fx[p.i].fato, 186, t + 94, 720, 500, 31, '#504a62'); texto(sinal(p.pts), 986, t + 74, 80, 900, 46, '#1c1a2b', 'right');
   });
   const bl = await new Promise(ok => k.toBlob(ok, 'image/png'));
   return new File([bl], 'caos-na-sala.png', { type: 'image/png' });
