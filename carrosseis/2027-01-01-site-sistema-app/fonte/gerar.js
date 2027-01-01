@@ -1,5 +1,5 @@
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
-const C='#00F0FF',M='#E33BE0',Y='#FFE600',WH='#F4F7FA',N=9,J=930;
+const C='#00F0FF',M='#E33BE0',Y='#D4FF24',WH='#F4F7FA',N=9,J=930;
 // traco neon da marca: magenta deslocado atras, ciano na frente
 const neon=(d,w=7)=>`<path d="${d}" stroke="${M}" stroke-width="${w}" transform="translate(-6 5)" class="g m"/><path d="${d}" stroke="${C}" stroke-width="${w}" class="g c"/>`;
 const dot=(x,y,r=15)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${Y}" class="d"/>`;
