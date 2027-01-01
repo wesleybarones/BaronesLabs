@@ -44,7 +44,7 @@ Sai uma pergunta. Contagem de 3, 2, 1, e todos apontam para alguém (pode ser pa
 Pontos: +1 para cada pessoa que apontou para um dos mais votados. Mico: o mais votado (se houver empate, um deles por sorteio).
 
 ## Micos
-Curtos, leves e feitos ali mesmo, como "fale cantando até a próxima rodada". Sem bebida, contato físico forçado ou humilhação. Sempre há "trocar mico" e "amarelar". Quem amarela perde 1 ponto, e pode ficar negativo (pedido do Wesley).
+Curtos, leves e feitos ali mesmo, como "fale cantando até a próxima rodada". Sem bebida, contato físico forçado ou humilhação. Sempre há "trocar mico" (uma vez por mico) e "amarelar". Quem amarela perde 1 ponto, e pode ficar negativo (pedido do Wesley).
 
 ## Cartas
 - Mínimo: 60 temas de bomba, 80 palavras de impostor com categoria, 80 cenas de mímica, 80 perguntas e 40 micos.

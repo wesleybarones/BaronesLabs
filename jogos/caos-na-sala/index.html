@@ -1065,11 +1065,12 @@ function pontuar(ganhos, vitima, titulo, texto, feitos, foiMimica) {
     faz: { vai: () => vitima === null ? placar() : mico(vitima, tipo) }
   });
 }
-function mico(v, tipo) {
+function mico(v, tipo, trocou = false) { // só uma troca por mico
+  const foge = b('foge', 'Amarelar (−1)', 'claro', 'aria-label="Amarelar e perder 1 ponto"');
   tela({
-    tipo, topo: '', corpo: `<p>O mico de <b>${nome(v)}</b></p><div class="carta">${esc(sacar('mico'))}</div>`,
-    pe: b('vai', 'Mico pago') + `<div class="par">${b('troca', 'Trocar mico', 'claro')}${b('foge', 'Amarelar (−1)', 'claro', 'aria-label="Amarelar e perder 1 ponto"')}</div>`,
-    faz: { vai: () => { marcar1('pagou', v); salvar(); placar(); }, foge: () => { const j = S.jogo; j.pontos[v]--; j.ultimo[v]--; marcar1('amarelou', v); salvar(); placar(); }, troca: () => mico(v, tipo) }
+    tipo, topo: '', corpo: `<p>O mico de <b>${nome(v)}</b></p><div class="carta">${esc(sacar('mico'))}</div>${trocou ? '<p>Já trocou uma vez. Agora é este ou a vergonha.</p>' : ''}`,
+    pe: b('vai', 'Mico pago') + (trocou ? foge : `<div class="par">${b('troca', 'Trocar mico', 'claro')}${foge}</div>`),
+    faz: { vai: () => { marcar1('pagou', v); salvar(); placar(); }, foge: () => { const j = S.jogo; j.pontos[v]--; j.ultimo[v]--; marcar1('amarelou', v); salvar(); placar(); }, troca: () => mico(v, tipo, true) }
   });
 }
 const sinal = (v, mais = '') => v < 0 ? `−${-v}` : mais + v;
