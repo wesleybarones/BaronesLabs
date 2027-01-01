@@ -104,19 +104,20 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
     await p.evaluate(() => Object.defineProperty(document, 'hidden', { value: false, configurable: true })); await p.clock.runFor(65000);
     assert.equal(await p.locator('[data-a=quem]').count(), 4); console.log('ok: pausa quando o celular bloqueia');
   }
-  for (const tipo of ['bomba', 'impostor', 'mimica', 'mudo']) { // sirene no fim do tempo (só ela usa filtro)
+  for (const tipo of ['bomba', 'impostor', 'mimica', 'mudo']) { // sons: relógio antes, explosão na bomba, sirene no fim do tempo
     const p = await abrir(390, 844);
-    await p.addInitScript(() => { window.sirenes = 0; const c = AudioContext.prototype.createBiquadFilter; AudioContext.prototype.createBiquadFilter = function () { sirenes++; return c.call(this); }; });
+    await p.addInitScript(() => { const nos = []; for (const k of ['createBiquadFilter', 'createWaveShaper']) { const c = AudioContext.prototype[k]; AudioContext.prototype[k] = function () { const n = c.call(this); nos.push(n); return n; }; }
+      window.sons = () => ({ sirene: nos.filter(n => n.frequency?.value === 2600).length, relogio: nos.filter(n => n.type === 'bandpass').length / 2, explosao: nos.filter(n => n.curve).length }); });
     await preencher(p, 4); await toca(p, '[data-a=vai]');
     await p.evaluate(t => { const s = JSON.parse(localStorage['caos-na-sala']); s.mudo = t === 'mudo'; s.jogo.ordem[0] = t === 'mudo' ? 'mimica' : t; localStorage['caos-na-sala'] = JSON.stringify(s); }, tipo);
     await p.reload(); await toca(p, '[data-a=continuar]'); await p.clock.runFor(3000); await toca(p, '[data-a=vai]');
     if (tipo === 'bomba') await toca(p, '[data-a=vai]');
     if (tipo === 'impostor') for (let i = 0; i < 4; i++) { await p.clock.runFor(300); await p.dispatchEvent('#segura', 'pointerdown'); await p.dispatchEvent('#segura', 'pointerup'); await toca(p, '[data-a=vai]'); }
-    await p.clock.runFor(15000); assert.equal(await p.evaluate(() => sirenes), 0);
-    await p.clock.runFor(95000); assert.equal(await p.evaluate(() => sirenes), tipo === 'mudo' ? 0 : 1, tipo);
+    await p.clock.runFor(15000); let s = await p.evaluate(() => sons()); assert.equal(s.sirene + s.explosao, 0); assert.ok(tipo === 'bomba' ? s.relogio >= 12 : !s.relogio, `${tipo} ${s.relogio}`);
+    await p.clock.runFor(95000); s = await p.evaluate(() => sons()); assert.equal(s.sirene, tipo === 'mudo' ? 0 : 1, tipo); assert.equal(s.explosao, tipo === 'bomba' ? 1 : 0, tipo);
     await p.clock.runFor(300); await p.locator('#app button').last().click(); await p.context().close();
   }
-  console.log('ok: sirene no fim do tempo');
+  console.log('ok: relógio, explosão e sirene');
   { // escolher temas do impostor
     const p = await abrir(360, 640); await preencher(p, 4); await toca(p, '[data-a=vai]');
     await p.evaluate(() => { const s = JSON.parse(localStorage['caos-na-sala']); s.jogo.ordem[0] = 'impostor'; s.familia.impostor = [{ p: 'Tia <b>Lu</b>', c: 'Lendas' }]; delete s.temas; localStorage['caos-na-sala'] = JSON.stringify(s); });

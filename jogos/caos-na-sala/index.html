@@ -539,7 +539,7 @@ const sacar = tipo => {
 
 /* ---------- som, vibração, tela acesa ---------- */
 let som;
-const ligarSom = () => { try { som ??= new (window.AudioContext || window.webkitAudioContext)(); if (som.state === 'suspended') som.resume().catch(() => {}); } catch {} };
+const ligarSom = () => { try { som ??= new (window.AudioContext || window.webkitAudioContext)(); if (som.state !== 'running') som.resume().catch(() => {}); } catch {} };
 function bip(freq, dur = .08, vol = .15, onda = 'sine', fim = freq) {
   if (S.mudo || !som || som.state !== 'running') return;
   const o = som.createOscillator(), g = som.createGain(), t = som.currentTime;
@@ -547,13 +547,47 @@ function bip(freq, dur = .08, vol = .15, onda = 'sine', fim = freq) {
   g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
   o.connect(g).connect(som.destination); o.start(t); o.stop(t + dur);
 }
-function estouro() {
-  bip(160, .9, .5, 'sawtooth', 30);
+let chiado;
+const ruido = () => { // dois segundos e meio de ruído, feito uma vez só
+  if (chiado?.sampleRate === som.sampleRate) return chiado;
+  chiado = som.createBuffer(1, som.sampleRate * 2.5, som.sampleRate);
+  const d = chiado.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  return chiado;
+};
+// Um estalo de engrenagem mais o corpo do relógio. "Tique" agudo, "taque" grave.
+function tique(taque, vol) {
   if (S.mudo || !som || som.state !== 'running') return;
-  const n = som.sampleRate * .8, b = som.createBuffer(1, n, som.sampleRate), d = b.getChannelData(0);
-  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 3;
-  const f = som.createBufferSource(), g = som.createGain(); g.gain.value = .5;
-  f.buffer = b; f.connect(g).connect(som.destination); f.start();
+  const t = som.currentTime;
+  for (const [atraso, v] of [[0, 1], [.022, .45]]) {
+    const n = som.createBufferSource(), f = som.createBiquadFilter(), g = som.createGain();
+    n.buffer = ruido(); f.type = 'bandpass'; f.frequency.value = taque ? 2300 : 3400; f.Q.value = 5;
+    g.gain.setValueAtTime(vol * v * 5, t + atraso); g.gain.exponentialRampToValueAtTime(.001, t + atraso + .035);
+    n.connect(f).connect(g).connect(som.destination); n.start(t + atraso, Math.random() * 2, .05);
+  }
+  bip(taque ? 780 : 1150, .05, vol * .5, 'triangle', taque ? 620 : 950);
+}
+// Estalo, estouro cheio e um ronco que vai sumindo. O meio é forte de propósito: celular não toca grave.
+function estouro() {
+  if (S.mudo || !som || som.state !== 'running') return;
+  const t = som.currentTime, saida = som.createDynamicsCompressor(), peso = som.createWaveShaper();
+  peso.curve = Float32Array.from({ length: 513 }, (_, i) => Math.tanh((i / 256 - 1) * 3));
+  saida.threshold.value = -10; saida.ratio.value = 6;
+  peso.connect(saida).connect(som.destination);
+  const camada = (tipo, de, ate, vol, dur, ini = 0) => {
+    const n = som.createBufferSource(), f = som.createBiquadFilter(), g = som.createGain();
+    n.buffer = ruido(); n.loop = true; f.type = tipo;
+    f.frequency.setValueAtTime(de, t + ini); f.frequency.exponentialRampToValueAtTime(ate, t + ini + dur);
+    g.gain.setValueAtTime(.001, t); g.gain.setValueAtTime(.001, t + ini); g.gain.linearRampToValueAtTime(vol, t + ini + .006); g.gain.exponentialRampToValueAtTime(.001, t + ini + dur);
+    n.connect(f).connect(g).connect(peso); n.start(t + ini, Math.random()); n.stop(t + ini + dur);
+  };
+  camada('highpass', 2500, 1500, .9, .09);
+  camada('lowpass', 5200, 260, 1.5, 1.3);
+  camada('lowpass', 900, 110, 1.3, 2.3, .05);
+  const o = som.createOscillator(), g = som.createGain();
+  o.frequency.setValueAtTime(190, t); o.frequency.exponentialRampToValueAtTime(38, t + .8);
+  g.gain.setValueAtTime(1.3, t); g.gain.exponentialRampToValueAtTime(.001, t + 1.1);
+  o.connect(g).connect(peso); o.start(t); o.stop(t + 1.1);
 }
 // Sirene de fim de tempo: sobe e desce por 3 segundos. Qualquer toque na tela cala.
 let uivo;
@@ -773,17 +807,17 @@ function bomba(quem) {
   });
   function acesa() {
     tela({ tipo: 'bomba', jogo: true, corpo: `<div id="pulsa">${boneco('bomba')}</div><div class="carta">${esc(tema)}</div><p>Responda e passe!</p>` });
-    let prox = 0, t0 = 0; const seg = R.duracaoBomba(n, rng);
+    let prox = 0, t0 = 0, conta = 0; const seg = R.duracaoBomba(n, rng);
     cronometrar(seg, {
       passo(f) {
         t0 = f * seg;
         if (t0 < prox) return;
         prox = t0 + 1 - .82 * f ** 1.6;
-        bip(f > .8 ? 1100 : 850, .04, .25, 'square');
+        tique(conta++ % 2, .5 + f * .4);
         if (!calmo) $('#pulsa')?.animate([{ transform: 'scale(1)' }, { transform: `scale(${1.04 + f * .1}) rotate(${f * 4}deg)` }, { transform: 'scale(1)' }], 150);
       },
       fim() {
-        estouro(); sirene(.7);
+        estouro(); sirene(1.5);
         tela({
           tipo: 'bomba', jogo: true,
           corpo: `<h2 style="font-size:clamp(80px,28vw,130px)">BUM!</h2><p>Na mão de quem? Sem recurso e sem VAR.</p>${gente(todos())}`,
