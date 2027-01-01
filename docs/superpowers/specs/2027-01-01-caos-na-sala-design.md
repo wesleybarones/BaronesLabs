@@ -1,0 +1,67 @@
+# Caos na Sala: design
+
+Status: aguardando aprovação.
+
+## Intenção
+Jogo de festa para a família do Wesley: 4 a 10 adultos jovens, juntos na mesma sala, para dar risada.
+
+- **Objetivos:** todo mundo participa de toda rodada; regras entendidas em segundos; surpresa constante.
+- **Fora do escopo:** jogo à distância, conta ou login, modo criança, vários celulares.
+- **Seria um fracasso se:** alguém ficasse parado assistindo, ou a graça ficasse na tela e não entre as pessoas.
+
+## Abordagens
+1. **Um celular, minijogos variados (escolhida pelo Wesley).** Mais surpresa e interação; as respostas são faladas.
+2. Cada um no seu celular, com respostas secretas. Depende de internet e servidor, e prende todos à tela.
+3. Só Impostor. Simples, mas cansa rápido.
+
+## Partida
+1. Digitar de 4 a 10 nomes, na ordem em que as pessoas estão sentadas.
+2. Escolher curta (8 rodadas) ou normal (12 rodadas).
+3. Cada rodada: sorteio animado do minijogo, regra em uma frase, jogo, pontos, mico, placar.
+4. Os quatro minijogos saem em blocos embaralhados: todos aparecem antes de repetir, e nunca o mesmo duas vezes seguidas.
+5. Final com pódio e "jogar de novo" com os mesmos nomes. Empate no topo divide a vitória.
+
+## Minijogos
+
+### Bomba
+Sai um tema. Quem está com o celular responde em voz alta e passa. O tempo é secreto, de 25 a 60 s (40 a 80 s com 7 ou mais pessoas), com tique-taque acelerando. Depois da explosão, toca-se no nome de quem estava com o celular.
+Pontos: +1 para todos, menos para quem explodiu. Mico: quem explodiu.
+
+### Impostor
+1 impostor com 4 a 6 pessoas; 2 com 7 a 10, que não sabem um do outro. O celular passa por cada um, que segura o dedo para ver o papel: a palavra ou "você é o impostor" com a categoria. Cada um dá uma dica de uma palavra, começando por alguém sorteado. Discussão de até 90 s, e todos apontam ao mesmo tempo. Registra-se o mais votado, ou empate.
+- Mais votado é impostor: +1 para cada inocente. Mico: o impostor pego.
+- Mais votado é inocente: +2 para cada impostor. Mico: o inocente acusado.
+- Empate: +2 para cada impostor. Ninguém paga mico.
+
+### Mímica absurda
+Uma pessoa por vez, em rodízio, tem 60 s e até 3 cenas. Os outros tentam adivinhar. A cada acerto, toca-se no nome de quem acertou. Pode pular cenas à vontade.
+Pontos: +1 para quem acertou e +1 para quem fez a mímica. Mico: o mímico, se ninguém acertar nenhuma.
+
+### Quem é mais provável
+Sai uma pergunta. Contagem de 3, 2, 1, e todos apontam para alguém (pode ser para si mesmo). Registram-se os mais votados e quem apontou para eles.
+Pontos: +1 para cada pessoa que apontou para um dos mais votados. Mico: o mais votado (se houver empate, um deles por sorteio).
+
+## Micos
+Curtos, leves e feitos ali mesmo, como "fale cantando até a próxima rodada". Sem bebida, contato físico forçado ou humilhação. Sempre há "trocar mico" e "pular".
+
+## Cartas
+- Mínimo: 60 temas de bomba, 80 palavras de impostor com categoria, 80 cenas de mímica, 80 perguntas e 40 micos.
+- Português do Brasil, humor de adulto jovem com malícia leve, sem conteúdo sexual explícito nem ofensa a grupos.
+- Não repetem até o baralho acabar, mesmo entre partidas no mesmo aparelho.
+- "Cartas da família": adicionar e apagar cartas próprias de qualquer minijogo. Elas ficam salvas só no aparelho.
+
+## Aparência e comportamento
+- Celular em pé, botões grandes, texto legível a um braço de distância.
+- Visual próprio de festa, separado da marca BaronesLabs, sem logo.
+- Sons e vibração, com botão de silenciar. Onde não houver vibração, o jogo segue normalmente.
+- A tela não apaga durante a rodada, quando o aparelho permitir.
+- Se a página fechar, a partida volta no início da rodada atual.
+- Dá para desfazer a pontuação da última rodada.
+
+## Construção (decisões do construtor)
+- Um arquivo HTML em `jogos/caos-na-sala/index.html`, sem bibliotecas externas nem servidor. Funciona sem internet depois de aberto.
+- Regras de sorteio e pontos separadas da tela, para serem testadas.
+- Entregue como link privado, que o Wesley pode compartilhar.
+
+## Verificação
+Testes das regras de pontos, sorteio e baralho; partidas completas simuladas com 4, 7 e 10 pessoas em tela de celular.
