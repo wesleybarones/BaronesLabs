@@ -52,7 +52,9 @@ Curtos, leves e feitos ali mesmo, como "fale cantando até a próxima rodada". S
 
 ## Aparência e comportamento
 - Celular em pé, botões grandes, texto legível a um braço de distância.
-- Visual próprio de festa, separado da marca BaronesLabs, sem logo.
+- Visual moderno e leve (pedido do Wesley): fundo claro, bastante respiro, poucos elementos por tela, letras grandes e animações curtas e suaves. Nada de tela poluída, neon ou fundo pesado.
+- Uma cor viva para cada minijogo, para reconhecer a rodada de longe (decisão do construtor).
+- Separado da marca BaronesLabs, sem logo.
 - Sons e vibração, com botão de silenciar. Onde não houver vibração, o jogo segue normalmente.
 - A tela não apaga durante a rodada, quando o aparelho permitir.
 - Se a página fechar, a partida volta no início da rodada atual.
