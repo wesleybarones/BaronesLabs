@@ -869,7 +869,7 @@ function regra(tipo) {
   const r = {
     bomba: [`Responda ao tema em voz alta e passe o celular. Explodiu na sua mão, perdeu. Repetir resposta não vale.`, `Começa com <b>${nome(quem)}</b>.`],
     impostor: [`Todos veem a mesma palavra, menos ${n >= 7 ? '<b>dois impostores</b>, e um não sabe do outro' : '<b>um impostor</b>'}. Cada um dá uma dica de uma palavra. Depois vocês votam.`, `O celular começa com <b>${nome(0)}</b>.`],
-    mimica: [`60 segundos, até 3 cenas, zero palavras. Os outros tentam adivinhar.`, `Quem se humilha agora é <b>${nome(j.mimico % n)}</b>. Só essa pessoa olha a tela.`],
+    mimica: [`Um minuto e meio, até 3 cenas, zero palavras. Os outros tentam adivinhar.`, `Quem se humilha agora é <b>${nome(j.mimico % n)}</b>. Só essa pessoa olha a tela.`],
     provavel: [`No 3, 2, 1, todos apontam para alguém. Ponto para quem apontar para o mais votado.`, `Pode apontar para si mesmo. Chama-se autoconhecimento.`]
   }[tipo];
   bip(520, .2, .2, 'triangle', 780);
@@ -991,7 +991,7 @@ function mimica() {
     acertos.length ? `<b>${nome(eu)}</b> fez ${acertos.length} ${acertos.length > 1 ? 'cenas' : 'cena'}. Quem adivinhou também pontua.` : `Ninguém entendeu <b>${nome(eu)}</b>. Uma tradição de família.`, acertos.length ? { cenas: acertos.map(() => eu), adivinhou: acertos } : { vexame: [eu] }, true);
   tela({
     tipo: 'mimica', jogo: true,
-    corpo: `<div class="seg" id="seg">1:00</div><div class="tempo"><i id="barra"></i></div><div class="papel" id="cena"></div><p id="conta"></p>`,
+    corpo: `<div class="seg" id="seg">1:30</div><div class="tempo"><i id="barra"></i></div><div class="papel" id="cena"></div><p id="conta"></p>`,
     pe: '<div id="pe" style="display:grid;gap:10px"></div>',
     faz: {
       acertou: () => { rel.pausar(); acertou(); $('#cena').innerHTML = `<p>Quem acertou?</p>${gente(todos().filter(i => i !== eu))}`; $('#pe').innerHTML = b('ninguem', 'Ninguém, foi engano', 'leve'); },
@@ -1006,7 +1006,7 @@ function mimica() {
     $('#pe').innerHTML = b('acertou', 'Alguém acertou') + b('pular', 'Pular cena', 'claro');
   };
   mostrar();
-  rel = cronometrar(60, { passo: (f, s) => { mostrarTempo(f, s); }, fim: () => { acabar(); sirene(); } });
+  rel = cronometrar(90, { passo: (f, s) => { mostrarTempo(f, s); }, fim: () => { acabar(); sirene(); } });
 }
 let ultimoSeg = 0;
 function mostrarTempo(f, s) {

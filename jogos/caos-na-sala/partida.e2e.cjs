@@ -60,7 +60,7 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
       await confere(p, v + 'mimica-cena'); await toca(p, '[data-a=pular]'); await toca(p, '[data-a=acertou]'); await confere(p, v + 'mimica-quem');
       await p.clock.runFor(120000); assert.ok(await p.locator('[data-a=ninguem]').isVisible(), 'o tempo pausa na escolha');
       await toca(p, '[data-a=quem]', 0); certo[outros[0]]++; certo[eu]++;
-      await p.clock.runFor(61000);
+      await p.clock.runFor(70000); assert.equal(await p.locator("#seg").count(), 1, "a mímica dura 90 s"); await p.clock.runFor(21000);
     } else {
       await confere(p, v + 'provavel-pergunta'); await toca(p, '[data-a=vai]'); await p.clock.runFor(200); await confere(p, v + 'provavel-3'); await p.clock.runFor(5000);
       await toca(p, '[data-a=quem]', 2); await toca(p, '[data-a=ok]'); await confere(p, v + 'provavel-quem');

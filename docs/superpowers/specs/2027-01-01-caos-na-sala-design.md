@@ -36,7 +36,7 @@ Pontos: +1 para todos, menos para quem explodiu. Mico: quem explodiu.
 Temas (pedido do Wesley): na tela de regras dá para escolher um ou mais dos 12 temas de palavras, ou só as da família. Sem escolha, valem todos. A escolha fica salva.
 
 ### Mímica absurda
-Uma pessoa por vez, em rodízio, tem 60 s e até 3 cenas. Os outros tentam adivinhar. A cada acerto, toca-se no nome de quem acertou. Pode pular cenas à vontade.
+Uma pessoa por vez, em rodízio, tem 90 s e até 3 cenas. Os outros tentam adivinhar. A cada acerto, toca-se no nome de quem acertou. Pode pular cenas à vontade.
 Pontos: +1 para quem acertou e +1 para quem fez a mímica. Mico: o mímico, se ninguém acertar nenhuma.
 
 ### Quem é mais provável
