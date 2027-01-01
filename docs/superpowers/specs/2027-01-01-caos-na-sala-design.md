@@ -1,6 +1,6 @@
 # Caos na Sala: design
 
-Status: aguardando aprovação.
+Status: aprovado pelo Wesley em 01/01/2027.
 
 ## Intenção
 Jogo de festa para a família do Wesley: 4 a 10 adultos jovens, juntos na mesma sala, para dar risada.
@@ -46,7 +46,8 @@ Curtos, leves e feitos ali mesmo, como "fale cantando até a próxima rodada". S
 
 ## Cartas
 - Mínimo: 60 temas de bomba, 80 palavras de impostor com categoria, 80 cenas de mímica, 80 perguntas e 40 micos.
-- Português do Brasil, humor de adulto jovem com malícia leve, sem conteúdo sexual explícito nem ofensa a grupos.
+- Português do Brasil, humor ácido e sarcástico (pedido do Wesley), também nos comentários do próprio jogo. Sem conteúdo sexual explícito nem ofensa a grupos.
+- Com cartas da família cadastradas, elas têm metade da chance de sair enquanto houver alguma inédita (decisão do construtor).
 - Não repetem até o baralho acabar, mesmo entre partidas no mesmo aparelho.
 - "Cartas da família": adicionar e apagar cartas próprias de qualquer minijogo. Elas ficam salvas só no aparelho.
 

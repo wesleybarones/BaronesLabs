@@ -1,0 +1,122 @@
+// Joga partidas inteiras no navegador. Uso: node partida.e2e.cjs [4|7|10|casos|tudo] [pasta-para-fotos]
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const url = 'file://' + path.join(__dirname, 'index.html');
+const parte = process.argv[2] || 'tudo', fotos = process.argv[3];
+const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano JR', 'Iara', 'João <b>&'];
+
+(async () => {
+  const nav = await chromium.launch();
+  const erros = [];
+  const abrir = async (larg, alt) => {
+    const ctx = await nav.newContext({ viewport: { width: larg, height: alt }, hasTouch: true, isMobile: true });
+    const p = await ctx.newPage();
+    p.on('pageerror', e => erros.push(e.message));
+    p.on('console', m => m.type() === 'error' && erros.push(m.text()));
+    await p.clock.install(); await p.goto(url);
+    return p;
+  };
+  const jogo = p => p.evaluate(() => JSON.parse(localStorage.getItem('caos-na-sala')).jogo);
+  const toca = async (p, sel, n = 0) => { await p.clock.runFor(300); await p.locator(sel).nth(n).click(); };
+  const vistas = new Set();
+  const confere = async (p, rotulo) => {
+    const r = await p.evaluate(() => ({ s: document.documentElement.scrollWidth, c: innerWidth,
+      vaza: [...document.querySelectorAll('#app button,#app .carta,#app h2,#app p')].filter(e => { const b = e.getBoundingClientRect(); return b.width && (b.left < -1 || b.right > innerWidth + 1 || e.scrollWidth > e.clientWidth + 2); }).map(e => e.textContent) }));
+    assert.ok(r.s <= r.c && !r.vaza.length, `${rotulo}: ${JSON.stringify(r)}`);
+    if (fotos && !vistas.has(rotulo)) { vistas.add(rotulo); await p.evaluate(() => document.getAnimations().forEach(a => { try { a.finish(); } catch {} })); await p.screenshot({ path: `${fotos}/${rotulo}.png` }); }
+  };
+  const preencher = async (p, n) => {
+    await toca(p, '[data-a=jogar]');
+    while (await p.locator('.nomes input').count() < n) await toca(p, '#mais');
+    for (let i = 0; i < n; i++) await p.fill(`#nome-${i}`, NOMES[i]);
+  };
+  const rodada = async (p, n) => {
+    const antes = await jogo(p), tipo = antes.ordem[antes.rodada], v = `${n}-`;
+    await p.clock.runFor(3000); await p.waitForSelector('[data-a=vai]'); await confere(p, v + tipo + '-regra'); await toca(p, '[data-a=vai]');
+    const certo = Array(n).fill(0);
+    if (tipo === 'bomba') {
+      await confere(p, v + 'bomba-tema'); await toca(p, '[data-a=vai]'); await p.clock.runFor(5000); await confere(p, v + 'bomba-acesa');
+      await p.clock.runFor(90000); await confere(p, v + 'bomba-bum'); await toca(p, '[data-a=quem]', 1);
+      certo.fill(1)[1] = 0;
+    } else if (tipo === 'impostor') {
+      const imp = [], palavras = new Set();
+      for (let i = 0; i < n; i++) {
+        assert.ok(await p.locator('[data-a=vai]').isDisabled());
+        await p.clock.runFor(300);
+        await p.dispatchEvent('#segura', 'pointerdown');
+        const t = await p.locator('#papel .carta').textContent();
+        t === 'Você é o impostor' ? imp.push(i) : palavras.add(t);
+        if (i < 2) await confere(p, v + 'impostor-papel' + i);
+        await p.dispatchEvent('#segura', 'pointerup');
+        assert.equal(await p.locator('#papel .carta').count(), 0, 'a palavra some ao soltar');
+        await toca(p, '[data-a=vai]');
+      }
+      assert.equal(imp.length, n >= 7 ? 2 : 1); assert.equal(palavras.size, 1);
+      await p.clock.runFor(10000); await confere(p, v + 'impostor-conversa'); await toca(p, '[data-a=votar]'); await confere(p, v + 'impostor-voto');
+      await toca(p, '[data-a=quem]', imp[0]); certo.fill(1); imp.forEach(i => certo[i] = 0);
+    } else if (tipo === 'mimica') {
+      const eu = antes.mimico % n, outros = [...Array(n).keys()].filter(i => i !== eu);
+      await confere(p, v + 'mimica-cena'); await toca(p, '[data-a=pular]'); await toca(p, '[data-a=acertou]'); await confere(p, v + 'mimica-quem');
+      await p.clock.runFor(120000); assert.ok(await p.locator('[data-a=ninguem]').isVisible(), 'o tempo pausa na escolha');
+      await toca(p, '[data-a=quem]', 0); certo[outros[0]]++; certo[eu]++;
+      await p.clock.runFor(61000);
+    } else {
+      await confere(p, v + 'provavel-pergunta'); await toca(p, '[data-a=vai]'); await p.clock.runFor(200); await confere(p, v + 'provavel-3'); await p.clock.runFor(5000);
+      await toca(p, '[data-a=quem]', 2); await toca(p, '[data-a=ok]'); await confere(p, v + 'provavel-quem');
+      await toca(p, '[data-a=quem]', 0); await toca(p, '[data-a=quem]', 3); await toca(p, '[data-a=ok]'); certo[0] = certo[3] = 1;
+    }
+    const depois = await jogo(p);
+    assert.deepEqual(depois.pontos.map((x, i) => x - antes.pontos[i]), certo, tipo);
+    await confere(p, v + tipo + '-resultado'); await toca(p, '[data-a=vai]');
+    if (tipo !== 'mimica') { await confere(p, v + 'mico'); await toca(p, '[data-a=vai]'); }
+    await confere(p, v + 'placar');
+  };
+
+  for (const [n, l, a] of [[4, 390, 844], [7, 360, 640], [10, 360, 640]].filter(x => parte === 'tudo' || +parte === x[0])) {
+    const p = await abrir(l, a); await confere(p, `${n}-inicio`);
+    await preencher(p, n); if (n === 7) await toca(p, '[data-v="12"]'); await confere(p, `${n}-jogadores`); await toca(p, '[data-a=vai]');
+    const total = n === 7 ? 12 : 8;
+    for (let r = 0; r < total; r++) {
+      await rodada(p, n);
+      if (r === 0) { // corrigir pontos
+        const x = await jogo(p); await toca(p, '[data-a=corrige]'); await confere(p, `${n}-corrigir`); await toca(p, '[data-a=mais]', 0); await toca(p, '[data-a=ok]');
+        assert.equal((await jogo(p)).pontos[0], x.pontos[0] + 1);
+      }
+      if (r === 2) { // fechar a página no meio da rodada
+        await toca(p, '[data-a=vai]'); await p.clock.runFor(3000); await toca(p, '[data-a=vai]'); const x = await jogo(p);
+        await p.reload(); await confere(p, `${n}-volta`); await toca(p, '[data-a=continuar]'); assert.deepEqual(await jogo(p), x);
+      } else await toca(p, '[data-a=vai]');
+    }
+    assert.equal(await p.locator('.podio').count(), 1); await p.clock.runFor(800); await confere(p, `${n}-podio`);
+    await toca(p, '[data-a=denovo]'); assert.equal((await jogo(p)).rodada, 0);
+    console.log(`ok: partida com ${n}`); await p.context().close();
+  }
+
+  if (parte === 'tudo' || parte === 'casos') {
+  { // celular bloqueado: a bomba espera
+    const p = await abrir(390, 844); await preencher(p, 4); await p.fill('#nome-1', 'ana'); await toca(p, '[data-a=vai]');
+    assert.match(await p.locator('#erro').textContent(), /repetido/); await p.fill('#nome-1', 'Bia'); await toca(p, '[data-a=vai]');
+    await p.evaluate(() => { const s = JSON.parse(localStorage['caos-na-sala']); s.jogo.ordem[0] = 'bomba'; localStorage['caos-na-sala'] = JSON.stringify(s); });
+    await p.reload(); await toca(p, '[data-a=continuar]'); await p.clock.runFor(3000); await toca(p, '[data-a=vai]'); await toca(p, '[data-a=vai]');
+    await p.evaluate(() => Object.defineProperty(document, 'hidden', { value: true, configurable: true })); await p.clock.runFor(200000);
+    assert.equal(await p.locator('[data-a=quem]').count(), 0);
+    await p.evaluate(() => Object.defineProperty(document, 'hidden', { value: false, configurable: true })); await p.clock.runFor(65000);
+    assert.equal(await p.locator('[data-a=quem]').count(), 4); console.log('ok: pausa quando o celular bloqueia');
+  }
+  { // cartas da família
+    const p = await abrir(360, 640); await toca(p, '[data-a=familia]'); await toca(p, '[data-v=impostor]');
+    await p.fill('#carta-texto', 'Carro do <i>vô</i>'); await p.click('#nova .b'); assert.match(await p.locator('#erro').textContent(), /Falta/);
+    await p.fill('#carta-categoria', 'Tragédias'); await p.click('#nova .b'); assert.match(await p.locator('.cartas').textContent(), /<i>vô<\/i> \(Tragédias\)/);
+    await confere(p, 'familia'); await p.reload(); await toca(p, '[data-a=familia]'); await toca(p, '[data-v=impostor]'); assert.equal(await p.locator('.cartas .tira').count(), 1);
+    await toca(p, '[data-a=apaga]'); assert.equal(await p.locator('.cartas .tira').count(), 0); console.log('ok: cartas da família');
+  }
+  { // sem armazenamento
+    const ctx = await nav.newContext(); const p = await ctx.newPage(); p.on('pageerror', e => erros.push(e.message));
+    await p.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('bloqueado'); } }));
+    await p.clock.install(); await p.goto(url); await preencher(p, 4); await toca(p, '[data-a=vai]'); await p.clock.runFor(3000); await toca(p, '[data-a=vai]'); console.log('ok: sem armazenamento');
+  }
+  }
+  assert.deepEqual(erros, []); console.log('ok: nenhum erro no console');
+  await nav.close();
+})().catch(e => { console.error(e); process.exit(1); });

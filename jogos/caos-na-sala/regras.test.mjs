@@ -1,0 +1,89 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const html = readFileSync(new URL('./index.html', import.meta.url), 'utf8');
+const script = id => html.match(new RegExp(`<script id="${id}">([\\s\\S]*?)</script>`))[1];
+const { CARTAS, R } = new Function(`${script('cartas')}\n${script('regras')}\nreturn { CARTAS, R };`)();
+const semente = (s = 1) => () => (s = (s * 16807) % 2147483647) / 2147483647;
+
+test('nomes: de 4 a 10, sem vazio nem repetido', () => {
+  assert.equal(R.validarNomes(['Ana', 'Bia', 'Caio']).ok, false);
+  assert.deepEqual(R.validarNomes([' Ana ', 'Bia', '', 'Caio', 'Duda']).nomes, ['Ana', 'Bia', 'Caio', 'Duda']);
+  assert.equal(R.validarNomes(['Ana', 'ana ', 'Caio', 'Duda']).ok, false);
+  assert.equal(R.validarNomes([...'abcdefghij']).ok, true);
+  assert.equal(R.validarNomes([...'abcdefghijk']).ok, false);
+});
+
+test('ordem: blocos com os quatro e nunca dois iguais seguidos', () => {
+  for (let s = 1; s < 300; s++) for (const total of [8, 12]) {
+    const o = R.montarOrdem(total, semente(s));
+    assert.equal(o.length, total);
+    for (let b = 0; b < total; b += 4) assert.equal(new Set(o.slice(b, b + 4)).size, 4);
+    for (let i = 1; i < total; i++) assert.notEqual(o[i], o[i - 1]);
+  }
+});
+
+test('baralho: não repete até acabar e depois recomeça', () => {
+  const r = semente(7), base = ['a', 'b', 'c', 'd'];
+  let usados = [], saiu = [];
+  for (let i = 0; i < 4; i++) { const x = R.sacar(base, [], usados, r); usados = x.usados; saiu.push(x.carta); }
+  assert.deepEqual([...saiu].sort(), base);
+  const de_novo = R.sacar(base, [], usados, r);
+  assert.ok(base.includes(de_novo.carta));
+  assert.notEqual(de_novo.carta, saiu[3]);
+  assert.equal(de_novo.usados.length, 1);
+});
+
+test('baralho: cartas da família aparecem cerca de metade das vezes', () => {
+  const r = semente(3), base = CARTAS.mimica;
+  let n = 0;
+  for (let i = 0; i < 2000; i++) if (R.sacar(base, ['nossa'], [], r).carta === 'nossa') n++;
+  assert.ok(n > 850 && n < 1150, `${n}`);
+});
+
+test('baralho: impostor usa a palavra como chave', () => {
+  const base = [{ p: 'Pizza', c: 'Comida' }, { p: 'Uber', c: 'Transporte' }];
+  assert.equal(R.sacar(base, [], ['Pizza'], semente()).carta.p, 'Uber');
+});
+
+test('bomba: 25 a 60 s, ou 40 a 80 s com 7 ou mais', () => {
+  for (const [n, a, b] of [[4, 25, 60], [6, 25, 60], [7, 40, 80], [10, 40, 80]]) {
+    assert.equal(R.duracaoBomba(n, () => 0), a);
+    assert.ok(R.duracaoBomba(n, () => 0.9999) <= b && R.duracaoBomba(n, () => 0.9999) > b - 1);
+  }
+  assert.deepEqual(R.pontosBomba(4, 2), [1, 1, 0, 1]);
+});
+
+test('impostor: quantidade e pontos', () => {
+  for (const [n, q] of [[4, 1], [6, 1], [7, 2], [10, 2]]) for (let s = 1; s < 50; s++) {
+    const i = R.sortearImpostores(n, semente(s));
+    assert.equal(new Set(i).size, q);
+    assert.ok(i.every(x => x >= 0 && x < n));
+  }
+  assert.deepEqual(R.pontosImpostor(4, [1], 1), [1, 0, 1, 1]);
+  assert.deepEqual(R.pontosImpostor(4, [1], 0), [0, 2, 0, 0]);
+  assert.deepEqual(R.pontosImpostor(7, [1, 5], null), [0, 2, 0, 0, 0, 2, 0]);
+  assert.deepEqual(R.pontosImpostor(7, [1, 5], 5), [1, 0, 1, 1, 1, 0, 1]);
+});
+
+test('mímica e mais provável', () => {
+  assert.deepEqual(R.pontosMimica(4, 0, [2, 2, 3]), [3, 0, 2, 1]);
+  assert.deepEqual(R.pontosMimica(4, 0, []), [0, 0, 0, 0]);
+  assert.deepEqual(R.pontosProvavel(5, [0, 4]), [1, 0, 0, 0, 1]);
+});
+
+test('classificação com empate', () => {
+  assert.deepEqual(R.classificar([3, 5, 5, 1]).map(x => [x.i, x.lugar]), [[1, 1], [2, 1], [0, 3], [3, 4]]);
+});
+
+test('cartas: quantidade mínima, sem repetidas, sem travessão', () => {
+  const min = { bomba: 60, impostor: 80, mimica: 80, provavel: 80, mico: 40 };
+  for (const [k, m] of Object.entries(min)) {
+    const t = CARTAS[k].map(c => R.chave(c));
+    assert.ok(t.length >= m, `${k}: ${t.length}`);
+    assert.equal(new Set(t.map(x => x.toLowerCase())).size, t.length, k);
+    assert.ok(t.every(x => !/[—–]/.test(x)), k);
+  }
+  assert.ok(CARTAS.impostor.every(c => c.p && c.c));
+});
