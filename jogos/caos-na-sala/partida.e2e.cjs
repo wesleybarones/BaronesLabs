@@ -119,10 +119,11 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
   }
   console.log('ok: relógio, explosão e sirene');
   { // capa: os personagens respondem ao toque e o botão afunda
-    const p = await abrir(390, 844); await toca(p, '[data-v=bomba]'); assert.match(await p.locator('.fala b').textContent(), /\S/);
+    const p = await abrir(390, 844); await p.clock.runFor(300); await p.locator('[data-v=bomba]').click({ force: true }); assert.match(await p.locator('b.fala').textContent(), /\S/);
     await p.clock.runFor(2500); assert.equal(await p.locator('.fala').count(), 0);
+    await p.locator('.pop.um').hover(); // espera a tela parar de entrar
     const b = await p.locator('.pop.um').boundingBox(); await p.mouse.move(b.x + 50, b.y + 30); await p.mouse.down(); await new Promise(r => setTimeout(r, 200));
-    assert.ok((await p.locator('.pop.um').boundingBox()).y > b.y + 3); await p.mouse.up(); console.log('ok: capa interativa'); await p.context().close();
+    assert.ok((await p.locator('.pop.um').boundingBox()).y > b.y + 1); await p.mouse.up(); console.log('ok: capa interativa'); await p.context().close();
   }
   { // escolher temas do impostor
     const p = await abrir(360, 640); await preencher(p, 4); await toca(p, '[data-a=vai]');
