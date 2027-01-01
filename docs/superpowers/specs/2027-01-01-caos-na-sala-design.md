@@ -33,6 +33,8 @@ Pontos: +1 para todos, menos para quem explodiu. Mico: quem explodiu.
 - Mais votado é inocente: +2 para cada impostor. Mico: o inocente acusado.
 - Empate: +2 para cada impostor. Ninguém paga mico.
 
+Temas (pedido do Wesley): na tela de regras dá para escolher um ou mais dos 12 temas de palavras, ou só as da família. Sem escolha, valem todos. A escolha fica salva.
+
 ### Mímica absurda
 Uma pessoa por vez, em rodízio, tem 60 s e até 3 cenas. Os outros tentam adivinhar. A cada acerto, toca-se no nome de quem acertou. Pode pular cenas à vontade.
 Pontos: +1 para quem acertou e +1 para quem fez a mímica. Mico: o mímico, se ninguém acertar nenhuma.
@@ -56,6 +58,7 @@ Curtos, leves e feitos ali mesmo, como "fale cantando até a próxima rodada". S
 - Visual moderno e leve (pedido do Wesley): fundo claro, bastante respiro, poucos elementos por tela, letras grandes e animações curtas e suaves. Nada de tela poluída, neon ou fundo pesado.
 - Uma cor viva para cada minijogo, para reconhecer a rodada de longe (decisão do construtor).
 - Separado da marca BaronesLabs, sem logo.
+- Sirene de 3 segundos quando o tempo acaba (pedido do Wesley), em Impostor, Mímica e depois da explosão da Bomba. Um toque na tela cala.
 - Sons e vibração, com botão de silenciar. Onde não houver vibração, o jogo segue normalmente.
 - A tela não apaga durante a rodada, quando o aparelho permitir.
 - Se a página fechar, a partida volta no início da rodada atual.

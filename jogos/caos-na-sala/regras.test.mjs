@@ -47,6 +47,24 @@ test('baralho: impostor usa a palavra como chave', () => {
   assert.equal(R.sacar(base, [], ['Pizza'], semente()).carta.p, 'Uber');
 });
 
+test('temas do impostor: filtra, mistura e nunca fica sem palavra', () => {
+  const base = CARTAS.impostor, fam = [{ p: 'Fusca do vô', c: 'Objetos' }, { p: 'Tia Lu', c: 'Lendas' }];
+  const temas = [...new Set(base.map(c => c.c))];
+  assert.equal(temas.length, 12);
+  for (const t of temas) assert.ok(R.filtrarTemas(base, [], [t]).base.length >= 15, t);
+  assert.ok(R.filtrarTemas(base, fam, ['Comida', 'Bichos']).base.every(c => ['Comida', 'Bichos'].includes(c.c)));
+  assert.deepEqual(R.filtrarTemas(base, fam, ['Objetos']).familia.map(c => c.p), ['Fusca do vô']);
+  assert.deepEqual(R.filtrarTemas(base, fam, [R.FAMILIA]), { base: [], familia: fam });
+  assert.equal(R.filtrarTemas(base, fam, []).base.length, base.length);
+  assert.equal(R.filtrarTemas(base, [], [R.FAMILIA]).base.length, base.length);
+});
+
+test('tema pequeno recomeça sozinho e aguenta uma carta só', () => {
+  const r = R.sacar([], [{ p: 'X', c: 'Y' }], ['Pizza', 'X'], semente());
+  assert.equal(r.carta.p, 'X');
+  assert.deepEqual(r.usados, ['Pizza', 'X']);
+});
+
 test('bomba: 25 a 60 s, ou 40 a 80 s com 7 ou mais', () => {
   for (const [n, a, b] of [[4, 25, 60], [6, 25, 60], [7, 40, 80], [10, 40, 80]]) {
     assert.equal(R.duracaoBomba(n, () => 0), a);

@@ -216,96 +216,20 @@ Coisa que se faz quando a conta do bar chega
 Frase de quem está claramente mentindo
 Motivo para ser expulso de um hotel
 `),
-impostor: linhas(`
-Ressaca|Arrependimentos
-Boleto|Vida adulta
-Ex|Gente
-Sogra|Gente
-Coach|Gente
-Influenciador|Gente
-Síndico|Gente
-Estagiário|Gente
-Dentista|Gente
-Palhaço|Gente
-Garçom|Gente
-Vidente|Gente
-Segurança de balada|Gente
-Noiva|Gente
-Reunião|Trabalho
-Aumento|Trabalho
-Hora extra|Trabalho
-Demissão|Trabalho
-Happy hour|Trabalho
-Entrevista de emprego|Trabalho
-Churrasco|Eventos
-Velório|Eventos
-Casamento|Eventos
-Chá revelação|Eventos
-Amigo secreto|Eventos
-Formatura|Eventos
-Festa junina|Eventos
-Carnaval|Eventos
-Karaokê|Diversão
-Montanha-russa|Diversão
-Videogame|Diversão
-Cassino|Diversão
-Acampamento|Diversão
-Escape room|Diversão
-Motel|Lugares
-Aeroporto|Lugares
-Academia|Lugares
-Cemitério|Lugares
-Cartório|Lugares
-Hospital|Lugares
-Shopping|Lugares
-Praia lotada|Lugares
-Elevador|Lugares
-Delegacia|Lugares
-Rodoviária|Lugares
-Banheiro químico|Lugares
-Coxinha|Comida
-Strogonoff|Comida
-Pizza|Comida
-Sushi|Comida
-Panetone|Comida
-Açaí|Comida
-Miojo|Comida
-Farofa|Comida
-Pão de queijo|Comida
-Abacaxi|Comida
-Brigadeiro|Comida
-Marmita|Comida
-Capivara|Bichos
-Pombo|Bichos
-Barata|Bichos
-Gato|Bichos
-Pinguim|Bichos
-Galinha|Bichos
-Preguiça|Bichos
-Tubarão|Bichos
-Pavão|Bichos
-Chinelo|Objetos
-Papel higiênico|Objetos
-Guarda-chuva|Objetos
-Controle remoto|Objetos
-Ventilador|Objetos
-Travesseiro|Objetos
-Espelho|Objetos
-Mala|Objetos
-Carregador|Objetos
-Air fryer|Objetos
-Despertador|Objetos
-Tatuagem|Decisões
-Dieta|Decisões
-Empréstimo|Decisões
-Franja|Decisões
-Casar|Decisões
-Voltar com o ex|Decisões
-Ciúme|Sentimentos
-Saudade|Sentimentos
-Inveja|Sentimentos
-Vergonha alheia|Sentimentos
-`).map(l => { const [p, c] = l.split('|'); return { p, c }; }),
+impostor: Object.entries({
+  'Gente': 'Sogra, Coach, Influenciador, Síndico, Estagiário, Dentista, Palhaço, Garçom, Vidente, Segurança de balada, Noiva, Ex, Padre, Cunhado, Vizinho, Motorista de aplicativo',
+  'Trabalho': 'Reunião, Aumento, Hora extra, Demissão, Happy hour, Entrevista de emprego, Crachá, Planilha, Chefe, Férias, Home office, Currículo, Greve, Café, Segunda-feira, Vale-refeição',
+  'Eventos': 'Churrasco, Velório, Casamento, Chá revelação, Amigo secreto, Formatura, Festa junina, Carnaval, Réveillon, Festa infantil, Open bar, Batizado, Natal em família, Show, Despedida de solteiro, Festa surpresa',
+  'Diversão': 'Karaokê, Montanha-russa, Videogame, Cassino, Acampamento, Escape room, Circo, Cinema, Boliche, Baralho, Trilha, Toboágua, Dominó, Parque de diversões, Pescaria, Balada',
+  'Lugares': 'Motel, Aeroporto, Academia, Cemitério, Cartório, Hospital, Shopping, Praia, Elevador, Delegacia, Rodoviária, Banheiro químico, Escola, Igreja, Supermercado, Posto de gasolina',
+  'Comida': 'Coxinha, Strogonoff, Pizza, Sushi, Panetone, Açaí, Miojo, Farofa, Pão de queijo, Abacaxi, Brigadeiro, Marmita, Feijoada, Cachorro-quente, Pastel, Lasanha',
+  'Bichos': 'Capivara, Pombo, Barata, Gato, Pinguim, Galinha, Preguiça, Tubarão, Pavão, Papagaio, Girafa, Morcego, Polvo, Jacaré, Macaco, Mosquito',
+  'Objetos': 'Chinelo, Papel higiênico, Guarda-chuva, Controle remoto, Ventilador, Travesseiro, Espelho, Mala, Carregador, Air fryer, Despertador, Vassoura, Óculos, Tesoura, Geladeira, Secador de cabelo',
+  'Vida adulta': 'Ressaca, Boleto, Tatuagem, Dieta, Empréstimo, Franja, Voltar com o ex, Ciúme, Aluguel, Insônia, Terapia, Mudança, Imposto de renda, Dor nas costas, Divórcio, Plano de saúde',
+  'Famosos': 'Silvio Santos, Neymar, Anitta, Xuxa, Faustão, Ivete Sangalo, Pelé, Roberto Carlos, Gisele Bündchen, Ana Maria Braga, Pabllo Vittar, Luciano Huck, Beyoncé, Cristiano Ronaldo, Michael Jackson, Galvão Bueno',
+  'Filmes e séries': 'Titanic, Harry Potter, Shrek, Friends, Round 6, Tropa de Elite, O Auto da Compadecida, Barbie, Vingadores, Stranger Things, La Casa de Papel, Matrix, Jurassic Park, Crepúsculo, Procurando Nemo, Chaves',
+  'Esportes': 'Futebol, Vôlei, Judô, Surfe, Natação, Tênis, Boxe, Skate, Ginástica artística, Maratona, Basquete, Golfe, Sumô, Ciclismo, Fórmula 1, Xadrez',
+}).flatMap(([c, l]) => l.split(', ').map(p => ({ p, c }))),
 mimica: linhas(`
 Pinguim numa entrevista de emprego
 Alguém fingindo que gostou do presente
@@ -551,13 +475,22 @@ const R = {
   sacar(base, familia, usados, rng) {
     const livres = (v, u) => v.filter(c => !u.includes(R.chave(c)));
     let b = livres(base, usados), f = livres(familia, usados);
-    if (!b.length && !f.length) {
-      const ultima = usados.slice(-1);
-      b = livres(base, ultima); f = livres(familia, ultima); usados = [];
+    if (!b.length && !f.length) { // acabou este monte: recomeça só ele, sem repetir a última
+      const ultima = usados.slice(-1), monte = [...base, ...familia].map(R.chave);
+      usados = usados.filter(k => !monte.includes(k));
+      b = livres(base, ultima); f = livres(familia, ultima);
+      if (!b.length && !f.length) { b = base; f = familia; }
     }
     const monte = f.length && (!b.length || rng() < .5) ? f : b;
     const carta = monte[Math.floor(rng() * monte.length)];
     return { carta, usados: [...usados, R.chave(carta)] };
+  },
+  // temas vazio = todos. FAMILIA = só as palavras cadastradas pela família.
+  FAMILIA: '*familia',
+  filtrarTemas(base, familia, temas) {
+    const b = base.filter(x => temas.includes(x.c));
+    const f = familia.filter(x => temas.includes(R.FAMILIA) || temas.includes(x.c));
+    return b.length || f.length ? { base: b, familia: f } : { base, familia };
   },
   duracaoBomba: (n, rng) => n >= 7 ? 40 + rng() * 40 : 25 + rng() * 35,
   sortearImpostores: (n, rng) => R.embaralhar([...Array(n).keys()], rng).slice(0, n >= 7 ? 2 : 1),
@@ -588,7 +521,7 @@ const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- memória ---------- */
 const GAVETA = 'caos-na-sala';
 const novo = () => ({
-  nomes: ['', '', '', ''], rodadas: 8, mudo: false, jogo: null,
+  nomes: ['', '', '', ''], rodadas: 8, mudo: false, temas: [], jogo: null,
   familia: { bomba: [], impostor: [], mimica: [], provavel: [] },
   usados: { bomba: [], impostor: [], mimica: [], provavel: [], mico: [] }
 });
@@ -597,7 +530,9 @@ const completar = d => ({ ...novo(), ...d, familia: { ...novo().familia, ...d?.f
 const salvar = () => { try { localStorage.setItem(GAVETA, JSON.stringify(S)); } catch {} };
 const ler = () => { try { return JSON.parse(localStorage.getItem(GAVETA)); } catch { return null; } };
 const sacar = tipo => {
-  const r = R.sacar(CARTAS[tipo], S.familia[tipo] || [], S.usados[tipo], rng);
+  let m = { base: CARTAS[tipo], familia: S.familia[tipo] || [] };
+  if (tipo === 'impostor') m = R.filtrarTemas(m.base, m.familia, S.temas);
+  const r = R.sacar(m.base, m.familia, S.usados[tipo], rng);
   S.usados[tipo] = r.usados; salvar();
   return r.carta;
 };
@@ -619,6 +554,23 @@ function estouro() {
   for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 3;
   const f = som.createBufferSource(), g = som.createGain(); g.gain.value = .5;
   f.buffer = b; f.connect(g).connect(som.destination); f.start();
+}
+// Sirene de fim de tempo: sobe e desce por 3 segundos. Qualquer toque na tela cala.
+let uivo;
+const calar = () => { if (!uivo) return; const { o, g } = uivo, t = som.currentTime; uivo = null; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, .03); o.stop(t + .2); };
+function sirene(atraso = 0) {
+  vibrar([300, 120, 300, 120, 300, 120, 500]);
+  if (S.mudo || !som || som.state !== 'running') return;
+  calar();
+  const o = som.createOscillator(), f = som.createBiquadFilter(), g = som.createGain(), t = som.currentTime + atraso;
+  o.type = 'sawtooth'; f.type = 'lowpass'; f.frequency.value = 2600;
+  o.frequency.setValueAtTime(620, t);
+  for (let i = 0; i < 4; i++) { o.frequency.exponentialRampToValueAtTime(1380, t + i * .75 + .375); o.frequency.exponentialRampToValueAtTime(620, t + i * .75 + .75); }
+  g.gain.setValueAtTime(0, som.currentTime); g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(.4, t + .05); g.gain.setValueAtTime(.4, t + 2.7); g.gain.linearRampToValueAtTime(0, t + 3);
+  o.connect(f).connect(g).connect(som.destination); o.start(t); o.stop(t + 3);
+  const este = uivo = { o, g };
+  o.onended = () => { if (uivo === este) uivo = null; };
 }
 const acertou = () => { bip(660, .1); setTimeout(() => bip(990, .18), 90); };
 const vibrar = p => { try { navigator.vibrate?.(p); } catch {} };
@@ -666,7 +618,7 @@ function tela({ tipo = '', topo = null, meio = true, corpo, pe = '', faz = {}, j
 }
 const b = (a, txt, c = '', extra = '') => `<button class="b ${c}" data-a="${a}" ${extra}>${txt}</button>`;
 document.addEventListener('click', e => {
-  ligarSom();
+  ligarSom(); calar();
   const el = e.target.closest('[data-a]');
   if (!el || el.disabled || performance.now() - nasceu < 250) return; // ignora toque duplo na tela que acabou de abrir
   const a = el.dataset.a;
@@ -782,9 +734,33 @@ function regra(tipo) {
   tela({
     tipo, topo: topoJogo(), jogo: true,
     corpo: `${boneco(tipo)}<h2>${TITULOS[tipo]}</h2><p>${r[0]}</p><p>${r[1]}</p>`,
-    pe: b('vai', 'Bora'),
-    faz: { vai: () => ({ bomba, impostor, mimica, provavel })[tipo](quem) }
+    pe: (tipo === 'impostor' ? b('temas', `Temas: ${resumoTemas()}`, 'claro') : '') + b('vai', 'Bora'),
+    faz: { temas: escolherTemas, vai: () => ({ bomba, impostor, mimica, provavel })[tipo](quem) }
   });
+}
+
+/* Temas do impostor: nenhum marcado vale por todos */
+const nomeTema = t => t === R.FAMILIA ? 'Da família' : t;
+const temasValidos = () => [...new Set(CARTAS.impostor.map(c => c.c)), ...(S.familia.impostor.length ? [R.FAMILIA] : [])];
+const resumoTemas = () => {
+  const v = S.temas.filter(t => temasValidos().includes(t)).map(nomeTema);
+  return !v.length ? 'todos' : v.length < 3 ? juntar(v) : `${v.length} escolhidos`;
+};
+function escolherTemas() {
+  const lista = temasValidos();
+  S.temas = S.temas.filter(t => lista.includes(t));
+  const pintar = () => app.querySelectorAll('.gente [data-v]').forEach(x => { x.ariaPressed = x.dataset.v ? S.temas.includes(x.dataset.v) : !S.temas.length; });
+  tela({
+    tipo: 'impostor', topo: topoJogo(), jogo: true,
+    corpo: `<h2>Sobre o que vocês vão mentir?</h2><p>Marquem quantos temas quiserem. Vale para as próximas rodadas também.</p>
+      <div class="gente">${['', ...lista].map(t => `<button data-a="tema" data-v="${esc(t)}" aria-pressed="false">${t ? esc(nomeTema(t)) : 'Todos'}</button>`).join('')}</div>`,
+    pe: b('ok', 'Pronto'),
+    faz: {
+      tema: t => { S.temas = !t ? [] : S.temas.includes(t) ? S.temas.filter(x => x !== t) : [...S.temas, t]; salvar(); pintar(); },
+      ok: () => regra('impostor')
+    }
+  });
+  pintar();
 }
 
 function bomba(quem) {
@@ -807,7 +783,7 @@ function bomba(quem) {
         if (!calmo) $('#pulsa')?.animate([{ transform: 'scale(1)' }, { transform: `scale(${1.04 + f * .1}) rotate(${f * 4}deg)` }, { transform: 'scale(1)' }], 150);
       },
       fim() {
-        estouro(); vibrar([400, 80, 400]);
+        estouro(); sirene(.7);
         tela({
           tipo: 'bomba', jogo: true,
           corpo: `<h2 style="font-size:clamp(80px,28vw,130px)">BUM!</h2><p>Na mão de quem? Sem recurso e sem VAR.</p>${gente(todos())}`,
@@ -849,7 +825,7 @@ function impostor() {
       corpo: `<h2>${nome(comeca)} começa</h2><p>Uma dica de uma palavra por pessoa, seguindo a roda. Depois, acusem sem provas.</p><div class="seg" id="seg">1:30</div><div class="tempo"><i id="barra"></i></div>`,
       pe: b('votar', 'Votar agora'), faz: { votar }
     });
-    cronometrar(90, { passo: mostrarTempo, fim: () => { bip(440, .5, .3); vibrar(300); votar(); } });
+    cronometrar(90, { passo: mostrarTempo, fim: () => { sirene(); votar(); } });
   };
   const votar = () => tela({
     tipo: 'impostor', topo: topoJogo(), jogo: true,
@@ -888,7 +864,7 @@ function mimica() {
     $('#pe').innerHTML = b('acertou', 'Alguém acertou') + b('pular', 'Pular cena', 'claro');
   };
   mostrar();
-  rel = cronometrar(60, { passo: (f, s) => { mostrarTempo(f, s); }, fim: () => { bip(300, .6, .3, 'triangle', 120); vibrar(400); acabar(); } });
+  rel = cronometrar(60, { passo: (f, s) => { mostrarTempo(f, s); }, fim: () => { acabar(); sirene(); } });
 }
 let ultimoSeg = 0;
 function mostrarTempo(f, s) {

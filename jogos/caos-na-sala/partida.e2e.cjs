@@ -104,6 +104,33 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
     await p.evaluate(() => Object.defineProperty(document, 'hidden', { value: false, configurable: true })); await p.clock.runFor(65000);
     assert.equal(await p.locator('[data-a=quem]').count(), 4); console.log('ok: pausa quando o celular bloqueia');
   }
+  for (const tipo of ['bomba', 'impostor', 'mimica', 'mudo']) { // sirene no fim do tempo (só ela usa filtro)
+    const p = await abrir(390, 844);
+    await p.addInitScript(() => { window.sirenes = 0; const c = AudioContext.prototype.createBiquadFilter; AudioContext.prototype.createBiquadFilter = function () { sirenes++; return c.call(this); }; });
+    await preencher(p, 4); await toca(p, '[data-a=vai]');
+    await p.evaluate(t => { const s = JSON.parse(localStorage['caos-na-sala']); s.mudo = t === 'mudo'; s.jogo.ordem[0] = t === 'mudo' ? 'mimica' : t; localStorage['caos-na-sala'] = JSON.stringify(s); }, tipo);
+    await p.reload(); await toca(p, '[data-a=continuar]'); await p.clock.runFor(3000); await toca(p, '[data-a=vai]');
+    if (tipo === 'bomba') await toca(p, '[data-a=vai]');
+    if (tipo === 'impostor') for (let i = 0; i < 4; i++) { await p.clock.runFor(300); await p.dispatchEvent('#segura', 'pointerdown'); await p.dispatchEvent('#segura', 'pointerup'); await toca(p, '[data-a=vai]'); }
+    await p.clock.runFor(15000); assert.equal(await p.evaluate(() => sirenes), 0);
+    await p.clock.runFor(95000); assert.equal(await p.evaluate(() => sirenes), tipo === 'mudo' ? 0 : 1, tipo);
+    await p.clock.runFor(300); await p.locator('#app button').last().click(); await p.context().close();
+  }
+  console.log('ok: sirene no fim do tempo');
+  { // escolher temas do impostor
+    const p = await abrir(360, 640); await preencher(p, 4); await toca(p, '[data-a=vai]');
+    await p.evaluate(() => { const s = JSON.parse(localStorage['caos-na-sala']); s.jogo.ordem[0] = 'impostor'; s.familia.impostor = [{ p: 'Tia <b>Lu</b>', c: 'Lendas' }]; delete s.temas; localStorage['caos-na-sala'] = JSON.stringify(s); });
+    await p.reload(); await toca(p, '[data-a=continuar]'); await p.clock.runFor(3000);
+    assert.match(await p.locator('[data-a=temas]').textContent(), /todos/); await confere(p, 'temas-regra'); await toca(p, '[data-a=temas]');
+    await toca(p, '[data-v="Comida"]'); await toca(p, '[data-v="Filmes e séries"]'); await confere(p, 'temas');
+    assert.equal(await p.locator('.gente [aria-pressed=true]').count(), 2); await toca(p, '[data-a=ok]');
+    assert.match(await p.locator('[data-a=temas]').textContent(), /Comida e Filmes e séries/); await confere(p, 'temas-escolhidos');
+    await toca(p, '[data-a=temas]'); await toca(p, '[data-v=""]'); assert.equal(await p.locator('.gente [aria-pressed=true]').count(), 1);
+    await toca(p, '[data-v="*familia"]'); await toca(p, '[data-a=ok]'); await toca(p, '[data-a=vai]');
+    const visto = []; for (let i = 0; i < 4; i++) { await p.clock.runFor(300); await p.dispatchEvent('#segura', 'pointerdown'); visto.push(await p.locator('#papel').textContent()); await p.dispatchEvent('#segura', 'pointerup'); await toca(p, '[data-a=vai]'); }
+    assert.equal(visto.filter(x => x.includes('Tia <b>Lu</b>')).length, 3); assert.equal(visto.filter(x => x.includes('Lendas')).length, 1);
+    console.log('ok: temas do impostor'); await p.context().close();
+  }
   { // cartas da família
     const p = await abrir(360, 640); await toca(p, '[data-a=familia]'); await toca(p, '[data-v=impostor]');
     await p.fill('#carta-texto', 'Carro do <i>vô</i>'); await p.click('#nova .b'); assert.match(await p.locator('#erro').textContent(), /Falta/);
