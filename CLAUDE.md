@@ -12,3 +12,6 @@
 ## Vídeos
 - Vertical 1080x1920, 30 fps, H.264 High@4.1, yuv420p, AAC-LC, faststart.
 - Fundo #0B0C11, ciano #00F0FF, texto legível no celular, sem preços, CTA "Me chama no direct".
+
+## Legendas
+- NUNCA usar hashtags (#) nas legendas.
