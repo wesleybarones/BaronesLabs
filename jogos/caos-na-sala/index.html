@@ -492,7 +492,7 @@ const R = {
     const f = familia.filter(x => temas.includes(R.FAMILIA) || temas.includes(x.c));
     return b.length || f.length ? { base: b, familia: f } : { base, familia };
   },
-  duracaoBomba: (n, rng) => n >= 7 ? 40 + rng() * 40 : 25 + rng() * 35,
+  duracaoBomba: (n, rng) => n >= 7 ? 40 + rng() * 25 : 25 + rng() * 35,
   sortearImpostores: (n, rng) => R.embaralhar([...Array(n).keys()], rng).slice(0, n >= 7 ? 2 : 1),
   pontosBomba: (n, quem) => Array.from({ length: n }, (_, i) => i === quem ? 0 : 1),
   pontosImpostor(n, imp, votado) {

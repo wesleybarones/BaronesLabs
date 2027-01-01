@@ -24,7 +24,7 @@ Jogo de festa para a família do Wesley: 4 a 10 adultos jovens, juntos na mesma 
 ## Minijogos
 
 ### Bomba
-Sai um tema. Quem está com o celular responde em voz alta e passa. O tempo é secreto, de 25 a 60 s (40 a 80 s com 7 ou mais pessoas), com tique-taque acelerando. Depois da explosão, toca-se no nome de quem estava com o celular.
+Sai um tema. Quem está com o celular responde em voz alta e passa. O tempo é secreto, de 25 a 60 s (40 a 65 s com 7 ou mais pessoas), com tique-taque acelerando. Depois da explosão, toca-se no nome de quem estava com o celular.
 Pontos: +1 para todos, menos para quem explodiu. Mico: quem explodiu.
 
 ### Impostor

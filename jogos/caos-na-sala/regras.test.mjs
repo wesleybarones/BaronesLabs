@@ -65,8 +65,8 @@ test('tema pequeno recomeça sozinho e aguenta uma carta só', () => {
   assert.deepEqual(r.usados, ['Pizza', 'X']);
 });
 
-test('bomba: 25 a 60 s, ou 40 a 80 s com 7 ou mais', () => {
-  for (const [n, a, b] of [[4, 25, 60], [6, 25, 60], [7, 40, 80], [10, 40, 80]]) {
+test('bomba: 25 a 60 s, ou 40 a 65 s com 7 ou mais', () => {
+  for (const [n, a, b] of [[4, 25, 60], [6, 25, 60], [7, 40, 65], [10, 40, 65]]) {
     assert.equal(R.duracaoBomba(n, () => 0), a);
     assert.ok(R.duracaoBomba(n, () => 0.9999) <= b && R.duracaoBomba(n, () => 0.9999) > b - 1);
   }
