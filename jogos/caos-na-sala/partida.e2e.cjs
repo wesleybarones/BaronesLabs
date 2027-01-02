@@ -1,4 +1,4 @@
-// Joga partidas inteiras no navegador. Uso: node partida.e2e.cjs [4|7|10|casos|tudo] [pasta-para-fotos]
+// Joga partidas inteiras no navegador. Uso: node partida.e2e.cjs [4|7|10|casos|casos1|casos2|tudo] [pasta-para-fotos]
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const path = require('node:path');
@@ -23,6 +23,7 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
   const confere = async (p, rotulo) => {
     const r = await p.evaluate(() => ({ s: document.documentElement.scrollWidth, c: innerWidth,
       vaza: [...document.querySelectorAll('#app button,#app .carta,#app h2,#app p')].filter(e => { const b = e.getBoundingClientRect(); return b.width && (b.left < -1 || b.right > innerWidth + 1 || e.scrollWidth > e.clientWidth + 2); }).map(e => e.textContent) }));
+    if (await p.locator('body.jogo, #btn-sair').count()) assert.equal(await p.locator('#btn-pausa').count(), 1, `${rotulo}: sem pausa`);
     assert.ok(r.s <= r.c && !r.vaza.length, `${rotulo}: ${JSON.stringify(r)}`);
     if (fotos && !vistas.has(rotulo)) { vistas.add(rotulo); await p.evaluate(() => document.getAnimations().forEach(a => { try { a.finish(); } catch {} })); await p.screenshot({ path: `${fotos}/${rotulo}.png` }); }
   };
@@ -105,7 +106,7 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
     console.log(`ok: partida com ${n}`); await p.context().close();
   }
 
-  if (parte === 'tudo' || parte === 'casos') {
+  if (['tudo', 'casos', 'casos1'].includes(parte)) {
   { // celular bloqueado: a bomba espera
     const p = await abrir(390, 844); await preencher(p, 4); await p.fill('#nome-1', 'ana'); await toca(p, '[data-a=vai]');
     assert.match(await p.locator('#erro').textContent(), /repetido/); await p.fill('#nome-1', 'Bia'); await toca(p, '[data-a=vai]');
@@ -164,6 +165,8 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
     await toca(p, '[data-a=vai]'); await p.clock.runFor(300); await toca(p, '[data-a=vai]'); await toca(p, '[data-a=vai]'); await p.clock.runFor(600);
     assert.equal(await p.evaluate(() => JSON.parse(localStorage['caos-na-sala']).jogos.join()), 'bomba'); console.log('ok: configurações'); await p.context().close();
   }
+  }
+  if (['tudo', 'casos', 'casos2'].includes(parte)) {
   { // o que sou eu: chega ligado em quem já jogava, três acertos encerram, zero acerto dá mico
     const p = await abrir(360, 640); await preencher(p, 4); await toca(p, '[data-a=vai]');
     for (const acertos of [3, 0]) {
@@ -202,6 +205,24 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
       await p.context().close();
     }
     console.log('ok: contagem falada');
+  }
+  { // pausa: bomba, contagem falada, escolha da mímica, palavra coberta e som parado
+    const comecar = async (tipo, toques) => {
+      const p = await abrir(360, 640); await p.addInitScript(() => { const A = AudioContext; window.AudioContext = class extends A { constructor() { super(); window.ctx = this; } }; });
+      await p.reload(); await preencher(p, 4); await toca(p, '[data-a=vai]');
+      await p.evaluate(t => { const s = JSON.parse(localStorage['caos-na-sala']); s.jogo.ordem = s.jogo.ordem.map(() => t); localStorage['caos-na-sala'] = JSON.stringify(s); }, tipo);
+      await p.reload(); await toca(p, '[data-a=continuar]'); await p.clock.runFor(3000); for (let i = 0; i < toques; i++) await toca(p, '[data-a=vai]'); return p;
+    };
+    const pausa = async p => { await toca(p, '#btn-pausa'); await p.waitForTimeout(150); assert.equal(await p.evaluate(() => ctx.state), 'suspended');
+      const q = await p.locator('#pausa').boundingBox(); assert.ok(q.x <= 0 && q.y <= 0 && q.width >= 360 && q.height >= 640, 'cobre a tela'); };
+    const volta = async p => { await p.click('#pausa-volta'); await p.waitForTimeout(150); assert.equal(await p.evaluate(() => ctx.state), 'running'); };
+    let p = await comecar('bomba', 2); await pausa(p); await confere(p, 'pausa'); await p.clock.runFor(100000); assert.equal(await p.locator('[data-a=quem]').count(), 0); await volta(p);
+    await p.clock.runFor(65000); assert.equal(await p.locator('[data-a=quem]').count(), 4, 'a bomba volta a contar'); await p.context().close();
+    p = await comecar('provavel', 2); assert.equal(await p.locator('.num').textContent(), '3'); await pausa(p); await p.clock.runFor(20000); assert.equal(await p.locator('.num').textContent(), '3', 'a contagem espera');
+    await volta(p); await p.clock.runFor(1000); assert.equal(await p.locator('.num').textContent(), '2'); await p.clock.runFor(5000); assert.match(await p.locator('h2').first().textContent(), /mais dedos/); await p.context().close();
+    p = await comecar('mimica', 1); await p.clock.runFor(5000); await toca(p, '[data-a=acertou]'); const t = await p.locator('#seg').textContent(); await pausa(p); await volta(p); await p.clock.runFor(20000);
+    assert.equal(await p.locator('#seg').textContent(), t, 'a escolha continua sem gastar tempo'); await toca(p, '[data-a=ninguem]'); await p.clock.runFor(5000); assert.notEqual(await p.locator('#seg').textContent(), t); await p.context().close();
+    console.log('ok: pausa');
   }
   { // escolher temas do impostor
     const p = await abrir(360, 640); await preencher(p, 4); await toca(p, '[data-a=vai]');
