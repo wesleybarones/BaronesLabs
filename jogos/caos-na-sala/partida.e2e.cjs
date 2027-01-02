@@ -178,6 +178,21 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
     await p.reload(); await toca(p, '[data-a=familia]'); await toca(p, '[data-v=eu]'); await p.fill('#carta-texto', 'Panela da vó'); await p.click('#nova .b'); assert.equal(await p.locator('.cartas .tira').count(), 1);
     console.log('ok: o que sou eu'); await p.context().close();
   }
+  { // contagem falada: quatro falas na ordem, nenhuma no mudo; recolocar um jogo refaz a partida em andamento
+    for (const mudo of [false, true]) {
+      const p = await abrir(360, 640); await preencher(p, 4); await toca(p, '[data-a=vai]');
+      await p.evaluate(m => { const s = JSON.parse(localStorage['caos-na-sala']); s.mudo = m; s.jogo.ordem = s.jogo.ordem.map(() => 'provavel'); localStorage['caos-na-sala'] = JSON.stringify(s); }, mudo);
+      await p.addInitScript(() => { window.falas = []; const c = AudioBufferSourceNode.prototype.start; AudioBufferSourceNode.prototype.start = function (...a) { if (this.buffer.duration < 2.4) falas.push(this.buffer.duration); return c.apply(this, a); }; });
+      await p.reload(); await toca(p, '[data-a=continuar]'); await p.waitForTimeout(400); await p.clock.runFor(3000); await toca(p, '[data-a=vai]'); await toca(p, '[data-a=vai]');
+      const ditas = []; for (let k = 0; k < 4; k++) { ditas.push(await p.evaluate(() => falas.length)); if (k < 3) await p.clock.runFor(1000); }
+      await confere(p, 'aponta'); assert.equal(await p.locator('.num').textContent(), 'Aponta!'); assert.deepEqual(ditas, mudo ? [0, 0, 0, 0] : [1, 2, 3, 4]);
+      if (!mudo) { const f = await p.evaluate(() => falas); assert.ok(f.slice(0, 3).every(x => x < 1) && f[3] > 1.2, String(f)); }
+      await p.clock.runFor(2200); assert.match(await p.locator('h2').first().textContent(), /mais dedos/);
+      if (!mudo) { await p.reload(); await toca(p, '[data-a=config]'); await toca(p, '[data-v=eu]'); await toca(p, '[data-v=eu]'); await toca(p, '[data-a=ok]'); assert.ok((await jogo(p)).ordem.includes('eu'), 'refez a ordem'); }
+      await p.context().close();
+    }
+    console.log('ok: contagem falada');
+  }
   { // escolher temas do impostor
     const p = await abrir(360, 640); await preencher(p, 4); await toca(p, '[data-a=vai]');
     await p.evaluate(() => { const s = JSON.parse(localStorage['caos-na-sala']); s.jogo.ordem[0] = 'impostor'; s.familia.impostor = [{ p: 'Tia <b>Lu</b>', c: 'Lendas' }]; delete s.temas; localStorage['caos-na-sala'] = JSON.stringify(s); });

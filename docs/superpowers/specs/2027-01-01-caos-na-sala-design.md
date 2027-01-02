@@ -40,7 +40,7 @@ Uma pessoa por vez, em rodízio, tem 90 s e até 3 cenas. Os outros tentam adivi
 Pontos: +1 para quem acertou e +1 para quem fez a mímica. Mico: o mímico, se ninguém acertar nenhuma.
 
 ### Quem é mais provável
-Sai uma pergunta. Contagem de 3, 2, 1, e todos apontam para alguém (pode ser para si mesmo). Registram-se os mais votados e quem apontou para eles.
+Sai uma pergunta. Contagem falada ("três, dois, um, apontaaar", voz gravada dentro do jogo; com os sons desligados, só na tela), e todos apontam para alguém (pode ser para si mesmo). Registram-se os mais votados e quem apontou para eles.
 Pontos: +1 para cada pessoa que apontou para um dos mais votados. Mico: o mais votado (se houver empate, um deles por sorteio).
 
 ### O que sou eu? (pedido do Wesley)
