@@ -76,7 +76,7 @@ input::placeholder{color:#767387;font-weight:500}
 .papel:has(.gente){max-height:none;padding:0;background:none;place-content:start stretch;justify-items:stretch;box-shadow:none}
 .segura{width:100%;min-height:92px;border:0;border-radius:28px;background:linear-gradient(95deg,var(--b1),var(--b2));color:#fff;font-size:22px;font-weight:700;touch-action:none;box-shadow:0 10px 24px color-mix(in srgb,var(--b1) 40%,transparent)}
 .segura:active{transform:scale(.97);box-shadow:none}
-.pista{padding:8px 20px 10px;border-radius:99px;background:#5532e6;color:#fff;font-size:26px;font-weight:800;line-height:1.1;overflow-wrap:anywhere}
+.pista{padding:8px 20px 10px;border-radius:99px;background:#5532e6;color:#fff;font-size:26px;font-weight:800;line-height:1.1;overflow-wrap:anywhere}body[data-t=eu] .pista{background:#0b7a50;font-size:22px;justify-self:center}
 body.jogo{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .tempo{width:100%;height:14px;border-radius:9px;background:#fff;overflow:hidden}
 .tempo i{display:block;height:100%;border-radius:9px;background:var(--cor);transform-origin:left}
@@ -470,7 +470,20 @@ trocar todo mundo aqui por um bom ar-condicionado
 achar que esta pergunta é sobre outra pessoa
 reclamar do resultado desta votação
 `),
-eu: 'Avestruz, Ornitorrinco, Vaca, Formiga, Lhama, Camarão, Cavalo, Tartaruga, Urubu, Lagartixa, Ovelha, Foca, Sapo, Cobra, Elefante, Coruja, Borboleta, Bode, Pavão, Minhoca, Liquidificador, Privada, Fio dental, Papel higiênico, Escada, Chuveiro, Panela de pressão, Ralo, Pente, Cofrinho, Dentadura, Cueca, Peruca, Lixeira, Martelo, Vela, Sofá, Micro-ondas, Chupeta, Extintor, Ferro de passar, Ímã de geladeira, Bambolê, Cadeira de praia, Pantufa, Apito, Algema, Ratoeira, Desentupidor, Balança, Ovo, Cebola, Melancia, Pipoca, Azeitona, Gelatina, Queijo, Banana, Uva-passa, Sorvete, Chiclete, Coco, Salsicha, Bolo, Alho, Milho, Paçoca, Maionese, Ketchup, Torresmo, Bombeiro, Pirata, Múmia, Vampiro, Papai Noel, Sereia, Astronauta, Carteiro, Árbitro, Bebê, Ninja, Mágico, Rei, Fantasma, Açougueiro, Motoboy, Juiz, Robô, Cupido, Lobisomem, Espantalho, Detetive, Bruxa, Goleiro, Batman, Homem-Aranha, Pinóquio, Cinderela, Mickey, Bob Esponja, Super Mario, Saci, Frankenstein, Chapolin, King Kong, Pikachu, Elvis Presley, Chaplin, Cleópatra, Mona Lisa, Avião, Trator, Patinete, Submarino, Ambulância, Foguete, Caminhão de lixo, Carrinho de bebê, Sol, Lua, Vulcão, Arco-íris, Cacto, Chuva, Areia, Terremoto, Umbigo, Bigode, Cera de ouvido, Chulé, Sovaco, Meleca, Celulite, Dente do siso, Multa de trânsito, Wi-fi, Grupo da família, Senha, Selfie, Fila'.split(', '),
+eu: Object.entries({
+  'Bichos': 'Avestruz, Ornitorrinco, Vaca, Formiga, Lhama, Camarão, Cavalo, Tartaruga, Urubu, Lagartixa, Ovelha, Foca, Sapo, Cobra, Elefante, Coruja, Borboleta, Bode, Pavão, Minhoca, Capivara, Pinguim',
+  'Coisas de casa': 'Liquidificador, Privada, Fio dental, Papel higiênico, Escada, Chuveiro, Panela de pressão, Ralo, Pente, Cofrinho, Lixeira, Martelo, Vela, Sofá, Micro-ondas, Ferro de passar, Ímã de geladeira, Ratoeira, Desentupidor, Balança, Controle remoto, Travesseiro',
+  'Comida': 'Ovo, Cebola, Melancia, Pipoca, Azeitona, Gelatina, Queijo, Banana, Uva-passa, Sorvete, Chiclete, Coco, Salsicha, Bolo, Alho, Milho, Paçoca, Maionese, Ketchup, Torresmo, Pizza, Brigadeiro',
+  'Profissões': 'Bombeiro, Carteiro, Árbitro, Astronauta, Mágico, Açougueiro, Motoboy, Juiz, Detetive, Goleiro, Dentista, Padre, Garçom, Palhaço, Professora, Piloto, Cabeleireiro, Coveiro, Pedreiro, Policial, Médico, Cantor sertanejo',
+  'Personagens': 'Batman, Homem-Aranha, Pinóquio, Cinderela, Mickey, Bob Esponja, Super Mario, Saci, Frankenstein, Chapolin, King Kong, Pikachu, Shrek, Chaves, Mônica, Cascão, Harry Potter, Barbie, Papai Noel, Coringa, Scooby-Doo, Homer Simpson',
+  'Famosos': 'Elvis Presley, Chaplin, Cleópatra, Silvio Santos, Pelé, Neymar, Anitta, Xuxa, Faustão, Ivete Sangalo, Roberto Carlos, Ana Maria Braga, Michael Jackson, Beyoncé, Cristiano Ronaldo, Ayrton Senna, Galvão Bueno, Albert Einstein, Messi, Madonna, Luciano Huck, Santos Dumont',
+  'Assombração': 'Múmia, Vampiro, Lobisomem, Fantasma, Bruxa, Zumbi, Caveira, Espantalho, Curupira, Mula sem cabeça, Diabo, Cemitério, Caixão, Morcego, Aranha, Gato preto, Dragão, Alienígena, Boneca possuída, Sexta-feira treze',
+  'Corpo humano': 'Umbigo, Bigode, Cera de ouvido, Chulé, Sovaco, Meleca, Celulite, Dente do siso, Joelho, Cotovelo, Língua, Sobrancelha, Coração, Unha, Nariz, Orelha, Careca, Barriga, Calcanhar, Espinha, Soluço, Arroto',
+  'Lugares': 'Praia, Academia, Hospital, Aeroporto, Igreja, Cinema, Motel, Prisão, Elevador, Escola, Supermercado, Circo, Zoológico, Museu, Padaria, Farmácia, Banheiro público, Estádio, Cartório, Parque de diversões, Posto de gasolina, Castelo',
+  'Transporte': 'Avião, Trator, Patinete, Submarino, Ambulância, Foguete, Caminhão de lixo, Carrinho de bebê, Bicicleta, Helicóptero, Metrô, Navio, Táxi, Skate, Balão, Canoa, Fusca, Trem, Jet ski, Carroça',
+  'Natureza': 'Sol, Lua, Vulcão, Arco-íris, Cacto, Chuva, Areia, Terremoto, Cachoeira, Neve, Trovão, Deserto, Girassol, Onda, Caverna, Lama, Estrela, Floresta, Vento, Ilha',
+  'Roupa e acessório': 'Cueca, Peruca, Dentadura, Pantufa, Chinelo, Gravata, Sutiã, Óculos, Boné, Cinto, Meia furada, Pijama, Biquíni, Salto alto, Brinco, Relógio, Pochete, Luva, Aliança, Capa de chuva'
+}).flatMap(([c, l]) => l.split(', ').map(p => ({ p, c }))),
 mico: linhas(`
 Fale cantando até a próxima rodada.
 Faça um discurso de agradecimento por ter perdido.
@@ -687,7 +700,8 @@ const R = {
   jogosLigados(lista) { const v = R.TIPOS.filter(t => lista?.includes(t)); return v.length ? v : [...R.TIPOS]; },
   // quem já tinha o jogo salvo recebe os minijogos novos ligados, sem mexer no que escolheu
   jogosSalvos(d) { const conhece = d?.conhece ?? ['bomba', 'impostor', 'mimica', 'provavel']; return d?.jogos ? R.jogosLigados([...d.jogos, ...R.TIPOS.filter(t => !conhece.includes(t))]) : [...R.TIPOS]; },
-  pontosEu: (n, eu, acertos) => Array.from({ length: n }, (_, i) => i === eu ? acertos : 0),
+  // só uma pessoa joga por vez: no máximo 2 pontos, para não disparar na frente
+  pontosEu: (n, eu, acertos) => Array.from({ length: n }, (_, i) => i !== eu || !acertos ? 0 : acertos >= 3 ? 2 : 1),
   // Cartas da família têm metade da chance enquanto houver alguma inédita.
   sacar(base, familia, usados, rng) {
     const livres = (v, u) => v.filter(c => !u.includes(R.chave(c)));
@@ -752,7 +766,7 @@ const GAVETA = 'caos-na-sala';
 const novo = () => ({
   nomes: ['', '', '', ''], rodadas: 8, mudo: false, musica: 1, jogos: [...R.TIPOS], temas: [], jogo: null,
   familia: { bomba: [], impostor: [], mimica: [], provavel: [], eu: [] },
-  usados: { bomba: [], impostor: [], mimica: [], provavel: [], eu: [], mico: [] }
+  usados: { bomba: [], impostor: [], mimica: [], provavel: [], eu: [], temaEu: [], mico: [] }
 });
 let S = novo();
 const completar = d => ({ ...novo(), ...(d?.mudo && d.musica == null ? { musica: 0 } : {}), ...d, jogos: R.jogosSalvos(d), conhece: R.TIPOS, familia: { ...novo().familia, ...d?.familia }, usados: { ...novo().usados, ...d?.usados } });
@@ -761,6 +775,7 @@ const ler = () => { try { return JSON.parse(localStorage.getItem(GAVETA)); } cat
 const sacar = tipo => {
   let m = { base: CARTAS[tipo], familia: S.familia[tipo] || [] };
   if (tipo === 'impostor') m = R.filtrarTemas(m.base, m.familia, S.temas);
+  if (tipo === 'eu') m = S.jogo.temaEu === R.FAMILIA ? { base: [], familia: m.familia } : { base: m.base.filter(x => x.c === S.jogo.temaEu), familia: [] };
   const r = R.sacar(m.base, m.familia, S.usados[tipo], rng);
   S.usados[tipo] = r.usados; salvar();
   return r.carta;
@@ -1112,19 +1127,20 @@ function rodada() {
 function regra(tipo) {
   const j = S.jogo, n = j.nomes.length;
   const quem = Math.floor(rng() * n), eu = (j.adivinha ?? 0) % n;
+  if (tipo === 'eu' && !temasEu().includes(j.temaEu)) sortearTemaEu();
   const r = {
     bomba: [`Responda ao tema em voz alta e passe o celular. Explodiu na sua mão, perdeu. Repetir resposta não vale.`, `Começa com <b>${nome(quem)}</b>.`],
     impostor: [`Todos veem a mesma palavra, menos ${n >= 7 ? '<b>dois impostores</b>, e um não sabe do outro' : '<b>um impostor</b>'}. Cada um dá uma dica de uma palavra. Depois vocês votam.`, `O celular começa com <b>${nome(0)}</b>.`],
     mimica: [`Um minuto e meio, até 3 cenas, zero palavras. Os outros tentam adivinhar.`, `Quem se humilha agora é <b>${nome(j.mimico % n)}</b>. Só essa pessoa olha a tela.`],
     provavel: [`No 3, 2, 1, todos apontam para alguém. Ponto para quem apontar para o mais votado.`, `Pode apontar para si mesmo. Chama-se autoconhecimento.`],
-    eu: [`<b>${nome(eu)}</b> tem 2 minutos para descobrir o que é, sem ver a tela. Pode perguntar à vontade, e a sala só responde “sim” ou “não”.`, `<b>${nome((eu + 1) % n)}</b> segura o celular virado para os outros e marca os acertos.`]
+    eu: [`<b>${nome(eu)}</b> tem 2 minutos para descobrir o que é, sem ver a tela. Pergunte à vontade: a sala só responde “sim” ou “não”.</p><div class="pista">Tema: ${esc(nomeTema(j.temaEu))}</div><p>`, `<b>${nome((eu + 1) % n)}</b> segura o celular virado para os outros e marca os acertos. Descobriu alguma, 1 ponto. Descobriu as três, 2.`]
   }[tipo];
   bip(520, .2, .2, 'triangle', 780);
   tela({
     tipo, topo: topoJogo(), jogo: true,
     corpo: `<div class="regra">${boneco(tipo)}</div><h2>${TITULOS[tipo]}</h2><p>${r[0]}</p><p>${r[1]}</p>`,
-    pe: (tipo === 'impostor' ? b('temas', `Temas: ${resumoTemas()}`, 'claro') : '') + b('vai', 'Bora'),
-    faz: { temas: escolherTemas, vai: () => ({ bomba, impostor, mimica, provavel, eu: souEu })[tipo](quem) }
+    pe: (tipo === 'impostor' ? b('temas', `Temas: ${resumoTemas()}`, 'claro') : tipo === 'eu' ? b('tema', 'Trocar tema', 'claro') : '') + b('vai', 'Bora'),
+    faz: { temas: escolherTemas, tema: trocarTemaEu, vai: () => ({ bomba, impostor, mimica, provavel, eu: souEu })[tipo](quem) }
   });
 }
 
@@ -1135,6 +1151,21 @@ const resumoTemas = () => {
   const v = S.temas.filter(t => temasValidos().includes(t)).map(nomeTema);
   return !v.length ? 'todos' : v.length < 3 ? juntar(v) : `${v.length} escolhidos`;
 };
+/* O que sou eu: um tema por rodada, que todo mundo sabe. Passa por todos antes de repetir */
+const temasEu = () => [...new Set(CARTAS.eu.map(c => c.c)), ...(S.familia.eu.length ? [R.FAMILIA] : [])];
+function sortearTemaEu() {
+  const r = R.sacar(temasEu().filter(t => t !== S.jogo.temaEu), [], S.usados.temaEu, rng);
+  S.usados.temaEu = r.usados; S.jogo.temaEu = r.carta; salvar();
+}
+function trocarTemaEu() {
+  tela({
+    tipo: 'eu', topo: topoJogo(), jogo: true,
+    corpo: `<h2>Qual vai ser o tema?</h2><p>Todo mundo fica sabendo, até quem vai adivinhar.</p>
+      <div class="gente">${temasEu().map(t => `<button data-a="tema" data-v="${esc(t)}" aria-pressed="${t === S.jogo.temaEu}">${esc(nomeTema(t))}</button>`).join('')}</div>`,
+    pe: b('sorteia', 'Sortear outro', 'claro'),
+    faz: { tema: t => { S.jogo.temaEu = t; salvar(); regra('eu'); }, sorteia: () => { sortearTemaEu(); regra('eu'); } }
+  });
+}
 function escolherTemas() {
   const lista = temasValidos();
   S.temas = S.temas.filter(t => lista.includes(t));
@@ -1260,14 +1291,14 @@ function souEu() {
   const j = S.jogo, n = j.nomes.length, eu = (j.adivinha ?? 0) % n;
   let palavra, acertos = 0, trocou = 0, rel;
   const acabar = () => {
-    j.adivinha = eu + 1;
+    j.adivinha = eu + 1; const tema = nomeTema(j.temaEu); j.temaEu = null;
     const resto = acertos < 3 ? ` A última era <b>${esc(palavra)}</b>.` : '';
     pontuar(R.pontosEu(n, eu, acertos), acertos ? null : eu,
       acertos === 3 ? 'Sabe exatamente quem é' : acertos ? um(['Meia crise resolvida', 'Quase se encontrou']) : um(['Não se conhece', 'Crise de identidade']),
-      (acertos ? `<b>${nome(eu)}</b> descobriu ${acertos} de 3.` : `<b>${nome(eu)}</b> não faz ideia do que é.`) + resto, acertos ? { descobriu: Array(acertos).fill(eu) } : { perdido: [eu] });
+      (acertos ? `<b>${nome(eu)}</b> descobriu ${acertos} de 3 em ${esc(tema)}.` : `<b>${nome(eu)}</b> não faz ideia do que é.`) + resto, acertos ? { descobriu: Array(acertos).fill(eu) } : { perdido: [eu] });
   };
   const mostrar = () => {
-    palavra = sacar('eu'); trocou = performance.now();
+    palavra = R.chave(sacar('eu')); trocou = performance.now();
     const maior = Math.max(...palavra.split(/\s/).map(x => x.length)); // letra grande, para ler do outro lado da sala
     $('#cena').innerHTML = `<div class="carta" style="font-size:min(72px,16vw,${Math.round(1400 / maior) / 10}vw);line-height:1.05">${esc(palavra)}</div>`;
     $('#conta').textContent = `${acertos} de 3 descobertas`;
@@ -1275,7 +1306,7 @@ function souEu() {
   const calma = f => () => { if (performance.now() - trocou > 250) f(); }; // toque duplo não pula duas palavras
   tela({
     tipo: 'eu', jogo: true,
-    corpo: `<div class="seg" id="seg">2:00</div><div class="tempo"><i id="barra"></i></div><p>${nome(eu)}, não olhe! Você é</p><div class="papel" id="cena"></div><p id="conta"></p>`,
+    corpo: `<div class="seg" id="seg">2:00</div><div class="tempo"><i id="barra"></i></div><p>${nome(eu)}, não olhe!</p><div class="pista">${esc(nomeTema(j.temaEu))}</div><div class="papel" id="cena"></div><p id="conta"></p>`,
     pe: b('acertou', 'Acertou!') + b('pular', 'Pular palavra', 'claro'),
     faz: {
       acertou: calma(() => { acertou(); if (++acertos === 3) { rel.parar(); acabar(); } else mostrar(); }),

@@ -34,7 +34,7 @@ test('ordem: só com os jogos ligados', () => {
 });
 
 test('o que sou eu: pontos e chegada em quem já tinha o jogo', () => {
-  assert.deepEqual(R.pontosEu(4, 2, 3), [0, 0, 3, 0]);
+  assert.deepEqual([0, 1, 2, 3].map(a => R.pontosEu(4, 2, a)), [[0, 0, 0, 0], [0, 0, 1, 0], [0, 0, 1, 0], [0, 0, 2, 0]]);
   assert.deepEqual(R.jogosSalvos({ jogos: ['bomba', 'mimica'] }), ['bomba', 'mimica', 'eu']); assert.deepEqual(R.jogosSalvos({ jogos: ['bomba'], conhece: R.TIPOS }), ['bomba']);
   assert.deepEqual(R.jogosSalvos(null), R.TIPOS);
 });
@@ -111,13 +111,15 @@ test('classificação com empate', () => {
 });
 
 test('cartas: quantidade mínima, sem repetidas, sem travessão', () => {
-  const min = { bomba: 60, impostor: 80, mimica: 80, provavel: 80, eu: 120, mico: 160 };
+  const min = { bomba: 60, impostor: 80, mimica: 80, provavel: 80, eu: 200, mico: 160 };
   for (const [k, m] of Object.entries(min)) {
     const t = CARTAS[k].map(c => R.chave(c));
     assert.ok(t.length >= m, `${k}: ${t.length}`);
     assert.equal(new Set(t.map(x => x.toLowerCase())).size, t.length, k);
     assert.ok(t.every(x => !/[—–]/.test(x)), k);
   }
+  const porTema = {}; for (const c of CARTAS.eu) { assert.ok(c.p && c.c); porTema[c.c] = (porTema[c.c] || 0) + 1; }
+  assert.ok(Object.keys(porTema).length >= 10 && Object.values(porTema).every(x => x >= 18), JSON.stringify(porTema));
   for (const c of CARTAS.impostor) { // a pista é uma palavra só e não entrega a resposta
     assert.match(c.d, /^[\p{L}]+$/u, c.p); assert.ok(c.p && c.c && !c.p.toLowerCase().includes(c.d.toLowerCase()), c.p); assert.notEqual(c.d, c.c);
   }

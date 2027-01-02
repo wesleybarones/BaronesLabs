@@ -63,8 +63,9 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
       await p.clock.runFor(70000); assert.equal(await p.locator("#seg").count(), 1, "a mímica dura 90 s"); await p.clock.runFor(21000);
     } else if (tipo === 'eu') {
       const eu = antes.adivinha % n, palavra = () => p.locator('#cena .carta').textContent();
+      const temaAgora = (await jogo(p)).temaEu; assert.ok((await p.locator('.pista').textContent()).includes(temaAgora), 'o tema aparece');
       await p.clock.runFor(300); await confere(p, v + 'eu-palavra'); const a = await palavra(); await toca(p, '[data-a=pular]'); assert.notEqual(await palavra(), a);
-      await toca(p, '[data-a=acertou]'); await toca(p, '[data-a=acertou]'); assert.match(await p.locator('#conta').textContent(), /^2 de 3/); certo[eu] = 2;
+      await toca(p, '[data-a=acertou]'); await toca(p, '[data-a=acertou]'); assert.match(await p.locator('#conta').textContent(), /^2 de 3/); certo[eu] = 1;
       await p.clock.runFor(110000); assert.equal(await p.locator('#seg').count(), 1, 'dura 2 minutos'); await p.clock.runFor(12000); assert.equal((await jogo(p)).adivinha, eu + 1, 'passa a vez');
     } else {
       await confere(p, v + 'provavel-pergunta'); await toca(p, '[data-a=vai]'); await p.clock.runFor(200); await confere(p, v + 'provavel-3'); await p.clock.runFor(5000);
@@ -172,8 +173,17 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
       const x = await jogo(p); await toca(p, '[data-a=continuar]'); await p.clock.runFor(3000); await toca(p, '[data-a=vai]');
       for (let i = 0; i < acertos; i++) await toca(p, '[data-a=acertou]');
       if (!acertos) await p.clock.runFor(121000);
-      const d = await jogo(p); assert.equal(d.pontos.reduce((s, v) => s + v, 0) - x.pontos.reduce((s, v) => s + v, 0), acertos);
+      const d = await jogo(p); assert.equal(d.pontos.reduce((s, v) => s + v, 0) - x.pontos.reduce((s, v) => s + v, 0), acertos ? 2 : 0);
       assert.match(await p.locator('#app footer').textContent(), acertos ? /Ver placar/ : /Mico para/); await confere(p, 'eu-fim' + acertos);
+    }
+    { // trocar o tema: todas as palavras saem dele, e um tema da família vale também
+      const doTema = await p.evaluate(() => Object.fromEntries(CARTAS.eu.map(c => [c.p, c.c]))); await p.evaluate(() => { const s = JSON.parse(localStorage['caos-na-sala']); s.familia.eu = ['Panela do tio']; localStorage['caos-na-sala'] = JSON.stringify(s); });
+      await p.reload(); await toca(p, '[data-a=continuar]'); await p.clock.runFor(3000); await toca(p, '[data-a=tema]'); await confere(p, 'eu-temas'); await toca(p, '[data-v="Comida"]'); await confere(p, 'eu-regra-comida');
+      assert.match(await p.locator('.pista').textContent(), /Comida/); await toca(p, '[data-a=vai]');
+      for (let i = 0; i < 24; i++) { assert.equal(doTema[await p.locator('#cena .carta').textContent()], 'Comida'); await toca(p, '[data-a=pular]'); }
+      await p.reload(); await toca(p, '[data-a=continuar]'); await p.clock.runFor(3000); assert.match(await p.locator('.pista').textContent(), /Comida/); await toca(p, '[data-a=tema]'); await toca(p, '[data-a=sorteia]'); assert.doesNotMatch(await p.locator('.pista').textContent(), /Comida/);
+      await toca(p, '[data-a=tema]'); await toca(p, '[data-v="*familia"]'); await toca(p, '[data-a=vai]'); assert.equal(await p.locator('#cena .carta').textContent(), 'Panela do tio');
+      await p.evaluate(() => { const s = JSON.parse(localStorage['caos-na-sala']); s.familia.eu = []; localStorage['caos-na-sala'] = JSON.stringify(s); });
     }
     await p.reload(); await toca(p, '[data-a=familia]'); await toca(p, '[data-v=eu]'); await p.fill('#carta-texto', 'Panela da vó'); await p.click('#nova .b'); assert.equal(await p.locator('.cartas .tira').count(), 1);
     console.log('ok: o que sou eu'); await p.context().close();

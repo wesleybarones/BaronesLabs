@@ -44,8 +44,8 @@ Sai uma pergunta. Contagem falada ("três, dois, um, apontaaar", voz gravada den
 Pontos: +1 para cada pessoa que apontou para um dos mais votados. Mico: o mais votado (se houver empate, um deles por sorteio).
 
 ### O que sou eu? (pedido do Wesley)
-Uma pessoa por vez, em rodízio, tem 2 minutos e até 3 palavras para descobrir o que é, sem ver a tela. Faz perguntas, e a sala só responde "sim" ou "não". A pessoa seguinte na lista segura o celular virado para os outros (nada na testa, para não derrubar) e toca em "Acertou!" ou "Pular palavra".
-Pontos: +1 por acerto para quem adivinha. Mico: quem adivinha, se não acertar nenhuma. Quem já tinha o jogo salvo recebe este minijogo ligado.
+Uma pessoa por vez, em rodízio, tem 2 minutos e até 3 palavras para descobrir o que é, sem ver a tela. Cada rodada tem um tema (12, ou o da família), que todos sabem, inclusive quem adivinha; as palavras saem só dele. O tema é sorteado sem repetir e dá para trocar na tela de regras. Faz perguntas, e a sala só responde "sim" ou "não". A pessoa seguinte na lista segura o celular virado para os outros (nada na testa, para não derrubar) e toca em "Acertou!" ou "Pular palavra".
+Pontos, só para quem adivinha: +1 se descobrir uma ou duas palavras, +2 se descobrir as três (ajuste do Wesley: um ponto por palavra desequilibrava). Mico: quem adivinha, se não acertar nenhuma. Quem já tinha o jogo salvo recebe este minijogo ligado.
 
 ## Configurações (pedido do Wesley)
 Abre pela capa e pelo placar. Escolhe quais minijogos entram (no mínimo um; durante a partida, vale da rodada seguinte em diante), liga ou desliga os sons e deixa a musiquinha desligada, baixinha (padrão) ou alta. A música cala na bomba acesa, na contagem e no começo do pódio. O botão de som do alto cala tudo e depois devolve como estava.
