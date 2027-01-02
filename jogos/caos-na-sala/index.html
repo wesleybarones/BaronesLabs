@@ -1363,7 +1363,7 @@ function provavel() {
     faz: { troca: provavel, vai: () => contar(3) }
   });
   const contar = k => {
-    tela({ tipo: 'provavel', jogo: true, musica: 0, corpo: `<div class="num${k ? '' : ' grito'}">${k || 'Aponta!'}</div>` });
+    tela({ tipo: 'provavel', jogo: true, musica: 0, corpo: `<div class="num${k ? '' : ' grito'}">${k || 'Apontar!'}</div>` });
     if (!falar(3 - k)) bip(k ? 440 : 880, k ? .12 : .4, .25);
     vibrar(k ? 40 : 200);
     daqui(k ? 1000 : 2200, () => k ? contar(k - 1) : votados());
