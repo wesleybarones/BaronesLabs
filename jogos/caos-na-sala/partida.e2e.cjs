@@ -106,12 +106,18 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
       } else await toca(p, '[data-a=vai]');
     }
     assert.equal(await p.locator('.podio').count(), 1); await p.clock.runFor(8000);
-    { const t = await p.locator('.faixas b').allTextContents(), f = (await jogo(p)).feitos; assert.equal(new Set(t).size, n, 'um título diferente por pessoa');
+    { const t = await p.locator('.faixas b').allTextContents(), f = (await jogo(p)).feitos; assert.equal(new Set(t).size, n, 'um título diferente por pessoa'); const z = await jogo(p); assert.ok(z.final.lanterna && z.final.vitoria && await p.locator('.faixas li').count() === n); { const d = await p.locator('.faixas small').allTextContents(); assert.ok(d.length > 0); }
       const soma = k => (f[k] || []).reduce((a, x) => a + x, 0); const ordem = (await jogo(p)).ordem; assert.equal(new Set(ordem).size, 6); assert.equal(soma('explodiu'), ordem.filter(t => t === 'bomba').length); assert.equal(soma('pagou'), ordem.filter(t => !['mimica', 'eu'].includes(t)).length); assert.ok(soma('descobriu') && soma('venceu') && soma('queimou')); assert.ok(soma('famoso') && soma('cenas') && soma('pego')); }
     await confere(p, `${n}-podio`);
     await p.evaluate(() => { navigator.canShare = () => true; navigator.share = async d => { window.foto = d.files[0]; }; });
     await p.waitForTimeout(600); await toca(p, '[data-a=manda]'); assert.ok(await p.evaluate(() => window.foto?.size > 20000 && foto.type === 'image/png'), 'imagem do resultado');
     if (fotos) require('node:fs').writeFileSync(`${fotos}/${n}-imagem.png`, Buffer.from(await p.evaluate(async () => [...new Uint8Array(await foto.arrayBuffer())])));
+    { // reabrir mantém as frases; se os pontos mudarem, as frases acompanham a nova colocação
+      const podio = async () => { await p.reload(); await toca(p, '[data-a=continuar]'); if (!await p.locator('.podio').count()) await toca(p, '[data-a=vai]'); return (await jogo(p)).final; };
+      const x = (await jogo(p)).final; assert.deepEqual(await podio(), x);
+      await p.evaluate(() => { const s = JSON.parse(localStorage['caos-na-sala']); s.jogo.pontos[0] += 99; localStorage['caos-na-sala'] = JSON.stringify(s); });
+      const y = await podio(); assert.equal(y.pontos[0], x.pontos[0] + 99); assert.notDeepEqual(y.pessoas, x.pessoas);
+    }
     await toca(p, '[data-a=denovo]'); assert.equal((await jogo(p)).rodada, 0);
     console.log(`ok: partida com ${n}`); await p.context().close();
   }

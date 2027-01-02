@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 const html = readFileSync(new URL('./index.html', import.meta.url), 'utf8');
 const script = id => html.match(new RegExp(`<script id="${id}">([\\s\\S]*?)</script>`))[1];
-const { CARTAS, R, FAIXAS, ENFEITES } = new Function(`${script('cartas')}\n${script('regras')}\nreturn { CARTAS, R, FAIXAS, ENFEITES };`)();
+const { CARTAS, R, FAIXAS, ENFEITES, PODIO, VITORIAS, LANTERNAS } = new Function(`${script('cartas')}\n${script('regras')}\nreturn { CARTAS, R, FAIXAS, ENFEITES, PODIO, VITORIAS, LANTERNAS };`)();
 const semente = (s = 1) => () => (s = (s * 16807) % 2147483647) / 2147483647;
 
 test('nomes: de 4 a 10, sem vazio nem repetido', () => {
@@ -141,14 +141,25 @@ test('cartas: quantidade mínima, sem repetidas, sem travessão', () => {
   }
 });
 
-test('títulos do pódio: um por pessoa, sem repetir, com a contagem certa', () => {
+test('pódio: frases pela colocação, sem repetir', () => {
+  const de = Object.fromEntries(Object.entries(PODIO).flatMap(([k, v]) => v.map(x => [x[0], k])));
+  const todas = [...Object.values(PODIO).flat(), ...ENFEITES];
+  assert.equal(new Set(Object.values(PODIO).flat().map(x => x[0])).size, Object.values(PODIO).flat().length);
+  for (const x of todas) { assert.equal(x.length, 2); assert.ok(x[0].length <= 24 && x[1].length <= 72 && !/[—–]/.test(x.join('')), x.join()); }
+  for (const v of Object.values(PODIO)) assert.ok(v.length >= 12);
+  assert.ok(VITORIAS.length >= 15 && LANTERNAS.length >= 20); assert.ok([...VITORIAS, ...LANTERNAS].every(x => !/[—–]/.test(x)));
   for (let n = 4; n <= 10; n++) for (let s = 1; s < 60; s++) {
-    const rng = semente(s * 31 + n), feitos = Object.fromEntries(FAIXAS.map(f => [f[0], Array.from({ length: n }, () => Math.floor(rng() * 3))]));
-    for (const f of [feitos, {}, { explodiu: Array(n).fill(1) }]) {
-      const t = R.darTitulos(n, f, FAIXAS, ENFEITES, rng);
-      assert.equal(t.length, n); assert.equal(new Set(t.map(x => x.titulo)).size, n); assert.ok(t.every(x => x.titulo && x.fato && !/[—–]|undefined/.test(x.titulo + x.fato)));
-    }
+    const rng = semente(s * 31 + n), pts = Array.from({ length: n }, () => Math.floor(rng() * 12)), t = R.darTitulos(pts, PODIO, ENFEITES, [], rng);
+    assert.equal(new Set(t.map(x => x.titulo)).size, n);
+    const max = Math.max(...pts), min = Math.min(...pts); if (max === min) continue;
+    t.forEach((x, i) => { if (pts[i] === max) assert.equal(de[x.titulo], 'ouro'); else if (pts[i] === min) assert.equal(de[x.titulo], 'lanterna'); else assert.ok(!['ouro', 'lanterna'].includes(de[x.titulo])); });
+    const feitos = Object.fromEntries(FAIXAS.map(f => [f[0], pts.map(() => Math.floor(rng() * 3))])), d = R.darFeitos(pts, feitos, FAIXAS, rng);
+    const cheios = d.filter(Boolean); assert.equal(new Set(cheios).size, cheios.length); assert.ok(!/undefined/.test(d.join()));
   }
-  const t = R.darTitulos(4, { explodiu: [0, 3, 0, 0], amarelou: [0, 0, 1, 0] }, FAIXAS, ENFEITES, semente());
-  assert.match(t[1].fato, /Explodiu 3 vezes/); assert.match(t[2].fato, /Fugiu de um mico/); assert.ok(ENFEITES.some(e => e[0] === t[0].titulo));
+  assert.deepEqual(R.darTitulos([9, 7, 5, 4, 3, 2, 1], PODIO, ENFEITES, [], semente()).map(x => de[x.titulo]), ['ouro', 'quase', 'bronze', 'meio', 'meio', 'baixo', 'lanterna']);
+  // quem venceu não leva zoeira, e dois com o mesmo feito não recebem a mesma frase
+  assert.deepEqual(R.darFeitos([5, 1, 1, 0], { explodiu: [3, 0, 0, 0] }, FAIXAS, semente()), ['', '', '', '']);
+  const r = R.darFeitos([5, 4, 1, 0], { descobriu: [3, 3, 0, 0] }, FAIXAS, semente()); assert.match(r[0], /descobriu quem era 3 vezes/); assert.equal(r[1], '');
+  // o que saiu nas partidas anteriores fica para o fim
+  const ditas = LANTERNAS.slice(0, -1); assert.equal(R.frescas(LANTERNAS, ditas, semente())[0], LANTERNAS.at(-1));
 });

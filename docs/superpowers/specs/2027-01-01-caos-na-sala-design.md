@@ -19,7 +19,7 @@ Jogo de festa para a família do Wesley: 4 a 10 adultos jovens, juntos na mesma 
 2. Escolher curta (8 rodadas) ou normal (12 rodadas).
 3. Cada rodada: sorteio animado do minijogo, regra em uma frase, jogo, pontos, mico, placar.
 4. Os seis minijogos saem em blocos embaralhados: todos aparecem antes de repetir, e nunca o mesmo duas vezes seguidas. A última rodada vale o dobro dos pontos (amarelar continua custando 1).
-5. Final com pódio e "jogar de novo" com os mesmos nomes. O pódio sobe do 3º ao 1º com música, zomba da lanterna, dá a cada pessoa um título diferente pelo que fez na partida e gera uma imagem para mandar no grupo. Empate no topo divide a vitória.
+5. Final com pódio e "jogar de novo" com os mesmos nomes. O pódio sobe do 3º ao 1º com música, zomba da lanterna, dá a cada pessoa um título e uma frase pela colocação (o 1º é exaltado, o 2º sente o quase e daí para baixo a zoação só piora), mais um detalhe do que fez na partida, sem repetir frases recentes, e gera uma imagem para mandar no grupo. Empate no topo divide a vitória.
 
 ## Minijogos
 
