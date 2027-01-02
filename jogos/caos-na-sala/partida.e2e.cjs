@@ -47,7 +47,7 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
         await p.clock.runFor(300);
         await p.dispatchEvent('#segura', 'pointerdown');
         const t = await p.locator('#papel .carta').textContent();
-        if (t === 'Você é o impostor') { imp.push(i); assert.match(await p.locator('.pista').textContent(), /^\S+$/); if (fotos) await p.screenshot({ path: `${fotos}/${n}-pista.png` }); } else palavras.add(t);
+        if (/^Você é o/.test(await p.locator('#papel').textContent())) { assert.equal(t, 'impostor'); imp.push(i); assert.match(await p.locator('.pista').textContent(), /^\S+$/); if (fotos) await p.screenshot({ path: `${fotos}/${n}-pista.png` }); } else palavras.add(t);
         if (i < 2) await confere(p, v + 'impostor-papel' + i);
         await p.dispatchEvent('#segura', 'pointerup');
         assert.equal(await p.locator('#papel .carta').count(), 0, 'a palavra some ao soltar');
