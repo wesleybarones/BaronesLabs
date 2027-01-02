@@ -15,11 +15,11 @@ test('nomes: de 4 a 10, sem vazio nem repetido', () => {
   assert.equal(R.validarNomes([...'abcdefghijk']).ok, false);
 });
 
-test('ordem: blocos com os cinco e nunca dois iguais seguidos', () => {
+test('ordem: blocos com os seis e nunca dois iguais seguidos', () => {
   for (let s = 1; s < 300; s++) for (const total of [8, 12]) {
     const o = R.montarOrdem(total, semente(s));
     assert.equal(o.length, total);
-    for (let b = 0; b < total; b += 5) { const x = o.slice(b, b + 5); assert.equal(new Set(x).size, x.length); }
+    for (let b = 0; b < total; b += 6) { const x = o.slice(b, b + 6); assert.equal(new Set(x).size, x.length); }
     for (let i = 1; i < total; i++) assert.notEqual(o[i], o[i - 1]);
   }
 });
@@ -33,13 +33,25 @@ test('ordem: só com os jogos ligados', () => {
   assert.deepEqual(R.jogosLigados([]), R.TIPOS); assert.deepEqual(R.jogosLigados(['xadrez', 'mimica']), ['mimica']); assert.deepEqual(R.jogosLigados(undefined), R.TIPOS);
 });
 
+test('mão na cabeça: duelos e sinais', () => {
+  for (let s = 1; s < 300; s++) {
+    for (let n = 4; n <= 10; n++) {
+      const d = R.sortearDuelos(n, semente(s)), t = d.flat(); assert.equal(d.length, Math.ceil(n / 2)); assert.equal(new Set(t).size, n); assert.ok(d.every(([a, b]) => a !== b));
+    }
+    const v = R.sinaisDuelo(semente(s)), total = v.slice(0, -1).reduce((a, x) => a + x.ms, 0);
+    assert.equal(v.at(-1).cor, 'verde'); assert.equal(v.filter(x => x.cor === 'verde').length, 1); assert.equal(v[0].cor, 'vermelho'); assert.ok(total >= 1500 && total < 25000);
+    assert.ok(v.slice(0, -1).every(x => x.ms >= 900), 'sem piscar rápido');
+  }
+  assert.deepEqual(R.pontosDuelos(5, [1, 3, 1]), [0, 2, 0, 1, 0]);
+});
+
 test('última rodada vale o dobro', () => {
   assert.deepEqual(R.valerDobro([1, 0, 2], 7, 8), [2, 0, 4]); assert.deepEqual(R.valerDobro([1, 0, 2], 6, 8), [1, 0, 2]);
 });
 
 test('o que sou eu: pontos e chegada em quem já tinha o jogo', () => {
   assert.deepEqual([0, 1, 2, 3].map(a => R.pontosEu(4, 2, a)), [[0, 0, 0, 0], [0, 0, 1, 0], [0, 0, 1, 0], [0, 0, 2, 0]]);
-  assert.deepEqual(R.jogosSalvos({ jogos: ['bomba', 'mimica'] }), ['bomba', 'mimica', 'eu']); assert.deepEqual(R.jogosSalvos({ jogos: ['bomba'], conhece: R.TIPOS }), ['bomba']);
+  assert.deepEqual(R.jogosSalvos({ jogos: ['bomba', 'mimica'] }), ['bomba', 'mimica', 'eu', 'duelo']); assert.deepEqual(R.jogosSalvos({ jogos: ['bomba'], conhece: ['bomba', 'impostor', 'mimica', 'provavel', 'eu'] }), ['bomba', 'duelo']); assert.deepEqual(R.jogosSalvos({ jogos: ['bomba'], conhece: R.TIPOS }), ['bomba']);
   assert.deepEqual(R.jogosSalvos(null), R.TIPOS);
 });
 

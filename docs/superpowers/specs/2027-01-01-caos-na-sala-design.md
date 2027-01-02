@@ -18,7 +18,7 @@ Jogo de festa para a família do Wesley: 4 a 10 adultos jovens, juntos na mesma 
 1. Digitar de 4 a 10 nomes, na ordem em que as pessoas estão sentadas.
 2. Escolher curta (8 rodadas) ou normal (12 rodadas).
 3. Cada rodada: sorteio animado do minijogo, regra em uma frase, jogo, pontos, mico, placar.
-4. Os cinco minijogos saem em blocos embaralhados: todos aparecem antes de repetir, e nunca o mesmo duas vezes seguidas. A última rodada vale o dobro dos pontos (amarelar continua custando 1).
+4. Os seis minijogos saem em blocos embaralhados: todos aparecem antes de repetir, e nunca o mesmo duas vezes seguidas. A última rodada vale o dobro dos pontos (amarelar continua custando 1).
 5. Final com pódio e "jogar de novo" com os mesmos nomes. O pódio sobe do 3º ao 1º com música, zomba da lanterna, dá a cada pessoa um título diferente pelo que fez na partida e gera uma imagem para mandar no grupo. Empate no topo divide a vitória.
 
 ## Minijogos
@@ -46,6 +46,10 @@ Pontos: +1 para cada pessoa que apontou para um dos mais votados. Mico: o mais v
 ### O que sou eu? (pedido do Wesley)
 Uma pessoa por vez, em rodízio, tem 2 minutos e até 3 palavras para descobrir o que é, sem ver a tela. Cada rodada tem um tema (12, ou o da família), que todos sabem, inclusive quem adivinha; as palavras saem só dele. O tema é sorteado sem repetir e dá para trocar na tela de regras. Faz perguntas, e a sala só responde "sim" ou "não". A pessoa seguinte na lista segura o celular virado para os outros (nada na testa, para não derrubar) e toca em "Acertou!" ou "Pular palavra".
 Pontos, só para quem adivinha: +1 se descobrir uma ou duas palavras, +2 se descobrir as três (ajuste do Wesley: um ponto por palavra desequilibrava). Mico: quem adivinha, se não acertar nenhuma. Quem já tinha o jogo salvo recebe este minijogo ligado.
+
+### Mão na cabeça (pedido do Wesley)
+Duelos com uma almofada no meio, para ninguém disputar o celular. Cada pessoa duela uma vez (com número ímpar, alguém sorteado vai duas). Os dois ficam de mãos na cabeça; outra pessoa segura o celular virado para eles, longe da almofada. A tela fica vermelha por um tempo secreto, com até 4 pegadinhas (amarelo "Quase!", rosa "Agora?", azul "Verde!", "PEGA!" no vermelho, buzina falsa). No verde com buzina, quem pegar a almofada primeiro vence; quem pegar antes perde. Empate repete o duelo. O verde é bem claro e o vermelho bem escuro, para quem não distingue as cores.
+Pontos: +1 por duelo vencido. Mico: sorteado entre quem perdeu. Não tem cartas da família.
 
 ## Pausa (pedido do Wesley)
 Todas as telas da partida têm um botão de pausa no alto. Ele para relógio, bomba, contagem falada, sons, música e animações, cobre a tela inteira (para ninguém espiar a palavra) e volta do mesmo ponto. A pergunta "Já vai fugir?" também congela tudo.
