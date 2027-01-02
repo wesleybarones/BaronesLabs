@@ -143,6 +143,21 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
     await toca(p, '[data-a=corrige]'); await toca(p, '[data-a=mais]', 1); await toca(p, '[data-a=ok]'); assert.deepEqual((await jogo(p)).pontos, [1, 0, 1, 1]);
     console.log('ok: uma troca por mico e amarelar perde ponto'); await p.context().close();
   }
+  { // configurações: jogos que entram, sons e musiquinha
+    const p = await abrir(360, 640), estado = () => p.evaluate(() => JSON.parse(localStorage['caos-na-sala']));
+    await p.addInitScript(() => { window.notas = 0; const c = AudioContext.prototype.createOscillator; AudioContext.prototype.createOscillator = function () { notas++; return c.call(this); }; }); await p.reload();
+    const ouvir = async () => { await p.evaluate(() => { notas = 0; }); for (let i = 0; i < 8; i++) { await p.waitForTimeout(100); await p.clock.runFor(100); } return p.evaluate(() => notas); };
+    await toca(p, '[data-a=config]'); await confere(p, 'configuracoes'); assert.ok(await ouvir() > 4, 'a musiquinha toca');
+    await toca(p, '[data-a=musica]', 0); await p.clock.runFor(500); assert.equal(await ouvir(), 0, 'música desligada'); await toca(p, '[data-a=sons]'); assert.equal((await estado()).mudo, true); await toca(p, '[data-a=sons]'); await toca(p, '[data-a=musica]', 1);
+    for (const t of ['bomba', 'impostor', 'mimica']) await toca(p, `[data-v=${t}]`);
+    await toca(p, '[data-v=provavel]'); assert.match(await p.locator('#erro').textContent(), /pelo menos um/); await confere(p, 'configuracoes-um'); await toca(p, '[data-a=ok]');
+    await preencher(p, 4); await toca(p, '[data-a=vai]'); assert.deepEqual([...new Set((await jogo(p)).ordem)], ['provavel']);
+    await rodada(p, 4); await toca(p, '[data-a=config]'); await toca(p, '[data-v=bomba]'); await toca(p, '[data-v=provavel]'); await toca(p, '[data-a=ok]');
+    const o = (await jogo(p)).ordem; assert.equal(o.length, 8); assert.equal(o[0], 'provavel'); assert.deepEqual([...new Set(o.slice(1))], ['bomba']); assert.equal(await p.locator('.placar').count(), 1);
+    await toca(p, '#btn-som'); let e = await estado(); assert.ok(e.mudo && e.musica === 0); await toca(p, '#btn-som'); e = await estado(); assert.ok(!e.mudo && e.musica === 1, 'volta como estava');
+    await toca(p, '[data-a=vai]'); await p.clock.runFor(300); await toca(p, '[data-a=vai]'); await toca(p, '[data-a=vai]'); await p.clock.runFor(600);
+    assert.equal(await p.evaluate(() => JSON.parse(localStorage['caos-na-sala']).jogos.join()), 'bomba'); console.log('ok: configurações'); await p.context().close();
+  }
   { // escolher temas do impostor
     const p = await abrir(360, 640); await preencher(p, 4); await toca(p, '[data-a=vai]');
     await p.evaluate(() => { const s = JSON.parse(localStorage['caos-na-sala']); s.jogo.ordem[0] = 'impostor'; s.familia.impostor = [{ p: 'Tia <b>Lu</b>', c: 'Lendas' }]; delete s.temas; localStorage['caos-na-sala'] = JSON.stringify(s); });

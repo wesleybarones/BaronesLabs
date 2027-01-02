@@ -24,6 +24,15 @@ test('ordem: blocos com os quatro e nunca dois iguais seguidos', () => {
   }
 });
 
+test('ordem: só com os jogos ligados', () => {
+  for (let s = 1; s < 200; s++) for (const tipos of [['bomba'], ['bomba', 'mimica'], ['impostor', 'mimica', 'provavel']]) {
+    const o = R.montarOrdem(8, semente(s), tipos, 'bomba');
+    assert.equal(o.length, 8); assert.deepEqual([...new Set(o)].sort(), [...tipos].sort());
+    if (tipos.length > 1) { assert.notEqual(o[0], 'bomba'); for (let i = 1; i < 8; i++) assert.notEqual(o[i], o[i - 1]); }
+  }
+  assert.deepEqual(R.jogosLigados([]), R.TIPOS); assert.deepEqual(R.jogosLigados(['xadrez', 'mimica']), ['mimica']); assert.deepEqual(R.jogosLigados(undefined), R.TIPOS);
+});
+
 test('baralho: não repete até acabar e depois recomeça', () => {
   const r = semente(7), base = ['a', 'b', 'c', 'd'];
   let usados = [], saiu = [];

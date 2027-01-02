@@ -143,6 +143,21 @@ claude-share{--claude-height:44px;--claude-color:#625f73;--claude-background:tra
 @keyframes respira{from{transform:scale(1,.975)}to{transform:scale(1,1.02)}}
 .turma b{position:absolute;z-index:1;left:0;top:0;width:max-content;max-width:210px;padding:9px 14px;border-radius:18px;background:#1c1a2b;color:#fff;font-size:16px;font-weight:700;line-height:1.15;opacity:0;scale:.6;transition:opacity .12s,scale .2s cubic-bezier(.3,1.7,.5,1);pointer-events:none}
 .turma b.fala{opacity:1;scale:1}
+.pop.meia{padding-inline:8px;gap:8px;font-size:17px}.pop.meia svg{width:20px;height:20px}
+/* configurações */
+.escolha{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.escolha button{position:relative;display:grid;justify-items:center;align-content:start;gap:4px;padding:12px 8px;border:3px solid #5f3df0;border-radius:22px;background:#fff;line-height:1.15;box-shadow:0 6px 16px #5f3df02e;transition:transform .16s cubic-bezier(.3,1.7,.5,1),background .15s}
+.escolha button:active,.chave:active{transform:scale(.96)}
+.escolha .boneco{width:74px;transition:filter .2s,opacity .2s}.escolha b{font-size:17px}
+.escolha span{padding:3px 12px 4px;border-radius:99px;background:#5f3df0;color:#fff;font-size:15px;font-weight:700}.escolha span::before{content:"Dentro"}
+.escolha [aria-pressed=false]{border-color:transparent;background:#ffffff80;box-shadow:none}.escolha [aria-pressed=false] .boneco{filter:grayscale(1);opacity:.45}
+.escolha [aria-pressed=false] b{color:#5c566e}.escolha [aria-pressed=false] span{background:#1c1a2b14;color:#504a62}.escolha [aria-pressed=false] span::before{content:"Fora"}
+.chave,.musica{width:100%;padding:14px 16px;border:0;border-radius:20px;background:#fff;box-shadow:0 5px 14px #7a3c5c1c}
+.chave{display:flex;align-items:center;gap:12px;text-align:left;line-height:1.25;color:var(--suave);font-size:16px;transition:transform .16s}
+.chave span{flex:1}.chave b,.musica b{display:block;color:var(--ink);font-size:19px}
+.chave i{flex:none;width:58px;height:34px;padding:4px;border-radius:99px;background:#8b869c;transition:background .15s}.chave i::after{content:"";display:block;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
+.chave[aria-checked=true] i{background:#5f3df0}.chave[aria-checked=true] i::after{transform:translateX(24px)}
+.musica .opcoes{margin-top:10px;background:#f1eefb}
 @media(max-height:720px){.capa{gap:10px;padding-top:4px}.capa h1{font-size:clamp(50px,17vw,74px)}.pop{min-height:50px}.pop.um{min-height:56px;font-size:21px}.botoes{gap:9px}.turma{min-height:200px}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}.confete{display:none}}
 /* Gabarito, licença SIL Open Font License 1.1 */
@@ -526,15 +541,17 @@ const R = {
       : unicos.size < nomes.length ? 'Tem nome repetido. Usem apelidos, de preferência cruéis.' : '';
     return { ok: !erro, erro, nomes };
   },
-  montarOrdem(total, rng) {
+  // tipos = minijogos ligados nas configurações; anterior = o último jogado, para não repetir em seguida
+  montarOrdem(total, rng, tipos = R.TIPOS, anterior = null) {
     const o = [];
     while (o.length < total) {
-      const b = R.embaralhar(R.TIPOS, rng);
-      if (b[0] === o[o.length - 1]) b.push(b.shift());
+      const b = R.embaralhar(tipos, rng);
+      if (b.length > 1 && b[0] === (o.at(-1) ?? anterior)) b.push(b.shift());
       o.push(...b);
     }
     return o.slice(0, total);
   },
+  jogosLigados(lista) { const v = R.TIPOS.filter(t => lista?.includes(t)); return v.length ? v : [...R.TIPOS]; },
   // Cartas da família têm metade da chance enquanto houver alguma inédita.
   sacar(base, familia, usados, rng) {
     const livres = (v, u) => v.filter(c => !u.includes(R.chave(c)));
@@ -597,12 +614,12 @@ const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- memória ---------- */
 const GAVETA = 'caos-na-sala';
 const novo = () => ({
-  nomes: ['', '', '', ''], rodadas: 8, mudo: false, temas: [], jogo: null,
+  nomes: ['', '', '', ''], rodadas: 8, mudo: false, musica: 1, jogos: [...R.TIPOS], temas: [], jogo: null,
   familia: { bomba: [], impostor: [], mimica: [], provavel: [] },
   usados: { bomba: [], impostor: [], mimica: [], provavel: [], mico: [] }
 });
 let S = novo();
-const completar = d => ({ ...novo(), ...d, familia: { ...novo().familia, ...d?.familia }, usados: { ...novo().usados, ...d?.usados } });
+const completar = d => ({ ...novo(), ...(d?.mudo && d.musica == null ? { musica: 0 } : {}), ...d, jogos: R.jogosLigados(d?.jogos ?? R.TIPOS), familia: { ...novo().familia, ...d?.familia }, usados: { ...novo().usados, ...d?.usados } });
 const salvar = () => { try { localStorage.setItem(GAVETA, JSON.stringify(S)); } catch {} };
 const ler = () => { try { return JSON.parse(localStorage.getItem(GAVETA)); } catch { return null; } };
 const sacar = tipo => {
@@ -683,6 +700,41 @@ function sirene(atraso = 0) {
   o.onended = () => { if (uivo === este) uivo = null; };
 }
 const acertou = () => { bip(660, .1); setTimeout(() => bip(990, .18), 90); };
+
+/* Musiquinha: tocada nota por nota aqui mesmo, sem arquivo. Lá menor, sorrateira, com baixo de desenho animado. */
+const _ = 0, MELODIA = [
+  69,_,72,_,76,_,75,76, 72,_,69,_,_,71,72,_, 74,_,77,_,81,_,80,81, 76,_,_,74,72,_,71,_, 69,_,72,_,76,_,75,76, 77,76,74,72,_,69,_,_, 71,_,74,_,80,_,76,_, 69,_,_,_,76,_,69,_,
+  79,_,76,_,72,_,76,_, 74,_,79,_,71,_,_,_, 72,_,76,_,81,_,76,_, 80,_,76,_,71,_,_,_, 81,_,77,_,72,_,77,_, 79,_,76,_,72,_,_,_, 71,72,74,_,76,_,80,_, 81,_,_,_,69,_,_,_
+], BAIXO = [45, 45, 50, 52, 45, 53, 52, 45, 48, 55, 45, 52, 53, 48, 52, 45], FORMA = [0, 0, 1, 0]; // A A B A
+const VOLUMES = [0, .32, .8], COLCHEIA = .27;
+let mus, passoMus = 0, horaMus = 0, abafa = 1; // abafa: 1 normal, 0 calada, entre os dois mais baixa
+const hz = m => 440 * 2 ** ((m - 69) / 12);
+function notaMus(freq, t, dur, vol, onda) {
+  const o = som.createOscillator(), g = som.createGain();
+  o.type = onda; o.frequency.value = freq;
+  g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g).connect(mus); o.start(t); o.stop(t + dur);
+}
+function tocarPasso(k, t) {
+  const parte = FORMA[Math.floor(k / 64) % 4], p = k % 64, baixo = BAIXO[parte * 8 + (p >> 3)], m = MELODIA[parte * 64 + p];
+  if (m) { notaMus(hz(m), t, .34, .5, 'triangle'); notaMus(hz(m + 12), t, .12, .12, 'square'); }
+  if (p % 4 === 0) { const b = hz(baixo + (p % 8 ? 7 : 0)); notaMus(b, t, .3, .45, 'triangle'); notaMus(b * 2, t, .2, .16, 'sawtooth'); }
+  if (p % 4 === 2) { const c = baixo + 12; [0, 7, 12].forEach(x => notaMus(hz(c + x), t, .1, .12, 'triangle')); }
+  if (p % 2) { const n = som.createBufferSource(), g = som.createGain(); n.buffer = ruido(); g.gain.setValueAtTime(.05, t); g.gain.exponentialRampToValueAtTime(.0001, t + .04); n.connect(g).connect(mus); n.start(t, 0, .05); }
+}
+let motor = 0; // só trabalha quando há música tocando, para poupar bateria
+function ajustarMusica() {
+  const toca = S.musica && abafa && !document.hidden;
+  if (mus) mus.gain.setTargetAtTime(toca ? VOLUMES[S.musica] * abafa : 0, som.currentTime, .12);
+  if (toca && som && !motor) motor = setInterval(agendarMusica, 250);
+  else if (!toca && motor) { clearInterval(motor); motor = 0; }
+}
+function agendarMusica() { // um pouquinho à frente, para não engasgar
+  if (som.state !== 'running') return;
+  if (!mus) { mus = som.createGain(); mus.gain.value = 0; mus.connect(som.destination); ajustarMusica(); }
+  if (horaMus < som.currentTime) horaMus = som.currentTime + .05;
+  for (; horaMus < som.currentTime + .7; horaMus += COLCHEIA, passoMus++) tocarPasso(passoMus, horaMus + (passoMus % 2 ? .05 : 0));
+}
 const vibrar = p => { try { navigator.vibrate?.(p); } catch {} };
 let trava;
 const acender = async () => { try { if (!trava || trava.released) trava = await navigator.wakeLock.request('screen'); } catch {} };
@@ -713,19 +765,27 @@ const ic = {
 const boneco = (t, c = '') => `<svg class="boneco ${c}" viewBox="0 0 200 200" aria-hidden="true"><use href="#${t}"/></svg>`;
 const topoJogo = () => `Rodada ${Math.min(S.jogo.rodada + 1, S.jogo.ordem.length)} de ${S.jogo.ordem.length}`;
 let acoes = {}, nasceu = 0;
+// o botão do alto cala tudo e depois devolve como estava
+const calado = () => S.mudo && !S.musica;
+function silenciar() {
+  if (calado()) { S.mudo = S.antes?.mudo ?? false; S.musica = S.antes?.musica ?? 1; }
+  else { S.antes = { mudo: S.mudo, musica: S.musica }; S.mudo = true; S.musica = 0; }
+  ajustarMusica(); salvar();
+}
 // a faixa do relógio do celular acompanha a cor de cada tela
 const pintarTopo = () => { const c = getComputedStyle(document.body).getPropertyValue('--bg').trim(); $('meta[name=theme-color]').content = c; document.documentElement.style.background = c; };
 const PALETA = ['#e2361a', '#6a45ff', '#0b7bdc', '#d6287a', '#c76a00', '#0d8a6a', '#a12bd0', '#3a4bd8', '#b8402a', '#4c7a10'];
 // pinta cada palavra de uma cor (recebe texto já protegido por esc)
 const colorir = t => t.split(' ').map((p, i) => `<span style="--c:${PALETA[i % 4]}">${p}</span>`).join(' ');
 // topo: texto, '' (só botões) ou null (sem topo, para não esbarrar durante o jogo)
-function tela({ tipo = '', topo = null, meio = true, corpo, pe = '', faz = {}, jogo = false }) {
+function tela({ tipo = '', topo = null, meio = true, corpo, pe = '', faz = {}, jogo = false, musica = 1 }) {
+  if (abafa !== musica) { if (!abafa) passoMus = 0; abafa = musica; ajustarMusica(); }
   relogio?.parar(); relogio = null; espera.forEach(clearTimeout); espera = [];
   if (tipo) document.body.dataset.t = tipo; else delete document.body.dataset.t;
   document.body.classList.toggle('jogo', jogo);
   pintarTopo();
   app.innerHTML = (topo === null ? '' : `<header><span>${topo}</span>
-    <button data-a="_som" id="btn-som" aria-label="${S.mudo ? 'Ligar som' : 'Silenciar'}">${S.mudo ? ic.mudo : ic.som}</button>
+    <button data-a="_som" id="btn-som" aria-label="${calado() ? 'Ligar som' : 'Silenciar'}">${calado() ? ic.mudo : ic.som}</button>
     <button data-a="_sair" id="btn-sair" aria-label="Sair">${ic.sair}</button></header>`)
     + `<main class="${meio ? 'meio' : ''}">${corpo}</main><footer>${pe}</footer>`;
   acoes = faz; nasceu = performance.now(); scrollTo(0, 0);
@@ -733,17 +793,17 @@ function tela({ tipo = '', topo = null, meio = true, corpo, pe = '', faz = {}, j
 }
 const b = (a, txt, c = '', extra = '') => `<button class="b ${c}" data-a="${a}" ${extra}>${txt}</button>`;
 document.addEventListener('click', e => {
-  ligarSom(); calar();
+  ligarSom(); calar(); if (!motor) ajustarMusica();
   const el = e.target.closest('[data-a]');
   if (!el || el.disabled || performance.now() - nasceu < 250) return; // ignora toque duplo na tela que acabou de abrir
   const a = el.dataset.a;
-  if (a === '_som') { S.mudo = !S.mudo; salvar(); el.innerHTML = S.mudo ? ic.mudo : ic.som; el.ariaLabel = S.mudo ? 'Ligar som' : 'Silenciar'; }
+  if (a === '_som') { silenciar(); el.innerHTML = calado() ? ic.mudo : ic.som; el.ariaLabel = calado() ? 'Ligar som' : 'Silenciar'; }
   else if (a === '_sair') S.jogo ? perguntarSaida() : inicio();
   else { if (el.matches('.pop,.b,.gente button')) { bip(360, .09, .25, 'triangle', 720); vibrar(18); } acoes[a]?.(el.dataset.v, el); }
 });
 document.addEventListener('touchstart', () => {}, { passive: true }); // sem isto o iPhone não mostra o botão afundando
 document.addEventListener('contextmenu', e => { if (document.body.classList.contains('jogo')) e.preventDefault(); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden && trava) acender(); });
+document.addEventListener('visibilitychange', () => { ajustarMusica(); if (!document.hidden && trava) acender(); });
 
 const sairDlg = $('#sair');
 function perguntarSaida() { relogio?.pausar(); sairDlg.showModal(); }
@@ -762,6 +822,7 @@ const desenho = {
   jogar: '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>',
   nova: '<path d="M12 5v14M5 12h14"/>',
   cartas: '<rect x="4" y="6" width="10" height="14" rx="2"/><path d="M9 3.5l9 2a2 2 0 011.500 2.400l-2.200 9.600"/>',
+  ajustes: '<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/>',
   baixar: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>'
 };
 const pop = (a, txt, icone, c = '') => `<button class="pop ${c}" data-a="${a}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${desenho[icone]}</svg>${txt}</button>`;
@@ -790,9 +851,9 @@ function inicio() {
     tipo: 'capa', meio: false,
     corpo: `<h1 aria-label="Caos na sala">${letreiro}</h1><p>De 4 a 10 pessoas, um celular e nenhuma dignidade a perder.</p>
       <div class="botoes">${j ? pop('continuar', j.rodada < j.ordem.length ? `Continuar na rodada ${j.rodada + 1}` : 'Ver o pódio', 'jogar', 'um') + pop('jogar', 'Nova partida', 'nova') : pop('jogar', 'Jogar', 'jogar', 'um')}
-      ${pop('familia', 'Cartas da família', 'cartas')}${podeInstalar() ? pop('instala', 'Instalar no celular', 'baixar') : ''}</div><claude-share></claude-share>
+      <div class="par">${pop('familia', 'Cartas da família', 'cartas', 'meia')}${pop('config', 'Configurações', 'ajustes', 'meia')}</div>${podeInstalar() ? pop('instala', 'Instalar no celular', 'baixar') : ''}</div><claude-share></claude-share>
       <div class="turma"><b aria-live="polite"></b><svg viewBox="0 0 400 330" preserveAspectRatio="xMidYMin meet">${Object.entries(TURMA).map(([t, [n, x, y, w]], i) => `<g data-a="cutuca" data-v="${t}" role="button" tabindex="0" aria-label="Cutucar: ${n}"><use href="#${t}" x="${x}" y="${y}" width="${w}" height="${w}" style="--d:-${i * .7}s"/></g>`).join('')}</svg></div><p class="credito">Desenvolvido por <b>Barones<i>Labs</i></b></p>`,
-    faz: { jogar: jogadores, familia: () => familia('mimica'), continuar: rodada, instala: instalar, cutuca: cutucar }
+    faz: { jogar: jogadores, familia: () => familia('mimica'), config: () => configurar(inicio), continuar: rodada, instala: instalar, cutuca: cutucar }
   });
   $('main').classList.add('capa');
 }
@@ -845,10 +906,43 @@ function familia(tipo) {
   };
 }
 
+/* ---------- configurações ---------- */
+function configurar(volta) {
+  const j = S.jogo, andando = j && j.rodada < j.ordem.length, antes = S.jogos.join();
+  const chave = (a, liga, t, d) => `<button class="chave" data-a="${a}" role="switch" aria-checked="${liga}"><span><b>${t}</b>${d}</span><i></i></button>`;
+  const musicas = () => app.querySelectorAll('[data-a=musica]').forEach(x => x.ariaPressed = +x.dataset.v === S.musica);
+  tela({
+    meio: false,
+    corpo: `<h2>${colorir('Configurações')}</h2>
+      <h3 class="sub">Quais jogos entram?</h3><p>${andando ? 'Vale a partir da próxima rodada.' : 'Vale para a próxima partida.'}</p>
+      <div class="escolha">${R.TIPOS.map(t => `<button data-a="jogo" data-v="${t}" aria-pressed="${S.jogos.includes(t)}">${boneco(t)}<b>${TITULOS[t]}</b><span></span></button>`).join('')}</div>
+      <p class="erro" id="erro" role="alert"></p>
+      <h3 class="sub">Som</h3>${chave('sons', !S.mudo, 'Sons do jogo', 'Relógio, explosão, sirene e botões')}
+      <div class="musica"><b>Musiquinha</b><div class="opcoes">${['Desligada', 'Baixinha', 'Alta'].map((t, i) => `<button data-a="musica" data-v="${i}" aria-pressed="${S.musica === i}">${t}</button>`).join('')}</div></div>`,
+    pe: b('ok', 'Pronto'),
+    faz: {
+      jogo: (t, el) => {
+        const tem = S.jogos.includes(t);
+        if (tem && S.jogos.length === 1) { $('#erro').textContent = 'Deixem pelo menos um. Sem jogo, é só visita.'; vibrar(60); return; }
+        S.jogos = R.TIPOS.filter(x => x === t ? !tem : S.jogos.includes(x)); el.ariaPressed = !tem; $('#erro').textContent = ''; salvar(); bip(tem ? 300 : 600, .09, .2, 'triangle');
+      },
+      sons: (v, el) => { S.mudo = !S.mudo; el.ariaChecked = !S.mudo; salvar(); acertou(); },
+      musica: v => { S.musica = +v; salvar(); ajustarMusica(); musicas(); },
+      ok: () => {
+        if (andando && S.jogos.join() !== antes) { // refaz só o que ainda não foi jogado
+          const feitas = j.ordem.slice(0, j.rodada);
+          j.ordem = [...feitas, ...R.montarOrdem(j.ordem.length - j.rodada, rng, S.jogos, feitas.at(-1))]; salvar();
+        }
+        volta();
+      }
+    }
+  });
+}
+
 /* ---------- partida ---------- */
 function comecar(nomes) {
   S.nomes = [...nomes];
-  S.jogo = { nomes, ordem: R.montarOrdem(S.rodadas, rng), rodada: 0, pontos: nomes.map(() => 0), mimico: Math.floor(rng() * nomes.length), ultimo: null, feitos: {} };
+  S.jogo = { nomes, ordem: R.montarOrdem(S.rodadas, rng, S.jogos), rodada: 0, pontos: nomes.map(() => 0), mimico: Math.floor(rng() * nomes.length), ultimo: null, feitos: {} };
   salvar(); rodada();
 }
 function rodada() {
@@ -856,14 +950,14 @@ function rodada() {
   acender();
   if (j.rodada >= j.ordem.length) return podio();
   const tipo = j.ordem[j.rodada];
-  if (calmo) return regra(tipo);
+  if (calmo || S.jogos.length < 2) return regra(tipo);
   let n = 0;
   const girar = () => {
-    const t = R.TIPOS[n % 4];
+    const t = S.jogos[n % S.jogos.length];
     document.body.dataset.t = t; pintarTopo(); $('#sorteio').innerHTML = boneco(t); bip(300 + n * 30, .05, .08);
     n++ < 11 ? daqui(60 + n * 14, girar) : regra(tipo);
   };
-  tela({ tipo: 'bomba', topo: topoJogo(), corpo: '<div id="sorteio"></div><h2>E agora é…</h2>' });
+  tela({ tipo, topo: topoJogo(), corpo: '<div id="sorteio"></div><h2>E agora é…</h2>' });
   girar();
 }
 function regra(tipo) {
@@ -917,7 +1011,7 @@ function bomba(quem) {
     faz: { troca: () => bomba(quem), vai: acesa }
   });
   function acesa() {
-    tela({ tipo: 'bomba', jogo: true, corpo: `<div id="pulsa">${boneco('bomba')}</div><div class="carta">${esc(tema)}</div><p>Responda e passe!</p>` });
+    tela({ tipo: 'bomba', jogo: true, musica: 0, corpo: `<div id="pulsa">${boneco('bomba')}</div><div class="carta">${esc(tema)}</div><p>Responda e passe!</p>` });
     let prox = 0, t0 = 0, conta = 0; const seg = R.duracaoBomba(n, rng);
     cronometrar(seg, {
       passo(f) {
@@ -930,7 +1024,7 @@ function bomba(quem) {
       fim() {
         estouro(); sirene(1.5);
         tela({
-          tipo: 'bomba', jogo: true,
+          tipo: 'bomba', jogo: true, musica: 0,
           corpo: `<div class="bum"><h2 style="font-size:clamp(80px,28vw,130px)">BUM!</h2></div><p>Na mão de quem? Sem recurso e sem VAR.</p>${gente(todos())}`,
           faz: { quem: v => pontuar(R.pontosBomba(n, +v), +v, um(['Explodiu bonito', 'Que reflexo de lesma', 'Previsível', 'Faleceu sem resposta']), `<b>${nome(+v)}</b> travou. O resto ganhou 1 ponto só por não ser essa pessoa.`, { explodiu: [+v] }) }
         });
@@ -967,7 +1061,7 @@ function impostor() {
   const conversa = () => {
     tela({
       tipo: 'impostor', topo: topoJogo(), jogo: true,
-      corpo: `<h2>${nome(comeca)} começa</h2><p>Uma dica de uma palavra por pessoa, seguindo a roda. Depois, acusem sem provas.</p><div class="seg" id="seg">1:30</div><div class="tempo"><i id="barra"></i></div>`,
+      musica: .45, corpo: `<h2>${nome(comeca)} começa</h2><p>Uma dica de uma palavra por pessoa, seguindo a roda. Depois, acusem sem provas.</p><div class="seg" id="seg">1:30</div><div class="tempo"><i id="barra"></i></div>`,
       pe: b('votar', 'Votar agora'), faz: { votar }
     });
     cronometrar(90, { passo: mostrarTempo, fim: () => { sirene(); votar(); } });
@@ -1029,7 +1123,7 @@ function provavel() {
     faz: { troca: provavel, vai: () => contar(3) }
   });
   const contar = k => {
-    tela({ tipo: 'provavel', jogo: true, corpo: `<div class="num">${k || 'Já!'}</div>` });
+    tela({ tipo: 'provavel', jogo: true, musica: 0, corpo: `<div class="num">${k || 'Já!'}</div>` });
     bip(k ? 440 : 880, k ? .12 : .4, .25); vibrar(k ? 40 : 200);
     daqui(k ? 900 : 1400, () => k ? contar(k - 1) : votados());
   };
@@ -1081,8 +1175,8 @@ function placar() {
   tela({
     topo: `${j.rodada} de ${j.ordem.length} rodadas`, meio: false,
     corpo: `<h2>${colorir(fim ? 'Acabou o sofrimento' : 'Placar')}</h2><ul class="placar">${c.map(x => `<li class="${x.lugar === 1 && x.pts > 0 ? 'topo' : ''}"><div>${x.lugar === 1 && x.pts > 0 ? COROA : ''}<span>${nome(x.i)}</span>${j.ultimo?.[x.i] ? `<em class="${j.ultimo[x.i] < 0 ? 'menos' : ''}">${sinal(j.ultimo[x.i], '+')}</em>` : ''}${sinal(x.pts)}</div><i style="width:${Math.max(0, x.pts) / max * 100}%;background:${PALETA[x.i]}"></i></li>`).join('')}</ul>`,
-    pe: b('vai', fim ? 'Ver o pódio' : 'Próxima rodada') + b('corrige', 'Corrigir pontos', 'leve'),
-    faz: { vai: rodada, corrige: corrigir }
+    pe: b('vai', fim ? 'Ver o pódio' : 'Próxima rodada') + (fim ? b('corrige', 'Corrigir pontos', 'leve') : `<div class="par">${b('corrige', 'Corrigir pontos', 'leve')}${b('config', 'Configurações', 'leve')}</div>`),
+    faz: { vai: rodada, corrige: corrigir, config: () => configurar(placar) }
   });
 }
 function corrigir() {
@@ -1107,7 +1201,7 @@ function podio() {
   if (j.final?.titulos?.length !== n) { j.final = { titulos: R.darTitulos(n, j.feitos || {}, FAIXAS, ENFEITES, rng), lanterna: um(LANTERNAS) }; salvar(); }
   const fx = j.final.titulos, lanternas = juntar(ult.map(x => nome(x.i)));
   tela({
-    tipo: 'podio', topo: '', corpo: `<h2 class="venceu" style="--d:${atraso[1]}ms">${colorir(titulo)}</h2>
+    tipo: 'podio', topo: '', musica: 0, corpo: `<h2 class="venceu" style="--d:${atraso[1]}ms">${colorir(titulo)}</h2>
       <div class="podio">${[c[1], c[0], c[2]].map(x => `<div style="--d:${atraso[x.lugar]}ms">${x.lugar === 1 ? COROA : ''}${nome(x.i)}<b style="height:${alt[x.lugar]}px;background:${cor[x.lugar]}">${sinal(x.pts)}</b></div>`).join('')}</div>
       <div class="lanterna">${LANTERNA}<p>${empate ? '<b>Todos na lanterna</b>Igualmente medíocres. Que família unida.' : `<b>${lanternas}</b>${j.final.lanterna}`}</p></div>
       <h3 class="sub">Os títulos que ninguém pediu</h3>
@@ -1116,6 +1210,7 @@ function podio() {
     pe: b('denovo', 'Jogar de novo') + `<div class="par">${b('manda', 'Mandar no grupo', 'claro')}${b('troca', 'Trocar jogadores', 'claro')}</div>`,
     faz: { denovo: () => comecar(j.nomes), troca: () => { S.jogo = null; salvar(); jogadores(); }, manda: () => mandar(foto) }
   });
+  daqui(6800, () => { abafa = 1; passoMus = 0; ajustarMusica(); }); // a musiquinha volta depois da festa
   const foto = { arquivo: null };
   desenharPodio(c, titulo, fx, empate ? 'Todos na lanterna' : lanternas, j.nomes).then(a => foto.arquivo = a).catch(() => {});
   // rufar, um degrau de cada vez, música do vencedor e a musiquinha triste da lanterna

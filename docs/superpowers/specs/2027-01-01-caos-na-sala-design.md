@@ -43,6 +43,9 @@ Pontos: +1 para quem acertou e +1 para quem fez a mímica. Mico: o mímico, se n
 Sai uma pergunta. Contagem de 3, 2, 1, e todos apontam para alguém (pode ser para si mesmo). Registram-se os mais votados e quem apontou para eles.
 Pontos: +1 para cada pessoa que apontou para um dos mais votados. Mico: o mais votado (se houver empate, um deles por sorteio).
 
+## Configurações (pedido do Wesley)
+Abre pela capa e pelo placar. Escolhe quais minijogos entram (no mínimo um; durante a partida, vale da rodada seguinte em diante), liga ou desliga os sons e deixa a musiquinha desligada, baixinha (padrão) ou alta. A música cala na bomba acesa, na contagem e no começo do pódio. O botão de som do alto cala tudo e depois devolve como estava.
+
 ## Micos
 Curtos, leves e feitos ali mesmo, como "fale cantando até a próxima rodada". Sem bebida, contato físico forçado ou humilhação. Sempre há "trocar mico" (uma vez por mico) e "amarelar". Quem amarela perde 1 ponto, e pode ficar negativo (pedido do Wesley).
 
