@@ -58,9 +58,14 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
     } else if (tipo === 'mimica') {
       const eu = antes.mimico % n, outros = [...Array(n).keys()].filter(i => i !== eu);
       await confere(p, v + 'mimica-cena'); await toca(p, '[data-a=pular]'); await toca(p, '[data-a=acertou]'); await confere(p, v + 'mimica-quem');
-      await p.clock.runFor(120000); assert.ok(await p.locator('[data-a=ninguem]').isVisible(), 'o tempo pausa na escolha');
+      await p.clock.runFor(antes.feitos?.cenas ? 3000 : 120000); assert.ok(await p.locator('[data-a=ninguem]').isVisible(), 'o tempo pausa na escolha');
       await toca(p, '[data-a=quem]', 0); certo[outros[0]]++; certo[eu]++;
       await p.clock.runFor(70000); assert.equal(await p.locator("#seg").count(), 1, "a mímica dura 90 s"); await p.clock.runFor(21000);
+    } else if (tipo === 'eu') {
+      const eu = antes.adivinha % n, palavra = () => p.locator('#cena .carta').textContent();
+      await p.clock.runFor(300); await confere(p, v + 'eu-palavra'); const a = await palavra(); await toca(p, '[data-a=pular]'); assert.notEqual(await palavra(), a);
+      await toca(p, '[data-a=acertou]'); await toca(p, '[data-a=acertou]'); assert.match(await p.locator('#conta').textContent(), /^2 de 3/); certo[eu] = 2;
+      await p.clock.runFor(110000); assert.equal(await p.locator('#seg').count(), 1, 'dura 2 minutos'); await p.clock.runFor(12000); assert.equal((await jogo(p)).adivinha, eu + 1, 'passa a vez');
     } else {
       await confere(p, v + 'provavel-pergunta'); await toca(p, '[data-a=vai]'); await p.clock.runFor(200); await confere(p, v + 'provavel-3'); await p.clock.runFor(5000);
       await toca(p, '[data-a=quem]', 2); await toca(p, '[data-a=ok]'); await confere(p, v + 'provavel-quem');
@@ -69,7 +74,7 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
     const depois = await jogo(p);
     assert.deepEqual(depois.pontos.map((x, i) => x - antes.pontos[i]), certo, tipo);
     await confere(p, v + tipo + '-resultado'); await toca(p, '[data-a=vai]');
-    if (tipo !== 'mimica') { await confere(p, v + 'mico'); await toca(p, '[data-a=vai]'); }
+    if (!['mimica', 'eu'].includes(tipo)) { await confere(p, v + 'mico'); await toca(p, '[data-a=vai]'); }
     await confere(p, v + 'placar');
   };
 
@@ -90,7 +95,7 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
     }
     assert.equal(await p.locator('.podio').count(), 1); await p.clock.runFor(8000);
     { const t = await p.locator('.faixas b').allTextContents(), f = (await jogo(p)).feitos; assert.equal(new Set(t).size, n, 'um título diferente por pessoa');
-      const soma = k => (f[k] || []).reduce((a, x) => a + x, 0); assert.equal(soma('explodiu'), total / 4); assert.equal(soma('pagou'), total * .75); assert.ok(soma('famoso') && soma('cenas') && soma('pego')); }
+      const soma = k => (f[k] || []).reduce((a, x) => a + x, 0); const ordem = (await jogo(p)).ordem; assert.equal(new Set(ordem).size, 5); assert.equal(soma('explodiu'), ordem.filter(t => t === 'bomba').length); assert.equal(soma('pagou'), ordem.filter(t => !['mimica', 'eu'].includes(t)).length); assert.ok(soma('descobriu')); assert.ok(soma('famoso') && soma('cenas') && soma('pego')); }
     await confere(p, `${n}-podio`);
     await p.evaluate(() => { navigator.canShare = () => true; navigator.share = async d => { window.foto = d.files[0]; }; });
     await p.waitForTimeout(600); await toca(p, '[data-a=manda]'); assert.ok(await p.evaluate(() => window.foto?.size > 20000 && foto.type === 'image/png'), 'imagem do resultado');
@@ -149,7 +154,7 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
     const ouvir = async () => { await p.evaluate(() => { notas = 0; }); for (let i = 0; i < 8; i++) { await p.waitForTimeout(100); await p.clock.runFor(100); } return p.evaluate(() => notas); };
     await toca(p, '[data-a=config]'); await confere(p, 'configuracoes'); assert.ok(await ouvir() > 4, 'a musiquinha toca');
     await toca(p, '[data-a=musica]', 0); await p.clock.runFor(500); assert.equal(await ouvir(), 0, 'música desligada'); await toca(p, '[data-a=sons]'); assert.equal((await estado()).mudo, true); await toca(p, '[data-a=sons]'); await toca(p, '[data-a=musica]', 1);
-    for (const t of ['bomba', 'impostor', 'mimica']) await toca(p, `[data-v=${t}]`);
+    for (const t of ['bomba', 'impostor', 'mimica', 'eu']) await toca(p, `[data-v=${t}]`);
     await toca(p, '[data-v=provavel]'); assert.match(await p.locator('#erro').textContent(), /pelo menos um/); await confere(p, 'configuracoes-um'); await toca(p, '[data-a=ok]');
     await preencher(p, 4); await toca(p, '[data-a=vai]'); assert.deepEqual([...new Set((await jogo(p)).ordem)], ['provavel']);
     await rodada(p, 4); await toca(p, '[data-a=config]'); await toca(p, '[data-v=bomba]'); await toca(p, '[data-v=provavel]'); await toca(p, '[data-a=ok]');
@@ -157,6 +162,21 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
     await toca(p, '#btn-som'); let e = await estado(); assert.ok(e.mudo && e.musica === 0); await toca(p, '#btn-som'); e = await estado(); assert.ok(!e.mudo && e.musica === 1, 'volta como estava');
     await toca(p, '[data-a=vai]'); await p.clock.runFor(300); await toca(p, '[data-a=vai]'); await toca(p, '[data-a=vai]'); await p.clock.runFor(600);
     assert.equal(await p.evaluate(() => JSON.parse(localStorage['caos-na-sala']).jogos.join()), 'bomba'); console.log('ok: configurações'); await p.context().close();
+  }
+  { // o que sou eu: chega ligado em quem já jogava, três acertos encerram, zero acerto dá mico
+    const p = await abrir(360, 640); await preencher(p, 4); await toca(p, '[data-a=vai]');
+    for (const acertos of [3, 0]) {
+      await p.evaluate(() => { const s = JSON.parse(localStorage['caos-na-sala']); s.jogo.ordem = s.jogo.ordem.map(() => 'eu'); s.jogos = ['bomba', 'mimica']; delete s.conhece; delete s.jogo.adivinha; delete s.usados.eu; delete s.familia.eu; localStorage['caos-na-sala'] = JSON.stringify(s); });
+      await p.reload(); await toca(p, '[data-a=config]'); assert.equal(await p.locator('[data-v=eu][aria-pressed=true]').count(), 1); await confere(p, 'config-cinco'); await toca(p, '[data-a=ok]');
+      await p.evaluate(() => { const s = JSON.parse(localStorage['caos-na-sala']); s.jogo.ordem = s.jogo.ordem.map(() => 'eu'); localStorage['caos-na-sala'] = JSON.stringify(s); }); await p.reload();
+      const x = await jogo(p); await toca(p, '[data-a=continuar]'); await p.clock.runFor(3000); await toca(p, '[data-a=vai]');
+      for (let i = 0; i < acertos; i++) await toca(p, '[data-a=acertou]');
+      if (!acertos) await p.clock.runFor(121000);
+      const d = await jogo(p); assert.equal(d.pontos.reduce((s, v) => s + v, 0) - x.pontos.reduce((s, v) => s + v, 0), acertos);
+      assert.match(await p.locator('#app footer').textContent(), acertos ? /Ver placar/ : /Mico para/); await confere(p, 'eu-fim' + acertos);
+    }
+    await p.reload(); await toca(p, '[data-a=familia]'); await toca(p, '[data-v=eu]'); await p.fill('#carta-texto', 'Panela da vó'); await p.click('#nova .b'); assert.equal(await p.locator('.cartas .tira').count(), 1);
+    console.log('ok: o que sou eu'); await p.context().close();
   }
   { // escolher temas do impostor
     const p = await abrir(360, 640); await preencher(p, 4); await toca(p, '[data-a=vai]');

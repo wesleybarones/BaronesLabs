@@ -15,11 +15,11 @@ test('nomes: de 4 a 10, sem vazio nem repetido', () => {
   assert.equal(R.validarNomes([...'abcdefghijk']).ok, false);
 });
 
-test('ordem: blocos com os quatro e nunca dois iguais seguidos', () => {
+test('ordem: blocos com os cinco e nunca dois iguais seguidos', () => {
   for (let s = 1; s < 300; s++) for (const total of [8, 12]) {
     const o = R.montarOrdem(total, semente(s));
     assert.equal(o.length, total);
-    for (let b = 0; b < total; b += 4) assert.equal(new Set(o.slice(b, b + 4)).size, 4);
+    for (let b = 0; b < total; b += 5) { const x = o.slice(b, b + 5); assert.equal(new Set(x).size, x.length); }
     for (let i = 1; i < total; i++) assert.notEqual(o[i], o[i - 1]);
   }
 });
@@ -31,6 +31,12 @@ test('ordem: só com os jogos ligados', () => {
     if (tipos.length > 1) { assert.notEqual(o[0], 'bomba'); for (let i = 1; i < 8; i++) assert.notEqual(o[i], o[i - 1]); }
   }
   assert.deepEqual(R.jogosLigados([]), R.TIPOS); assert.deepEqual(R.jogosLigados(['xadrez', 'mimica']), ['mimica']); assert.deepEqual(R.jogosLigados(undefined), R.TIPOS);
+});
+
+test('o que sou eu: pontos e chegada em quem já tinha o jogo', () => {
+  assert.deepEqual(R.pontosEu(4, 2, 3), [0, 0, 3, 0]);
+  assert.deepEqual(R.jogosSalvos({ jogos: ['bomba', 'mimica'] }), ['bomba', 'mimica', 'eu']); assert.deepEqual(R.jogosSalvos({ jogos: ['bomba'], conhece: R.TIPOS }), ['bomba']);
+  assert.deepEqual(R.jogosSalvos(null), R.TIPOS);
 });
 
 test('baralho: não repete até acabar e depois recomeça', () => {
@@ -105,7 +111,7 @@ test('classificação com empate', () => {
 });
 
 test('cartas: quantidade mínima, sem repetidas, sem travessão', () => {
-  const min = { bomba: 60, impostor: 80, mimica: 80, provavel: 80, mico: 40 };
+  const min = { bomba: 60, impostor: 80, mimica: 80, provavel: 80, eu: 120, mico: 160 };
   for (const [k, m] of Object.entries(min)) {
     const t = CARTAS[k].map(c => R.chave(c));
     assert.ok(t.length >= m, `${k}: ${t.length}`);

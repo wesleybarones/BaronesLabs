@@ -18,7 +18,7 @@ Jogo de festa para a família do Wesley: 4 a 10 adultos jovens, juntos na mesma 
 1. Digitar de 4 a 10 nomes, na ordem em que as pessoas estão sentadas.
 2. Escolher curta (8 rodadas) ou normal (12 rodadas).
 3. Cada rodada: sorteio animado do minijogo, regra em uma frase, jogo, pontos, mico, placar.
-4. Os quatro minijogos saem em blocos embaralhados: todos aparecem antes de repetir, e nunca o mesmo duas vezes seguidas.
+4. Os cinco minijogos saem em blocos embaralhados: todos aparecem antes de repetir, e nunca o mesmo duas vezes seguidas.
 5. Final com pódio e "jogar de novo" com os mesmos nomes. O pódio sobe do 3º ao 1º com música, zomba da lanterna, dá a cada pessoa um título diferente pelo que fez na partida e gera uma imagem para mandar no grupo. Empate no topo divide a vitória.
 
 ## Minijogos
@@ -42,6 +42,10 @@ Pontos: +1 para quem acertou e +1 para quem fez a mímica. Mico: o mímico, se n
 ### Quem é mais provável
 Sai uma pergunta. Contagem de 3, 2, 1, e todos apontam para alguém (pode ser para si mesmo). Registram-se os mais votados e quem apontou para eles.
 Pontos: +1 para cada pessoa que apontou para um dos mais votados. Mico: o mais votado (se houver empate, um deles por sorteio).
+
+### O que sou eu? (pedido do Wesley)
+Uma pessoa por vez, em rodízio, tem 2 minutos e até 3 palavras para descobrir o que é, sem ver a tela. Faz perguntas, e a sala só responde "sim" ou "não". A pessoa seguinte na lista segura o celular virado para os outros (nada na testa, para não derrubar) e toca em "Acertou!" ou "Pular palavra".
+Pontos: +1 por acerto para quem adivinha. Mico: quem adivinha, se não acertar nenhuma. Quem já tinha o jogo salvo recebe este minijogo ligado.
 
 ## Configurações (pedido do Wesley)
 Abre pela capa e pelo placar. Escolhe quais minijogos entram (no mínimo um; durante a partida, vale da rodada seguinte em diante), liga ou desliga os sons e deixa a musiquinha desligada, baixinha (padrão) ou alta. A música cala na bomba acesa, na contagem e no começo do pódio. O botão de som do alto cala tudo e depois devolve como estava.
