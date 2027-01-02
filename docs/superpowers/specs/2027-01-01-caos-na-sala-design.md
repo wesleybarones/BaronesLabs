@@ -28,7 +28,7 @@ Sai um tema. Quem está com o celular responde em voz alta e passa. O tempo é s
 Pontos: +1 para todos, menos para quem explodiu. Mico: quem explodiu.
 
 ### Impostor
-1 impostor com 4 a 6 pessoas; 2 com 7 a 10, que não sabem um do outro. O celular passa por cada um, que segura o dedo para ver o papel: a palavra ou "você é o impostor" com a categoria. Cada um dá uma dica de uma palavra, começando por alguém sorteado. Discussão de até 90 s, e todos apontam ao mesmo tempo. Registra-se o mais votado, ou empate.
+1 impostor com 4 a 6 pessoas; 2 com 7 a 10, que não sabem um do outro. O celular passa por cada um, que segura o dedo para ver o papel: a palavra ou "você é o impostor" com uma pista de uma palavra só, própria de cada carta (não é mais o tema). Cada um dá uma dica de uma palavra, começando por alguém sorteado. Discussão de até 90 s, e todos apontam ao mesmo tempo. Registra-se o mais votado, ou empate.
 - Mais votado é impostor: +1 para cada inocente. Mico: o impostor pego.
 - Mais votado é inocente: +2 para cada impostor. Mico: o inocente acusado.
 - Empate: +2 para cada impostor. Ninguém paga mico.
@@ -50,7 +50,7 @@ Abre pela capa e pelo placar. Escolhe quais minijogos entram (no mínimo um; dur
 Curtos, leves e feitos ali mesmo, como "fale cantando até a próxima rodada". Sem bebida, contato físico forçado ou humilhação. Sempre há "trocar mico" (uma vez por mico) e "amarelar". Quem amarela perde 1 ponto, e pode ficar negativo (pedido do Wesley).
 
 ## Cartas
-- Mínimo: 60 temas de bomba, 80 palavras de impostor com categoria, 80 cenas de mímica, 80 perguntas e 40 micos.
+- Mínimo: 60 temas de bomba, 80 palavras de impostor com tema e pista, 80 cenas de mímica, 80 perguntas e 40 micos.
 - Português do Brasil, humor ácido e sarcástico (pedido do Wesley), também nos comentários do próprio jogo. Sem conteúdo sexual explícito nem ofensa a grupos.
 - Com cartas da família cadastradas, elas têm metade da chance de sair enquanto houver alguma inédita (decisão do construtor).
 - Não repetem até o baralho acabar, mesmo entre partidas no mesmo aparelho.

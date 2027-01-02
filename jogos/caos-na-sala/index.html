@@ -75,6 +75,7 @@ input::placeholder{color:#767387;font-weight:500}
 .papel:has(.gente){max-height:none;padding:0;background:none;place-content:start stretch;justify-items:stretch;box-shadow:none}
 .segura{width:100%;min-height:92px;border:0;border-radius:28px;background:linear-gradient(95deg,var(--b1),var(--b2));color:#fff;font-size:22px;font-weight:700;touch-action:none;box-shadow:0 10px 24px color-mix(in srgb,var(--b1) 40%,transparent)}
 .segura:active{transform:scale(.97);box-shadow:none}
+.pista{padding:8px 20px 10px;border-radius:99px;background:#5532e6;color:#fff;font-size:26px;font-weight:800;line-height:1.1;overflow-wrap:anywhere}
 body.jogo{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .tempo{width:100%;height:14px;border-radius:9px;background:#fff;overflow:hidden}
 .tempo i{display:block;height:100%;border-radius:9px;background:var(--cor);transform-origin:left}
@@ -278,20 +279,21 @@ Coisa que se faz quando a conta do bar chega
 Frase de quem está claramente mentindo
 Motivo para ser expulso de um hotel
 `),
+// palavra:pista do impostor (uma palavra só, que ajuda a blefar sem entregar)
 impostor: Object.entries({
-  'Gente': 'Sogra, Coach, Influenciador, Síndico, Estagiário, Dentista, Palhaço, Garçom, Vidente, Segurança de balada, Noiva, Ex, Padre, Cunhado, Vizinho, Motorista de aplicativo',
-  'Trabalho': 'Reunião, Aumento, Hora extra, Demissão, Happy hour, Entrevista de emprego, Crachá, Planilha, Chefe, Férias, Home office, Currículo, Greve, Café, Segunda-feira, Vale-refeição',
-  'Eventos': 'Churrasco, Velório, Casamento, Chá revelação, Amigo secreto, Formatura, Festa junina, Carnaval, Réveillon, Festa infantil, Open bar, Batizado, Natal em família, Show, Despedida de solteiro, Festa surpresa',
-  'Diversão': 'Karaokê, Montanha-russa, Videogame, Cassino, Acampamento, Escape room, Circo, Cinema, Boliche, Baralho, Trilha, Toboágua, Dominó, Parque de diversões, Pescaria, Balada',
-  'Lugares': 'Motel, Aeroporto, Academia, Cemitério, Cartório, Hospital, Shopping, Praia, Elevador, Delegacia, Rodoviária, Banheiro químico, Escola, Igreja, Supermercado, Posto de gasolina',
-  'Comida': 'Coxinha, Strogonoff, Pizza, Sushi, Panetone, Açaí, Miojo, Farofa, Pão de queijo, Abacaxi, Brigadeiro, Marmita, Feijoada, Cachorro-quente, Pastel, Lasanha',
-  'Bichos': 'Capivara, Pombo, Barata, Gato, Pinguim, Galinha, Preguiça, Tubarão, Pavão, Papagaio, Girafa, Morcego, Polvo, Jacaré, Macaco, Mosquito',
-  'Objetos': 'Chinelo, Papel higiênico, Guarda-chuva, Controle remoto, Ventilador, Travesseiro, Espelho, Mala, Carregador, Air fryer, Despertador, Vassoura, Óculos, Tesoura, Geladeira, Secador de cabelo',
-  'Vida adulta': 'Ressaca, Boleto, Tatuagem, Dieta, Empréstimo, Franja, Voltar com o ex, Ciúme, Aluguel, Insônia, Terapia, Mudança, Imposto de renda, Dor nas costas, Divórcio, Plano de saúde',
-  'Famosos': 'Silvio Santos, Neymar, Anitta, Xuxa, Faustão, Ivete Sangalo, Pelé, Roberto Carlos, Gisele Bündchen, Ana Maria Braga, Pabllo Vittar, Luciano Huck, Beyoncé, Cristiano Ronaldo, Michael Jackson, Galvão Bueno',
-  'Filmes e séries': 'Titanic, Harry Potter, Shrek, Friends, Round 6, Tropa de Elite, O Auto da Compadecida, Barbie, Vingadores, Stranger Things, La Casa de Papel, Matrix, Jurassic Park, Crepúsculo, Procurando Nemo, Chaves',
-  'Esportes': 'Futebol, Vôlei, Judô, Surfe, Natação, Tênis, Boxe, Skate, Ginástica artística, Maratona, Basquete, Golfe, Sumô, Ciclismo, Fórmula 1, Xadrez',
-}).flatMap(([c, l]) => l.split(', ').map(p => ({ p, c }))),
+  'Gente': 'Sogra:Visita, Coach:Palco, Influenciador:Publi, Síndico:Regras, Estagiário:Cafezinho, Dentista:Medo, Palhaço:Maquiagem, Garçom:Gorjeta, Vidente:Futuro, Segurança de balada:Porta, Noiva:Atraso, Ex:Passado, Padre:Conselho, Cunhado:Empréstimo, Vizinho:Barulho, Motorista de aplicativo:Conversa',
+  'Trabalho': 'Reunião:Sono, Aumento:Milagre, Hora extra:Noite, Demissão:Caixa, Happy hour:Chope, Entrevista de emprego:Mentira, Crachá:Foto, Planilha:Números, Chefe:Poder, Férias:Descanso, Home office:Pijama, Currículo:Exagero, Greve:Cartaz, Café:Vício, Segunda-feira:Preguiça, Vale-refeição:Almoço',
+  'Eventos': 'Churrasco:Fumaça, Velório:Silêncio, Casamento:Promessa, Chá revelação:Cor, Amigo secreto:Sorteio, Formatura:Discurso, Festa junina:Fogueira, Carnaval:Fantasia, Réveillon:Contagem, Festa infantil:Balão, Open bar:Copo, Batizado:Água, Natal em família:Parentes, Show:Grito, Despedida de solteiro:Arrependimento, Festa surpresa:Susto',
+  'Diversão': 'Karaokê:Microfone, Montanha-russa:Frio, Videogame:Controle, Cassino:Sorte, Acampamento:Barraca, Escape room:Chave, Circo:Lona, Cinema:Escuro, Boliche:Sapato, Baralho:Blefe, Trilha:Mato, Toboágua:Molhado, Dominó:Mesa, Parque de diversões:Fila, Pescaria:Paciência, Balada:Madrugada',
+  'Lugares': 'Motel:Segredo, Aeroporto:Espera, Academia:Espelho, Cemitério:Flores, Cartório:Carimbo, Hospital:Jaleco, Shopping:Vitrine, Praia:Areia, Elevador:Aperto, Delegacia:Grade, Rodoviária:Despedida, Banheiro químico:Coragem, Escola:Sinal, Igreja:Banco, Supermercado:Carrinho, Posto de gasolina:Cheiro',
+  'Comida': 'Coxinha:Festa, Strogonoff:Creme, Pizza:Domingo, Sushi:Palito, Panetone:Dezembro, Açaí:Colher, Miojo:Pressa, Farofa:Acompanhamento, Pão de queijo:Mineiro, Abacaxi:Coroa, Brigadeiro:Granulado, Marmita:Segunda, Feijoada:Sábado, Cachorro-quente:Molho, Pastel:Feira, Lasanha:Camadas',
+  'Bichos': 'Capivara:Calma, Pombo:Praça, Barata:Chinelo, Gato:Sofá, Pinguim:Gelo, Galinha:Ovo, Preguiça:Árvore, Tubarão:Dente, Pavão:Vaidade, Papagaio:Fofoca, Girafa:Altura, Morcego:Noite, Polvo:Abraço, Jacaré:Rio, Macaco:Galho, Mosquito:Madrugada',
+  'Objetos': 'Chinelo:Mãe, Papel higiênico:Emergência, Guarda-chuva:Esquecido, Controle remoto:Briga, Ventilador:Verão, Travesseiro:Baba, Espelho:Verdade, Mala:Viagem, Carregador:Sumiço, Air fryer:Modinha, Despertador:Ódio, Vassoura:Canto, Óculos:Rosto, Tesoura:Escola, Geladeira:Madrugada, Secador de cabelo:Vento',
+  'Vida adulta': 'Ressaca:Promessa, Boleto:Vencimento, Tatuagem:Agulha, Dieta:Segunda, Empréstimo:Parente, Franja:Arrependimento, Voltar com o ex:Recaída, Ciúme:Celular, Aluguel:Dono, Insônia:Teto, Terapia:Choro, Mudança:Caixa, Imposto de renda:Leão, Dor nas costas:Idade, Divórcio:Advogado, Plano de saúde:Carteirinha',
+  'Famosos': 'Silvio Santos:Auditório, Neymar:Drible, Anitta:Rebolado, Xuxa:Nave, Faustão:Domingo, Ivete Sangalo:Trio, Pelé:Coroa, Roberto Carlos:Azul, Gisele Bündchen:Passarela, Ana Maria Braga:Cozinha, Pabllo Vittar:Salto, Luciano Huck:Sábado, Beyoncé:Diva, Cristiano Ronaldo:Abdômen, Michael Jackson:Luva, Galvão Bueno:Grito',
+  'Filmes e séries': 'Titanic:Gelo, Harry Potter:Óculos, Shrek:Pântano, Friends:Sofá, Round 6:Boneca, Tropa de Elite:Farda, O Auto da Compadecida:Sertão, Barbie:Rosa, Vingadores:Uniforme, Stranger Things:Bicicleta, La Casa de Papel:Máscara, Matrix:Pílula, Jurassic Park:Cerca, Crepúsculo:Mordida, Procurando Nemo:Mar, Chaves:Barril',
+  'Esportes': 'Futebol:Torcida, Vôlei:Rede, Judô:Queda, Surfe:Onda, Natação:Touca, Tênis:Branco, Boxe:Suor, Skate:Rodinha, Ginástica artística:Fita, Maratona:Fôlego, Basquete:Altura, Golfe:Buraco, Sumô:Peso, Ciclismo:Capacete, Fórmula 1:Curva, Xadrez:Silêncio',
+}).flatMap(([c, l]) => l.split(', ').map(x => { const [p, d] = x.split(':'); return { p, c, d }; })),
 mimica: linhas(`
 Pinguim numa entrevista de emprego
 Alguém fingindo que gostou do presente
@@ -891,7 +893,7 @@ function familia(tipo) {
       <div class="opcoes quatro">${R.TIPOS.map(t => `<button data-a="aba" data-v="${t}" aria-pressed="${t === tipo}">${TITULOS[t]}</button>`).join('')}</div>
       <form class="nomes" id="nova">${tipo === 'provavel' ? '<p>Complete: “Quem é mais provável de…”</p>' : ''}
         <input id="carta-texto" maxlength="90" placeholder="${dica}" aria-label="Texto da carta" autocomplete="off">
-        ${imp ? '<input id="carta-categoria" maxlength="30" placeholder="Categoria, a pista do impostor" aria-label="Categoria" autocomplete="off">' : ''}
+        ${imp ? '<input id="carta-categoria" maxlength="30" placeholder="Pista do impostor, uma palavra" aria-label="Pista do impostor, uma palavra" autocomplete="off">' : ''}
         <button class="b">Adicionar carta</button></form><p class="erro" id="erro" role="alert"></p>
       <ul class="cartas">${v.map((c, i) => `<li><span>${esc(R.chave(c))}${imp ? ` (${esc(c.c)})` : ''}</span><button class="tira" data-a="apaga" data-v="${i}" aria-label="Apagar carta">&times;</button></li>`).join('') || '<li>Nenhuma carta aqui. Ou vocês são muito normais, ou muito mentirosos.</li>'}</ul>`,
     pe: b('volta', 'Pronto', 'claro'),
@@ -901,7 +903,8 @@ function familia(tipo) {
     e.preventDefault();
     const t = $('#carta-texto').value.trim(), c = $('#carta-categoria')?.value.trim();
     const igual = [...v, ...CARTAS[tipo]].some(x => R.chave(x).toLowerCase() === t.toLowerCase());
-    if (!t || (imp && !c) || igual) { $('#erro').textContent = igual && t ? 'Essa carta já existe.' : 'Falta preencher.'; return; }
+    const longa = imp && /\s/.test(c);
+    if (!t || (imp && !c) || igual || longa) { $('#erro').textContent = igual && t ? 'Essa carta já existe.' : longa && t ? 'A pista é uma palavra só. O impostor que se vire.' : 'Falta preencher.'; return; }
     v.unshift(imp ? { p: t, c } : t); salvar(); familia(tipo); $('#carta-texto').focus();
   };
 }
@@ -1047,7 +1050,7 @@ function impostor() {
     });
     const papel = $('#papel'), s = $('#segura');
     const ver = () => {
-      papel.innerHTML = imp.includes(i) ? `<div class="carta">Você é o impostor</div><p>A pista: <b>${esc(c.c)}</b>. Finja como se fosse segunda-feira.</p>` : `<p>A palavra é</p><div class="carta">${esc(c.p)}</div>`;
+      papel.innerHTML = imp.includes(i) ? `<div class="carta">Você é o impostor</div><p>Sua única pista</p><div class="pista">${esc(c.d || c.c)}</div>` : `<p>A palavra é</p><div class="carta">${esc(c.p)}</div>`;
       $('footer .b').disabled = false;
     };
     const tampar = () => { papel.innerHTML = tampado; };

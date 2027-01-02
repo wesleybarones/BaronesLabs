@@ -112,7 +112,9 @@ test('cartas: quantidade mínima, sem repetidas, sem travessão', () => {
     assert.equal(new Set(t.map(x => x.toLowerCase())).size, t.length, k);
     assert.ok(t.every(x => !/[—–]/.test(x)), k);
   }
-  assert.ok(CARTAS.impostor.every(c => c.p && c.c));
+  for (const c of CARTAS.impostor) { // a pista é uma palavra só e não entrega a resposta
+    assert.match(c.d, /^[\p{L}]+$/u, c.p); assert.ok(c.p && c.c && !c.p.toLowerCase().includes(c.d.toLowerCase()), c.p); assert.notEqual(c.d, c.c);
+  }
 });
 
 test('títulos do pódio: um por pessoa, sem repetir, com a contagem certa', () => {

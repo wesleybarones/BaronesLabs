@@ -46,7 +46,7 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
         await p.clock.runFor(300);
         await p.dispatchEvent('#segura', 'pointerdown');
         const t = await p.locator('#papel .carta').textContent();
-        t === 'Você é o impostor' ? imp.push(i) : palavras.add(t);
+        if (t === 'Você é o impostor') { imp.push(i); assert.match(await p.locator('.pista').textContent(), /^\S+$/); if (fotos) await p.screenshot({ path: `${fotos}/${n}-pista.png` }); } else palavras.add(t);
         if (i < 2) await confere(p, v + 'impostor-papel' + i);
         await p.dispatchEvent('#segura', 'pointerup');
         assert.equal(await p.locator('#papel .carta').count(), 0, 'a palavra some ao soltar');
@@ -175,7 +175,7 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
   { // cartas da família
     const p = await abrir(360, 640); await toca(p, '[data-a=familia]'); await toca(p, '[data-v=impostor]');
     await p.fill('#carta-texto', 'Carro do <i>vô</i>'); await p.click('#nova .b'); assert.match(await p.locator('#erro').textContent(), /Falta/);
-    await p.fill('#carta-categoria', 'Tragédias'); await p.click('#nova .b'); assert.match(await p.locator('.cartas').textContent(), /<i>vô<\/i> \(Tragédias\)/);
+    await p.fill('#carta-categoria', 'duas palavras'); await p.click('#nova .b'); assert.match(await p.locator('#erro').textContent(), /uma palavra só/); await p.fill('#carta-categoria', 'Tragédias'); await p.click('#nova .b'); assert.match(await p.locator('.cartas').textContent(), /<i>vô<\/i> \(Tragédias\)/);
     await confere(p, 'familia'); await p.reload(); await toca(p, '[data-a=familia]'); await toca(p, '[data-v=impostor]'); assert.equal(await p.locator('.cartas .tira').count(), 1);
     await toca(p, '[data-a=apaga]'); assert.equal(await p.locator('.cartas .tira').count(), 0); console.log('ok: cartas da família');
   }
