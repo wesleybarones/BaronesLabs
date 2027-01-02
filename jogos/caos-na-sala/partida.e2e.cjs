@@ -34,7 +34,7 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
   };
   const rodada = async (p, n) => {
     const antes = await jogo(p), tipo = antes.ordem[antes.rodada], v = `${n}-`;
-    await p.clock.runFor(3000); await p.waitForSelector('[data-a=vai]'); await confere(p, v + tipo + '-regra'); { const ultima = antes.rodada === antes.ordem.length - 1; assert.equal(await p.locator('.dobro').count(), ultima ? 1 : 0); if (ultima) await confere(p, v + 'regra-dobro'); } await toca(p, '[data-a=vai]');
+    await p.clock.runFor(3000); await p.waitForSelector('[data-a=vai]'); await confere(p, v + tipo + '-regra'); assert.equal(await p.locator('.passos li').count(), 3); { const ultima = antes.rodada === antes.ordem.length - 1; assert.equal(await p.locator('.dobro').count(), ultima ? 1 : 0); if (ultima) await confere(p, v + 'regra-dobro'); } await toca(p, '[data-a=vai]');
     const certo = Array(n).fill(0);
     if (tipo === 'bomba') {
       await confere(p, v + 'bomba-tema'); await toca(p, '[data-a=vai]'); await p.clock.runFor(5000); await confere(p, v + 'bomba-acesa');
@@ -151,6 +151,12 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
     const p = await abrir(390, 844); await p.clock.runFor(300); await p.locator('[data-v=bomba]').click({ force: true }); assert.match(await p.locator('b.fala').textContent(), /\S/);
     await p.clock.runFor(2500); assert.equal(await p.locator('.fala').count(), 0);
     await p.locator('.pop.um').hover(); // espera a tela parar de entrar
+    for (const [w, h] of [[390, 844], [360, 640], [430, 932]]) { // o Mico fica no alto, sem cobrir o nome nem encostar na turma
+      await p.setViewportSize({ width: w, height: h });
+      const m = await p.locator('.galho button').boundingBox(), t = await p.locator('.turma').boundingBox(), l = await p.evaluate(() => Math.max(...[...document.querySelectorAll('h1 i')].map(x => x.getBoundingClientRect().right)));
+      assert.ok(m.x >= l && m.y + m.height < t.y - 100, JSON.stringify({ w, m, t, l }));
+    }
+    await p.setViewportSize({ width: 390, height: 844 }); await p.locator('.galho button').dispatchEvent('click'); assert.match(await p.locator('.galho b.fala').textContent(), /\S/);
     assert.equal(await p.locator('.credito').textContent(), 'Desenvolvido por BaronesLabs');
     const b = await p.locator('.pop.um').boundingBox(); await p.mouse.move(b.x + 50, b.y + 30); await p.mouse.down(); await new Promise(r => setTimeout(r, 200));
     assert.ok((await p.locator('.pop.um').boundingBox()).y > b.y + 1); await p.mouse.up(); console.log('ok: capa interativa'); await p.context().close();
