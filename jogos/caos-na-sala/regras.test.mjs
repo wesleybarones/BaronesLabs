@@ -33,6 +33,10 @@ test('ordem: só com os jogos ligados', () => {
   assert.deepEqual(R.jogosLigados([]), R.TIPOS); assert.deepEqual(R.jogosLigados(['xadrez', 'mimica']), ['mimica']); assert.deepEqual(R.jogosLigados(undefined), R.TIPOS);
 });
 
+test('última rodada vale o dobro', () => {
+  assert.deepEqual(R.valerDobro([1, 0, 2], 7, 8), [2, 0, 4]); assert.deepEqual(R.valerDobro([1, 0, 2], 6, 8), [1, 0, 2]);
+});
+
 test('o que sou eu: pontos e chegada em quem já tinha o jogo', () => {
   assert.deepEqual([0, 1, 2, 3].map(a => R.pontosEu(4, 2, a)), [[0, 0, 0, 0], [0, 0, 1, 0], [0, 0, 1, 0], [0, 0, 2, 0]]);
   assert.deepEqual(R.jogosSalvos({ jogos: ['bomba', 'mimica'] }), ['bomba', 'mimica', 'eu']); assert.deepEqual(R.jogosSalvos({ jogos: ['bomba'], conhece: R.TIPOS }), ['bomba']);
@@ -111,7 +115,7 @@ test('classificação com empate', () => {
 });
 
 test('cartas: quantidade mínima, sem repetidas, sem travessão', () => {
-  const min = { bomba: 60, impostor: 80, mimica: 80, provavel: 80, eu: 200, mico: 160 };
+  const min = { bomba: 140, impostor: 80, mimica: 80, provavel: 160, eu: 200, mico: 160 };
   for (const [k, m] of Object.entries(min)) {
     const t = CARTAS[k].map(c => R.chave(c));
     assert.ok(t.length >= m, `${k}: ${t.length}`);

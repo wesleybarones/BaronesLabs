@@ -18,7 +18,7 @@ Jogo de festa para a família do Wesley: 4 a 10 adultos jovens, juntos na mesma 
 1. Digitar de 4 a 10 nomes, na ordem em que as pessoas estão sentadas.
 2. Escolher curta (8 rodadas) ou normal (12 rodadas).
 3. Cada rodada: sorteio animado do minijogo, regra em uma frase, jogo, pontos, mico, placar.
-4. Os cinco minijogos saem em blocos embaralhados: todos aparecem antes de repetir, e nunca o mesmo duas vezes seguidas.
+4. Os cinco minijogos saem em blocos embaralhados: todos aparecem antes de repetir, e nunca o mesmo duas vezes seguidas. A última rodada vale o dobro dos pontos (amarelar continua custando 1).
 5. Final com pódio e "jogar de novo" com os mesmos nomes. O pódio sobe do 3º ao 1º com música, zomba da lanterna, dá a cada pessoa um título diferente pelo que fez na partida e gera uma imagem para mandar no grupo. Empate no topo divide a vitória.
 
 ## Minijogos
@@ -57,7 +57,7 @@ Abre pela capa e pelo placar. Escolhe quais minijogos entram (no mínimo um; dur
 Curtos, leves e feitos ali mesmo, como "fale cantando até a próxima rodada". Sem bebida, contato físico forçado ou humilhação. Sempre há "trocar mico" (uma vez por mico) e "amarelar". Quem amarela perde 1 ponto, e pode ficar negativo (pedido do Wesley).
 
 ## Cartas
-- Mínimo: 60 temas de bomba, 80 palavras de impostor com tema e pista, 80 cenas de mímica, 80 perguntas e 40 micos.
+- Mínimo: 140 temas de bomba, 80 palavras de impostor com tema e pista, 80 cenas de mímica, 160 perguntas e 160 micos.
 - Português do Brasil, humor ácido e sarcástico (pedido do Wesley), também nos comentários do próprio jogo. Sem conteúdo sexual explícito nem ofensa a grupos.
 - Com cartas da família cadastradas, elas têm metade da chance de sair enquanto houver alguma inédita (decisão do construtor).
 - Não repetem até o baralho acabar, mesmo entre partidas no mesmo aparelho.

@@ -34,7 +34,7 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
   };
   const rodada = async (p, n) => {
     const antes = await jogo(p), tipo = antes.ordem[antes.rodada], v = `${n}-`;
-    await p.clock.runFor(3000); await p.waitForSelector('[data-a=vai]'); await confere(p, v + tipo + '-regra'); await toca(p, '[data-a=vai]');
+    await p.clock.runFor(3000); await p.waitForSelector('[data-a=vai]'); await confere(p, v + tipo + '-regra'); { const ultima = antes.rodada === antes.ordem.length - 1; assert.equal(await p.locator('.dobro').count(), ultima ? 1 : 0); if (ultima) await confere(p, v + 'regra-dobro'); } await toca(p, '[data-a=vai]');
     const certo = Array(n).fill(0);
     if (tipo === 'bomba') {
       await confere(p, v + 'bomba-tema'); await toca(p, '[data-a=vai]'); await p.clock.runFor(5000); await confere(p, v + 'bomba-acesa');
@@ -73,7 +73,8 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
       await toca(p, '[data-a=quem]', 2); await toca(p, '[data-a=ok]'); await confere(p, v + 'provavel-quem');
       await toca(p, '[data-a=quem]', 0); await toca(p, '[data-a=quem]', 3); await toca(p, '[data-a=ok]'); certo[0] = certo[3] = 1;
     }
-    const depois = await jogo(p);
+    const depois = await jogo(p), dobro = antes.rodada === antes.ordem.length - 1;
+    if (dobro) { certo.forEach((c, i) => certo[i] = c * 2); await confere(p, v + 'dobro'); } assert.equal(await p.locator('.dobro').count(), dobro ? 1 : 0);
     assert.deepEqual(depois.pontos.map((x, i) => x - antes.pontos[i]), certo, tipo);
     await confere(p, v + tipo + '-resultado'); await toca(p, '[data-a=vai]');
     if (!['mimica', 'eu'].includes(tipo)) { await confere(p, v + 'mico'); await toca(p, '[data-a=vai]'); }
