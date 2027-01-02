@@ -214,7 +214,14 @@ const NOMES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fabi', 'Guga', 'Maximiliano
       if (!mudo) { await p.reload(); await toca(p, '[data-a=config]'); await toca(p, '[data-v=eu]'); await toca(p, '[data-v=eu]'); await toca(p, '[data-a=ok]'); assert.ok((await jogo(p)).ordem.includes('eu'), 'refez a ordem'); }
       await p.context().close();
     }
-    console.log('ok: contagem falada');
+    { // mão na cabeça: a buzina de ar toca no verde
+      const p = await abrir(360, 640); await p.addInitScript(() => { window.falas = []; const c = AudioBufferSourceNode.prototype.start; AudioBufferSourceNode.prototype.start = function (...a) { if (this.buffer.duration < 2.4) falas.push([this.buffer.duration, document.body.dataset.t]); return c.apply(this, a); }; });
+      await p.reload(); await preencher(p, 4); await toca(p, '[data-a=vai]'); await p.evaluate(() => { const s = JSON.parse(localStorage['caos-na-sala']); s.musica = 0; s.jogo.ordem = s.jogo.ordem.map(() => 'duelo'); localStorage['caos-na-sala'] = JSON.stringify(s); });
+      await p.reload(); await toca(p, '[data-a=continuar]'); await p.waitForTimeout(400); await p.clock.runFor(3000); await toca(p, '[data-a=vai]'); await toca(p, '[data-a=vai]');
+      for (let i = 0; i < 40 && !await p.locator('[data-a=quem]').count(); i++) await p.clock.runFor(700);
+      const f = (await p.evaluate(() => falas)).filter(x => x[1] === 'sinal-verde'); assert.equal(f.length, 1); assert.ok(f[0][0] > .8 && f[0][0] < 1.2); await p.context().close();
+    }
+    console.log('ok: contagem falada e buzina');
   }
   { // pausa: bomba, contagem falada, escolha da mímica, palavra coberta e som parado
     const comecar = async (tipo, toques) => {
